@@ -1863,3 +1863,5 @@ select option { background: #0a2129; color: var(--ink); }
 .feedback .exp-options li { border-left: 2px solid rgba(255,255,255,0.14); padding-left: 12px; }
 .feedback .opt-label { display: block; color: var(--ink); font-weight: 800; font-size: 0.86rem; }
 .feedback .opt-reason { display: block; margin-top: 3px; }
+
+.section-head .section-count { margin-left: 12px; color: var(--dim); font-size: 0.8rem; white-space: nowrap; }
