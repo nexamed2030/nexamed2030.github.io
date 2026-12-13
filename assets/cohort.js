@@ -105,7 +105,7 @@
         // on screen, otherwise the first render wins the race and stays empty
         if (lastRender) {
           for (var k = 0; k < q.length; k += 1) {
-            if (q[k].qid === lastRender.qid) { render(lastRender.el, lastRender.qid); break; }
+            if (q[k].qid === lastRender.qid) { render(lastRender.el, lastRender.qid, lastRender.labels); break; }
           }
         }
         return true;
@@ -132,23 +132,40 @@
     flush();
   }
 
-  function summarise(row) {
+  // The store only knows the labels somebody has answered, so a question with
+  // one answer used to render as if it had one option. Passing the question's
+  // own option labels lists every choice, with 0 answers for the ones nobody
+  // has picked yet. Stored labels are uppercase, so match on the upper case.
+  function summarise(row, labels) {
     if (!row || !row.counts) return null;
-    var labels = Object.keys(row.counts);
+    var byLabel = {};
     var total = 0;
-    labels.forEach(function (l) {
-      total += Number(row.counts[l]) || 0;
+    Object.keys(row.counts).forEach(function (l) {
+      var key = String(l).toUpperCase();
+      var n = Number(row.counts[l]) || 0;
+      byLabel[key] = (byLabel[key] || 0) + n;
+      total += n;
     });
     if (!total) return null;
+    var order = [];
+    if (labels && labels.length) {
+      labels.forEach(function (l) {
+        var key = String(l).toUpperCase();
+        if (order.indexOf(key) === -1) order.push(key);
+      });
+      Object.keys(byLabel).forEach(function (key) {
+        if (order.indexOf(key) === -1) order.push(key);
+      });
+    } else {
+      order = Object.keys(byLabel).sort();
+    }
     return {
       total: total,
       thin: total < MIN_ANSWERS,
-      options: labels
-        .sort()
-        .map(function (l) {
-          var n = Number(row.counts[l]) || 0;
-          return { label: l, count: n, pct: Math.round((n / total) * 100) };
-        })
+      options: order.map(function (key) {
+        var n = byLabel[key] || 0;
+        return { label: key, count: n, pct: Math.round((n / total) * 100) };
+      })
     };
   }
 
@@ -195,15 +212,15 @@
       });
   }
 
-  function render(el, qid) {
+  function render(el, qid, labels) {
     if (!el) return;
-    lastRender = { el: el, qid: qid };
+    lastRender = { el: el, qid: qid, labels: labels };
     if (!endpoint()) {
       el.hidden = true;
       return;
     }
     fetchCounts(qid).then(function (row) {
-      var summary = summarise(row);
+      var summary = summarise(row, labels);
       el.replaceChildren();
       if (!summary) {
         el.hidden = true;
