@@ -80,6 +80,7 @@
   }
 
   var flushing = false;
+  var lastRender = null;
 
   function flush() {
     var base = endpoint();
@@ -100,6 +101,13 @@
         if (!res || !res.ok) return false;
         q.forEach(function (item) { forget(item.qid); });
         write(QUEUE_KEY, []);
+        // the student's own answer has now reached the store: refresh the bars
+        // on screen, otherwise the first render wins the race and stays empty
+        if (lastRender) {
+          for (var k = 0; k < q.length; k += 1) {
+            if (q[k].qid === lastRender.qid) { render(lastRender.el, lastRender.qid); break; }
+          }
+        }
         return true;
       })
       .catch(function () {
@@ -189,6 +197,7 @@
 
   function render(el, qid) {
     if (!el) return;
+    lastRender = { el: el, qid: qid };
     if (!endpoint()) {
       el.hidden = true;
       return;
