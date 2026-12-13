@@ -2256,3 +2256,34 @@ button.video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px
   .video-ext { margin-left: 26px; font-size: 0.68rem; }
   .video-note { font-size: 0.58rem; }
 }
+
+/* ---------- cohort percentage inside the option row ---------- */
+
+.option-text { flex: 1 1 auto; }
+
+.option-stat {
+  margin-left: auto;
+  flex: none;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* a thin sample must not read as consensus: the same hatching, on the number */
+.option.is-thin .option-stat {
+  color: var(--gold);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(240, 197, 108, 0.18) 0 4px,
+    rgba(240, 197, 108, 0.06) 4px 8px
+  );
+}
+
+@media (max-width: 480px) {
+  .option-stat { font-size: 0.68rem; padding: 2px 6px; }
+}

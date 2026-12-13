@@ -134,7 +134,7 @@
     });
     byId('feedback').hidden = true;
     if (state.mode === 'practice' && state.selected !== null) showFeedback(q, state.selected === q.correctLabel);
-    if (cohort()) cohort().render(byId('cohortBlock'), q.id, q.options.map((option) => option.label));
+    if (cohort()) cohort().paint(byId('options'), q.id, q.options.map((option) => option.label));
     byId('submitExam').hidden = state.mode !== 'exam';
     byId('timer').hidden = state.mode !== 'exam';
   };

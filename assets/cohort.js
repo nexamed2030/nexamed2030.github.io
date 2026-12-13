@@ -105,7 +105,7 @@
         // on screen, otherwise the first render wins the race and stays empty
         if (lastRender) {
           for (var k = 0; k < q.length; k += 1) {
-            if (q[k].qid === lastRender.qid) { render(lastRender.el, lastRender.qid, lastRender.labels); break; }
+            if (q[k].qid === lastRender.qid) { paint(lastRender.el, lastRender.qid, lastRender.labels); break; }
           }
         }
         return true;
@@ -212,45 +212,33 @@
       });
   }
 
-  function render(el, qid, labels) {
-    if (!el) return;
-    lastRender = { el: el, qid: qid, labels: labels };
-    if (!endpoint()) {
-      el.hidden = true;
-      return;
-    }
+  // The percentage belongs on the option itself, so this paints each option
+  // row instead of building a panel. Nothing is painted until somebody has
+  // answered the question, and a question nobody has answered looks untouched.
+  function paint(optionsEl, qid, labels) {
+    if (!optionsEl) return;
+    lastRender = { el: optionsEl, qid: qid, labels: labels };
+    if (!endpoint()) return;
     fetchCounts(qid).then(function (row) {
       var summary = summarise(row, labels);
-      el.replaceChildren();
-      if (!summary) {
-        el.hidden = true;
-        return;
+      if (!summary) return;
+      var byLabel = {};
+      summary.options.forEach(function (o) { byLabel[o.label] = o; });
+      var buttons = optionsEl.querySelectorAll(".option");
+      for (var i = 0; i < buttons.length; i += 1) {
+        var btn = buttons[i];
+        var key = String((btn.dataset && btn.dataset.label) || "").toUpperCase();
+        var opt = byLabel[key];
+        if (!opt) continue;
+        var stat = btn.querySelector(".option-stat");
+        if (!stat) {
+          stat = document.createElement("span");
+          stat.className = "option-stat";
+          btn.appendChild(stat);
+        }
+        stat.textContent = opt.pct + "% \u00b7 " + opt.count + " " + plural(opt.count, "answer", "answers");
+        btn.classList.toggle("is-thin", summary.thin);
       }
-      el.hidden = false;
-      el.classList.toggle("is-thin", summary.thin);
-      var head = document.createElement("p");
-      head.className = "cohort-head";
-      head.textContent =
-        "How the cohort answered · " + summary.total + " " + plural(summary.total, "answer", "answers");
-      el.appendChild(head);
-      summary.options.forEach(function (opt) {
-        var row = document.createElement("div");
-        row.className = "cohort-row";
-        var label = document.createElement("span");
-        label.className = "cohort-label";
-        label.textContent = opt.label;
-        var track = document.createElement("span");
-        track.className = "cohort-track";
-        var fill = document.createElement("span");
-        fill.className = "cohort-fill";
-        fill.style.width = opt.pct + "%";
-        track.appendChild(fill);
-        var value = document.createElement("span");
-        value.className = "cohort-value";
-        value.textContent = opt.pct + "% · " + opt.count + " " + plural(opt.count, "answer", "answers");
-        row.append(label, track, value);
-        el.appendChild(row);
-      });
     });
   }
 
@@ -265,6 +253,6 @@
     queue: queue,
     summarise: summarise,
     fetchCounts: fetchCounts,
-    render: render
+    paint: paint
   };
 })();
