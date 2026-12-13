@@ -2218,3 +2218,24 @@ a.qsub-card:hover .qsub-media img { transform: scale(1.04); }
   .video-name { font-size: 0.85rem; }
   .video-go { font-size: 0.6rem; }
 }
+
+/* ---------- video lecture pages ---------- */
+
+.vdoc { margin: 0 0 clamp(18px, 2.4vw, 26px); }
+.vdoc-name { margin: 0 0 10px; font-size: clamp(1.05rem, 1.9vw, 1.25rem); font-weight: 800; letter-spacing: -0.01em; }
+.vpl { margin: 0 0 14px; }
+.vpl-name { margin: 0 0 6px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.vpl-name a { color: var(--gold); text-decoration: none; }
+.vpl-name a:hover, .vpl-name a:focus-visible { text-decoration: underline; }
+
+.vsub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.vsub-card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); background: rgba(255, 255, 255, 0.02); }
+.vsub-card:hover, .vsub-card:focus-visible { border-color: var(--gold-line); background: var(--gold-soft); }
+.vsub-card strong { font-size: 1rem; font-weight: 800; }
+.vsub-count { font-size: 0.8rem; color: var(--gold); font-weight: 700; }
+.vsub-docs { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 480px) {
+  .vsub-grid { grid-template-columns: 1fr; }
+  .vsub-card { padding: 13px 14px; }
+}
