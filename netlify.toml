@@ -1,0 +1,16 @@
+# NEXAMED static site: static files plus one small function for the visit counter.
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/stats"
+  to = "/.netlify/functions/stats"
+  status = 200
+  force = true
+
+# keep the function source out of the public site
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true

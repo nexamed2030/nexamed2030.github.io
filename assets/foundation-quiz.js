@@ -97,6 +97,7 @@
       + listBlock('Key points', keyPoints, 'exp-list--green')
       + note;
   };
+  const cohort = () => window.COHORT || null;
   const recordAnswer = (q, label) => {
     if (label === null) { delete store.answered[q.id]; save(); return; }
     store.answered[q.id] = { selected: label, correct: label === q.correctLabel, at: new Date().toISOString() }; save();
@@ -133,12 +134,14 @@
     });
     byId('feedback').hidden = true;
     if (state.mode === 'practice' && state.selected !== null) showFeedback(q, state.selected === q.correctLabel);
+    if (cohort()) cohort().render(byId('cohortBlock'), q.id);
     byId('submitExam').hidden = state.mode !== 'exam';
     byId('timer').hidden = state.mode !== 'exam';
   };
   const selectAnswer = (label) => {
     const q = state.list[state.index]; if (!q) return;
     state.selected = label; state.answers[q.id] = label;
+    if (cohort()) cohort().record(q.id, label);
     if (state.mode === 'practice') { recordAnswer(q, label); renderQuestion(); }
     else { renderQuestion(); }
   };
@@ -205,4 +208,9 @@
   });
   byId('backToSetup').addEventListener('click', () => { byId('resultsView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); });
   byId('retryExam').addEventListener('click', () => { setMode('exam'); byId('startExam').click(); });
+  const optOut = byId('cohortOptOut');
+  if (optOut && cohort()) {
+    optOut.checked = cohort().optedOut();
+    optOut.addEventListener('change', () => { cohort().setOptOut(optOut.checked); });
+  }
 })();

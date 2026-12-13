@@ -1,0 +1,5 @@
+/announcements.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/site-extras.js
+  Cache-Control: public, max-age=300

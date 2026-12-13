@@ -2129,3 +2129,51 @@ a.qsub-card:hover .qsub-media img { transform: scale(1.04); }
   .qkinds--page .qkind-count { font-size: 0.6rem; letter-spacing: 0.08em; }
   .qkinds--page .qkind-title { font-size: 0.87rem; }
 }
+
+/* ---------- cohort answers ---------- */
+
+.cohort {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cohort-head {
+  margin: 0 0 10px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.cohort-note { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+.cohort-row { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+
+.cohort-label { flex: none; width: 18px; font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+.cohort-track { flex: 1 1 auto; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+
+.cohort-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-lo), var(--gold)); }
+
+.cohort-value { flex: none; width: 76px; text-align: right; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.cohort-notice { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+.cohort-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink); cursor: pointer; }
+
+.cohort-notice p { margin: 8px 0 0; max-width: 70ch; font-size: 0.75rem; line-height: 1.6; color: var(--dim); }
+
+/* a thin sample must not read as consensus: faint, hatched fill */
+.cohort.is-thin .cohort-fill {
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(240, 197, 108, 0.85) 0 4px,
+    rgba(240, 197, 108, 0.35) 4px 8px
+  );
+}
+.cohort.is-thin .cohort-head { color: var(--muted); }
