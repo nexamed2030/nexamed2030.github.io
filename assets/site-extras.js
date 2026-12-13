@@ -179,9 +179,84 @@
     });
   }
 
+  /* small-screen menu: the header nav is desktop only, so below 720px the same
+     links live behind one button. Built from the nav that is already in the page,
+     so there is one source of truth for what the nav holds. */
+  function startMenu() {
+    var header = document.querySelector(".site-header");
+    var inner = header && header.querySelector(".header-inner");
+    var nav = header && header.querySelector(".header-nav");
+    if (!header || !inner || !nav) return;
+    if (inner.querySelector(".nav-toggle")) return;
+
+    var anchors = nav.querySelectorAll("a");
+    if (!anchors.length) return;
+
+    var panel = document.createElement("div");
+    panel.className = "nav-menu";
+    panel.id = "site-menu";
+    panel.hidden = true;
+
+    function close() {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("nav-open");
+    }
+
+    function open() {
+      panel.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      document.body.classList.add("nav-open");
+    }
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "nav-toggle";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "site-menu");
+    button.setAttribute("aria-label", "Menu");
+    button.innerHTML = '<span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>';
+
+    for (var i = 0; i < anchors.length; i += 1) {
+      var a = anchors[i];
+      var item = document.createElement("a");
+      item.href = a.getAttribute("href");
+      if (a.classList.contains("header-cta")) {
+        var full = a.querySelector(".cta-full");
+        item.className = "nav-menu-cta";
+        item.textContent = (full ? full.textContent : a.textContent).trim() + " \u2192";
+      } else {
+        item.textContent = a.textContent.replace(/\u2190/g, "").trim();
+      }
+      item.addEventListener("click", close);
+      panel.appendChild(item);
+    }
+
+    button.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (panel.hidden) open(); else close();
+    });
+    document.addEventListener("click", function (e) {
+      if (panel.hidden) return;
+      if (panel.contains(e.target) || button.contains(e.target)) return;
+      close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { close(); button.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720) close();
+    });
+
+    inner.appendChild(button);
+    header.appendChild(panel);
+  }
+
   function init() {
     startBanner();
     startStats();
+    startMenu();
   }
 
   if (document.readyState === "loading") {
