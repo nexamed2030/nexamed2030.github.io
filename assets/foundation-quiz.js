@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const questions = Array.isArray(window.FOUNDATION_QUESTIONS) ? window.FOUNDATION_QUESTIONS : [];
+  const explanations = (window.FOUNDATION_EXPLANATIONS && typeof window.FOUNDATION_EXPLANATIONS === 'object') ? window.FOUNDATION_EXPLANATIONS : {};
+  questions.forEach((q) => { const entry = explanations[q.id]; if (entry) q.explanation = entry; });
   const STORAGE_KEY = 'nexamed.foundation.quiz.progress.v1';
   const byId = (id) => document.getElementById(id);
   const state = { mode: 'practice', list: [], index: 0, selected: null, answers: {}, endsAt: null, timerId: null, reviewed: false };
@@ -64,7 +66,15 @@
     }
     const exp = q.explanation;
     const rationales = Array.isArray(exp.optionRationales) ? exp.optionRationales : [];
-    box.innerHTML = `<h3>${isCorrect ? 'Correct.' : 'Not quite.'}</h3><p><strong>Correct answer: ${escapeHtml(q.correctLabel)}.</strong> ${escapeHtml(exp.correctRationale || correctText(q))}</p><p><strong>Key point:</strong> ${escapeHtml(exp.keyPoint || '')}</p>${rationales.length ? `<div class="option-explanations">${rationales.map((r) => `<div class="option-explanation"><strong>${escapeHtml(r.label)}. ${escapeHtml(selectedText(q, r.label))}</strong><br>${escapeHtml(r.reason)}</div>`).join('')}</div>` : ''}<p class="source-cite">${(exp.citations || []).map((c) => `${escapeHtml(c.book)}, p. ${escapeHtml(c.page)}`).join(' · ')}</p>`;
+    const figure = exp.figure ? `<figure class="explanation-figure"><img src="${escapeHtml(exp.figure)}" alt="${escapeHtml(exp.figureCaption || 'Figure from the source paper')}" loading="lazy">${exp.figureCaption ? `<figcaption>${escapeHtml(exp.figureCaption)}</figcaption>` : ''}</figure>` : '';
+    const sourceNote = exp.sourceNote ? `<p class="source-note">${escapeHtml(exp.sourceNote)}</p>` : '';
+    box.innerHTML = `<h3>${isCorrect ? 'Correct.' : 'Not quite.'}</h3>`
+      + `<p><strong>Correct answer: ${escapeHtml(q.correctLabel)}.</strong> ${escapeHtml(exp.correctRationale || correctText(q))}</p>`
+      + (rationales.length ? `<div class="option-explanations">${rationales.map((r) => `<div class="option-explanation"><strong>${escapeHtml(r.label)}. ${escapeHtml(selectedText(q, r.label))}</strong><br>${escapeHtml(r.reason)}</div>`).join('')}</div>` : '')
+      + `<p><strong>Key point:</strong> ${escapeHtml(exp.keyPoint || '')}</p>`
+      + figure
+      + sourceNote
+      + `<p class="source-cite">${(exp.citations || []).map((c) => `${escapeHtml(c.book)}, p. ${escapeHtml(c.page)}`).join(' · ')}</p>`;
   };
   const recordAnswer = (q, label) => {
     if (label === null) { delete store.answered[q.id]; save(); return; }

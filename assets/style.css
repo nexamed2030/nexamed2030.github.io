@@ -1816,3 +1816,9 @@ select option { background: #0a2129; color: var(--ink); }
     radial-gradient(70% 90% at 96% -14%, rgba(240, 197, 108, 0.26), transparent 56%),
     linear-gradient(168deg, rgba(8, 42, 52, 0.62), rgba(4, 16, 22, 0.94) 82%);
 }
+
+/* explanation card: figure and source note */
+.explanation-figure { margin: 14px 0 4px; padding: 0; }
+.explanation-figure img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #f7f7f4; }
+.explanation-figure figcaption { margin-top: 8px; color: var(--dim); font-size: 0.76rem; line-height: 1.55; }
+.feedback .source-note { margin: 14px 0 4px; padding: 10px 12px; border-left: 2px solid var(--gold); background: rgba(255,255,255,0.04); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 0.8rem; line-height: 1.6; }
