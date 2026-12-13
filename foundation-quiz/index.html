@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXAMED | Foundation Questions</title>
+<meta name="description" content="Practice and exam mode for 455 source-validated Foundation questions.">
+<meta name="theme-color" content="#06131d">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/foundation-questions.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="../assets/logo-mark.png" alt="" width="40" height="40">
+      <span class="brand-text"><strong>NEXAMED</strong><span>Medical learning system</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Primary"><a class="back" href="/modules/foundation"><span aria-hidden="true">&larr;</span> Foundation</a></nav>
+  </div>
+</header>
+<main class="quiz-page">
+<div class="quiz-wrap">
+<div class="quiz-topline"><a href='/modules/foundation'>← Back to Foundation</a><span>First Year · Module 02</span></div>
+<section class="quiz-hero"><p class="eyebrow">NEXAMED / FOUNDATION QUESTIONS</p><h1>Learn it. <span class="gold">Test it.</span></h1><p>Choose a study mode and work through the source-checked Foundation question bank. Your progress is saved on this device only. No account or connection is needed.</p><div class="quiz-stats"><div class="quiz-stat"><strong id="totalCount">455</strong><span>Validated questions</span></div><div class="quiz-stat"><strong id="answeredCount">0</strong><span>Answered on this device</span></div><div class="quiz-stat"><strong id="accuracyCount">—</strong><span>Accuracy</span></div></div></section>
+<section class="quiz-panel" aria-label="Foundation quiz">
+<div class="quiz-panel-inner" id="setupPane">
+<div class="mode-tabs" role="tablist" aria-label="Quiz mode"><button class="mode-tab" id="practiceTab" role="tab" aria-selected="true" aria-controls="practicePane">Practice</button><button class="mode-tab" id="examTab" role="tab" aria-selected="false" aria-controls="examPane">Exam</button></div>
+<div class="mode-pane" id="practicePane" role="tabpanel" aria-labelledby="practiceTab">
+<div class="filters"><div class="field"><label for="practiceSubject">Subject</label><select id="practiceSubject"></select></div><div class="field"><label for="practiceSource">Source exam</label><select id="practiceSource"></select></div></div>
+<div class="launch-row"><p id="practiceCount">Loading question set…</p><button class="button" id="startPractice">Start practice <span aria-hidden="true">→</span></button></div>
+</div>
+<div class="mode-pane" id="examPane" role="tabpanel" aria-labelledby="examTab" hidden>
+<div class="filters"><div class="field"><label for="examSubject">Subject</label><select id="examSubject"></select></div><div class="field"><label for="examSource">Source exam</label><select id="examSource"></select></div><div class="field"><label for="examLength">Questions</label><select id="examLength"><option value="20">20 questions</option><option value="40">40 questions</option><option value="60">60 questions</option><option value="all">All matching questions</option></select></div><div class="field"><label for="examMinutes">Time limit</label><select id="examMinutes"><option value="20">20 minutes</option><option value="40">40 minutes</option><option value="60">60 minutes</option><option value="120">120 minutes</option></select></div></div>
+<div class="launch-row"><p id="examCount">Explanations stay hidden until you finish. Your answers are saved on this device if you leave and return.</p><button class="button" id="startExam">Start exam <span aria-hidden="true">→</span></button></div>
+</div>
+</div>
+<div class="quiz-view" id="questionView" hidden><div class="quiz-panel-inner">
+<div class="quiz-meta"><div class="badges"><span class="badge gold" id="questionCounter"></span><span class="badge" id="questionSubject"></span><span class="badge" id="questionSource"></span></div><div class="timer" id="timer" hidden>00:00</div></div>
+<div class="progress-track" aria-label="Quiz progress"><div class="progress-fill" id="progressFill"></div></div>
+<h2 class="q-title" id="questionText"></h2><div class="options" id="options" role="group" aria-label="Answer choices"></div><div class="feedback" id="feedback" hidden></div>
+<div class="quiz-controls"><div class="control-group"><button class="button secondary" id="previousQuestion">← Previous</button><button class="button secondary" id="nextQuestion">Next →</button></div><div class="control-group"><button class="button ghost" id="exitQuiz">Exit</button><button class="button" id="submitExam" hidden>Finish exam</button></div></div>
+<p class="small-note" id="modeNote"></p>
+</div></div>
+<div class="results quiz-panel-inner" id="resultsView" hidden><div class="results"><p class="eyebrow">EXAM COMPLETE</p><h2 id="resultTitle">Your result</h2><div class="exam-summary" id="examSummary"></div><p class="small-note" id="resultMessage"></p><div class="quiz-controls"><button class="button secondary" id="backToSetup">Back to quiz setup</button><button class="button" id="retryExam">Try another exam</button></div><div class="review-list" id="reviewList"></div></div></div>
+</section>
+<p class="quiz-footer">Answers come from the preserved source exam key. Explanations are shown only for records marked as source-supported in the supplied project export. For questions without one, the site says so rather than generating a rationale. Device progress uses this browser’s local storage and does not sync between devices.</p>
+</div>
+</main>
+<script src="../assets/foundation-quiz.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="footer-brand" href="/"><img src="../assets/logo.png" alt="Nexamed, Home of Peace"></a>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/year-1">First year</a>
+      <a href="/modules/foundation">Foundation</a>
+      <a href="/foundation-quiz">Question bank</a>
+      <a href="/credits">Image credits</a>
+    </div>
+    <span class="footer-note">Team NEXAMED &middot; Alexandria</span>
+  </div>
+</footer>
+<script src="../assets/nexamed.js" defer></script>
+<script src="../assets/site-extras.js" defer></script>
+</body>
+</html>

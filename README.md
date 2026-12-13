@@ -1,1 +1,0 @@
-NEXAMED study site.
