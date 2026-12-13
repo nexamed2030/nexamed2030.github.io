@@ -65,16 +65,22 @@
       return;
     }
     const exp = q.explanation;
+    const right = Array.isArray(exp.right) ? exp.right : (exp.correctRationale ? [exp.correctRationale] : []);
+    const keyPoints = Array.isArray(exp.keyPoints) ? exp.keyPoints : [];
     const rationales = Array.isArray(exp.optionRationales) ? exp.optionRationales : [];
+    const bullets = (title, items) => (items.length ? `<div class="exp-block"><h4>${title}</h4><ul class="exp-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : '');
+    const wrongBlock = (rationales.length ? `<div class="exp-block"><h4>Why the others are wrong</h4><ul class="exp-list exp-options">${rationales.map((r) => `<li><span class="opt-label">${escapeHtml(r.label)}. ${escapeHtml(r.text || selectedText(q, r.label))}</span><span class="opt-reason">${escapeHtml(r.reason || '')}</span></li>`).join('')}</ul></div>` : '');
     const figure = exp.figure ? `<figure class="explanation-figure"><img src="${escapeHtml(exp.figure)}" alt="${escapeHtml(exp.figureCaption || 'Figure from the source paper')}" loading="lazy">${exp.figureCaption ? `<figcaption>${escapeHtml(exp.figureCaption)}</figcaption>` : ''}</figure>` : '';
     const sourceNote = exp.sourceNote ? `<p class="source-note">${escapeHtml(exp.sourceNote)}</p>` : '';
+    const cites = (exp.citations || []).map((c) => `${escapeHtml(c.book)}, p. ${escapeHtml(c.page)}`).join(' · ');
     box.innerHTML = `<h3>${isCorrect ? 'Correct.' : 'Not quite.'}</h3>`
-      + `<p><strong>Correct answer: ${escapeHtml(q.correctLabel)}.</strong> ${escapeHtml(exp.correctRationale || correctText(q))}</p>`
-      + (rationales.length ? `<div class="option-explanations">${rationales.map((r) => `<div class="option-explanation"><strong>${escapeHtml(r.label)}. ${escapeHtml(selectedText(q, r.label))}</strong><br>${escapeHtml(r.reason)}</div>`).join('')}</div>` : '')
-      + `<p><strong>Key point:</strong> ${escapeHtml(exp.keyPoint || '')}</p>`
+      + `<p class="answer-line"><strong>Correct answer: ${escapeHtml(q.correctLabel)}.</strong> ${escapeHtml(correctText(q))}</p>`
+      + bullets('Why this is right', right)
+      + wrongBlock
+      + bullets('Key points', keyPoints)
       + figure
       + sourceNote
-      + `<p class="source-cite">${(exp.citations || []).map((c) => `${escapeHtml(c.book)}, p. ${escapeHtml(c.page)}`).join(' · ')}</p>`;
+      + (cites ? `<p class="source-cite">${cites}</p>` : '');
   };
   const recordAnswer = (q, label) => {
     if (label === null) { delete store.answered[q.id]; save(); return; }
@@ -157,7 +163,7 @@
     if (!wrong.length) review.innerHTML = '<p class="small-note">No wrong answers in this exam. Unanswered questions were not scored as wrong.</p>';
     else review.innerHTML = `<h3>Review missed questions</h3>${wrong.map((q) => {
       const ex = q.explanation;
-      return `<article class="review-item"><div class="badges"><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span></div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(state.answers[q.id])}. ${escapeHtml(selectedText(q, state.answers[q.id]))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml(ex.correctRationale || '')}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml(ex.keyPoint || '')}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+      return `<article class="review-item"><div class="badges"><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span></div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(state.answers[q.id])}. ${escapeHtml(selectedText(q, state.answers[q.id]))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key points:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     }).join('')}`;
     store.exams.unshift({ at: new Date().toISOString(), total: state.list.length, answered, correct, score, wrong: wrong.map((q) => q.id) });
     store.exams = store.exams.slice(0, 20); save(); byId('resultsView').scrollIntoView({ behavior:'smooth', block:'start' });

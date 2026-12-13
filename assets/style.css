@@ -1822,3 +1822,15 @@ select option { background: #0a2129; color: var(--ink); }
 .explanation-figure img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #f7f7f4; }
 .explanation-figure figcaption { margin-top: 8px; color: var(--dim); font-size: 0.76rem; line-height: 1.55; }
 .feedback .source-note { margin: 14px 0 4px; padding: 10px 12px; border-left: 2px solid var(--gold); background: rgba(255,255,255,0.04); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 0.8rem; line-height: 1.6; }
+
+/* explanation card: labelled bullet blocks */
+.feedback .answer-line { margin: 10px 0 0; }
+.feedback .exp-block { margin: 20px 0 0; }
+.feedback .exp-block h4 { margin: 0 0 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.feedback .exp-list { margin: 0; padding-left: 20px; display: grid; gap: 7px; color: #c6d6da; font-size: 0.88rem; line-height: 1.6; }
+.feedback .exp-list li { margin: 0; padding-left: 2px; }
+.feedback .exp-list li::marker { color: var(--gold); }
+.feedback .exp-options { list-style: none; padding-left: 0; gap: 14px; }
+.feedback .exp-options li { border-left: 2px solid rgba(255,255,255,0.14); padding-left: 12px; }
+.feedback .opt-label { display: block; color: var(--ink); font-weight: 800; font-size: 0.86rem; }
+.feedback .opt-reason { display: block; margin-top: 3px; }
