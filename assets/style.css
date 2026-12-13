@@ -2239,3 +2239,20 @@ a.qsub-card:hover .qsub-media img { transform: scale(1.04); }
   .vsub-grid { grid-template-columns: 1fr; }
   .vsub-card { padding: 13px 14px; }
 }
+
+/* ---------- embedded lecture player ---------- */
+
+.vitem { list-style: none; }
+button.video { width: 100%; font: inherit; text-align: left; cursor: pointer; background: none; }
+button.video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.video.is-noembed { cursor: default; }
+.video-note { flex: none; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.video-ext { display: inline-block; margin: 4px 0 0 34px; font-size: 0.72rem; color: var(--muted); text-decoration: none; }
+.video-ext:hover, .video-ext:focus-visible { color: var(--gold); text-decoration: underline; }
+.vplayer { margin: 8px 0 10px; }
+.vplayer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 10px; background: #000; }
+
+@media (max-width: 480px) {
+  .video-ext { margin-left: 26px; font-size: 0.68rem; }
+  .video-note { font-size: 0.58rem; }
+}
