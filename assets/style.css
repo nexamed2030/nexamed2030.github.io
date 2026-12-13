@@ -2119,3 +2119,15 @@ a.qsub-card:hover .qsub-media img { transform: scale(1.04); }
   .qkinds--page .qkind-title { font-size: 0.95rem; }
   .qkinds--page .qkind-text { font-size: 0.76rem; line-height: 1.45; }
 }
+.qkind-text--short { display: none; }
+
+@media (max-width: 720px) {
+  .qkinds--page .qkinds-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qkinds--page .qkind { padding: 10px 12px; gap: 4px; }
+  .qkinds--page .qkind-text { display: none; }
+  .qkinds--page .qkind-text--short { display: block; font-size: 0.71rem; line-height: 1.4; color: var(--muted); }
+  .qkinds--page .qkind-head { gap: 5px; align-items: flex-start; flex-direction: column; }
+  .qkinds--page .qkind-badge { font-size: 8px; padding: 3px 7px; }
+  .qkinds--page .qkind-count { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .qkinds--page .qkind-title { font-size: 0.87rem; }
+}
