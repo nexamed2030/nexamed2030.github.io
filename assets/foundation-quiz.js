@@ -38,7 +38,7 @@
     values.forEach((value) => { const option = document.createElement('option'); option.value = value; option.textContent = value; select.appendChild(option); });
   };
   [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, 'All subjects'));
-  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, 'All source exams'));
+  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, 'All past papers'));
   byId('totalCount').textContent = String(pool.length);
   if (scope) {
     ['practiceSubject', 'examSubject'].forEach((id) => { const el = byId(id); if (el && el.parentElement) el.parentElement.hidden = true; });
