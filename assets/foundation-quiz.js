@@ -18,6 +18,7 @@
   try { Object.assign(store, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (_) { /* use fresh local state if storage is unavailable */ }
   if (!store.answered || typeof store.answered !== 'object') store.answered = {};
   if (!Array.isArray(store.exams)) store.exams = [];
+  if (!store.strikes || typeof store.strikes !== 'object' || Array.isArray(store.strikes)) store.strikes = {};
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) { /* app still works if storage is unavailable */ } updateStats(); };
@@ -99,8 +100,44 @@
   };
   const cohort = () => window.COHORT || null;
   const recordAnswer = (q, label) => {
-    if (label === null) { delete store.answered[q.id]; save(); return; }
+    if (label === null) { delete store.answered[q.id]; clearStrikes([q]); save(); return; }
     store.answered[q.id] = { selected: label, correct: label === q.correctLabel, at: new Date().toISOString() }; save();
+  };
+  // ---- per-option strike-out: a personal aid, never an answer ----
+  // The control sits beside the option button rather than inside it, so it keeps
+  // working after practice mode disables the option. It never touches recordAnswer
+  // or the cohort store, so it cannot change an answer, a score or a count.
+  const strikeList = (qid) => {
+    const kept = store.strikes && store.strikes[qid];
+    return Array.isArray(kept) ? kept.slice() : [];
+  };
+  const clearStrikes = (list) => {
+    let touched = false;
+    (list || []).forEach((q) => { if (store.strikes && store.strikes[q.id]) { delete store.strikes[q.id]; touched = true; } });
+    if (touched) save();
+  };
+  const toggleStrike = (qid, label, row, control) => {
+    const kept = strikeList(qid);
+    const at = kept.indexOf(label);
+    if (at === -1) kept.push(label); else kept.splice(at, 1);
+    if (kept.length) store.strikes[qid] = kept; else delete store.strikes[qid];
+    save();
+    const on = kept.indexOf(label) !== -1;
+    row.classList.toggle('is-struck', on);
+    control.setAttribute('aria-pressed', String(on));
+  };
+  const strikeButton = (q, label, row, on) => {
+    const control = document.createElement('button');
+    control.type = 'button'; control.className = 'strike';
+    control.setAttribute('aria-pressed', String(on));
+    control.setAttribute('aria-label', `Rule out option ${String(label).toUpperCase()}`);
+    control.title = 'Rule out this option';
+    control.textContent = '\u2715';
+    control.addEventListener('click', (event) => {
+      event.preventDefault(); event.stopPropagation();
+      toggleStrike(q.id, label, row, control);
+    });
+    return control;
   };
   const renderQuestion = () => {
     const q = state.list[state.index]; if (!q) return;
@@ -116,7 +153,10 @@
     byId('nextQuestion').textContent = state.index === state.list.length - 1 ? (state.mode === 'exam' ? 'Review answers →' : 'Finish practice →') : 'Next →';
     byId('modeNote').textContent = state.mode === 'exam' ? 'Exam mode · explanations are hidden until the exam ends.' : 'Practice mode · choose an answer to see immediate feedback.';
     const options = byId('options'); options.replaceChildren();
+    options.classList.add('has-strike');
+    const struck = strikeList(q.id);
     q.options.forEach((option) => {
+      const row = document.createElement('div'); row.className = 'opt-row';
       const button = document.createElement('button'); button.type = 'button'; button.className = 'option'; button.dataset.label = option.label;
       const label = document.createElement('span'); label.className = 'option-key'; label.textContent = option.label;
       const text = document.createElement('span'); text.className = 'option-text'; text.textContent = option.text;
@@ -130,7 +170,11 @@
         }
         if (option.label === state.selected && state.selected !== q.correctLabel) button.classList.add('wrong');
       }
-      button.addEventListener('click', () => selectAnswer(option.label)); options.appendChild(button);
+      button.addEventListener('click', () => selectAnswer(option.label));
+      const struckNow = struck.indexOf(option.label) !== -1;
+      if (struckNow) row.classList.add('is-struck');
+      row.append(button, strikeButton(q, option.label, row, struckNow));
+      options.appendChild(row);
     });
     byId('feedback').hidden = true;
     if (state.mode === 'practice' && state.selected !== null) showFeedback(q, state.selected === q.correctLabel);
@@ -150,6 +194,7 @@
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
     state.mode = 'practice'; state.list = fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
+    clearStrikes(state.list);
     openQuestionView(); renderQuestion();
   };
   byId('startPractice').addEventListener('click', startPractice);
@@ -165,6 +210,7 @@
     const lengthValue = byId('examLength').value;
     const requested = lengthValue === 'all' ? list.length : Math.min(Number(lengthValue), list.length);
     state.mode = 'exam'; state.list = fisherYates(list).slice(0, requested); state.index = 0; state.answers = {}; state.reviewed = false;
+    clearStrikes(state.list);
     state.endsAt = Date.now() + Number(byId('examMinutes').value) * 60 * 1000;
     openQuestionView(); renderQuestion(); clearInterval(state.timerId); updateTimer(); state.timerId = setInterval(updateTimer, 1000);
   };

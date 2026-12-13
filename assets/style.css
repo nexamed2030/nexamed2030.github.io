@@ -2288,6 +2288,41 @@ button.video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px
   .option-stat { font-size: 0.68rem; padding: 2px 6px; }
 }
 
+/* ---------- per-option strike-out: a personal aid, never recorded ---------- */
+
+.opt-row { position: relative; display: block; }
+.opt-row > .option { width: 100%; }
+.options.has-strike .option { padding-right: 44px; }
+
+.strike {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: rgba(220, 236, 239, 0.40);
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.strike:hover { color: var(--ink); border-color: var(--line-2); }
+.strike:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.strike[aria-pressed="true"] { color: var(--red); border-color: rgba(255, 143, 130, 0.45); background: rgba(255, 143, 130, 0.10); }
+
+.opt-row.is-struck .option-text { text-decoration: line-through; text-decoration-thickness: 1px; text-underline-offset: 3px; opacity: 0.55; }
+.opt-row.is-struck .option-key { opacity: 0.5; }
+.opt-row.is-struck .option-stat { opacity: 0.75; }
+
 /* ---------- course materials ---------- */
 
 .mat-player-bar { position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(5, 24, 33, 0.94); }
