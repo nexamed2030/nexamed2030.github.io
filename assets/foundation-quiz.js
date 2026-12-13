@@ -3,6 +3,8 @@
   const questions = Array.isArray(window.FOUNDATION_QUESTIONS) ? window.FOUNDATION_QUESTIONS : [];
   const explanations = (window.FOUNDATION_EXPLANATIONS && typeof window.FOUNDATION_EXPLANATIONS === 'object') ? window.FOUNDATION_EXPLANATIONS : {};
   questions.forEach((q) => { const entry = explanations[q.id]; if (entry) q.explanation = entry; });
+  const isFlagged = (q) => !!(q.explanation && q.explanation.flagged);
+  const cardPanel = document.querySelector('.quiz-panel');
   const STORAGE_KEY = 'nexamed.foundation.quiz.progress.v1';
   const byId = (id) => document.getElementById(id);
   const state = { mode: 'practice', list: [], index: 0, selected: null, answers: {}, endsAt: null, timerId: null, reviewed: false };
@@ -61,26 +63,24 @@
   const showFeedback = (q, isCorrect) => {
     const box = byId('feedback'); box.hidden = false; box.className = `feedback ${isCorrect ? 'correct-box' : 'wrong-box'}`;
     if (!q.explanation) {
-      box.innerHTML = `<h3>${isCorrect ? 'Correct.' : 'Not quite.'}</h3><p><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><p class="not-validated">A source-validated explanation is not available for this question yet.</p><p class="source-cite">${escapeHtml(q.source)} · source page ${escapeHtml(q.sourcePage)}</p>`;
+      box.className = 'feedback';
+      box.innerHTML = `<p class="not-validated">A source-validated explanation is not available for this question yet.</p>`;
       return;
     }
     const exp = q.explanation;
-    const right = Array.isArray(exp.right) ? exp.right : (exp.correctRationale ? [exp.correctRationale] : []);
+    const right = Array.isArray(exp.right) ? exp.right : [];
     const keyPoints = Array.isArray(exp.keyPoints) ? exp.keyPoints : [];
     const rationales = Array.isArray(exp.optionRationales) ? exp.optionRationales : [];
-    const bullets = (title, items) => (items.length ? `<div class="exp-block"><h4>${title}</h4><ul class="exp-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : '');
-    const wrongBlock = (rationales.length ? `<div class="exp-block"><h4>Why the others are wrong</h4><ul class="exp-list exp-options">${rationales.map((r) => `<li><span class="opt-label">${escapeHtml(r.label)}. ${escapeHtml(r.text || selectedText(q, r.label))}</span><span class="opt-reason">${escapeHtml(r.reason || '')}</span></li>`).join('')}</ul></div>` : '');
+    const listBlock = (title, items, mod) => (items.length ? `<div class="exp-block"><h4>${title}</h4><ul class="exp-list${mod ? ' ' + mod : ''}">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : '');
+    const wrongBlock = rationales.length ? `<div class="exp-block"><h4>Why the others are wrong</h4><ul class="exp-list">${rationales.map((r) => `<li><strong>${escapeHtml(r.label)}.</strong> ${escapeHtml(r.reason || '')}</li>`).join('')}</ul></div>` : '';
     const figure = exp.figure ? `<figure class="explanation-figure"><img src="${escapeHtml(exp.figure)}" alt="${escapeHtml(exp.figureCaption || 'Figure from the source paper')}" loading="lazy">${exp.figureCaption ? `<figcaption>${escapeHtml(exp.figureCaption)}</figcaption>` : ''}</figure>` : '';
-    const sourceNote = exp.sourceNote ? `<p class="source-note">${escapeHtml(exp.sourceNote)}</p>` : '';
-    const cites = (exp.citations || []).map((c) => `${escapeHtml(c.book)}, p. ${escapeHtml(c.page)}`).join(' · ');
-    box.innerHTML = `<h3>${isCorrect ? 'Correct.' : 'Not quite.'}</h3>`
-      + `<p class="answer-line"><strong>Correct answer: ${escapeHtml(q.correctLabel)}.</strong> ${escapeHtml(correctText(q))}</p>`
-      + bullets('Why this is right', right)
+    const note = exp.note ? `<p class="q-note">${escapeHtml(exp.note)}</p>` : '';
+    box.className = 'feedback';
+    box.innerHTML = figure
+      + listBlock('Why this is right', right)
       + wrongBlock
-      + bullets('Key points', keyPoints)
-      + figure
-      + sourceNote
-      + (cites ? `<p class="source-cite">${cites}</p>` : '');
+      + listBlock('Key points', keyPoints, 'exp-list--green')
+      + note;
   };
   const recordAnswer = (q, label) => {
     if (label === null) { delete store.answered[q.id]; save(); return; }
@@ -90,9 +90,11 @@
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
     byId('questionCounter').textContent = `${state.index + 1} / ${state.list.length}`;
-    byId('questionSubject').textContent = q.subject || 'Foundation';
-    byId('questionSource').textContent = q.source;
+    byId('questionNum').textContent = String(q.id).split(':')[1] || '';
+    byId('questionMeta').textContent = `${String(q.id).toUpperCase()} · ${String(q.source || '').toUpperCase()}`;
     byId('questionText').textContent = q.stem;
+    byId('questionFlag').hidden = !isFlagged(q);
+    if (cardPanel) cardPanel.classList.toggle('is-flagged', isFlagged(q));
     byId('progressFill').style.width = `${((state.index + 1) / state.list.length) * 100}%`;
     byId('previousQuestion').disabled = state.index === 0;
     byId('nextQuestion').textContent = state.index === state.list.length - 1 ? (state.mode === 'exam' ? 'Review answers →' : 'Finish practice →') : 'Next →';
@@ -106,7 +108,10 @@
       if (state.selected === option.label) button.classList.add('selected');
       if (state.mode === 'practice' && state.selected !== null) {
         button.disabled = true;
-        if (option.label === q.correctLabel) button.classList.add('correct');
+        if (option.label === q.correctLabel) {
+          button.classList.add('correct');
+          const tag = document.createElement('span'); tag.className = 'option-tag'; tag.textContent = 'Answer'; button.append(tag);
+        }
         if (option.label === state.selected && state.selected !== q.correctLabel) button.classList.add('wrong');
       }
       button.addEventListener('click', () => selectAnswer(option.label)); options.appendChild(button);
@@ -156,6 +161,7 @@
     const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
     const score = state.list.length ? Math.round(correct / state.list.length * 100) : 0;
     byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
+    if (cardPanel) cardPanel.classList.remove('is-flagged');
     byId('resultTitle').textContent = `${score}% · ${correct} of ${state.list.length} correct`;
     byId('resultMessage').textContent = `${timedOut ? 'Time is up. ' : ''}${answered} answered, ${state.list.length - answered} unanswered. Review your missed questions below. Answers and score were saved on this device.`;
     byId('examSummary').innerHTML = `<div class="quiz-stat"><strong>${correct}/${state.list.length}</strong><span>Correct</span></div><div class="quiz-stat"><strong>${wrong.length}</strong><span>Wrong answered</span></div><div class="quiz-stat"><strong>${answered}</strong><span>Answered</span></div>`;
@@ -163,7 +169,7 @@
     if (!wrong.length) review.innerHTML = '<p class="small-note">No wrong answers in this exam. Unanswered questions were not scored as wrong.</p>';
     else review.innerHTML = `<h3>Review missed questions</h3>${wrong.map((q) => {
       const ex = q.explanation;
-      return `<article class="review-item"><div class="badges"><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span></div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(state.answers[q.id])}. ${escapeHtml(selectedText(q, state.answers[q.id]))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key points:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+      return `<article class="review-item"><div class="badges"><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(state.answers[q.id])}. ${escapeHtml(selectedText(q, state.answers[q.id]))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key points:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     }).join('')}`;
     store.exams.unshift({ at: new Date().toISOString(), total: state.list.length, answered, correct, score, wrong: wrong.map((q) => q.id) });
     store.exams = store.exams.slice(0, 20); save(); byId('resultsView').scrollIntoView({ behavior:'smooth', block:'start' });
@@ -173,7 +179,7 @@
   byId('nextQuestion').addEventListener('click', () => {
     if (state.index < state.list.length - 1) { state.index += 1; renderQuestion(); }
     else if (state.mode === 'exam') { finishExam(false); }
-    else { byId('questionView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); }
+    else { byId('questionView').hidden = true; byId('setupPane').hidden = false; if (cardPanel) cardPanel.classList.remove('is-flagged'); updateAvailability(); }
   });
   byId('exitQuiz').addEventListener('click', () => {
     clearInterval(state.timerId); state.timerId = null;

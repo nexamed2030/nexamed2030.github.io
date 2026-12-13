@@ -1,7 +1,6 @@
 window.FOUNDATION_EXPLANATIONS = {
  "end-2030:1": {
   "answer": "c",
-  "correctRationale": "Km is the substrate concentration at which the reaction reaches half of its maximum velocity. A low Km means the enzyme reaches half speed with very little substrate, so the substrate must be binding tightly, and that is what high affinity means. Affinity and Km move in opposite directions: competitive inhibition raises Km because it lowers affinity.",
   "right": [
    "Km is the substrate concentration at which the reaction reaches half of its maximum velocity.",
    "A low Km means the enzyme reaches half speed with very little substrate, so the substrate must be binding tightly, and that is what high affinity means.",
@@ -30,19 +29,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "No effect on reaction would mean the value says nothing. Unlike that, Km is a defined constant for each enzyme, so a low value is a definite statement about tight binding."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes",
-    "page": "91 (Km) and p. 94 (Km rises as affinity falls)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:2": {
   "answer": "b",
-  "correctRationale": "Cilia and flagella are motile projections built on microtubules: nine peripheral doublets around a central pair, arising from a basal body of nine triplets. A flagellum has the same structure as a cilium but is much longer and single per cell, and the sperm tail is the standard example. Mutation of the proteins of cilia or flagella produces immotile cilia syndrome, whose features are immotile spermatozoa with infertility and chronic respiratory infection.",
   "right": [
    "Cilia and flagella are motile projections built on microtubules: nine peripheral doublets around a central pair, arising from a basal body of nine triplets.",
    "A flagellum has the same structure as a cilium but is much longer and single per cell, and the sperm tail is the standard example.",
@@ -71,19 +67,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Basal infoldings are folds of the basal cell membrane that enlarge the surface for ion transport. Unlike that, a flagellum is an apical motile projection, so the two are different specialisations."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / Epithelium",
-    "page": "159 (microvilli, stereocilia, cilia and flagella, axoneme) and p. 160 (immotile cilia syndrome)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:3": {
   "answer": "a",
-  "correctRationale": "Bones are classified by shape into long, short, flat, irregular, pneumatic and sesamoid, and the patella is the example given for the sesamoid group. The same classification is repeated where the patella is described in front of the knee joint as an example of a sesamoid bone. Sesamoid bones are the small bones that develop within tendons, which is why the patella sits in the quadriceps tendon rather than in the general skeleton.",
   "right": [
    "Bones are classified by shape into long, short, flat, irregular, pneumatic and sesamoid, and the patella is the example given for the sesamoid group.",
    "The same classification is repeated where the patella is described in front of the knee joint as an example of a sesamoid bone.",
@@ -112,19 +105,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Short tubular is not one of the classes; the class is short bones, with the metacarpals as the example. Unlike that, the patella is named under the sesamoid class."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Bone",
-    "page": "191 (classification by shape) and p. 192 (patella as sesamoid)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:4": {
   "answer": "b",
-  "correctRationale": "Glutathione is a tripeptide of glutamic acid, cysteine and glycine. It exists in a reduced form, G-SH, and an oxidized form, G-S-S-G, and passing between them is what lets it donate electrons. That ability to be oxidized and regenerated makes it an important reducing agent in the cell.",
   "right": [
    "Glutathione is a tripeptide of glutamic acid, cysteine and glycine.",
    "It exists in a reduced form, G-SH, and an oxidized form, G-S-S-G, and passing between them is what lets it donate electrons.",
@@ -153,19 +143,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A structural protein is a long chain of more than 100 amino acids forming part of a tissue. Unlike that, glutathione has only three residues, so it is a peptide with a chemical function, not a building material."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry",
-    "page": "74 (beta-alanine and CoA) and p. 75 (carnosine, glutathione, protein size)"
-   }
-  ],
-  "figure": "../assets/figures/end-2030-4.png",
+  "figure": "../assets/figures/glutathione-figure.png",
   "figureCaption": "The figure from the original paper (End Foundation 2030, page 2): glutamate - cysteine - glycine, with the cysteine thiol.",
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:5": {
   "answer": "b",
-  "correctRationale": "All four options are glycosaminoglycans, the acidic heteropolysaccharides made of a uronic acid alternating with an amino sugar. Each GAG has its own tissue, and chondroitin sulfate is the main GAG of bone and cartilage. Because all four fit the stem's description, the tissue named in the question is what decides the answer.",
   "right": [
    "All four options are glycosaminoglycans, the acidic heteropolysaccharides made of a uronic acid alternating with an amino sugar.",
    "Each GAG has its own tissue, and chondroitin sulfate is the main GAG of bone and cartilage.",
@@ -194,19 +181,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Keratan sulfate is the GAG of the cornea, where it is needed for transparency. Unlike that, cartilage's main GAG is chondroitin sulfate."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry",
-    "page": "56 (GAG examples and the importance of each)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:6": {
   "answer": "a",
-  "correctRationale": "Cellulose is a linear polymer of glucose joined by beta-1,4 bonds, and humans have no cellulase to split that bond. It therefore passes undigested and forms the bulk of the stool, which stimulates peristalsis and prevents constipation. The indigestibility is the mechanism: a fibre works by staying in the lumen and adding volume.",
   "right": [
    "Cellulose is a linear polymer of glucose joined by beta-1,4 bonds, and humans have no cellulase to split that bond.",
    "It therefore passes undigested and forms the bulk of the stool, which stimulates peristalsis and prevents constipation.",
@@ -235,19 +219,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Chitin is the structural polysaccharide of the insect exoskeleton. Unlike that, cellulose is the plant structural fibre that appears in the human diet as roughage."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry",
-    "page": "54 (starch) and p. 55 (glycogen, cellulose)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:7": {
   "answer": "d",
-  "correctRationale": "Arachidonic acid is a polyunsaturated omega-6 fatty acid of 20 carbons with four double bonds. Its metabolic pathways generate prostaglandins, thromboxanes, leukotrienes and lipoxins, so it is the precursor the question asks for. Linoleic acid is one step upstream, since arachidonic acid is made from it.",
   "right": [
    "Arachidonic acid is a polyunsaturated omega-6 fatty acid of 20 carbons with four double bonds.",
    "Its metabolic pathways generate prostaglandins, thromboxanes, leukotrienes and lipoxins, so it is the precursor the question asks for.",
@@ -276,19 +257,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Arachidic acid is a saturated fatty acid and is not discussed in this material at all. Unlike that, the named precursor is arachidonic acid, whose four double bonds are the ones the enzymes act on."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Lipid Chemistry",
-    "page": "61 (arachidonic acid as prostaglandin precursor) and p. 62 (essential fatty acids, importance of arachidonic acid)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source does not mention arachidic acid at all; the standard rule is that prostaglandins come from arachidonic acid, a polyunsaturated 20-carbon acid, so a saturated acid cannot be the precursor."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source does not mention arachidic acid at all; the standard rule is that prostaglandins come from arachidonic acid, a polyunsaturated 20-carbon acid, so a saturated acid cannot be the precursor.",
+  "keyErrorNote": null,
+  "note": "The source does not mention arachidic acid at all; the standard rule is that prostaglandins come from arachidonic acid, a polyunsaturated 20-carbon acid, so a saturated acid cannot be the precursor."
  },
  "end-2030:8": {
   "answer": "a",
-  "correctRationale": "Non-protein amino acids do not occur in proteins and have no genetic code, and the list here is beta-alanine, GABA, dopa and diiodotyrosine. GABA is the one of those described as a transmitter of nerve impulses in brain and nerve tissue. It is made from glutamic acid by decarboxylation, so the transmitter itself is not a protein residue.",
   "right": [
    "Non-protein amino acids do not occur in proteins and have no genetic code, and the list here is beta-alanine, GABA, dopa and diiodotyrosine.",
    "GABA is the one of those described as a transmitter of nerve impulses in brain and nerve tissue.",
@@ -317,19 +295,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Glycine is also a standard protein amino acid, so it fails the non-protein requirement. Unlike that, GABA has no codon and appears in no protein."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry",
-    "page": "73 (standard amino acid list) and p. 74 (non-protein amino acids)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:9": {
   "answer": "d",
-  "correctRationale": "Apoptosis is programmed cell death, physiological and gene-controlled, and it begins with loss of mitochondrial function setting off a cascade. Its morphological signature is breakdown of DNA with hypercondensation of chromatin that collapses against the nuclear periphery. The cell then shrinks, blebs, keeps its membrane intact and breaks into apoptotic bodies that phagocytes remove.",
   "right": [
    "Apoptosis is programmed cell death, physiological and gene-controlled, and it begins with loss of mitochondrial function setting off a cascade.",
    "Its morphological signature is breakdown of DNA with hypercondensation of chromatin that collapses against the nuclear periphery.",
@@ -358,19 +333,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Breakdown of organelles, with denaturation of cytoplasmic proteins, is listed among the necrotic changes. Unlike that, in apoptosis the organelles remain apparently normal and merely clump."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Cell Proliferation and Differentiation",
-    "page": "48 (necrosis and apoptosis features)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:10": {
   "answer": "a",
-  "correctRationale": "In non-competitive inhibition the inhibitor binds the enzyme away from the active site, so it and the substrate can be bound at the same time. Substrate binding is not blocked, so affinity and therefore Km are unchanged, while the catalytic capacity falls and Vmax drops. Raising the substrate concentration does not overcome it, because the inhibitor is not competing for the same site.",
   "right": [
    "In non-competitive inhibition the inhibitor binds the enzyme away from the active site, so it and the substrate can be bound at the same time.",
    "Substrate binding is not blocked, so affinity and therefore Km are unchanged, while the catalytic capacity falls and Vmax drops.",
@@ -399,19 +371,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A decrease in Km would mean the enzyme binds its substrate more tightly, which is activation rather than inhibition. Unlike that, non-competitive inhibition leaves Km unchanged and competitive inhibition raises it."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes",
-    "page": "94 (competitive and non-competitive kinetics)"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:11": {
   "answer": "a",
-  "correctRationale": "Two midline places lack axial mesoderm: the buccopharyngeal membrane cranially, between the cardiogenic plate and the notochord, and the cloacal membrane caudally. Where ectoderm and endoderm meet with no mesoderm between them, the membrane marks the future opening of the gut tube at that end. The cranial one is the buccopharyngeal membrane, and the heart and septum transversum form cranial to it.",
   "right": [
    "Two midline places lack axial mesoderm: the buccopharyngeal membrane cranially, between the cardiogenic plate and the notochord, and the cloacal membrane caudally.",
    "Where ectoderm and endoderm meet with no mesoderm between them, the membrane marks the future opening of the gut tube at that end.",
@@ -440,19 +409,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The septum transversum is the second mass of mesoderm beside the cardiogenic plate and becomes the diaphragm. Unlike that, it is mesoderm rather than a membrane between the two germ layers."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology",
-    "page": "227"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source gives the position of the buccopharyngeal membrane and the absent axial mesoderm there, without using the ectoderm-endoderm wording of the stem; the answer rests on the cranial position it states."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source gives the position of the buccopharyngeal membrane and the absent axial mesoderm there, without using the ectoderm-endoderm wording of the stem; the answer rests on the cranial position it states.",
+  "keyErrorNote": null,
+  "note": "The source gives the position of the buccopharyngeal membrane and the absent axial mesoderm there, without using the ectoderm-endoderm wording of the stem; the answer rests on the cranial position it states."
  },
  "end-2030:12": {
   "answer": "a",
-  "correctRationale": "The extracellular matrix has two elements, the ground substance and the fibres. Ground substance is the material filling the spaces between cells and carrying the fibres, and it is made of interstitial fluid, adhesive glycoproteins such as fibronectin and laminin, and proteoglycans with their GAGs. The adhesive glycoproteins act as the tissue glue that lets cells bind to the matrix.",
   "right": [
    "The extracellular matrix has two elements, the ground substance and the fibres.",
    "Ground substance is the material filling the spaces between cells and carrying the fibres, and it is made of interstitial fluid, adhesive glycoproteins such as fibronectin and laminin, and proteoglycans with their GAGs.",
@@ -481,19 +447,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A fibroblast is the cell that manufactures the matrix. Unlike that, ground substance is the non-living material the cell produces, so the cell is not one of its components."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Connective Tissue",
-    "page": "165"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:13": {
   "answer": "c",
-  "correctRationale": "Macrophages are derived from monocytes that migrate from the bloodstream into connective tissue. They are large irregular cells with an eccentric kidney-shaped nucleus and a cytoplasm full of lysosomes. That lysosome content serves their function, which is phagocytosis of bacteria, dead cells and dust.",
   "right": [
    "Macrophages are derived from monocytes that migrate from the bloodstream into connective tissue.",
    "They are large irregular cells with an eccentric kidney-shaped nucleus and a cytoplasm full of lysosomes.",
@@ -522,19 +485,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A resting fibroblast is a spindle-shaped matrix-producing cell. Unlike that, the macrophage comes from the monocyte and its job is phagocytosis, so it is not a form of fibroblast."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Connective Tissue",
-    "page": "169"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:14": {
   "answer": "b",
-  "correctRationale": "The genetic code has 64 codons, of which 61 specify the 20 amino acids. The three that specify none are UAA, UAG and UGA, and they terminate translation. AUG is the single start codon and it codes methionine, so start and stop codons must not be mixed.",
   "right": [
    "The genetic code has 64 codons, of which 61 specify the 20 amino acids.",
    "The three that specify none are UAA, UAG and UGA, and they terminate translation.",
@@ -563,19 +523,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Only UAG here is a stop codon, since UAC and UAU code amino acids. Unlike that, the complete set of termination codons is UAA, UAG and UGA."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Gene Expression / Protein Biosynthesis",
-    "page": "139-140"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:15": {
   "answer": "a",
-  "correctRationale": "The anatomical planes are defined by what each one divides the body into. The coronal plane is vertical, at right angles to the sagittal plane, and it separates the anterior and posterior parts of the body. The sagittal planes separate right from left, and the transverse planes separate upper from lower.",
   "right": [
    "The anatomical planes are defined by what each one divides the body into.",
    "The coronal plane is vertical, at right angles to the sagittal plane, and it separates the anterior and posterior parts of the body.",
@@ -604,19 +561,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "An oblique plane is any plane that is not one of the three standard planes. Unlike that, the coronal plane is a defined standard plane with a fixed orientation."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Anatomical Position, Planes and Terms",
-    "page": "183"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:16": {
   "answer": "a",
-  "correctRationale": "Battledore placenta is the abnormality in which the umbilical cord is attached at the margin of the placental disc. The name comes from the resemblance to the bat used in the old game of battledore and shuttlecock. Its counterpart is velamentous placenta, where the cord does not reach the disc at all.",
   "right": [
    "Battledore placenta is the abnormality in which the umbilical cord is attached at the margin of the placental disc.",
    "The name comes from the resemblance to the bat used in the old game of battledore and shuttlecock.",
@@ -645,19 +599,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Marginalis belongs to placenta previa, where the placenta partially covers the internal os and shifts in labour. Unlike that, it describes where the placenta lies in the uterus, not where the cord inserts."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology",
-    "page": "247"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:17": {
   "answer": "a",
-  "correctRationale": "Placenta previa is implantation in the lower uterine segment near the internal os, so the placenta precedes the fetus at delivery. Its types are graded by how much of the os is covered: parietalis not at all, marginalis partially, centralis completely. In previa centralis the placenta completely covers the internal os, does not shift in labour and presents from the cervix.",
   "right": [
    "Placenta previa is implantation in the lower uterine segment near the internal os, so the placenta precedes the fetus at delivery.",
    "Its types are graded by how much of the os is covered: parietalis not at all, marginalis partially, centralis completely.",
@@ -686,19 +637,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Partial cover is what marginalis means. Unlike that, the question asks for the type that covers the os, which is centralis."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology",
-    "page": "217-218"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:18": {
   "answer": "b",
-  "correctRationale": "A tendon is dense regular connective tissue, the white fibrous type: closely packed wavy collagen bundles running parallel to the direction of pull. Rows of fibroblasts, the tendon cells, lie with flattened nuclei between the bundles, and there is very little ground substance. Collagen dominates the section and stains strongly with eosin, while the tissue is poorly vascularised, unlike areolar connective tissue.",
   "right": [
    "A tendon is dense regular connective tissue, the white fibrous type: closely packed wavy collagen bundles running parallel to the direction of pull.",
    "Rows of fibroblasts, the tendon cells, lie with flattened nuclei between the bundles, and there is very little ground substance.",
@@ -727,19 +675,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Randomly arranged collagen bundles define dense irregular connective tissue, found in the dermis and organ capsules where tension comes from several directions. Unlike that, tendon bundles run in one direction, parallel to the pull."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Connective Tissue",
-    "page": "172-173"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source describes the collagen bundles, tendon cells and poor vascularity but never uses the word eosinophilic; the standard rule is that collagen-dense tissue stains strongly with eosin, and the other three options are contradicted by the source."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source describes the collagen bundles, tendon cells and poor vascularity but never uses the word eosinophilic; the standard rule is that collagen-dense tissue stains strongly with eosin, and the other three options are contradicted by the source.",
+  "keyErrorNote": null,
+  "note": "The source describes the collagen bundles, tendon cells and poor vascularity but never uses the word eosinophilic; the standard rule is that collagen-dense tissue stains strongly with eosin, and the other three options are contradicted by the source."
  },
  "end-2030:19": {
   "answer": "a",
-  "correctRationale": "Homeostasis is the body's ability to keep nearly constant conditions in its internal environment. The internal environment is the extracellular fluid, the fluid that bathes the cells and supplies oxygen, glucose, ions, amino acids and fat. Homeostatic control mechanisms work to correct deviations in that compartment, and the tolerated ranges are narrow, with pH held at 7.4.",
   "right": [
    "Homeostasis is the body's ability to keep nearly constant conditions in its internal environment.",
    "The internal environment is the extracellular fluid, the fluid that bathes the cells and supplies oxygen, glucose, ions, amino acids and fat.",
@@ -768,19 +713,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Lymph is part of the extracellular fluid and returns protein to the blood. Unlike that, it is one fraction of the compartment, not the compartment itself."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Functional Organization of the Human Body",
-    "page": "18"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:20": {
   "answer": "b",
-  "correctRationale": "Intermediate filaments are the most stable and permanent of the cytoskeletal elements, built like woven ropes, and they are visualised by immunohistochemical staining. Their protein composition differs by tissue: keratin in epithelial cells, vimentin in mesenchymal cells, desmin in muscle, glial fibrillary acidic protein in glia, neurofilaments in neurons. That tissue-specific protein is what lets a pathologist identify the origin of a tumour, since keratin staining marks an epithelial malignancy such as a breast carcinoma.",
   "right": [
    "Intermediate filaments are the most stable and permanent of the cytoskeletal elements, built like woven ropes, and they are visualised by immunohistochemical staining.",
    "Their protein composition differs by tissue: keratin in epithelial cells, vimentin in mesenchymal cells, desmin in muscle, glial fibrillary acidic protein in glia, neurofilaments in neurons.",
@@ -809,19 +751,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Microfilaments are the actin filaments under another name, so this option repeats the first. Unlike that, the tissue-specific marker is the intermediate filament family."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / Cytoskeleton",
-    "page": "31-32"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:21": {
   "answer": "c",
-  "correctRationale": "Sugar acids are the oxidation products of monosaccharides, and oxidation of the last carbon of glucose gives D-glucuronic acid. Glucuronic acid has two roles: a component of the mucopolysaccharides of the matrix, and conjugation in detoxication processes. Conjugation makes a toxic substance more water-soluble so that it can be excreted.",
   "right": [
    "Sugar acids are the oxidation products of monosaccharides, and oxidation of the last carbon of glucose gives D-glucuronic acid.",
    "Glucuronic acid has two roles: a component of the mucopolysaccharides of the matrix, and conjugation in detoxication processes.",
@@ -850,19 +789,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Glucosamine is an amino sugar, built into glycosaminoglycans. Unlike that, the detoxifying derivative is the uronic acid, not the amino sugar."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry",
-    "page": "52"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:22": {
   "answer": "a",
-  "correctRationale": "The spleen has two peritoneal connections: the gastrosplenic ligament to the stomach and the lienorenal ligament to the kidney. The splenic artery comes from the coeliac trunk and passes in the lienorenal ligament with the tail of the pancreas before dividing at the hilum. Opening the lienorenal ligament therefore gives access to the artery before it branches.",
   "right": [
    "The spleen has two peritoneal connections: the gastrosplenic ligament to the stomach and the lienorenal ligament to the kidney.",
    "The splenic artery comes from the coeliac trunk and passes in the lienorenal ligament with the tail of the pancreas before dividing at the hilum.",
@@ -891,19 +827,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The hepatogastric ligament is part of the lesser omentum between the liver and the stomach. Unlike that, the lienorenal ligament is the one on the splenic artery's course."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Lymphatic System / Spleen",
-    "page": "207"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:23": {
   "answer": "c",
-  "correctRationale": "Dipalmitoyl lecithin is phosphatidylcholine with palmitate at positions 1 and 2 of glycerol. It is the major lipid of lung surfactant, which lowers the surface tension of the fluid lining the alveoli and so prevents alveolar collapse. Its absence in the lungs of premature infants causes respiratory distress syndrome.",
   "right": [
    "Dipalmitoyl lecithin is phosphatidylcholine with palmitate at positions 1 and 2 of glycerol.",
    "It is the major lipid of lung surfactant, which lowers the surface tension of the fluid lining the alveoli and so prevents alveolar collapse.",
@@ -932,19 +865,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Phosphatidylethanolamine is another structural phospholipid of membranes. Unlike that, it does not lower alveolar surface tension, which is the job of the dipalmitoyl lecithin."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Lipid Chemistry",
-    "page": "63"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:24": {
   "answer": "c",
-  "correctRationale": "Cleavage is the series of divisions after fertilization in which the cell number rises rapidly while the daughter cells stay smaller than the parent. The daughter cells are called blastomeres, and the timetable is two cells at about 30 hours, four at 40 hours, twelve at three days and sixteen at four days. The 12 to 16 cell embryo is the morula, and it reaches the uterus about three days after fertilization.",
   "right": [
    "Cleavage is the series of divisions after fertilization in which the cell number rises rapidly while the daughter cells stay smaller than the parent.",
    "The daughter cells are called blastomeres, and the timetable is two cells at about 30 hours, four at 40 hours, twelve at three days and sixteen at four days.",
@@ -973,19 +903,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Fertilization is the fusion of sperm and ovum that creates the zygote. Unlike that, the division of that zygote into two cells at 30 hours is the first cleavage."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / Cleavage",
-    "page": "213"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:25": {
   "answer": "b",
-  "correctRationale": "Myoepithelial cells are modified stellate epithelial cells that surround the secretory acini and the ducts of glands. They contain myosin and actin myofilaments, so they can contract and squeeze the secretion out of the gland. Their sites are sweat glands, salivary glands and the mammary gland.",
   "right": [
    "Myoepithelial cells are modified stellate epithelial cells that surround the secretory acini and the ducts of glands.",
    "They contain myosin and actin myofilaments, so they can contract and squeeze the secretion out of the gland.",
@@ -1014,19 +941,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The thyroid follicle is lined by follicular cells storing colloid. Unlike that, the listed sites of myoepithelial cells are sweat, salivary and mammary glands."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / Epithelium",
-    "page": "158"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:26": {
   "answer": "a",
-  "correctRationale": "The inner mitochondrial membrane is folded into cristae, which enlarge its surface area, and the number of cristae is greater where ATP demand is high, as in cardiac muscle. Most mitochondria have flat, lamellar cristae. Cells that secrete steroids frequently have tubular cristae instead, because the enzymes converting cholesterol to steroid sit on those membranes.",
   "right": [
    "The inner mitochondrial membrane is folded into cristae, which enlarge its surface area, and the number of cristae is greater where ATP demand is high, as in cardiac muscle.",
    "Most mitochondria have flat, lamellar cristae.",
@@ -1045,19 +969,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Protein-secreting cells are recognised by a basophilic cytoplasm packed with rough ER and apical zymogen granules. Unlike that, the tubular cristae belong to steroid-secreting cells, whose product is made on mitochondrial membranes rather than on the rough ER."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / Mitochondria",
-    "page": "28-29"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:27": {
   "answer": "b",
-  "correctRationale": "Oleic acid has one double bond, which makes it a monounsaturated fatty acid, and the body can synthesize it, so it is non-essential. Olive oil is rich in monounsaturated fat, and replacing saturated fat with it improves blood cholesterol, lowering the risk of heart disease. The polyunsaturated acids are the essential ones: linoleic omega-6 and linolenic omega-3.",
   "right": [
    "Oleic acid has one double bond, which makes it a monounsaturated fatty acid, and the body can synthesize it, so it is non-essential.",
    "Olive oil is rich in monounsaturated fat, and replacing saturated fat with it improves blood cholesterol, lowering the risk of heart disease.",
@@ -1086,19 +1007,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Trans fatty acids are unsaturated fats with a trans configuration. Unlike that, the beneficial fat in olive oil is the cis monounsaturated oleic acid, which is what the cholesterol advice refers to."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Lipid Chemistry",
-    "page": "61-62"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:28": {
   "answer": "b",
-  "correctRationale": "A lysosome is a membrane-bounded organelle containing about forty acid hydrolases: proteases, nucleases, phosphatases and lipases. It is assembled from Golgi-derived clathrin-coated vesicles fusing with late endosomes, whose acidity activates the enzymes. Digestion leaves indigestible material behind as residual bodies, so the content is a mixture rather than one uniform substance.",
   "right": [
    "A lysosome is a membrane-bounded organelle containing about forty acid hydrolases: proteases, nucleases, phosphatases and lipases.",
    "It is assembled from Golgi-derived clathrin-coated vesicles fusing with late endosomes, whose acidity activates the enzymes.",
@@ -1127,19 +1045,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Tubular structures spreading through the cytoplasm are profiles of the endoplasmic reticulum. Unlike that, the lysosome is a rounded membrane-bounded body."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / Lysosomes",
-    "page": "26-27"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source gives the lysosome's structure, contents and formation but not its electron-microscopy appearance; the standard description is a membrane-bounded body of mixed electron density, and the other three options contradict its definition."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source gives the lysosome's structure, contents and formation but not its electron-microscopy appearance; the standard description is a membrane-bounded body of mixed electron density, and the other three options contradict its definition.",
+  "keyErrorNote": null,
+  "note": "The source gives the lysosome's structure, contents and formation but not its electron-microscopy appearance; the standard description is a membrane-bounded body of mixed electron density, and the other three options contradict its definition."
  },
  "end-2030:29": {
   "answer": "a",
-  "correctRationale": "The stratum spinosum is the prickle cell layer, five to ten layers of polyhedral cells. Its cells show multiple spinous processes that interdigitate with those of neighbouring cells and join them by numerous desmosomes. That arrangement is what lets the layer resist friction and pressure.",
   "right": [
    "The stratum spinosum is the prickle cell layer, five to ten layers of polyhedral cells.",
    "Its cells show multiple spinous processes that interdigitate with those of neighbouring cells and join them by numerous desmosomes.",
@@ -1168,19 +1083,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Merkel cells are sensory cells of the basal layer. Unlike that, the spinous layer contains keratinocytes and Langerhans cells."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Integumentary System / Skin",
-    "page": "176"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:30": {
   "answer": "b",
-  "correctRationale": "Synovial joints are classified by the axes they move around: uniaxial, biaxial and polyaxial. A ball and socket joint is polyaxial, a ball articulating with a socket, giving flexion, extension, abduction, adduction, rotation and circumduction. Circumduction is possible at the shoulder and the hip, which places the shoulder in that polyaxial group.",
   "right": [
    "Synovial joints are classified by the axes they move around: uniaxial, biaxial and polyaxial.",
    "A ball and socket joint is polyaxial, a ball articulating with a socket, giving flexion, extension, abduction, adduction, rotation and circumduction.",
@@ -1209,19 +1121,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A saddle joint is biaxial, with a concavo-convex surface against a convexo-concave one, as at the thumb carpometacarpal joint. Unlike that, the shoulder's ball and socket allows movement in all three axes."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Joints",
-    "page": "198-200"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source names the hip as its ball and socket example and does not label the shoulder directly; the standard classification puts the shoulder in the same polyaxial group, and the source supports that by giving circumduction at the shoulder and the hip."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source names the hip as its ball and socket example and does not label the shoulder directly; the standard classification puts the shoulder in the same polyaxial group, and the source supports that by giving circumduction at the shoulder and the hip.",
+  "keyErrorNote": null,
+  "note": "The source names the hip as its ball and socket example and does not label the shoulder directly; the standard classification puts the shoulder in the same polyaxial group, and the source supports that by giving circumduction at the shoulder and the hip."
  },
  "end-2030:31": {
   "answer": "c",
-  "correctRationale": "The endoderm gives the epithelial lining of the gastrointestinal tract, the respiratory tract, the urinary bladder and most of the urethra. The muscle, connective tissue and serosa of the gut wall come from the splanchnic mesoderm around it. So the lining is endodermal while the wall is mesodermal, and the question asks about the lining.",
   "right": [
    "The endoderm gives the epithelial lining of the gastrointestinal tract, the respiratory tract, the urinary bladder and most of the urethra.",
    "The muscle, connective tissue and serosa of the gut wall come from the splanchnic mesoderm around it.",
@@ -1250,19 +1159,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Neural crest gives peripheral neurons, melanocytes and facial and branchial arch structures. Unlike that, the intestinal epithelium is not of neural crest origin."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / derivatives of the germ layers",
-    "page": "229-230"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:32": {
   "answer": "b",
-  "correctRationale": "The figure is the fluid mosaic model of the membrane, and the structure marked 2 is a glycoprotein, a membrane protein carrying carbohydrate chains on the outer surface. Glycoproteins on the outer surface bind chemical messengers and pass the signal inward, which makes them receptors. Channel and carrier proteins do the transporting, and they are drawn separately in the same model.",
   "right": [
    "The figure is the fluid mosaic model of the membrane, and the structure marked 2 is a glycoprotein, a membrane protein carrying carbohydrate chains on the outer surface.",
    "Glycoproteins on the outer surface bind chemical messengers and pass the signal inward, which makes them receptors.",
@@ -1291,19 +1197,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Semi-permeability is a property of the phospholipid bilayer as a whole. Unlike that, structure 2 is one protein species on the surface, so it cannot be the property of the entire membrane."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cell / Cell Membrane",
-    "page": "1-3"
-   }
-  ],
-  "figure": "../assets/figures/end-2030-32.png",
+  "figure": "../assets/figures/membrane-figure.png",
   "figureCaption": "The figure from the original paper (End Foundation 2030, page 6): fluid mosaic model, with the structure labelled (2) being a glycoprotein.",
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:33": {
   "answer": "b",
-  "correctRationale": "DNA ligase seals the nicks between Okazaki fragments, converting them into one continuous strand. It uses ATP to form the phosphodiester bond between the two nucleotides. That final joining step is distinct from the synthesis of the fragments themselves.",
   "right": [
    "DNA ligase seals the nicks between Okazaki fragments, converting them into one continuous strand.",
    "It uses ATP to form the phosphodiester bond between the two nucleotides.",
@@ -1332,19 +1235,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "DNA topoisomerase relieves supercoiling by nicking both strands, passing the strands through and resealing them. Unlike that, its nicking is a transient manoeuvre during unwinding, not the sealing of Okazaki fragments."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, DNA Replication",
-    "page": "131"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:34": {
   "answer": "b",
-  "correctRationale": "Beta 2 receptors sit in the smooth muscle of the bronchioles, the gastrointestinal tract and the urinary bladder, and stimulating them inhibits that muscle. Inhibiting bronchiolar smooth muscle relaxes it, so the airway widens and more air enters. Beta 1 receptors are chiefly in the heart, where stimulation raises rate and force, so the two beta types must be kept apart.",
   "right": [
    "Beta 2 receptors sit in the smooth muscle of the bronchioles, the gastrointestinal tract and the urinary bladder, and stimulating them inhibits that muscle.",
    "Inhibiting bronchiolar smooth muscle relaxes it, so the airway widens and more air enters.",
@@ -1373,19 +1273,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Beta 1 receptors are chiefly in the heart, raising rate and force. Unlike that, the airway effect belongs to beta 2."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Autonomic Nervous System",
-    "page": "257 and p. 268"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:35": {
   "answer": "b",
-  "correctRationale": "The autonomic efferent pathway uses two neurons, with the preganglionic neuron synapsing on the postganglionic neuron in an autonomic ganglion. The transmitter at that synapse is acetylcholine, and the receptor is nicotinic, which is always excitatory. Muscarinic receptors are further along, on the effector cells of postganglionic parasympathetic fibres.",
   "right": [
    "The autonomic efferent pathway uses two neurons, with the preganglionic neuron synapsing on the postganglionic neuron in an autonomic ganglion.",
    "The transmitter at that synapse is acetylcholine, and the receptor is nicotinic, which is always excitatory.",
@@ -1414,19 +1311,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Dopamine is not the transmitter of the autonomic ganglion. Unlike that, the ganglionic synapse uses acetylcholine on nicotinic receptors."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Autonomic Nervous System",
-    "page": "266"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:36": {
   "answer": "b",
-  "correctRationale": "Lateral folding incorporates part of the yolk sac into the embryo to form the gut, leaving the midgut connected to the extraembryonic yolk sac by the vitellointestinal duct. That duct is also called the yolk stalk, and it is enclosed in the umbilical cord. It normally obliterates; if it persists it forms a Meckel diverticulum.",
   "right": [
    "Lateral folding incorporates part of the yolk sac into the embryo to form the gut, leaving the midgut connected to the extraembryonic yolk sac by the vitellointestinal duct.",
    "That duct is also called the yolk stalk, and it is enclosed in the umbilical cord.",
@@ -1455,19 +1349,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The notochord is the midline axial rod that induces the neural tube. Unlike that, it is not a duct and does not reach the yolk sac."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / Folding of the embryo",
-    "page": "230"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:37": {
   "answer": "b",
-  "correctRationale": "Isotonic solutions have the same concentration of non-penetrating solutes as the cell, and 0.9% saline and 5% glucose are the two named examples. In an isotonic solution cells keep their normal shape, with no net gain or loss of water. Diarrhoea loses extracellular fluid, so replacing it with isotonic saline restores volume without shifting water into or out of cells.",
   "right": [
    "Isotonic solutions have the same concentration of non-penetrating solutes as the cell, and 0.9% saline and 5% glucose are the two named examples.",
    "In an isotonic solution cells keep their normal shape, with no net gain or loss of water.",
@@ -1496,19 +1387,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "10% potassium chloride is a concentrated potassium solution given only in specific monitored situations. Unlike that, it is not a volume expander, and 0.9% saline is the isotonic replacement fluid."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Transport through the cell membrane / tonicity",
-    "page": "11"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source gives the tonicity principle and names 0.9% saline as isotonic but does not cover fluid therapy; the standard clinical rule is isotonic saline for diarrhoeal dehydration."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source gives the tonicity principle and names 0.9% saline as isotonic but does not cover fluid therapy; the standard clinical rule is isotonic saline for diarrhoeal dehydration.",
+  "keyErrorNote": null,
+  "note": "The source gives the tonicity principle and names 0.9% saline as isotonic but does not cover fluid therapy; the standard clinical rule is isotonic saline for diarrhoeal dehydration."
  },
  "end-2030:38": {
   "answer": "b",
-  "correctRationale": "Sugar alcohols are the reduction products of monosaccharides: glucose gives sorbitol, mannose gives mannitol, galactose gives galactitol. Mannitol is used as a diuretic, to make the body produce more urine in hypertension and oedema. So the substance is mannitol and its class is the sugar alcohols, not the sugar acids.",
   "right": [
    "Sugar alcohols are the reduction products of monosaccharides: glucose gives sorbitol, mannose gives mannitol, galactose gives galactitol.",
    "Mannitol is used as a diuretic, to make the body produce more urine in hypertension and oedema.",
@@ -1537,19 +1425,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Glucuronic acid is the right class only for itself, and its role is detoxication. Unlike that, mannitol is the alcohol with the diuretic use."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry",
-    "page": "52-53"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:39": {
   "answer": "b",
-  "correctRationale": "The 5' cap is 7-methyl guanosine, added while the RNA is still being synthesized and joined through an unusual 5'-5' triphosphate linkage. It serves as the ribosome binding site for initiation of translation. It also protects the 5' end from attack by 5' to 3' exonuclease, which is one reason all mRNA must be capped to be functional.",
   "right": [
    "The 5' cap is 7-methyl guanosine, added while the RNA is still being synthesized and joined through an unusual 5'-5' triphosphate linkage.",
    "It serves as the ribosome binding site for initiation of translation.",
@@ -1578,19 +1463,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Inhibiting ribosome binding is the opposite of the cap's function. Unlike that, the cap promotes binding of the ribosome as the initiation site."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Gene Expression / mRNA processing",
-    "page": "136-137"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:40": {
   "answer": "b",
-  "correctRationale": "A cholinesterase inhibitor leaves acetylcholine in the synaptic cleft, so cholinergic effects dominate everywhere acetylcholine is released. That means miosis, increased secretions, bronchoconstriction and bradycardia, with sweating because the sweat glands are cholinergically innervated. The picture is the mirror image of atropine, which blocks muscarinic receptors and produces dry skin with a dilated pupil.",
   "right": [
    "A cholinesterase inhibitor leaves acetylcholine in the synaptic cleft, so cholinergic effects dominate everywhere acetylcholine is released.",
    "That means miosis, increased secretions, bronchoconstriction and bradycardia, with sweating because the sweat glands are cholinergically innervated.",
@@ -1619,19 +1501,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Pupil constriction fits, but tachycardia does not, because acetylcholine slows the heart. Unlike that, the expected change in rate is bradycardia."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Autonomic Nervous System / parasympathetic effects",
-    "page": "266-267"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source covers the autonomic effects that make up the answer but not organophosphate poisoning; the standard link from acetylcholine excess to this picture is the one drawn here."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source covers the autonomic effects that make up the answer but not organophosphate poisoning; the standard link from acetylcholine excess to this picture is the one drawn here.",
+  "keyErrorNote": null,
+  "note": "The source covers the autonomic effects that make up the answer but not organophosphate poisoning; the standard link from acetylcholine excess to this picture is the one drawn here."
  },
  "end-2030:41": {
   "answer": "c",
-  "correctRationale": "Facilitated diffusion is carrier-mediated diffusion, used for large or lipid-insoluble particles, and it is the route for sugars and amino acids. Glucose is more concentrated in the blood than in the cells, and it enters the cell bound to a specific carrier protein. It needs no energy and follows the concentration gradient, but it depends on carrier availability and saturates.",
   "right": [
    "Facilitated diffusion is carrier-mediated diffusion, used for large or lipid-insoluble particles, and it is the route for sugars and amino acids.",
    "Glucose is more concentrated in the blood than in the cells, and it enters the cell bound to a specific carrier protein.",
@@ -1660,19 +1539,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Water moves by osmosis, through the bilayer and through channel proteins. Unlike that, the carrier-mediated sugar route is glucose's."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Transport through the cell membrane",
-    "page": "6-7"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:42": {
   "answer": "c",
-  "correctRationale": "The notochord forms from mesenchymal cells that migrate cranially from the primitive node and pit, deep to the epiblast, and form a median cord. Its source layer is therefore the epiblast, and the primitive node is the route. The notochord then induces the overlying ectoderm to form the central nervous system and becomes the nucleus pulposus.",
   "right": [
    "The notochord forms from mesenchymal cells that migrate cranially from the primitive node and pit, deep to the epiblast, and form a median cord.",
    "Its source layer is therefore the epiblast, and the primitive node is the route.",
@@ -1701,19 +1577,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Neural crest cells arise at the neural folds and migrate to form neurons, melanocytes and facial structures. Unlike that, they do not form the notochord."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / formation of the notochord",
-    "page": "221-222"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:43": {
   "answer": "a",
-  "correctRationale": "Sweat glands are sympathetically innervated, with cholinergic postganglionic fibres, which is the exception to the rule that sympathetic postganglionic fibres are adrenergic. Blocking the postganglionic sympathetic fibres therefore removes the drive to the sweat glands and sweating falls. Bronchoconstriction, pupil constriction and ciliary muscle contraction are all parasympathetic effects.",
   "right": [
    "Sweat glands are sympathetically innervated, with cholinergic postganglionic fibres, which is the exception to the rule that sympathetic postganglionic fibres are adrenergic.",
    "Blocking the postganglionic sympathetic fibres therefore removes the drive to the sweat glands and sweating falls.",
@@ -1742,19 +1615,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Contraction of the ciliary muscle is parasympathetic, part of accommodation for near vision. Unlike that, sympathetic blockade does not produce it."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Autonomic Nervous System",
-    "page": "266-267"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:44": {
   "answer": "a",
-  "correctRationale": "Denaturation is loss of the native conformation, with loss of biological activity, caused by physical or chemical agents. It ruptures the non-covalent bonds, hydrogen, hydrophobic and electrostatic, and may break disulphide bonds, but never peptide bonds. So the secondary, tertiary and quaternary levels are lost while the primary sequence survives.",
   "right": [
    "Denaturation is loss of the native conformation, with loss of biological activity, caused by physical or chemical agents.",
    "It ruptures the non-covalent bonds, hydrogen, hydrophobic and electrostatic, and may break disulphide bonds, but never peptide bonds.",
@@ -1783,19 +1653,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Quaternary structure is the assembly of subunits, also held by non-covalent bonds. Unlike that, it too is lost, leaving the primary structure as the only level preserved."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry / Denaturation of proteins",
-    "page": "79"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:45": {
   "answer": "a",
-  "correctRationale": "Absolute specificity means the enzyme acts on one specific substrate only, and lactase acting on lactose is the standard example. The other levels are relative, group and stereochemical specificity. Relative specificity attacks one type of bond in chemically related compounds, group specificity a particular bond next to particular groups, and stereochemical specificity one optical isomer.",
   "right": [
    "Absolute specificity means the enzyme acts on one specific substrate only, and lactase acting on lactose is the standard example.",
    "The other levels are relative, group and stereochemical specificity.",
@@ -1824,19 +1691,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Stereochemical specificity distinguishes optical isomers, as D- and L-amino acid oxidase do. Unlike that, lactose has no such optical choice for lactase to make."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes / Enzyme specificity",
-    "page": "86"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:46": {
   "answer": "d",
-  "correctRationale": "A single base change in the mRNA can be silent, missense or nonsense. In a silent mutation the new codon still codes the same amino acid, as UCA changed to UCU still codes serine, so the protein is unchanged. That is possible because the genetic code is degenerate, with several codons for most amino acids.",
   "right": [
    "A single base change in the mRNA can be silent, missense or nonsense.",
    "In a silent mutation the new codon still codes the same amino acid, as UCA changed to UCU still codes serine, so the protein is unchanged.",
@@ -1865,19 +1729,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A frameshift shifts the reading frame so every codon downstream is read differently. Unlike that, a silent mutation is a substitution that changes no amino acid."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Gene Mutations",
-    "page": "149"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:47": {
   "answer": "b",
-  "correctRationale": "Splicing removes the introns from the primary transcript in the nucleus and ligates the exons into mature mRNA. The exons are the coding portions represented in the mRNA, and the introns are the intervening sequences that are cut out. Alternative splicing joins the exons in different combinations, so one gene yields several proteins, which is the diversity the question asks about.",
   "right": [
    "Splicing removes the introns from the primary transcript in the nucleus and ligates the exons into mature mRNA.",
    "The exons are the coding portions represented in the mRNA, and the introns are the intervening sequences that are cut out.",
@@ -1906,19 +1767,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Initiation of transcription happens at the promoter, before the transcript exists. Unlike that, splicing acts on the transcript after it has been made."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Gene Expression / mRNA processing and Figure 75 (alternative splicing)",
-    "page": "137 and p. 152"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:48": {
   "answer": "d",
-  "correctRationale": "Thick skin covers the palms and soles, has an epidermis of five strata with a very thick stratum corneum, and has numerous sweat glands. It is devoid of hair follicles and their sebaceous glands. Thin skin covers the rest of the body, lacks the stratum lucidum and has hair follicles, sebaceous glands and sweat glands.",
   "right": [
    "Thick skin covers the palms and soles, has an epidermis of five strata with a very thick stratum corneum, and has numerous sweat glands.",
    "It is devoid of hair follicles and their sebaceous glands.",
@@ -1947,19 +1805,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The palms and soles are covered by thick skin. Unlike that, thin skin covers the rest of the body, which is why it has hair follicles."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Integumentary System / Types of skin",
-    "page": "176"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:49": {
   "answer": "a",
-  "correctRationale": "Transitional epithelium is the type that varies in appearance, changing the shape of its cells and the number of layers with the state of the organ. It lines the urinary passages, the ureter and the urinary bladder, where the lumen is subjected to filling and distension. No other epithelial type changes its shape this way, which is what makes it the distensible one.",
   "right": [
    "Transitional epithelium is the type that varies in appearance, changing the shape of its cells and the number of layers with the state of the organ.",
    "It lines the urinary passages, the ureter and the urinary bladder, where the lumen is subjected to filling and distension.",
@@ -1988,19 +1843,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Columnar epithelium is a tall lining for absorption and secretion, as in the intestine. Unlike that, it is not distensible."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / Epithelium",
-    "page": "156"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:50": {
   "answer": "a",
-  "correctRationale": "The answer key picks the allantois, but the cloacal membrane is defensible from the same sentence, so read the two options together before choosing. The tail fold brings the cloacal membrane and the allantois into a ventral position, and the allantois, a hindgut diverticulum, becomes ventral instead of dorsal. The head fold is what moves the buccopharyngeal membrane, the heart and the septum transversum ventrally.",
   "right": [
    "The answer key picks the allantois, but the cloacal membrane is defensible from the same sentence, so read the two options together before choosing.",
    "The tail fold brings the cloacal membrane and the allantois into a ventral position, and the allantois, a hindgut diverticulum, becomes ventral instead of dorsal.",
@@ -2029,19 +1881,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The oral, or buccopharyngeal, membrane becomes ventral with the head fold. Unlike the allantois and cloacal membrane, it belongs to the cranial end of the embryo."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / Folding of the embryo",
-    "page": "231-232"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "Two answers are defensible as printed: the source's tail-fold sentence names the cloacal membrane and the allantois together, so both a and b are supported."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "Two answers are defensible as printed: the source's tail-fold sentence names the cloacal membrane and the allantois together, so both a and b are supported.",
+  "keyErrorNote": null,
+  "note": "Two answers are defensible as printed: the source's tail-fold sentence names the cloacal membrane and the allantois together, so both a and b are supported."
  },
  "end-2030:51": {
   "answer": "a",
-  "correctRationale": "Polysomes are clusters of ten or more ribosomes reading one mRNA strand, and they are free in the cytosol. Their product is cytosolic protein, made for use inside the cell and destined to stay there, such as haemoglobin in developing red cells and contractile protein in muscle. Ribosomes attached to the rough ER make the protein that is exported or inserted into membranes.",
   "right": [
    "Polysomes are clusters of ten or more ribosomes reading one mRNA strand, and they are free in the cytosol.",
    "Their product is cytosolic protein, made for use inside the cell and destined to stay there, such as haemoglobin in developing red cells and contractile protein in muscle.",
@@ -2070,19 +1919,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Lysosomal enzymes are made on rough ER and routed through the Golgi to the lysosome. Unlike that, the free polysome's product never enters that pathway."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / Ribosomes",
-    "page": "22"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:52": {
   "answer": "b",
-  "correctRationale": "G1 is the first gap phase, the longest part of the cycle, running from the end of mitosis to the start of DNA replication. It is a phase of growth in which RNA and protein synthesis occur, the cell regains its full size and performs its function. Centriole duplication happens near the G1-S transition.",
   "right": [
    "G1 is the first gap phase, the longest part of the cycle, running from the end of mitosis to the start of DNA replication.",
    "It is a phase of growth in which RNA and protein synthesis occur, the cell regains its full size and performs its function.",
@@ -2111,19 +1957,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A quiescent cell has left the cycle in G0. Unlike that, a cell in G1 is metabolically active, synthesising RNA and protein."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cell Cycle",
-    "page": "40"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:53": {
   "answer": "a",
-  "correctRationale": "Receptors with tyrosine kinase activity include the receptor for insulin and most growth factors. They have intrinsic kinase activity, so binding causes dimerisation, autophosphorylation and activation of the kinase, which then phosphorylates docking proteins. That is an enzyme-linked surface receptor, not a channel and not an intracellular receptor.",
   "right": [
    "Receptors with tyrosine kinase activity include the receptor for insulin and most growth factors.",
    "They have intrinsic kinase activity, so binding causes dimerisation, autophosphorylation and activation of the kinase, which then phosphorylates docking proteins.",
@@ -2152,19 +1995,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A ligand-gated ion channel opens a pore when its messenger binds, giving a fast electrical response. Unlike that, the insulin receptor carries its own kinase and signals by phosphorylation."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Signal Transduction",
-    "page": "110"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:54": {
   "answer": "a",
-  "correctRationale": "The figure shows two cells side by side with a ring of subunits from each lining up to form a continuous pore between them, and small molecules drawn passing straight through. That is a gap junction, a communicating junction built of connexons. It lets ions and small molecules pass directly, coupling the cells electrically and metabolically.",
   "right": [
    "The figure shows two cells side by side with a ring of subunits from each lining up to form a continuous pore between them, and small molecules drawn passing straight through.",
    "That is a gap junction, a communicating junction built of connexons.",
@@ -2193,19 +2033,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Cadherins are the calcium-dependent adhesion molecules of desmosomes and adhering junctions, which hold cells together mechanically. Unlike that, the figure shows a channel between the cells, not an adhesion plaque."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Cell junctions",
-    "page": "166-167"
-   }
-  ],
-  "figure": null,
-  "figureCaption": null,
-  "sourceNote": null
+  "figure": "../assets/figures/gap-junction-figure.png",
+  "figureCaption": "The figure from the original paper (End Foundation 2030, page 9): a gap junction, with the connexon pore between two cells.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:55": {
   "answer": "a",
-  "correctRationale": "A nucleosome is a segment of DNA wrapped about twice around a core of eight histone proteins. Nucleosomes are separated by linker DNA, and repeating nucleosomes with their linkers make the 10 nm beads-on-a-string fibre. That packs into the 30 nm fibre and then into the chromatid seen at metaphase.",
   "right": [
    "A nucleosome is a segment of DNA wrapped about twice around a core of eight histone proteins.",
    "Nucleosomes are separated by linker DNA, and repeating nucleosomes with their linkers make the 10 nm beads-on-a-string fibre.",
@@ -2234,19 +2071,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Chromatosome is not a term used in this material. Unlike that, the structural unit is named the nucleosome, and the higher orders are the 10 nm and 30 nm fibres."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Nucleus / Chromatin",
-    "page": "35-36"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:56": {
   "answer": "c",
-  "correctRationale": "Constitutive secretion releases the product immediately after synthesis, with no storage granules, through vesicles that fuse with the plasma membrane continuously. Plasma cells are the example: they release antibodies this way. Regulated secretion instead stores the product in granules and releases it on a signal.",
   "right": [
    "Constitutive secretion releases the product immediately after synthesis, with no storage granules, through vesicles that fuse with the plasma membrane continuously.",
    "Plasma cells are the example: they release antibodies this way.",
@@ -2275,19 +2109,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A mast cell stores its mediators in granules and discharges them on stimulation. Unlike that, constitutive secretion needs no trigger."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Vesicular transport / exocytosis",
-    "page": "15"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:57": {
   "answer": "a",
-  "correctRationale": "Withdrawing the hand is a somatic reflex, and its effector is skeletal muscle in the arm. The somatic motor neuron has its cell body in the anterior horn of the spinal cord and sends one myelinated axon straight to the muscle. The autonomic arc is the one that uses two neurons with a synapse in a ganglion, its preganglionic cell body lying in the lateral horn.",
   "right": [
    "Withdrawing the hand is a somatic reflex, and its effector is skeletal muscle in the arm.",
    "The somatic motor neuron has its cell body in the anterior horn of the spinal cord and sends one myelinated axon straight to the muscle.",
@@ -2316,19 +2147,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The hypothalamus is a higher centre for autonomic and endocrine control. Unlike that, the motor neuron firing the withdrawal sits in the spinal cord's anterior horn."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Autonomic Nervous System / reflex arcs",
-    "page": "251"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:58": {
   "answer": "c",
-  "correctRationale": "Beta 2 receptors sit in the smooth muscle of the bronchioles, the gut and the urinary bladder, and stimulating them inhibits that muscle. Inhibiting bronchiolar muscle relaxes it, widening the airway and increasing airflow. Beta 1 receptors are chiefly in the heart, so the two beta types do opposite things in different organs.",
   "right": [
    "Beta 2 receptors sit in the smooth muscle of the bronchioles, the gut and the urinary bladder, and stimulating them inhibits that muscle.",
    "Inhibiting bronchiolar muscle relaxes it, widening the airway and increasing airflow.",
@@ -2357,19 +2185,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Beta 1 receptors are chiefly cardiac and raise rate and force. Unlike that, bronchodilation is a beta 2 effect."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Autonomic Nervous System",
-    "page": "257 and p. 268"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:59": {
   "answer": "a",
-  "correctRationale": "A gene's transcript has coding portions, the exons, and intervening sequences, the introns. The exons are the sequence represented in the mature mRNA, and the introns are transcribed then cut out before translation. Splicing removes the introns and joins the exons, and the poly(A) tail and cap are additions rather than coding sequence.",
   "right": [
    "A gene's transcript has coding portions, the exons, and intervening sequences, the introns.",
    "The exons are the sequence represented in the mature mRNA, and the introns are transcribed then cut out before translation.",
@@ -2398,19 +2223,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The promoter is a DNA sequence where transcription begins, and it is never transcribed. Unlike that, the coding part of the mRNA is the exon sequence."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Gene Expression / mRNA processing",
-    "page": "137"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "end-2030:60": {
   "answer": "b",
-  "correctRationale": "Sympathetic tone is the basal level of sympathetic activity, present all the time rather than only in emergencies. Its main effect is on the arterioles: tonic discharge keeps them partly constricted, and that maintains arterial blood pressure and distributes blood between tissues. The faster heart, dilated pupils and dilated bronchioles belong to the higher-level mass discharge of the fight-or-flight response.",
   "right": [
    "Sympathetic tone is the basal level of sympathetic activity, present all the time rather than only in emergencies.",
    "Its main effect is on the arterioles: tonic discharge keeps them partly constricted, and that maintains arterial blood pressure and distributes blood between tissues.",
@@ -2439,19 +2261,1075 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Body temperature is regulated by hypothalamic mechanisms acting through several effectors. Unlike that, the parameter sympathetic tone maintains is arterial blood pressure."
    }
   ],
-  "citations": [
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:1": {
+  "answer": "d",
+  "right": [
+   "The nuclear envelope is a double membrane, and its outer membrane is continuous with the rough endoplasmic reticulum and studded with ribosomes.",
+   "Integral proteins are made by ribosomes and inserted into the membrane as it is assembled.",
+   "So the integral proteins of the nuclear membrane are made by the ribosomes sitting on its outer membrane."
+  ],
+  "keyPoints": [
+   "Nuclear envelope: double membrane, outer one continuous with rough ER.",
+   "Ribosomes on the outer nuclear membrane insert its integral proteins.",
+   "Nucleolus makes rRNA and assembles ribosomes.",
+   "Free polyribosomes make cytosolic protein."
+  ],
+  "optionRationales": [
    {
-    "book": "Foundation of Medical Sciences, Autonomic Nervous System / sympathetic tone",
-    "page": "258"
+    "label": "A",
+    "text": "",
+    "reason": "The rough endoplasmic reticulum makes secretory and membrane protein for the rest of the cell. Unlike that, the nuclear membrane's own proteins are inserted by the ribosomes on its outer surface, which is continuous with the rough ER."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Polyribosomes are clusters of free ribosomes making cytosolic protein. Unlike that, they do not insert protein into the nuclear membrane."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The nucleolus is the site of ribosomal RNA synthesis and ribosome assembly. Unlike that, it does not make membrane proteins."
    }
   ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:2": {
+  "answer": "a",
+  "right": [
+   "The plasma membrane is a thin dense line when seen at low magnification, about 8 to 10 nanometres thick.",
+   "At higher magnification it resolves into a trilaminar structure, two electron-dense lines with a pale zone between them, the unit membrane.",
+   "That is the same thickness as the membranes of the membranous organelles."
+  ],
+  "keyPoints": [
+   "Plasma membrane: 8-10 nm thick.",
+   "Trilaminar at high magnification = unit membrane.",
+   "Two dense lines with a pale zone between.",
+   "The same structure applies to membranous organelles."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Millimetres are a thousand times too large for a membrane. Unlike that, the membrane is 8 to 10 nanometres thick."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Micrometres are a thousand times too large; a whole small cell is a few micrometres across. Unlike that, the membrane is measured in nanometres."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Centimetres are far too large. Unlike that, the correct scale for a membrane is nanometres."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:3": {
+  "answer": "d",
+  "right": [
+   "Pigments are either endogenous, made inside the body, or exogenous, taken in from outside.",
+   "Lipofuscin is the endogenous pigment: it is the residual material left after lysosomal digestion, accumulating in long-lived cells as the wear-and-tear pigment.",
+   "Dust, smoking particles and tattoo pigment all enter from outside and are exogenous."
+  ],
+  "keyPoints": [
+   "Endogenous: made in the body, e.g. lipofuscin.",
+   "Lipofuscin = residual bodies in long-lived cells.",
+   "Exogenous: dust, smoke, tattoo pigment.",
+   "Lipofuscin indicates cellular ageing."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Dust particles enter from the air and are exogenous. Unlike that, lipofuscin is produced inside the cell."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Tattoo pigment is injected into the skin from outside. Unlike that, an endogenous pigment is made by the body."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Smoking particles are inhaled from outside. Unlike that, lipofuscin forms from the cell's own residual bodies."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:4": {
+  "answer": "d",
+  "right": [
+   "Ribosomes are granules of ribosomal RNA with associated proteins, built of a small and a large subunit.",
+   "Free ribosomes and polysomes in the cytoplasm are what bind the basic dyes, so they give the cytoplasm its basophilia.",
+   "The rough ER is basophilic for the same reason: the ribosomes attached to it."
+  ],
+  "keyPoints": [
+   "Ribosome: rRNA plus protein, two unequal subunits.",
+   "Free ribosomes and polysomes give cytoplasmic basophilia.",
+   "Rough ER is basophilic because of attached ribosomes.",
+   "Attached ribosomes sit on the outer nuclear membrane and rough ER."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The two subunits are unequal, the large one being bigger. Unlike that, ribosomes give the cytoplasm its basophilia, which is the true statement."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Ribosomes attach to the outer nuclear membrane, not the inner. Unlike that, their defining contribution to the cytoplasm is basophilia."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Ribosomes are made of rRNA and protein, not mRNA. Unlike that, they impart the basophilia by binding basic dyes."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:5": {
+  "answer": "d",
+  "right": [
+   "Mitosis runs through prophase, metaphase, anaphase and telophase.",
+   "In metaphase the chromosomes reach their maximal condensation and line up at the equatorial plate.",
+   "The centromeres divide at anaphase, and the cleavage furrow appears in telophase."
+  ],
+  "keyPoints": [
+   "Metaphase: maximal condensation, chromosomes on the equatorial plate.",
+   "Anaphase: centromeres divide, chromatids move apart.",
+   "Telophase: cleavage furrow, nuclear envelope reforms.",
+   "Prophase: nucleolus disappears."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The cleavage furrow appears in telophase, as the cell divides. Unlike that, metaphase is defined by the condensed chromosomes on the plate."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Division of the centromere happens at anaphase, when the chromatids separate. Unlike that, metaphase comes before that separation."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Disappearance of the nucleolus happens in prophase. Unlike that, the maximal condensation of chromosomes is the metaphase feature."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:6": {
+  "answer": "a",
+  "right": [
+   "The definitive umbilical cord contains two umbilical arteries and one umbilical vein, surrounded by Wharton's jelly.",
+   "The arteries carry deoxygenated blood from the fetus to the placenta, and the single vein returns oxygenated blood.",
+   "The allantois and yolk stalk are early contents; the allantois persists only as the urachus, and the yolk stalk normally obliterates."
+  ],
+  "keyPoints": [
+   "Definitive cord: two arteries, one vein.",
+   "Arteries carry deoxygenated blood to the placenta.",
+   "Vein returns oxygenated blood to the fetus.",
+   "Wharton's jelly surrounds the vessels."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "There are two umbilical veins only in early development; the right one disappears, leaving one in the definitive cord. Unlike that, the arteries remain as a pair."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The allantois is an early structure that becomes the urachus and does not persist as a cord content. Unlike that, the two arteries are always present."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:7": {
+  "answer": "b",
+  "right": [
+   "Amniotic fluid volume rises through pregnancy to about a litre at term.",
+   "Too much fluid, polyhydramnios, overdistends the uterus and can trigger premature labour.",
+   "Of the volumes offered, 1800 ml is the one above the normal range and therefore the one associated with premature labour."
+  ],
+  "keyPoints": [
+   "Normal amniotic fluid: about a litre at term.",
+   "Polyhydramnios: excess fluid, overdistends the uterus.",
+   "Overdistension can trigger premature labour.",
+   "Oligohydramnios is the opposite, too little fluid."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "1000 ml is within the normal range near term. Unlike that, the volume associated with premature labour is the excessive one."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "400 ml is low, which is oligohydramnios rather than the excess that overdistends the uterus. Unlike that, premature labour follows polyhydramnios."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "1200 ml is only slightly above normal. Unlike that, the clearly excessive volume is 1800 ml."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source does not give a threshold volume for polyhydramnios; the answer follows from the normal range and the effect of overdistension, not from a stated figure.",
+  "keyErrorNote": null,
+  "note": "The source does not give a threshold volume for polyhydramnios; the answer follows from the normal range and the effect of overdistension, not from a stated figure."
+ },
+ "final-2029:8": {
+  "answer": "a",
+  "right": [
+   "The primitive streak appears in the third week and establishes the body axes, with the primitive node at its cranial end.",
+   "Cells migrate through it to form the mesoderm and the notochord.",
+   "It then regresses and degenerates at the end of the fourth week."
+  ],
+  "keyPoints": [
+   "Primitive streak: appears in week 3.",
+   "It establishes the axes and the germ layers.",
+   "It degenerates at the end of week 4.",
+   "Remnants can give a sacrococcygeal teratoma."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The fifth week is after the streak has gone. Unlike that, degeneration is complete by the end of the fourth."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The second week is before the streak appears. Unlike that, it forms in the third week and degenerates in the fourth."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The third week is when the streak appears, not when it degenerates. Unlike that, its degeneration comes a week later."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:9": {
+  "answer": "b",
+  "right": [
+   "The lateral plate mesoderm splits into a somatic layer applied to the ectoderm and a splanchnic layer applied to the endoderm.",
+   "The splanchnic layer with the endoderm forms the splanchnopleure, which covers the yolk sac.",
+   "The somatic layer with the ectoderm forms the somatopleure, which lines the amniotic cavity."
+  ],
+  "keyPoints": [
+   "Lateral plate: somatic and splanchnic layers.",
+   "Splanchnopleuric = splanchnic + endoderm, covers the yolk sac.",
+   "Somatopleuric = somatic + ectoderm, lines the amnion.",
+   "Paraxial gives somites; intermediate gives urogenital."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Somatopleuric mesoderm is the layer on the amniotic side, with the ectoderm. Unlike that, the yolk sac is covered by the splanchnopleuric layer."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Paraxial mesoderm forms the somites beside the neural tube. Unlike that, it does not surround the yolk sac."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Intermediate mesoderm gives the urogenital system. Unlike that, the yolk sac's covering is splanchnopleuric."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:10": {
+  "answer": "b",
+  "right": [
+   "The vitellointestinal duct connects the midgut to the yolk sac in the embryo and normally obliterates.",
+   "If it persists as a complete channel, meconium can discharge through the umbilicus, which is a vitelline fistula.",
+   "A urachal fistula would discharge urine instead, since the urachus connects the bladder to the umbilicus."
+  ],
+  "keyPoints": [
+   "Vitelline duct: midgut to yolk sac, normally obliterates.",
+   "Patent duct = vitelline fistula, discharging feces.",
+   "Urachus: bladder to umbilicus, urine if patent.",
+   "Sinus is blind-ended; fistula is a complete channel."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "A urachal fistula is a persistent urachus, so it discharges urine from the bladder. Unlike that, feces from the umbilicus means a connection to the gut."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A urachal sinus is a blind-ended remnant of the urachus opening at the umbilicus, discharging mucus or urine. Unlike that, feces indicate a patent vitelline duct."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A vitelline sinus is a blind-ended remnant of the vitelline duct, not a complete channel. Unlike that, feces flowing out means the duct is patent, which is a fistula."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:11": {
+  "answer": "b",
+  "right": [
+   "The intracellular fluid is rich in potassium, phosphate and protein.",
+   "The extracellular fluid is rich in sodium and chloride.",
+   "So protein is the substance that predominates inside the cell."
+  ],
+  "keyPoints": [
+   "ICF: potassium, phosphate, protein.",
+   "ECF: sodium, chloride.",
+   "Calcium is kept low inside the cell.",
+   "The pump maintains these gradients."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Sodium is the dominant cation of the extracellular fluid. Unlike that, the intracellular fluid's abundant solute is protein."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Calcium is kept very low inside the cell, since it acts as a signal. Unlike that, protein is abundant there."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Chloride is an extracellular anion. Unlike that, the intracellular compartment is rich in protein and phosphate."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:12": {
+  "answer": "a",
+  "right": [
+   "Comparing the two compartments, the intracellular fluid has more potassium, phosphate and protein.",
+   "The extracellular fluid has more sodium, chloride and bicarbonate.",
+   "Bicarbonate is therefore the substance with the lower concentration inside the cell."
+  ],
+  "keyPoints": [
+   "Higher inside: potassium, phosphate, protein.",
+   "Higher outside: sodium, chloride, bicarbonate.",
+   "Bicarbonate is an extracellular buffer.",
+   "The pump maintains the gradients."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Protein is more abundant inside the cell. Unlike that, bicarbonate is lower inside."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Phosphate is higher inside the cell. Unlike that, bicarbonate is the one that is lower there."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Potassium is the main intracellular cation. Unlike that, bicarbonate is concentrated in the extracellular fluid."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:13": {
+  "answer": "b",
+  "right": [
+   "Diffusion across a membrane follows Fick's law, so the rate rises with surface area, concentration gradient and temperature.",
+   "It falls as the membrane gets thicker, because the diffusion distance increases.",
+   "Thickness is therefore the factor whose increase slows diffusion."
+  ],
+  "keyPoints": [
+   "Rate rises with surface area, gradient and temperature.",
+   "Rate falls as thickness increases.",
+   "Thickness is the diffusion distance.",
+   "Fick's law governs passive diffusion."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "A larger surface area gives more room for molecules to cross, which raises the rate. Unlike that, thickness increases the distance and slows it."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Higher temperature increases molecular motion and speeds diffusion. Unlike that, thickness slows it."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A steeper electrochemical gradient drives more movement, raising the rate. Unlike that, the factor that reduces the rate is thickness."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:14": {
+  "answer": "c",
+  "right": [
+   "Facilitated diffusion is carrier-mediated: the substance binds a specific carrier protein that changes shape to move it across.",
+   "It needs no ATP and follows the concentration gradient, so it is passive.",
+   "It saturates when all the carriers are occupied, which distinguishes it from simple diffusion."
+  ],
+  "keyPoints": [
+   "Facilitated diffusion: specific carrier, no ATP, down the gradient.",
+   "Saturates when carriers are occupied.",
+   "Channels are a different route, for ions and water.",
+   "Glucose and amino acids use carriers."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Requiring ATP describes active transport. Unlike that, facilitated diffusion is passive and uses no energy."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Moving against the concentration gradient is active transport. Unlike that, facilitated diffusion runs down the gradient."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Passing through channel proteins is the route for ions and water, not the carrier-mediated mechanism. Unlike that, facilitated diffusion of sugars and amino acids uses a specific carrier."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:15": {
+  "answer": "b",
+  "right": [
+   "Passive transport moves a substance down its electrochemical gradient without using ATP.",
+   "Sodium entering through a voltage-gated channel does exactly that: the channel opens and sodium flows in along its gradient.",
+   "The pump, co-transport and counter-transport all use energy or a gradient set up by a pump."
+  ],
+  "keyPoints": [
+   "Passive: down the gradient, no ATP.",
+   "Voltage-gated sodium channel: passive entry.",
+   "Pump: primary active transport.",
+   "Co- and counter-transport: secondary active."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Moving sodium outward by the pump is active transport, since the pump uses ATP. Unlike that, sodium through a voltage-gated channel moves passively down its gradient."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Glucose co-transport uses the sodium gradient established by the pump, so it is secondary active transport. Unlike that, the channel entry of sodium needs no energy."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Calcium counter-transport exchanges calcium against sodium's gradient, which is secondary active transport. Unlike that, the voltage-gated channel is passive."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:16": {
+  "answer": "c",
+  "right": [
+   "A processed mRNA is translated only while it is intact and accessible in the cytoplasm.",
+   "A protein that binds the 3' end tail can block the interaction needed for initiation and shut translation down.",
+   "Decapping and deadenylation also destroy the mRNA, but the option that describes a protein binding the tail is the one listed."
+  ],
+  "keyPoints": [
+   "Translation needs an intact, accessible mRNA.",
+   "3' end binding proteins can block initiation.",
+   "Decapping and deadenylation destroy the message.",
+   "RNA editing changes the sequence instead."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Decapping removes the 5' cap and leads to degradation, which is a destruction of the message rather than a block on its translation. Unlike that, the option given describes a protein binding the 3' tail."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Detailing is not a mechanism of translational control. Unlike that, the recognised mechanism in the list is protein binding at the 3' end."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "RNA editing changes the sequence of the transcript. Unlike that, the question asks what shuts translation down, which is the blocking protein."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source does not describe translational control by 3' end binding proteins in these terms, and decapping is an equally real way to shut translation down; the key's choice is kept but the question is imprecise.",
+  "keyErrorNote": null,
+  "note": "The source does not describe translational control by 3' end binding proteins in these terms, and decapping is an equally real way to shut translation down; the key's choice is kept but the question is imprecise."
+ },
+ "final-2029:17": {
+  "answer": "c",
+  "right": [
+   "At low substrate concentration the rate rises almost in proportion to the substrate available, because the enzyme has free active sites.",
+   "As the enzyme becomes saturated the rise slows, and at Vmax the rate no longer changes with more substrate.",
+   "So the proportional relationship holds in the first-order part of the curve, which is what the option describes."
+  ],
+  "keyPoints": [
+   "Low [S]: rate rises in proportion to substrate.",
+   "High [S]: enzyme saturates and the rate plateaus at Vmax.",
+   "Vmax and Km are constants of the enzyme.",
+   "The curve is first order then zero order."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Vmax is a constant of the enzyme, not a result of substrate concentration. Unlike that, the rate itself rises with substrate at low concentrations."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Km is also a constant for a given enzyme, unaffected by substrate concentration. Unlike that, the rate is what changes."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The rate depends on enzyme concentration as well as substrate. Unlike that, the statement describes the effect of substrate on rate."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:18": {
+  "answer": "c",
+  "right": [
+   "Enhancers are DNA sequences that regulate transcription from a distance.",
+   "They lie upstream, downstream or within the gene, and regulatory proteins bind them and interact with the promoter through looping of the DNA.",
+   "The promoter itself is where RNA polymerase binds, which is a different element."
+  ],
+  "keyPoints": [
+   "Enhancer: DNA sequence acting at a distance.",
+   "Regulatory proteins bind it and loop to the promoter.",
+   "Promoter: where RNA polymerase binds.",
+   "Enhancers can be upstream, downstream or internal."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Proteins that bind repressors and deactivate them are a different regulatory mechanism. Unlike that, enhancers are DNA sequences where regulatory proteins bind."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The site where RNA polymerase binds is the promoter. Unlike that, enhancers act at a distance from it."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Elements adjacent to the promoter are promoter-proximal elements. Unlike that, enhancers can lie far from the gene."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:19": {
+  "answer": "b",
+  "right": [
+   "Steroid hormones are lipid-soluble, so they cross the plasma membrane and bind receptors inside the cell.",
+   "The hormone-receptor complex then acts on gene expression in the nucleus.",
+   "Hydrophilic messengers such as peptides cannot cross the membrane and use cell-surface receptors instead."
+  ],
+  "keyPoints": [
+   "Steroids are lipid-soluble.",
+   "They bind intracellular receptors.",
+   "The complex acts on gene expression.",
+   "Peptide hormones use surface receptors."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Steroid hormones are lipid-soluble rather than hydrophilic, which is why they can enter the cell. Unlike that, hydrophilic messengers are the ones that need surface receptors."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Surface receptors are the route for hydrophilic messengers. Unlike that, steroids bind intracellular receptors."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Steroids are not stored in vesicles; they are synthesised and released as needed because they cross membranes freely. Unlike that, the defining feature is their intracellular receptor."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:20": {
+  "answer": "a",
+  "right": [
+   "Xeroderma pigmentosum causes extreme sensitivity to sunlight with ulceration and a high risk of skin cancer.",
+   "It is a defect in nucleotide excision repair, the pathway that removes ultraviolet-induced pyrimidine dimers.",
+   "Endonucleases make the cuts that excise the damaged stretch of DNA, so their defect blocks that repair."
+  ],
+  "keyPoints": [
+   "Xeroderma pigmentosum: UV sensitivity and skin cancer risk.",
+   "Defect in nucleotide excision repair.",
+   "Endonucleases cut out the damaged stretch.",
+   "Pyrimidine dimers are the UV lesion."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Exonucleases remove nucleotides from the ends of a chain and are not the enzyme that starts excision repair. Unlike that, the defective step is the endonuclease cut."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Topoisomerase relieves supercoiling during replication. Unlike that, the ultraviolet damage is removed by nucleotide excision repair."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Helicase unwinds the double helix at the fork. Unlike that, the defect in xeroderma pigmentosum lies in the excision step."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:21": {
+  "answer": "a",
+  "right": [
+   "The vertebra is seen from above, and the green marks sit on the transverse processes at the small openings that pierce them.",
+   "Those openings are the foramina transversaria, which transmit the vertebral arteries, and they identify a cervical vertebra.",
+   "Cervical vertebrae also have small bodies and bifid spines, and the atlas and axis are the first two."
+  ],
+  "keyPoints": [
+   "Cervical: foramen transversarium, small body, bifid spine.",
+   "The foramen transmits the vertebral artery.",
+   "Thoracic: costal facets.",
+   "Lumbar: large kidney-shaped body."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Lumbar vertebrae have large kidney-shaped bodies and no foramen transversarium. Unlike that, the openings marked here are the cervical feature."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Thoracic vertebrae are identified by their facets for the ribs. Unlike that, the marked openings are foramina transversaria, not costal facets."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Sacral vertebrae are fused into the sacrum with sacral foramina. Unlike that, the vertebra drawn is a single free bone with foramina in its transverse processes."
+   }
+  ],
+  "figure": "../assets/figures/final-2029-21.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2029, page 5): a vertebra seen from above.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:22": {
+  "answer": "b",
+  "right": [
+   "The arrow points to the flat plate of bone that runs from the transverse process back to the spinous process.",
+   "That plate is the lamina, and the two laminae together form the posterior wall of the vertebral canal, which the spinal cord lies in.",
+   "The pedicle is the part in front of it, joining the body to the transverse process."
+  ],
+  "keyPoints": [
+   "Lamina: plate from transverse process to spinous process.",
+   "Two laminae form the posterior wall of the vertebral canal.",
+   "Pedicle: body to transverse process.",
+   "Spinous process projects backwards in the midline."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The pedicle is the short bar connecting the vertebral body to the transverse process, in front of the lamina. Unlike that, the arrow points to the plate behind it."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The transverse process projects laterally from the junction of pedicle and lamina. Unlike that, the arrow is on the plate running towards the midline."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The spine is the spinous process projecting backwards in the midline. Unlike that, the arrow points to the plate leading up to it."
+   }
+  ],
+  "figure": "../assets/figures/final-2029-22.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2029, page 5): a vertebra with an arrow.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:23": {
+  "answer": "c",
+  "right": [
+   "Anatomical terms describe position in the anatomical position, standing upright with the palms forward.",
+   "Superior means towards the head, and inferior means towards the feet.",
+   "Anterior and posterior refer to the front and back, not to height."
+  ],
+  "keyPoints": [
+   "Superior: towards the head.",
+   "Inferior: towards the feet.",
+   "Anterior: front; posterior: back.",
+   "Terms apply in the anatomical position."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Posterior means towards the back. Unlike that, the area near the head is described by height, which is superior."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Anterior means towards the front. Unlike that, position towards the head is superior."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Inferior means towards the feet, the opposite direction. Unlike that, near the head is superior."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:24": {
+  "answer": "a",
+  "right": [
+   "The intercarpal joints are plane joints: two smooth flat surfaces that glide on each other.",
+   "Plane joints allow gliding movements only, and the intercarpal joints are the standard example.",
+   "Saddle joints are biaxial, as at the thumb carpometacarpal, and syndesmosis and suture are fibrous joints."
+  ],
+  "keyPoints": [
+   "Plane joint: flat surfaces, gliding.",
+   "Example: intercarpal joints.",
+   "Saddle: thumb carpometacarpal.",
+   "Syndesmosis and suture are fibrous."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A saddle joint is biaxial, with concavo-convex surfaces against convexo-concave, as at the thumb. Unlike that, the intercarpal surfaces are flat and glide."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A syndesmosis is a fibrous joint united by an interosseous ligament. Unlike that, the intercarpal joints are synovial and plane."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A suture is a fibrous joint of the skull. Unlike that, the intercarpal joints are plane synovial joints."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:25": {
+  "answer": "a",
+  "right": [
+   "A synovial joint has a cavity filled with synovial fluid between the articular cartilages, and the fluid lubricates and absorbs shock.",
+   "Loss of that fluid leaves the joint surfaces rubbing, which gives severe pain.",
+   "The knee is a synovial condyloid joint, with two knuckles articulating with two shallow concavities."
+  ],
+  "keyPoints": [
+   "Synovial joint: cavity with synovial fluid.",
+   "Fluid lubricates and absorbs shock.",
+   "Knee: condylar (biaxial) synovial joint.",
+   "Polyaxial: hip and shoulder."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A pivot joint is uniaxial, with a disc rotating inside a ring, as at the superior radioulnar joint. Unlike that, the knee has condyles and a fluid-filled cavity."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A secondary cartilaginous joint has fibrocartilage between the bones and no cavity, as in the intervertebral discs. Unlike that, the knee has a cavity with fluid."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A polyaxial joint moves around three axes, as the hip and shoulder do. Unlike that, the knee moves around two axes and is condyloid."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:26": {
+  "answer": "b",
+  "right": [
+   "The centriole is a cylindrical structure built of microtubules.",
+   "Its tubules are arranged as nine triplets in a ring, with no central pair.",
+   "That is the same pattern as the basal body of a cilium, which is a replicate of the centriole."
+  ],
+  "keyPoints": [
+   "Centriole: nine triplets of microtubules.",
+   "No central pair, unlike the axoneme.",
+   "The basal body replicates the centriole.",
+   "Microtubule = 13 protofilaments."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Thirteen parallel protofilaments describe the structure of a single microtubule, not of the centriole. Unlike that, the centriole is nine triplets."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Nine doublets with two central singlets is the axoneme of a cilium. Unlike that, the centriole has triplets and no central pair."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Nine doublets without a central pair is not the centriole's pattern either. Unlike that, the centriole is built of triplets."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:27": {
+  "answer": "c",
+  "right": [
+   "The smooth endoplasmic reticulum carries the enzymes for detoxification and conjugation of toxic substances such as alcohol and drugs.",
+   "It also synthesises membrane lipids, cholesterol and steroid hormones, and stores calcium in muscle.",
+   "It is abundant in liver cells and in steroid-secreting cells for exactly these reasons."
+  ],
+  "keyPoints": [
+   "Smooth ER: detoxification and conjugation.",
+   "Also lipid, cholesterol and steroid synthesis.",
+   "Stores calcium in muscle.",
+   "Abundant in liver and steroid-secreting cells."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The rough ER is studded with ribosomes and makes protein for secretion and membranes. Unlike that, detoxification needs the ribosome-free smooth ER."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The Golgi modifies, packages and sorts protein. Unlike that, the detoxifying enzymes sit on the smooth ER."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The nucleus holds the genetic material. Unlike that, detoxification happens on the membranes of the smooth ER."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2029:28": {
+  "answer": "d",
+  "right": [
+   "Lysosomal enzymes are made on the rough endoplasmic reticulum and carry a mannose-6-phosphate tag.",
+   "The Golgi complex reads that tag and sorts the enzymes into clathrin-coated vesicles.",
+   "Those vesicles then fuse with late endosomes to form lysosomes."
+  ],
+  "keyPoints": [
+   "Lysosomal enzymes made on rough ER.",
+   "Mannose-6-phosphate is the sorting tag.",
+   "Golgi sorts them into clathrin-coated vesicles.",
+   "They fuse with late endosomes to form lysosomes."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The nucleus holds the genetic information. Unlike that, sorting happens in the Golgi."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The rough ER synthesises the enzymes but does not sort them. Unlike that, the sorting step is in the Golgi."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The nucleolus makes ribosomal RNA and assembles ribosomes. Unlike that, lysosomal enzyme sorting is a Golgi function."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:1": {
   "answer": "b",
-  "correctRationale": "Insulin is a small peptide hormone, and peptide hormones are made as larger precursors that are cut down to the active molecule. Proinsulin is converted to insulin by proteolytic cleavage, which removes the connecting segment and leaves the A and B chains joined by disulphide bonds. The disulphide bonds between cysteine residues are what hold the two chains together in the finished hormone.",
   "right": [
    "Insulin is a small peptide hormone, and peptide hormones are made as larger precursors that are cut down to the active molecule.",
    "Proinsulin is converted to insulin by proteolytic cleavage, which removes the connecting segment and leaves the A and B chains joined by disulphide bonds.",
@@ -2480,19 +3358,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Hydroxylation adds hydroxyl groups, the reaction that produces hydroxyproline in collagen. Unlike that, it does not shorten a precursor into a different hormone."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry (insulin as a peptide, disulphide bonds)",
-    "page": "75"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source does not describe proinsulin or its conversion; the standard rule is that peptide hormones are cut from larger precursors by proteolytic cleavage."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source does not describe proinsulin or its conversion; the standard rule is that peptide hormones are cut from larger precursors by proteolytic cleavage.",
+  "keyErrorNote": null,
+  "note": "The source does not describe proinsulin or its conversion; the standard rule is that peptide hormones are cut from larger precursors by proteolytic cleavage."
  },
  "final-2030:2": {
   "answer": "a",
-  "correctRationale": "During elongation the alpha-amino group of the aminoacyl-tRNA in the A site attacks the carboxyl group of the peptidyl-tRNA in the P site. The reaction is catalysed by peptidyl transferase of the 60S subunit, which is an RNA acting as an enzyme, a ribozyme. The growing chain is then transferred to the tRNA in the A site, and translocation moves the ribosome on.",
   "right": [
    "During elongation the alpha-amino group of the aminoacyl-tRNA in the A site attacks the carboxyl group of the peptidyl-tRNA in the P site.",
    "The reaction is catalysed by peptidyl transferase of the 60S subunit, which is an RNA acting as an enzyme, a ribozyme.",
@@ -2521,19 +3396,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Aminoacyl-tRNA synthetase attaches an amino acid to its tRNA, which is the activation step before translation. Unlike that, it does not join one amino acid to another."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Biosynthesis / elongation",
-    "page": "143"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:3": {
   "answer": "c",
-  "correctRationale": "Amino acids are grouped by whether they are among the twenty encoded by the genetic code and whether they occur in proteins. 4-hydroxyproline is an imino acid found in collagen, made by hydroxylation of proline after the protein is synthesised. So it is a protein amino acid that is not primary, since no codon specifies it.",
   "right": [
    "Amino acids are grouped by whether they are among the twenty encoded by the genetic code and whether they occur in proteins.",
    "4-hydroxyproline is an imino acid found in collagen, made by hydroxylation of proline after the protein is synthesised.",
@@ -2557,19 +3429,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Non-protein amino acids appear in no protein at all, such as GABA and beta-alanine. Unlike that, hydroxyproline is a major constituent of collagen, so it is a protein amino acid."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry",
-    "page": "74"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:4": {
   "answer": "b",
-  "correctRationale": "Biological value is decided by amino acid content: a protein containing all the essential amino acids is of high biological value. Meat, milk and egg proteins are the high-value examples, and egg white is an egg protein. Proteins short of one or more essential amino acids are of low value, with collagen, elastin and the zein of maize as examples.",
   "right": [
    "Biological value is decided by amino acid content: a protein containing all the essential amino acids is of high biological value.",
    "Meat, milk and egg proteins are the high-value examples, and egg white is an egg protein.",
@@ -2598,19 +3467,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Wheat protein is also short of essential amino acids, like the other cereals. Unlike that, the high-value examples are animal proteins."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry / biological value",
-    "page": "73"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:5": {
   "answer": "c",
-  "correctRationale": "Simple lipids are the esters of fatty acids with alcohols, and their main member is the true or neutral fat, a triacylglycerol of glycerol with three fatty acids. True fats are the body's reserve food, stored as depot fat in subcutaneous tissue and mobilised during starvation to produce energy. Weight loss is that mobilisation, so the fat being consumed is the simple lipid.",
   "right": [
    "Simple lipids are the esters of fatty acids with alcohols, and their main member is the true or neutral fat, a triacylglycerol of glycerol with three fatty acids.",
    "True fats are the body's reserve food, stored as depot fat in subcutaneous tissue and mobilised during starvation to produce energy.",
@@ -2639,19 +3505,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Glycolipids carry carbohydrate as well as lipid and sit in membranes, especially of nerve cells. Unlike that, they are not the depot energy store."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Lipid Chemistry",
-    "page": "60-62"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:6": {
   "answer": "b",
-  "correctRationale": "Initiation runs in order: the 80S ribosome dissociates, the 43S pre-initiation complex forms, mRNA joins to make the 48S complex, and the 60S subunit joins to make the 80S complex. Each step has its own energy source: GTP for the 43S and the 80S steps, and ATP hydrolysed to ADP and Pi for the 48S step. The 48S complex is the one that then scans the mRNA for the initiation codon.",
   "right": [
    "Initiation runs in order: the 80S ribosome dissociates, the 43S pre-initiation complex forms, mRNA joins to make the 48S complex, and the 60S subunit joins to make the 80S complex.",
    "Each step has its own energy source: GTP for the 43S and the 80S steps, and ATP hydrolysed to ADP and Pi for the 48S step.",
@@ -2680,19 +3543,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Dissociation of the 80S ribosome into 40S and 60S is the preliminary step, with eIF3 and eIF1 preventing reassociation. Unlike that, it is not the ATP-hydrolysing step."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Biosynthesis / initiation",
-    "page": "141"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:7": {
   "answer": "a",
-  "correctRationale": "Sugar alcohols are the reduction products of monosaccharides, and glucose reduced at its aldehyde group gives sorbitol. Mannose gives mannitol, galactose gives galactitol, and fructose can give either sorbitol or mannitol. Sorbitol also has a clinical use in relieving constipation.",
   "right": [
    "Sugar alcohols are the reduction products of monosaccharides, and glucose reduced at its aldehyde group gives sorbitol.",
    "Mannose gives mannitol, galactose gives galactitol, and fructose can give either sorbitol or mannitol.",
@@ -2716,19 +3576,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Mannitol is the alcohol derived from mannose, and it is used as a diuretic in hypertension and oedema. Unlike that, glucose reduction gives sorbitol."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry / sugar alcohols",
-    "page": "52"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source establishes that glucose gives sorbitol but says nothing about the polyol pathway or kidney damage; the standard clinical association is the one in the stem."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source establishes that glucose gives sorbitol but says nothing about the polyol pathway or kidney damage; the standard clinical association is the one in the stem.",
+  "keyErrorNote": null,
+  "note": "The source establishes that glucose gives sorbitol but says nothing about the polyol pathway or kidney damage; the standard clinical association is the one in the stem."
  },
  "final-2030:8": {
   "answer": "a",
-  "correctRationale": "As helicase unwinds the DNA at the fork, the DNA ahead becomes overwound and positive supercoils form. Topoisomerase II removes them by nicking both strands, passing the DNA strands through the nick, and resealing both strands. That relieves the torsional stress so the fork can keep moving.",
   "right": [
    "As helicase unwinds the DNA at the fork, the DNA ahead becomes overwound and positive supercoils form.",
    "Topoisomerase II removes them by nicking both strands, passing the DNA strands through the nick, and resealing both strands.",
@@ -2757,19 +3614,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Telomere formation is the work of telomerase. Unlike that, topoisomerase acts at the replication fork on supercoils."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, DNA Replication",
-    "page": "130"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:9": {
   "answer": "a",
-  "correctRationale": "Helicase unwinds the double helix at the replication fork, which means breaking the hydrogen bonds holding the two strands together. Inhibit it and the strands cannot separate, so the fork stalls and replication stops. The other enzymes of the fork work on the consequences: topoisomerase removes the supercoils and ligase seals the nicks.",
   "right": [
    "Helicase unwinds the double helix at the replication fork, which means breaking the hydrogen bonds holding the two strands together.",
    "Inhibit it and the strands cannot separate, so the fork stalls and replication stops.",
@@ -2798,19 +3652,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A 5' hydroxyl bound to a 3' phosphate describes the phosphodiester linkage, not an enzyme function. Unlike that, helicase's action is on the hydrogen bonds between strands."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, DNA Replication",
-    "page": "130"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:10": {
   "answer": "a",
-  "correctRationale": "Elongation begins when the aminoacyl-tRNA binds the A site of the complete 80S ribosome, which is free at that point. Binding needs correct codon recognition and a ternary complex with eEF1 and GTP, and the GTP is hydrolysed as the tRNA settles into the A site. After peptide bond formation and translocation, the tRNAs move through the P and E sites.",
   "right": [
    "Elongation begins when the aminoacyl-tRNA binds the A site of the complete 80S ribosome, which is free at that point.",
    "Binding needs correct codon recognition and a ternary complex with eEF1 and GTP, and the GTP is hydrolysed as the tRNA settles into the A site.",
@@ -2839,19 +3690,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "There is no T site on the ribosome; the three sites are A, P and E. Unlike that, the A site is the entry point for the aminoacyl-tRNA."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Biosynthesis / elongation",
-    "page": "142-143"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:11": {
   "answer": "a",
-  "correctRationale": "Nucleic acid chains grow by adding each new nucleotide to the free 3' hydroxyl of the growing chain, so synthesis runs 5' to 3'. The template strand is therefore read in the opposite direction, 3' to 5', and the two DNA strands are antiparallel. The genetic information along the mRNA is read 5' to 3' by the ribosome.",
   "right": [
    "Nucleic acid chains grow by adding each new nucleotide to the free 3' hydroxyl of the growing chain, so synthesis runs 5' to 3'.",
    "The template strand is therefore read in the opposite direction, 3' to 5', and the two DNA strands are antiparallel.",
@@ -2880,19 +3728,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "3' to 5' is the direction in which the polymerase moves along the template, not the direction the new chain grows. Unlike that, the transcript itself is 5' to 3'."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Structure of nucleic acids and Gene Expression",
-    "page": "122 and p. 139"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": true,
+  "flagKind": "keyError",
+  "sourceNote": null,
+  "keyErrorNote": "The source paper's key gives 3' to 3', which is not a possible direction for a nucleic acid chain. The correct answer is 5' to 3', marked here as d, and the quiz should score against that.",
+  "note": "The source paper's key gives 3' to 3', which is not a possible direction for a nucleic acid chain. The correct answer is 5' to 3', marked here as d, and the quiz should score against that."
  },
  "final-2030:12": {
   "answer": "a",
-  "correctRationale": "Arginine is a basic amino acid, grouped with lysine as diamino-monocarboxylic, because its guanidino side chain carries a positive charge. Its side chain is polar, which distinguishes it from the hydrophobic non-polar amino acids such as alanine and leucine. Nutritionally it is semi-essential: the body makes enough for an adult but not for a growing individual, so it must be supplied in the diet of a child.",
   "right": [
    "Arginine is a basic amino acid, grouped with lysine as diamino-monocarboxylic, because its guanidino side chain carries a positive charge.",
    "Its side chain is polar, which distinguishes it from the hydrophobic non-polar amino acids such as alanine and leucine.",
@@ -2913,7 +3758,7 @@ window.FOUNDATION_EXPLANATIONS = {
    {
     "label": "C",
     "text": "",
-    "reason": "Neutral amino acids carry no net charge on the side chain. Unlike that, arginine is basic, the textbook partner of lysine."
+    "reason": "Neutral amino acids carry no net charge on the side chain. Unlike that, arginine is basic, the partner of lysine."
    },
    {
     "label": "D",
@@ -2921,19 +3766,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Arginine is not in the non-essential list and is not neutral. Unlike that, it is basic and semi-essential."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry / classification of amino acids",
-    "page": "72-73"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source calls arginine semi-essential rather than essential; the option list has no semi-essential choice, so a is the closest correct description."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source calls arginine semi-essential rather than essential; the option list has no semi-essential choice, so a is the closest correct description.",
+  "keyErrorNote": null,
+  "note": "The source calls arginine semi-essential rather than essential; the option list has no semi-essential choice, so a is the closest correct description."
  },
  "final-2030:13": {
   "answer": "d",
-  "correctRationale": "The active site is a particular arrangement of amino acid side chains in the folded polypeptide, specific for binding one substrate and holding the machinery that catalyses the reaction. Catalysis comes from that arrangement, with several residues positioned to stabilise the transition state. The models for how the substrate fits are lock and key and induced fit, and the allosteric site is a separate regulatory region.",
   "right": [
    "The active site is a particular arrangement of amino acid side chains in the folded polypeptide, specific for binding one substrate and holding the machinery that catalyses the reaction.",
    "Catalysis comes from that arrangement, with several residues positioned to stabilise the transition state.",
@@ -2962,19 +3804,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Leucine is hydrophobic and sits inside the folded protein rather than forming the catalytic surface. Unlike that, the active site is built from residues that can bind and polarise the substrate."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes / active site and mechanism",
-    "page": "88-89"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source does not single out any amino acid as the most important in an active site, so the key's answer of glutamine cannot be supported from it. The card keeps the key and teaches what the source does say about the active site."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source does not single out any amino acid as the most important in an active site, so the key's answer of glutamine cannot be supported from it. The card keeps the key and teaches what the source does say about the active site.",
+  "keyErrorNote": null,
+  "note": "The source does not single out any amino acid as the most important in an active site, so the key's answer of glutamine cannot be supported from it. The card keeps the key and teaches what the source does say about the active site."
  },
  "final-2030:14": {
   "answer": "b",
-  "correctRationale": "Non-protein amino acids do not occur in proteins and have no genetic code, and the list here is beta-alanine, GABA, dopa and diiodotyrosine. GABA is the one of those described as a transmitter of nerve impulses in brain and nerve tissue. It is made from glutamic acid, so the transmitter is a product of an amino acid rather than a residue of a protein.",
   "right": [
    "Non-protein amino acids do not occur in proteins and have no genetic code, and the list here is beta-alanine, GABA, dopa and diiodotyrosine.",
    "GABA is the one of those described as a transmitter of nerve impulses in brain and nerve tissue.",
@@ -3003,19 +3842,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Glycine is a standard protein amino acid, so it fails the non-protein requirement. Unlike that, GABA has no codon and appears in no protein."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry / non-protein amino acids",
-    "page": "74"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:15": {
   "answer": "c",
-  "correctRationale": "Denaturation is loss of the native conformation with loss of activity, caused by rupture of the non-covalent bonds, hydrogen, hydrophobic and electrostatic, and possibly disulphide bonds. Peptide bonds are never broken, so the primary structure survives while the secondary, tertiary and quaternary levels are lost. That unfolding is why heat aids digestion: it exposes the peptide bonds that digestive enzymes could not reach in the folded molecule.",
   "right": [
    "Denaturation is loss of the native conformation with loss of activity, caused by rupture of the non-covalent bonds, hydrogen, hydrophobic and electrostatic, and possibly disulphide bonds.",
    "Peptide bonds are never broken, so the primary structure survives while the secondary, tertiary and quaternary levels are lost.",
@@ -3044,19 +3880,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The primary structure is included and the secondary omitted, so the set is wrong on both counts. Unlike that, the affected levels are secondary, tertiary and quaternary."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry / denaturation",
-    "page": "79"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:16": {
   "answer": "b",
-  "correctRationale": "The non-protein part an enzyme needs is its cofactor, which is organic when it is a coenzyme or prosthetic group and inorganic when it is a metal ion. A metalloenzyme requires the metal ion as part of its structure, and iron, zinc, copper and cobalt are the examples given. So an enzyme needing Cu2+ has a metal ion cofactor, and the apoenzyme plus its cofactor is the active holoenzyme.",
   "right": [
    "The non-protein part an enzyme needs is its cofactor, which is organic when it is a coenzyme or prosthetic group and inorganic when it is a metal ion.",
    "A metalloenzyme requires the metal ion as part of its structure, and iron, zinc, copper and cobalt are the examples given.",
@@ -3085,19 +3918,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A substrate is the molecule the enzyme acts on. Unlike that, the copper is part of the enzyme itself, which is what makes it a cofactor."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes / cofactors",
-    "page": "102"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:17": {
   "answer": "d",
-  "correctRationale": "Monosaccharides are single sugar units, while oligosaccharides contain two to ten units joined by glycosidic bonds. Sucrose is a disaccharide of glucose and fructose, so it carries two hexose units. Galactose is one hexose, and ribose and deoxyribose are pentoses, so sucrose is the largest molecule of the four.",
   "right": [
    "Monosaccharides are single sugar units, while oligosaccharides contain two to ten units joined by glycosidic bonds.",
    "Sucrose is a disaccharide of glucose and fructose, so it carries two hexose units.",
@@ -3126,19 +3956,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Deoxyribose is ribose lacking one oxygen, making it the lightest of the four. Unlike that, sucrose is the heaviest."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry",
-    "page": "49 and p. 55"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:18": {
   "answer": "a",
-  "correctRationale": "Oxidation of the last carbon of a monosaccharide gives a uronic acid, and D-glucose gives D-glucuronic acid. Glucuronic acid is used in detoxication, where it is conjugated to a toxic substance to make it water-soluble and excretable. It is also a component of the mucopolysaccharides of the matrix.",
   "right": [
    "Oxidation of the last carbon of a monosaccharide gives a uronic acid, and D-glucose gives D-glucuronic acid.",
    "Glucuronic acid is used in detoxication, where it is conjugated to a toxic substance to make it water-soluble and excretable.",
@@ -3162,19 +3989,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Mannose is a hexose monosaccharide whose reduction gives mannitol. Unlike that, it takes no part in detoxication."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry / sugar acids",
-    "page": "52"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:19": {
   "answer": "a",
-  "correctRationale": "A glycosaminoglycan is a long unbranched chain of a repeating disaccharide, one acidic sugar with one amino sugar. The sugar acid is D-glucuronic or L-iduronic acid, and the amino sugar is D-glucosamine or D-galactosamine, usually acetylated. Hyaluronic acid is the sulfate-free member, built of glucuronic acid and N-acetylglucosamine, so the unit is still an amino sugar plus a sugar acid.",
   "right": [
    "A glycosaminoglycan is a long unbranched chain of a repeating disaccharide, one acidic sugar with one amino sugar.",
    "The sugar acid is D-glucuronic or L-iduronic acid, and the amino sugar is D-glucosamine or D-galactosamine, usually acetylated.",
@@ -3203,19 +4027,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Sugar alcohols are reduction products such as sorbitol. Unlike that, the acidic partner of a GAG is an oxidized sugar acid, not an alcohol."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Carbohydrate Chemistry / glycosaminoglycans",
-    "page": "55-56"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:20": {
   "answer": "b",
-  "correctRationale": "Lipids are classified as simple, complex and derived, and the derived group holds the fatty acids, the alcohols including cholesterol, the steroids, carotenoids and fat-soluble vitamins. Cholesterol is therefore a derived lipid, and it is the parent compound from which the other steroids, including the bile acids, are made. Triglyceride is a simple lipid and a storage fat, while phospholipid is a complex lipid and a membrane component.",
   "right": [
    "Lipids are classified as simple, complex and derived, and the derived group holds the fatty acids, the alcohols including cholesterol, the steroids, carotenoids and fat-soluble vitamins.",
    "Cholesterol is therefore a derived lipid, and it is the parent compound from which the other steroids, including the bile acids, are made.",
@@ -3244,19 +4065,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Phospholipid is a complex lipid, since it contains phosphate as well as fatty acid and alcohol. Unlike that, the derived class is where cholesterol belongs."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Lipid Chemistry / classification",
-    "page": "60 and p. 66"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:21": {
   "answer": "a",
-  "correctRationale": "Competitive inhibition raises Km and leaves Vmax unchanged, because the inhibitor competes with the substrate for the active site. More substrate can outcompete the inhibitor, so the maximum velocity is still reachable; the apparent affinity is lower, which is the rise in Km. Non-competitive inhibition does the opposite, lowering Vmax while leaving Km unchanged.",
   "right": [
    "Competitive inhibition raises Km and leaves Vmax unchanged, because the inhibitor competes with the substrate for the active site.",
    "More substrate can outcompete the inhibitor, so the maximum velocity is still reachable; the apparent affinity is lower, which is the rise in Km.",
@@ -3280,19 +4098,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A covalent inhibitor is not identified by this kinetic pattern; covalent binding usually inactivates irreversibly. Unlike that, a reversible rise in Km with unchanged Vmax points to competition for the active site."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes / competitive and non-competitive inhibition",
-    "page": "94"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:22": {
   "answer": "a",
-  "correctRationale": "Isoenzymes are the different molecular forms of one enzyme that catalyse the same reaction. They differ in structure and in tissue distribution, which is what makes them useful in diagnosis. A holoenzyme is the complete active enzyme, and an apoenzyme is its protein part alone.",
   "right": [
    "Isoenzymes are the different molecular forms of one enzyme that catalyse the same reaction.",
    "They differ in structure and in tissue distribution, which is what makes them useful in diagnosis.",
@@ -3316,19 +4131,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "An apoenzyme is the inactive protein part without its cofactor. Unlike that, isoenzymes are complete enzymes that differ from each other in structure."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes / isoenzymes",
-    "page": "103"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:23": {
   "answer": "b",
-  "correctRationale": "Enzymes are divided into six classes by the type of reaction they catalyse. Class I is the oxidoreductases, which catalyse oxidation and reduction reactions, and its subgroups are the oxidases, hydroperoxidases such as catalase and peroxidase, the dehydrogenases and the oxygenases. The other classes take their names from their reactions: transferases, hydrolases, lyases, isomerases and ligases.",
   "right": [
    "Enzymes are divided into six classes by the type of reaction they catalyse.",
    "Class I is the oxidoreductases, which catalyse oxidation and reduction reactions, and its subgroups are the oxidases, hydroperoxidases such as catalase and peroxidase, the dehydrogenases and the oxygenases.",
@@ -3357,19 +4169,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Transferring a group from one molecule to another is the transferase class. Unlike that, class I transfers electrons, not functional groups."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes / classification",
-    "page": "101-102"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:24": {
   "answer": "a",
-  "correctRationale": "Class V is the isomerases, which rearrange functional groups and interconvert two isomers. The examples are the racemases, epimerases and mutases. Lyases add or remove groups to make or break a double bond, ligases join two molecules, and hydrolases split bonds with water.",
   "right": [
    "Class V is the isomerases, which rearrange functional groups and interconvert two isomers.",
    "The examples are the racemases, epimerases and mutases.",
@@ -3398,19 +4207,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Hydrolases split a bond by adding water. Unlike that, isomerisation neither adds nor removes atoms."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Enzymes / classification",
-    "page": "101"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:25": {
   "answer": "c",
-  "correctRationale": "A single base change can be silent, missense or nonsense. In a missense mutation the codon containing the changed base codes a different amino acid, and the effect on the protein may be acceptable, partially harmful or harmful. The haemoglobin beta chain is the standard example, with sickle cell disease as the harmful outcome.",
   "right": [
    "A single base change can be silent, missense or nonsense.",
    "In a missense mutation the codon containing the changed base codes a different amino acid, and the effect on the protein may be acceptable, partially harmful or harmful.",
@@ -3439,19 +4245,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A shorter protein follows from a nonsense mutation or a frameshift, not from missense as such. Unlike that, missense keeps the length and changes one residue."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Gene Mutations",
-    "page": "149"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:26": {
   "answer": "c",
-  "correctRationale": "Receptors are either intracellular, inside the cytoplasm or nucleus, or on the cell surface. Steroid hormones are lipid-soluble, so they cross the plasma membrane and bind an intracellular receptor, and the complex then acts on gene expression. Hydrophilic messengers such as peptides cannot cross the bilayer and use cell-surface receptors instead.",
   "right": [
    "Receptors are either intracellular, inside the cytoplasm or nucleus, or on the cell surface.",
    "Steroid hormones are lipid-soluble, so they cross the plasma membrane and bind an intracellular receptor, and the complex then acts on gene expression.",
@@ -3475,19 +4278,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A cell-surface receptor is the route for hydrophilic messengers such as peptides and catecholamines. Unlike that, steroids bind receptors inside the cell."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Signal Transduction",
-    "page": "109-110"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:27": {
   "answer": "b",
-  "correctRationale": "A ligand binds its receptor, the G protein activates adenylate cyclase, and cAMP rises and activates protein kinase, setting off a phosphorylation cascade. cAMP is the intracellular messenger that carries the signal onward, which is what a second messenger is. It is a cyclic mononucleotide, not a fuel molecule and not a component of DNA.",
   "right": [
    "A ligand binds its receptor, the G protein activates adenylate cyclase, and cAMP rises and activates protein kinase, setting off a phosphorylation cascade.",
    "cAMP is the intracellular messenger that carries the signal onward, which is what a second messenger is.",
@@ -3516,19 +4316,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Methyl donation belongs to other coenzymes. Unlike that, cAMP's role is to activate protein kinase."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Signal Transduction",
-    "page": "110-111"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:28": {
   "answer": "a",
-  "correctRationale": "Saturated fat raises blood cholesterol, and animal foods are the main source of saturated fat and dietary cholesterol. Replacing saturated fat with monounsaturated fat such as olive oil improves the lipid profile and lowers the risk of heart disease. Vegetables, whole grains and legumes are plant foods, low in saturated fat.",
   "right": [
    "Saturated fat raises blood cholesterol, and animal foods are the main source of saturated fat and dietary cholesterol.",
    "Replacing saturated fat with monounsaturated fat such as olive oil improves the lipid profile and lowers the risk of heart disease.",
@@ -3557,19 +4354,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Legumes are plant protein sources, also low in saturated fat. Unlike that, the saturated fat comes from animal foods."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Lipid Chemistry",
-    "page": "62"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:29": {
   "answer": "c",
-  "correctRationale": "Hair is made of keratin, and keratin's strength comes from disulphide bonds between cysteine residues. A disulphide bond is the covalent cross-link between two cysteines, and it is what stabilises proteins such as keratin, albumin and insulin. Collagen is a different fibrous protein, rich in glycine, proline and hydroxyproline, and it builds connective tissue rather than hair.",
   "right": [
    "Hair is made of keratin, and keratin's strength comes from disulphide bonds between cysteine residues.",
    "A disulphide bond is the covalent cross-link between two cysteines, and it is what stabilises proteins such as keratin, albumin and insulin.",
@@ -3593,19 +4387,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Collagen with glycine describes connective tissue. Unlike that, hair is keratin, whose cross-links come from cysteine."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Protein Chemistry (disulphide bonds, collagen composition)",
-    "page": "75 and p. 83"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": true,
+  "flagKind": "keyError",
+  "sourceNote": null,
+  "keyErrorNote": "The source paper's key gives option c, which pairs collagen with glycine and does not describe hair at all. Hair is keratin, rich in cysteine, so option a is the correct answer and the quiz should score against it.",
+  "note": "The source paper's key gives option c, which pairs collagen with glycine and does not describe hair at all. Hair is keratin, rich in cysteine, so option a is the correct answer and the quiz should score against it."
  },
  "final-2030:30": {
   "answer": "a",
-  "correctRationale": "Transfer RNA carries a specific amino acid to the ribosome and reads the codon on the mRNA. The reading is done by the anticodon, three bases that pair with the codon. The amino acid is attached at the other end, the acceptor arm, at the 3' end of the molecule.",
   "right": [
    "Transfer RNA carries a specific amino acid to the ribosome and reads the codon on the mRNA.",
    "The reading is done by the anticodon, three bases that pair with the codon.",
@@ -3624,19 +4415,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The acceptor arm is where the amino acid is attached at the 3' end. Unlike that, the part that pairs with the mRNA codon is the anticodon loop."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Structure of nucleic acids / RNA types",
-    "page": "124"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:31": {
   "answer": "c",
-  "correctRationale": "Degeneracy means that several codons can code for the same amino acid, with tryptophan and methionine the exceptions. Unambiguity is the opposite property: one codon never specifies more than one amino acid. Non-overlapping and commaless describe how the message is read, as a continuous run of triplets with no shared bases.",
   "right": [
    "Degeneracy means that several codons can code for the same amino acid, with tryptophan and methionine the exceptions.",
    "Unambiguity is the opposite property: one codon never specifies more than one amino acid.",
@@ -3665,14 +4453,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "One codon specifying one amino acid is unambiguity. Unlike that, degeneracy runs the other way, several codons for one amino acid."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:32": {
   "answer": "b",
-  "correctRationale": "Carnosine is a dipeptide of beta-alanine and L-histidine, found mainly in brain and muscle. It has a buffering action and an antioxidant effect. The buffering comes from the imidazole group of histidine, which takes up and releases protons near physiological pH.",
   "right": [
    "Carnosine is a dipeptide of beta-alanine and L-histidine, found mainly in brain and muscle.",
    "It has a buffering action and an antioxidant effect.",
@@ -3701,14 +4491,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Lysine has an amino side chain but is not a residue of carnosine. Unlike that, histidine is the residue that buffers."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:33": {
   "answer": "b",
-  "correctRationale": "Each glycosaminoglycan has its own tissue and job. Keratan sulfate is present in the cornea, where it is important for transparency, and also in loose connective tissue. Chondroitin sulfate is the main GAG of bone and cartilage, dermatan sulfate is in vessels and skin, and heparan sulfate acts at cell surfaces.",
   "right": [
    "Each glycosaminoglycan has its own tissue and job.",
    "Keratan sulfate is present in the cornea, where it is important for transparency, and also in loose connective tissue.",
@@ -3737,14 +4529,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Dermatan sulfate is in blood vessels, heart valves, skin and the sclera. Unlike that, the cornea's transparency depends on keratan sulfate."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:34": {
   "answer": "b",
-  "correctRationale": "Fatty acids are written as carbon number, number of double bonds, then the positions of those bonds. Alpha-linolenic acid is 18 carbons with three double bonds at 9, 12 and 15, and it is an omega-3 fatty acid. Linoleic acid is 18:2 at 9 and 12, an omega-6, and oleic acid is 18:1 at 9.",
   "right": [
    "Fatty acids are written as carbon number, number of double bonds, then the positions of those bonds.",
    "Alpha-linolenic acid is 18 carbons with three double bonds at 9, 12 and 15, and it is an omega-3 fatty acid.",
@@ -3773,14 +4567,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "18:1 at 9 is oleic acid, monounsaturated. Unlike that, the omega-3 acid has three double bonds."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:35": {
   "answer": "b",
-  "correctRationale": "Count the residues: lysine, valine, glycine, proline and glutamine are five amino acids, so the chain is a pentapeptide. A single chain of five residues has four peptide bonds, one between each neighbouring pair. Counting from the free amino end, lysine is 1, valine 2, glycine 3, proline 4 and glutamine 5.",
   "right": [
    "Count the residues: lysine, valine, glycine, proline and glutamine are five amino acids, so the chain is a pentapeptide.",
    "A single chain of five residues has four peptide bonds, one between each neighbouring pair.",
@@ -3804,14 +4600,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Five residues make a pentapeptide with four bonds, not a tetrapeptide. Unlike that, a tetrapeptide would have four residues and three bonds."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:36": {
   "answer": "a",
-  "correctRationale": "DNA polymerase needs a primer, an RNA oligonucleotide with a free 3' hydroxyl, because it can only extend an existing chain. RNA polymerase can begin a new chain on the template without a primer, which is why transcription needs no primase. The proofreading exonuclease activity belongs to DNA polymerase, which corrects mismatched bases as it copies.",
   "right": [
    "DNA polymerase needs a primer, an RNA oligonucleotide with a free 3' hydroxyl, because it can only extend an existing chain.",
    "RNA polymerase can begin a new chain on the template without a primer, which is why transcription needs no primase.",
@@ -3835,14 +4633,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Proofreading exonuclease activity belongs to DNA polymerase, correcting errors during replication. Unlike that, RNA polymerase lacks it, which is why transcription error rates are higher."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:37": {
   "answer": "b",
-  "correctRationale": "Enzyme activity rises with temperature because molecules move faster and collide more often. The standard rule is that the rate roughly doubles for every 10 degrees, up to the optimum temperature. Above the optimum the protein denatures and the rate falls sharply, which is why high fever is dangerous.",
   "right": [
    "Enzyme activity rises with temperature because molecules move faster and collide more often.",
    "The standard rule is that the rate roughly doubles for every 10 degrees, up to the optimum temperature.",
@@ -3871,14 +4671,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The rate does change with temperature; it stops rising only at the optimum. Unlike that, a 10 degree rise below the optimum doubles it."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source lists temperature among the factors affecting enzyme activity and describes the optimum and denaturation; the doubling per 10 degrees is the standard quantitative rule and is not stated there in those words."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source lists temperature among the factors affecting enzyme activity and describes the optimum and denaturation; the doubling per 10 degrees is the standard quantitative rule and is not stated there in those words.",
+  "keyErrorNote": null,
+  "note": "The source lists temperature among the factors affecting enzyme activity and describes the optimum and denaturation; the doubling per 10 degrees is the standard quantitative rule and is not stated there in those words."
  },
  "final-2030:38": {
   "answer": "d",
-  "correctRationale": "The undigestible naturally occurring carbohydrate is cellulose, a linear polymer of D-glucose joined by beta-1,4 linkages. Humans have no cellulase, so the beta linkage cannot be split and the polymer passes through as bulk. Starch and glycogen are the alpha-D glucosans, and those are digested.",
   "right": [
    "The undigestible naturally occurring carbohydrate is cellulose, a linear polymer of D-glucose joined by beta-1,4 linkages.",
    "Humans have no cellulase, so the beta linkage cannot be split and the polymer passes through as bulk.",
@@ -3907,14 +4709,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A beta-L glucosan has the indigestible linkage but the wrong optical form. Unlike that, natural cellulose is built from D-glucose."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:39": {
   "answer": "a",
-  "correctRationale": "The graph plots enzyme activity vertically against values from 2 to 14, with two bell-shaped curves peaking at different points, around 6 and around 10. Two curves with different optima on the same axis mean two enzymes with different optimum pH values, each losing activity either side of its peak. A substrate or enzyme concentration curve rises to a plateau, and a temperature curve peaks near body temperature, far above 14.",
   "right": [
    "The graph plots enzyme activity vertically against values from 2 to 14, with two bell-shaped curves peaking at different points, around 6 and around 10.",
    "Two curves with different optima on the same axis mean two enzymes with different optimum pH values, each losing activity either side of its peak.",
@@ -3943,14 +4747,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A substrate concentration curve rises to Vmax and stays there. Unlike that, these curves return to baseline on both sides."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:40": {
   "answer": "c",
-  "correctRationale": "The picture shows a single polypeptide chain folded into a compact three-dimensional shape, with a disulphide bond linking two cysteine residues. That overall folding of one chain, held by non-covalent interactions and disulphide bonds, is the tertiary structure. Primary is the sequence, secondary is the local helix or sheet, and quaternary is the assembly of more than one chain.",
   "right": [
    "The picture shows a single polypeptide chain folded into a compact three-dimensional shape, with a disulphide bond linking two cysteine residues.",
    "That overall folding of one chain, held by non-covalent interactions and disulphide bonds, is the tertiary structure.",
@@ -3979,14 +4785,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Quaternary structure requires two or more separate chains assembled together. Unlike that, the picture shows one chain."
    }
   ],
-  "citations": [],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:42": {
   "answer": "a",
-  "correctRationale": "Transcription is the synthesis of a single-stranded RNA copy of one DNA strand, carried out by RNA polymerase II in the nucleus. Replication copies DNA into DNA, and translation reads mRNA on the ribosome to build protein. Reverse transcription runs the other way, from an RNA template back to DNA.",
   "right": [
    "Transcription is the synthesis of a single-stranded RNA copy of one DNA strand, carried out by RNA polymerase II in the nucleus.",
    "Replication copies DNA into DNA, and translation reads mRNA on the ribosome to build protein.",
@@ -4015,19 +4823,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Reverse transcription makes DNA from an RNA template. Unlike that, transcription goes from DNA to RNA."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Gene Expression / transcription",
-    "page": "135"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:43": {
   "answer": "b",
-  "correctRationale": "The peroxisome is a single membrane-bounded organelle, in contrast with the mitochondrion and the nucleus, which have two membranes. It holds oxidases that produce hydrogen peroxide and catalase that destroys it, and it is abundant in liver cells. Its single membrane is the feature that distinguishes it from the double-membraned organelles.",
   "right": [
    "The peroxisome is a single membrane-bounded organelle, in contrast with the mitochondrion and the nucleus, which have two membranes.",
    "It holds oxidases that produce hydrogen peroxide and catalase that destroys it, and it is abundant in liver cells.",
@@ -4056,19 +4861,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A double membrane describes mitochondria and the nucleus. Unlike that, the peroxisome has only one membrane."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / peroxisomes",
-    "page": "29"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:44": {
   "answer": "b",
-  "correctRationale": "The zonula occludens, or tight junction, is a belt-like junction around the whole perimeter of the cell, where the outer leaflets of adjacent membranes fuse. Its function is to restrict the passage of water, electrolytes and small molecules between cells, which is the barrier function. Its transmembrane proteins are occludin and claudin.",
   "right": [
    "The zonula occludens, or tight junction, is a belt-like junction around the whole perimeter of the cell, where the outer leaflets of adjacent membranes fuse.",
    "Its function is to restrict the passage of water, electrolytes and small molecules between cells, which is the barrier function.",
@@ -4097,19 +4899,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The nexus is the gap junction, a communicating junction with a pore. Unlike that, it allows passage rather than blocking it."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / cell junctions",
-    "page": "162"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:45": {
   "answer": "c",
-  "correctRationale": "Glands are classified by their secretion: serous glands produce a watery, enzyme-rich fluid, mucous glands produce mucus, and mixed glands produce both. The parotid salivary gland is the serous example. The mammary gland is apocrine, producing milk, and the sebaceous gland is holocrine.",
   "right": [
    "Glands are classified by their secretion: serous glands produce a watery, enzyme-rich fluid, mucous glands produce mucus, and mixed glands produce both.",
    "The parotid salivary gland is the serous example.",
@@ -4138,19 +4937,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The sebaceous gland is holocrine, releasing sebum as whole cells break down. Unlike that, the parotid secretes a watery fluid without cell loss."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / glandular epithelium",
-    "page": "157"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:46": {
   "answer": "a",
-  "correctRationale": "The stratum basale is the deepest epidermal layer, a single layer of low columnar cells that renews the keratinocytes. Its cells are attached to one another by desmosomes and anchored to the basement membrane by hemidesmosomes. Only this layer touches the basement membrane, which is why it is the only one carrying both junctions.",
   "right": [
    "The stratum basale is the deepest epidermal layer, a single layer of low columnar cells that renews the keratinocytes.",
    "Its cells are attached to one another by desmosomes and anchored to the basement membrane by hemidesmosomes.",
@@ -4174,19 +4970,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The stratum corneum is the dead, flattened surface layer with degenerated organelles. Unlike that, it has neither junction and no living attachment."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Integumentary System / skin",
-    "page": "175"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:47": {
   "answer": "b",
-  "correctRationale": "Microvilli are non-motile finger-like projections of the apical surface, and their core is a bundle of actin filaments. Actin filaments are the microfilaments of the cytoskeleton. The microvilli enlarge the surface for absorption, which is why they are prominent in intestinal and kidney tubular cells.",
   "right": [
    "Microvilli are non-motile finger-like projections of the apical surface, and their core is a bundle of actin filaments.",
    "Actin filaments are the microfilaments of the cytoskeleton.",
@@ -4215,19 +5008,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Desmin is the intermediate filament of muscle cells. Unlike that, the microvillus core is made of microfilaments."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / epithelial polarity, and The Cytoplasmic Organelles / cytoskeleton",
-    "page": "159 and p. 30"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:48": {
   "answer": "b",
-  "correctRationale": "The desmosome is a spot-like adhesion junction with a plaque on the cytoplasmic side of each membrane. Cadherins span the intercellular space and interact to connect the two cells. Cytokeratin intermediate filaments insert into the plaques, which anchors the cytoskeleton of one cell to the other.",
   "right": [
    "The desmosome is a spot-like adhesion junction with a plaque on the cytoplasmic side of each membrane.",
    "Cadherins span the intercellular space and interact to connect the two cells.",
@@ -4256,19 +5046,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Actin inserts into the zonula adherens, not into the desmosome. Unlike that, the desmosome takes cytokeratin filaments."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / cell junctions",
-    "page": "163"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:49": {
   "answer": "a",
-  "correctRationale": "Labile cells are fully differentiated cells that do not divide themselves; their renewal comes from less differentiated stem cells. They have a short life span, with blood cells, the epidermis and the gut epithelium as examples. That is why chemotherapy, which attacks dividing cells, damages bone marrow and hair.",
   "right": [
    "Labile cells are fully differentiated cells that do not divide themselves; their renewal comes from less differentiated stem cells.",
    "They have a short life span, with blood cells, the epidermis and the gut epithelium as examples.",
@@ -4297,19 +5084,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Permanent cells are those that never divide, such as neurons and cardiac muscle. Unlike that, labile cells are replaced all the time."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Cell Proliferation and Differentiation / cell populations",
-    "page": "45"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:50": {
   "answer": "d",
-  "correctRationale": "The diagram is the Golgi apparatus, a stack of flattened cisternae with a convex cis face and a concave trans face. Transfer vesicles arriving from the rough endoplasmic reticulum fuse with the convex cis face, marked 2, which is where new protein enters. The vesicles on the concave trans face are the secretory vesicles leaving the stack.",
   "right": [
    "The diagram is the Golgi apparatus, a stack of flattened cisternae with a convex cis face and a concave trans face.",
    "Transfer vesicles arriving from the rough endoplasmic reticulum fuse with the convex cis face, marked 2, which is where new protein enters.",
@@ -4338,19 +5122,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Number 4 marks a vesicle budding from the concave face, which is exit. Unlike that, the incoming side is the cis face."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / Golgi apparatus",
-    "page": "24"
-   }
-  ],
-  "figure": null,
-  "figureCaption": null,
-  "sourceNote": null
+  "figure": "../assets/figures/golgi-figure.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2030, page 16): the Golgi stack with its numbered faces.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:51": {
   "answer": "a",
-  "correctRationale": "The connective tissue macrophage is derived from monocytes that migrate from the bloodstream into the tissue. It is a large irregular cell with an eccentric kidney-shaped nucleus and a cytoplasm full of lysosomes. Those lysosomes serve its function, phagocytosis of bacteria, dead cells and dust.",
   "right": [
    "The connective tissue macrophage is derived from monocytes that migrate from the bloodstream into the tissue.",
    "It is a large irregular cell with an eccentric kidney-shaped nucleus and a cytoplasm full of lysosomes.",
@@ -4369,19 +5150,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Deep basophilia marks a cell packed with rough ER for protein secretion. Unlike that, the macrophage's cytoplasm is lysosome-rich, which is the organelle of digestion rather than synthesis."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Connective Tissue / CT cells",
-    "page": "169"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:52": {
   "answer": "a",
-  "correctRationale": "The unilocular adipocyte stores fat in one large droplet that fills the cell. The droplet pushes the cytoplasm to a thin peripheral rim and flattens the nucleus against the edge, which produces the signet-ring appearance. The multilocular adipocyte instead has a central rounded nucleus and many small droplets.",
   "right": [
    "The unilocular adipocyte stores fat in one large droplet that fills the cell.",
    "The droplet pushes the cytoplasm to a thin peripheral rim and flattens the nucleus against the edge, which produces the signet-ring appearance.",
@@ -4405,19 +5183,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A plasma cell is round with an eccentric nucleus and a pale perinuclear Golgi zone. Unlike that, its cytoplasm is not a rim around a fat droplet."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Connective Tissue / adipose tissue",
-    "page": "169"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:53": {
   "answer": "a",
-  "correctRationale": "The melanocyte synthesises melanin and passes it into neighbouring epidermal cells by cytocrine secretion. In cytocrine secretion the pigment is handed directly from cell to cell rather than released into a duct or the blood. Melanocytes sit in the basal layer, and the keratinocytes are the recipients.",
   "right": [
    "The melanocyte synthesises melanin and passes it into neighbouring epidermal cells by cytocrine secretion.",
    "In cytocrine secretion the pigment is handed directly from cell to cell rather than released into a duct or the blood.",
@@ -4446,19 +5221,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Keratinocytes receive the melanin. Unlike that, the cell that secretes it by cytocrine transfer is the melanocyte."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Integumentary System / melanocytes",
-    "page": "177"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:54": {
   "answer": "c",
-  "correctRationale": "Langerhans cells are antigen-presenting cells of the epidermis: they bind, process and present antigen to T lymphocytes. They are involved in the initiation of cutaneous contact hypersensitivity reactions. They sit between the cells of the stratum spinosum, with a folded nucleus, abundant lysosomes and no desmosomes.",
   "right": [
    "Langerhans cells are antigen-presenting cells of the epidermis: they bind, process and present antigen to T lymphocytes.",
    "They are involved in the initiation of cutaneous contact hypersensitivity reactions.",
@@ -4482,19 +5254,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Keratinocytes form the bulk of the epidermis and the keratin layer. Unlike that, the antigen-presenting cell that starts contact hypersensitivity is the Langerhans cell."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Integumentary System / Langerhans cells",
-    "page": "177"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": true,
+  "flagKind": "keyError",
+  "sourceNote": null,
+  "keyErrorNote": "The bank's key gives the keratinocyte, while the paper itself marks the Langerhans cell. The source names the Langerhans cell as the antigen-presenting cell that initiates contact hypersensitivity, so option a is correct and the quiz should score against it.",
+  "note": "The bank's key gives the keratinocyte, while the paper itself marks the Langerhans cell. The source names the Langerhans cell as the antigen-presenting cell that initiates contact hypersensitivity, so option a is correct and the quiz should score against it."
  },
  "final-2030:56": {
   "answer": "a",
-  "correctRationale": "The eccrine sweat gland is a simple coiled tubular gland distributed all over the body, secreting a watery fluid rich in sodium chloride. Its secretory portion appears as small rounded acini, with myoepithelial cells around them and around the ducts, contracting to expel the secretion. Its duct is long and narrow and opens on the skin surface.",
   "right": [
    "The eccrine sweat gland is a simple coiled tubular gland distributed all over the body, secreting a watery fluid rich in sodium chloride.",
    "Its secretory portion appears as small rounded acini, with myoepithelial cells around them and around the ducts, contracting to expel the secretion.",
@@ -4523,19 +5292,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Fat with cell debris describes sebaceous secretion, which is holocrine. Unlike that, eccrine secretion is watery and merocrine."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Integumentary System / sweat glands",
-    "page": "180"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:58": {
   "answer": "a",
-  "correctRationale": "The gap junction is the communicating junction: connexons from two cells line up to form a pore, and ions and small molecules pass directly between the cytoplasms. That pore needs no cytosolic filaments, which is what distinguishes it from the anchoring junctions. Desmosomes and hemidesmosomes anchor cells using intermediate filaments, and the zonula occludens seals the space with occludin and claudin.",
   "right": [
    "The gap junction is the communicating junction: connexons from two cells line up to form a pore, and ions and small molecules pass directly between the cytoplasms.",
    "That pore needs no cytosolic filaments, which is what distinguishes it from the anchoring junctions.",
@@ -4564,19 +5330,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The zonula occludens seals the intercellular space through occludin and claudin. Unlike that, it does not use cytosolic filaments either, but its function is sealing rather than communication, and the question asks which junction is built without filaments of the cytoskeleton anchoring it."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / cell junctions",
-    "page": "162-164"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:60": {
   "answer": "a",
-  "correctRationale": "Simple squamous epithelium is a single layer of flattened cells, characteristically thin to allow transport across it. It lines the alveoli of the lung for diffusion of gases, and it also forms the endothelium of vessels and the mesothelium of serous membranes. Thinness is what matters for gas exchange, because diffusion distance limits the rate.",
   "right": [
    "Simple squamous epithelium is a single layer of flattened cells, characteristically thin to allow transport across it.",
    "It lines the alveoli of the lung for diffusion of gases, and it also forms the endothelium of vessels and the mesothelium of serous membranes.",
@@ -4600,19 +5363,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Simple columnar epithelium is specialised for absorption and secretion, as in the intestine. Unlike that, gas exchange needs the thinnest possible barrier."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / epithelium",
-    "page": "154"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:61": {
   "answer": "b",
-  "correctRationale": "The drawing shows a tall epithelium whose cells all rest on the basement membrane while their nuclei lie at different heights, which is the pseudostratified columnar pattern. One of its sites is the male genital ducts, where it lines the epididymis and carries stereocilia for absorption. The ureter is lined by transitional epithelium and the small intestine by simple columnar epithelium with microvilli.",
   "right": [
    "The drawing shows a tall epithelium whose cells all rest on the basement membrane while their nuclei lie at different heights, which is the pseudostratified columnar pattern.",
    "One of its sites is the male genital ducts, where it lines the epididymis and carries stereocilia for absorption.",
@@ -4641,19 +5401,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The small intestine is lined by simple columnar epithelium with a brush border. Unlike that, the drawing's nuclei are at different levels, which is the pseudostratified look."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / epithelium",
-    "page": "155-159"
-   }
-  ],
-  "figure": null,
-  "figureCaption": null,
-  "sourceNote": "The bank's key says the epididymis while the paper's own key marks the ureter, and the drawing at this resolution reads as pseudostratified rather than transitional. The card follows the bank and the description of pseudostratified epithelium, but the question needs the original image or the teacher's word before it goes live."
+  "figure": "../assets/figures/epithelium-figure.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2030, page 18): the epithelium whose site the question asks for.",
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The bank's key says the epididymis while the paper's own key marks the ureter, and the drawing at this resolution reads as pseudostratified rather than transitional. The card follows the bank and the description of pseudostratified epithelium, but the question needs the original image or the teacher's word before it goes live.",
+  "keyErrorNote": null,
+  "note": "The bank's key says the epididymis while the paper's own key marks the ureter, and the drawing at this resolution reads as pseudostratified rather than transitional. The card follows the bank and the description of pseudostratified epithelium, but the question needs the original image or the teacher's word before it goes live."
  },
  "final-2030:62": {
   "answer": "c",
-  "correctRationale": "Each cilium has three parts: a basal body, a shaft and rootlets. The shaft, or axoneme, has nine peripheral doublets of microtubules around a central pair of singlets. The basal body is a replicate of the centriole, built of nine triplets of microtubules with no central pair, and the shaft arises from it.",
   "right": [
    "Each cilium has three parts: a basal body, a shaft and rootlets.",
    "The shaft, or axoneme, has nine peripheral doublets of microtubules around a central pair of singlets.",
@@ -4677,19 +5434,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The shaft contains nine doublets plus a central pair. Unlike that, nine triplets without a central pair identifies the basal body."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Tissues / cilia and flagella",
-    "page": "159-160"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:63": {
   "answer": "c",
-  "correctRationale": "Necrosis is accidental cell death from hypoxia, radiation or pathogens, and it begins with damage to the cell membrane. The membrane damage produces severe cell swelling and rupture, with denaturation of cytoplasmic proteins and breakdown of organelles. The released contents inflame the surrounding tissue, which is why necrosis damages its neighbourhood.",
   "right": [
    "Necrosis is accidental cell death from hypoxia, radiation or pathogens, and it begins with damage to the cell membrane.",
    "The membrane damage produces severe cell swelling and rupture, with denaturation of cytoplasmic proteins and breakdown of organelles.",
@@ -4713,19 +5467,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Hypercondensation of chromatin against the nuclear periphery is the apoptotic change. Unlike that, necrosis destroys the membrane and the organelles."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Cell Proliferation and Differentiation / cell death",
-    "page": "48"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:64": {
   "answer": "c",
-  "correctRationale": "Mast cell granules contain heparin, an anticoagulant, and histamine, which raises vascular permeability and contracts smooth muscle. Plasma cells secrete antibodies, and they do so continuously by constitutive secretion. Macrophages carry out phagocytosis, engulfing bacteria, dead cells and dust.",
   "right": [
    "Mast cell granules contain heparin, an anticoagulant, and histamine, which raises vascular permeability and contracts smooth muscle.",
    "Plasma cells secrete antibodies, and they do so continuously by constitutive secretion.",
@@ -4749,19 +5500,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Phagocytosis is the macrophage's function, and the plasma cell's is antibody secretion. Unlike that, the mast cell with heparin is the true pair."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Connective Tissue / CT cells",
-    "page": "169"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:65": {
   "answer": "a",
-  "correctRationale": "Autophagy begins with the enclosure of the worn-out organelle by membranes from the smooth endoplasmic reticulum. That creates an autophagosome, which then fuses with a late endosome carrying lysosomal enzymes. The contents are digested, and any indigestible remnant stays as a residual body, accumulating as lipofuscin in long-lived cells.",
   "right": [
    "Autophagy begins with the enclosure of the worn-out organelle by membranes from the smooth endoplasmic reticulum.",
    "That creates an autophagosome, which then fuses with a late endosome carrying lysosomal enzymes.",
@@ -4785,19 +5533,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The peroxisome carries oxidases and catalase to handle hydrogen peroxide. Unlike that, it does not supply the membrane that encloses an organelle for digestion."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / lysosomes and autophagy",
-    "page": "27"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:66": {
   "answer": "a",
-  "correctRationale": "Pinocytosis, or cell drinking, is a non-selective process occurring in nearly all cell types for the uptake of fluid containing ions and small proteins. Its vesicles are small and have a smooth surface. Receptor-mediated endocytosis is the selective version, and it uses clathrin-coated vesicles to take up one specific molecule.",
   "right": [
    "Pinocytosis, or cell drinking, is a non-selective process occurring in nearly all cell types for the uptake of fluid containing ions and small proteins.",
    "Its vesicles are small and have a smooth surface.",
@@ -4821,19 +5566,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A selective uptake is receptor-mediated endocytosis. Unlike that, pinocytosis takes in whatever is dissolved in the fluid."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Vesicular transport / endocytosis",
-    "page": "13-14"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:67": {
   "answer": "c",
-  "correctRationale": "The picture shows flattened cisternae studded with ribosomes, which is the rough endoplasmic reticulum. Protein made on those attached ribosomes enters the ER lumen and is destined for secretion or for insertion into membranes. The smooth ER, which lacks ribosomes, handles detoxification and lipid and steroid synthesis.",
   "right": [
    "The picture shows flattened cisternae studded with ribosomes, which is the rough endoplasmic reticulum.",
    "Protein made on those attached ribosomes enters the ER lumen and is destined for secretion or for insertion into membranes.",
@@ -4857,19 +5599,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Cytosolic protein is made on free ribosomes and polysomes. Unlike that, the ribosomes here are attached to the ER, so their product leaves the cytosol."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / endoplasmic reticulum",
-    "page": "23"
-   }
-  ],
-  "figure": null,
-  "figureCaption": null,
-  "sourceNote": null
+  "figure": "../assets/figures/rer-figure.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2030, page 20): the organelle whose function the question asks for.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:68": {
   "answer": "a",
-  "correctRationale": "The mitochondrial outer membrane contains specific transmembrane proteins called porins. Porins make the outer membrane freely permeable to ions and small molecules, so it is not a barrier. The inner membrane is the opposite: highly impermeable, and the site of energy-dependent transport and of the cristae.",
   "right": [
    "The mitochondrial outer membrane contains specific transmembrane proteins called porins.",
    "Porins make the outer membrane freely permeable to ions and small molecules, so it is not a barrier.",
@@ -4898,19 +5637,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Calcium regulation is a function of the inner membrane and the ER. Unlike that, porins are simple pores for small molecules."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / mitochondria",
-    "page": "28"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:70": {
   "answer": "d",
-  "correctRationale": "G1 is the phase of cell growth after mitosis and before DNA replication, and it is the longest part of the cycle. During G1 the cell synthesises RNA and protein, regains its full size and performs its function, and centrioles duplicate near the G1-S transition. DNA replication is S phase, and storing the protein and energy for mitosis is G2.",
   "right": [
    "G1 is the phase of cell growth after mitosis and before DNA replication, and it is the longest part of the cycle.",
    "During G1 the cell synthesises RNA and protein, regains its full size and performs its function, and centrioles duplicate near the G1-S transition.",
@@ -4934,19 +5670,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Storing the proteins and energy needed for mitosis is the work of G2. Unlike that, G1 is growth and function."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cell Cycle",
-    "page": "40"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source's sentence is that G1 is a phase of cell growth during which RNA and protein synthesis occurs, so options a and d are both supported by the same line. The key picks d and the card keeps it, but the question should be rewritten before it goes live."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source's sentence is that G1 is a phase of cell growth during which RNA and protein synthesis occurs, so options a and d are both supported by the same line. The key picks d and the card keeps it, but the question should be rewritten before it goes live.",
+  "keyErrorNote": null,
+  "note": "The source's sentence is that G1 is a phase of cell growth during which RNA and protein synthesis occurs, so options a and d are both supported by the same line. The key picks d and the card keeps it, but the question should be rewritten before it goes live."
  },
  "final-2030:71": {
   "answer": "a",
-  "correctRationale": "Checkpoints are quality-control mechanisms that detect problems and stop the cycle until conditions are suitable, and there are five types. The restriction checkpoint in G1 is the commitment point, the most important one, taken before replication begins. The checkpoint that holds the cycle until DNA synthesis is complete guards the end of replication, and the chromosome segregation checkpoint guards the later separation of chromatids.",
   "right": [
    "Checkpoints are quality-control mechanisms that detect problems and stop the cycle until conditions are suitable, and there are five types.",
    "The restriction checkpoint in G1 is the commitment point, the most important one, taken before replication begins.",
@@ -4975,19 +5708,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The DNA damage checkpoint responds to damaged DNA. Unlike that, the unreplicated DNA checkpoint responds to whether replication has finished."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cell Cycle / checkpoints",
-    "page": "41"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:72": {
   "answer": "b",
-  "correctRationale": "A shows one cell swollen with its membrane breaking down, which is the necrotic picture. B shows one cell fragmenting into several membrane-enclosed bodies of different sizes, which are apoptotic bodies. Shrinkage, chromatin condensation and fragmentation with the membrane intact are the features of apoptosis.",
   "right": [
    "A shows one cell swollen with its membrane breaking down, which is the necrotic picture.",
    "B shows one cell fragmenting into several membrane-enclosed bodies of different sizes, which are apoptotic bodies.",
@@ -5011,19 +5741,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Phagocytosis is a phagocyte engulfing material. Unlike that, B shows the dying cell itself fragmenting, not being eaten."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Cell Proliferation and Differentiation / cell death",
-    "page": "48"
-   }
-  ],
-  "figure": null,
-  "figureCaption": null,
-  "sourceNote": null
+  "figure": "../assets/figures/apoptosis-figure.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2030, page 21): two forms of cell death, A and B.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:73": {
   "answer": "a",
-  "correctRationale": "The picture shows two cylinders at right angles to each other, each built of parallel tubules: the pair of centrioles of the centrosome. A centriole is built of microtubules arranged as nine triplets in a cylinder. The centrosome is the organelle holding that pair, and it duplicates near the G1-S transition.",
   "right": [
    "The picture shows two cylinders at right angles to each other, each built of parallel tubules: the pair of centrioles of the centrosome.",
    "A centriole is built of microtubules arranged as nine triplets in a cylinder.",
@@ -5052,19 +5779,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Actin and myosin form the contractile apparatus of muscle. Unlike that, neither builds a centriole."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / centrosome",
-    "page": "32"
-   }
-  ],
-  "figure": null,
-  "figureCaption": null,
-  "sourceNote": null
+  "figure": "../assets/figures/centrosome-figure.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2030, page 21): the organelle whose composition the question asks for.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:74": {
   "answer": "a",
-  "correctRationale": "Secretory granules are cytoplasmic inclusions, the non-living accumulations stored in the cytoplasm. They appear as electron-dense material, because they hold a concentrated product. A heterogeneous content belongs to the lysosome, whose material is at different stages of digestion.",
   "right": [
    "Secretory granules are cytoplasmic inclusions, the non-living accumulations stored in the cytoplasm.",
    "They appear as electron-dense material, because they hold a concentrated product.",
@@ -5083,19 +5807,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A heterogeneous appearance is the lysosome's, with digestible material and residual bodies together. Unlike that, a secretory granule holds one concentrated product and looks uniformly dense."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / cytoplasmic inclusions",
-    "page": "33"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:75": {
   "answer": "a",
-  "correctRationale": "The arrow points into the middle of the epidermis, to the layer of flattened diamond-shaped cells with flattened nuclei and keratohyaline granules. That is the stratum granulosum, five to three layers thick. The horny layer is the stratum corneum, and mitoses and Merkel cells belong to the basal layer.",
   "right": [
    "The arrow points into the middle of the epidermis, to the layer of flattened diamond-shaped cells with flattened nuclei and keratohyaline granules.",
    "That is the stratum granulosum, five to three layers thick.",
@@ -5124,19 +5845,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Merkel cells sit in the basal layer. Unlike that, the layer marked contains keratohyaline granules."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Integumentary System / epidermis",
-    "page": "176"
-   }
-  ],
-  "figure": null,
-  "figureCaption": null,
-  "sourceNote": "The arrow in the scan is small and the layer is identified from the key's description of diamond-shaped cells, which is the description of the stratum granulosum; the original higher-resolution image should be checked before the card goes live."
+  "figure": "../assets/figures/skin-figure.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2030, page 22): the skin section with the arrow.",
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The arrow in the scan is small and the layer is identified from the key's description of diamond-shaped cells, which is the description of the stratum granulosum; the original higher-resolution image should be checked before the card goes live.",
+  "keyErrorNote": null,
+  "note": "The arrow in the scan is small and the layer is identified from the key's description of diamond-shaped cells, which is the description of the stratum granulosum; the original higher-resolution image should be checked before the card goes live."
  },
  "final-2030:76": {
   "answer": "a",
-  "correctRationale": "Membrane proteins are either integral, embedded in the bilayer and often spanning it, or peripheral, lying at its surface. Peripheral proteins link the membrane to the cytoskeleton, which anchors the membrane and contributes to cell shape and movement. Glycoproteins with carbohydrate chains facing out are a separate feature and do not define the peripheral class.",
   "right": [
    "Membrane proteins are either integral, embedded in the bilayer and often spanning it, or peripheral, lying at its surface.",
    "Peripheral proteins link the membrane to the cytoskeleton, which anchors the membrane and contributes to cell shape and movement.",
@@ -5155,19 +5873,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Being found in the outer leaflet does not define a protein class; the carbohydrate-bearing glycoproteins face outward, which is a different statement. Unlike that, peripheral proteins are identified by their position at the surface and their link to the cytoskeleton."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cell / cell membrane proteins",
-    "page": "2-3"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:77": {
   "answer": "a",
-  "correctRationale": "The phospholipid molecules of the bilayer are responsible for the semi-permeability of the membrane. They block water-soluble substances and ions while allowing small non-polar and fat-soluble substances through. Cholesterol regulates fluidity and stability, and proteins provide the specific routes across.",
   "right": [
    "The phospholipid molecules of the bilayer are responsible for the semi-permeability of the membrane.",
    "They block water-soluble substances and ions while allowing small non-polar and fat-soluble substances through.",
@@ -5196,19 +5911,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The cytoskeleton gives shape and support. Unlike that, it has no part in permeability."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cell / cell membrane",
-    "page": "1-2"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:78": {
   "answer": "a",
-  "correctRationale": "Adipose tissue stores fat and also fills the spaces between organs, cushioning and supporting them. White adipose tissue is the unilocular fat store, and brown adipose is the multilocular, heat-producing form. Areolar tissue is the loose packing tissue that binds cells and carries vessels, and elastic tissue provides recoil.",
   "right": [
    "Adipose tissue stores fat and also fills the spaces between organs, cushioning and supporting them.",
    "White adipose tissue is the unilocular fat store, and brown adipose is the multilocular, heat-producing form.",
@@ -5232,19 +5944,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Elastic connective tissue provides recoil, as in elastic arteries and the ligamenta flava. Unlike that, it does not fill spaces to hold organs."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Connective Tissue / adipose tissue",
-    "page": "170"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source gives adipose tissue its supporting and cushioning role without using the phrase holding organs in place, and describes areolar tissue as binding tissues together; the stem's wording sits between the two."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source gives adipose tissue its supporting and cushioning role without using the phrase holding organs in place, and describes areolar tissue as binding tissues together; the stem's wording sits between the two.",
+  "keyErrorNote": null,
+  "note": "The source gives adipose tissue its supporting and cushioning role without using the phrase holding organs in place, and describes areolar tissue as binding tissues together; the stem's wording sits between the two."
  },
  "final-2030:79": {
   "answer": "a",
-  "correctRationale": "The early endosome receives the receptor-ligand complex from the cell surface. Its membrane pumps hydrogen ions inward, lowering the pH below 6, which uncouples the receptor from the ligand so the receptor can recycle to the membrane. The late endosome is the one at pH 5.5, lying deep in the cytoplasm near the Golgi, and it is the one that receives lysosomal enzymes.",
   "right": [
    "The early endosome receives the receptor-ligand complex from the cell surface.",
    "Its membrane pumps hydrogen ions inward, lowering the pH below 6, which uncouples the receptor from the ligand so the receptor can recycle to the membrane.",
@@ -5268,19 +5977,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "pH 5.5 is the late endosome's acidity. Unlike that, the early endosome is below 6 but not that low."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / endosomes",
-    "page": "25-26"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:80": {
   "answer": "d",
-  "correctRationale": "The umbilical cord forms after folding, when the amniotic membrane comes to cover the connecting stalk and the yolk stalk and allantois are enclosed within it. Its length varies widely, and the widest of the ranges offered, 30 to 90 cm, is the one that spans a short cord to an unusually long one. Wharton's jelly, rich in hyaluronic acid, surrounds its vessels.",
   "right": [
    "The umbilical cord forms after folding, when the amniotic membrane comes to cover the connecting stalk and the yolk stalk and allantois are enclosed within it.",
    "Its length varies widely, and the widest of the ranges offered, 30 to 90 cm, is the one that spans a short cord to an unusually long one.",
@@ -5309,19 +6015,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "30 to 40 cm covers only the lower end of the range. Unlike that, cords well over 40 cm are common."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / folding of the embryo and the umbilical cord",
-    "page": "231-232"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source describes how the cord forms and what it contains but gives no length; the range in option d is the one that covers the normal span and the source does not settle the number."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source describes how the cord forms and what it contains but gives no length; the range in option d is the one that covers the normal span and the source does not settle the number.",
+  "keyErrorNote": null,
+  "note": "The source describes how the cord forms and what it contains but gives no length; the range in option d is the one that covers the normal span and the source does not settle the number."
  },
  "final-2030:81": {
   "answer": "b",
-  "correctRationale": "Amniotic fluid volume depends on the fetus swallowing fluid and on the fetal kidneys producing urine. Oesophageal atresia blocks swallowing, so fluid accumulates and produces polyhydramnios. Renal agenesis removes urine output and causes the opposite, oligohydramnios.",
   "right": [
    "Amniotic fluid volume depends on the fetus swallowing fluid and on the fetal kidneys producing urine.",
    "Oesophageal atresia blocks swallowing, so fluid accumulates and produces polyhydramnios.",
@@ -5350,19 +6053,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A cardiac septal defect does not block swallowing or urine production. Unlike that, oesophageal atresia does."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / amniotic fluid and fetal membranes",
-    "page": ""
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The source's amniotic fluid section does not name oesophageal atresia or renal agenesis, so this explanation rests on the fluid-balance principle rather than on a sentence there."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source's amniotic fluid section does not name oesophageal atresia or renal agenesis, so this explanation rests on the fluid-balance principle rather than on a sentence there.",
+  "keyErrorNote": null,
+  "note": "The source's amniotic fluid section does not name oesophageal atresia or renal agenesis, so this explanation rests on the fluid-balance principle rather than on a sentence there."
  },
  "final-2030:82": {
   "answer": "c",
-  "correctRationale": "The lateral plate mesoderm splits into a somatic layer applied to the ectoderm and a splanchnic layer applied to the endoderm, with the intraembryonic coelom between them. Somatic mesoderm with ectoderm forms the somatopleure, which gives the parietal layer of the serous membranes, including the parietal pleura. The splanchnic layer gives the visceral serosa and the smooth muscle and connective tissue of the gut wall.",
   "right": [
    "The lateral plate mesoderm splits into a somatic layer applied to the ectoderm and a splanchnic layer applied to the endoderm, with the intraembryonic coelom between them.",
    "Somatic mesoderm with ectoderm forms the somatopleure, which gives the parietal layer of the serous membranes, including the parietal pleura.",
@@ -5391,19 +6091,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The visceral pleura belongs to the splanchnic layer. Unlike that, the somatic layer forms the parietal pleura."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / intraembryonic mesoderm",
-    "page": "228-229"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:83": {
   "answer": "a",
-  "correctRationale": "A mass at the lower back of a newborn is the classic presentation of a sacrococcygeal teratoma. It arises from remnants of the primitive streak in the sacrococcygeal region and is the commonest tumour of the newborn. Choriocarcinoma is a trophoblastic tumour of the uterus, unrelated to a mass on a child's back.",
   "right": [
    "A mass at the lower back of a newborn is the classic presentation of a sacrococcygeal teratoma.",
    "It arises from remnants of the primitive streak in the sacrococcygeal region and is the commonest tumour of the newborn.",
@@ -5422,19 +6119,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Choriocarcinoma arises from trophoblast in the uterus. Unlike that, a mass over the sacrum in an infant comes from primitive streak remnants."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / gastrulation and the primitive streak",
-    "page": "222"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:84": {
   "answer": "b",
-  "correctRationale": "The amniotic cavity forms within the epiblast and then enlarges, and it is lined by the amnion. The amnion is ectoderm with a covering of extraembryonic somatopleuric mesoderm, which is the layer applied to the ectoderm. The splanchnopleuric mesoderm is the layer on the yolk sac, applied to the endoderm.",
   "right": [
    "The amniotic cavity forms within the epiblast and then enlarges, and it is lined by the amnion.",
    "The amnion is ectoderm with a covering of extraembryonic somatopleuric mesoderm, which is the layer applied to the ectoderm.",
@@ -5453,19 +6147,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Splanchnopleuric mesoderm is the union of splanchnic mesoderm with endoderm, covering the yolk sac. Unlike that, the cavity lined by ectoderm is surrounded by somatopleuric mesoderm."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / second week, formation of the cavities",
-    "page": "219-220"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:85": {
   "answer": "a",
-  "correctRationale": "Cleavage runs from two cells at about 30 hours to four at 40 hours, twelve at three days and sixteen at the fourth day. The 12 to 16 cell embryo is called the morula, from its resemblance to a mulberry. It enters the uterus about three days after fertilization, and a cavity then forms to make the blastocyst.",
   "right": [
    "Cleavage runs from two cells at about 30 hours to four at 40 hours, twelve at three days and sixteen at the fourth day.",
    "The 12 to 16 cell embryo is called the morula, from its resemblance to a mulberry.",
@@ -5484,19 +6175,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Two to four blastomeres is the earliest cleavage stage at 30 and 40 hours. Unlike that, the morula is the 12 to 16 cell stage."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / cleavage",
-    "page": "213"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:86": {
   "answer": "a",
-  "correctRationale": "The notochord forms the axis around which the axial skeleton develops, and it induces the overlying ectoderm to form the central nervous system. It degenerates as the vertebral bodies form. Its remnant persists as the nucleus pulposus of the intervertebral discs.",
   "right": [
    "The notochord forms the axis around which the axial skeleton develops, and it induces the overlying ectoderm to form the central nervous system.",
    "It degenerates as the vertebral bodies form.",
@@ -5515,19 +6203,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The primitive streak is the groove through which cells ingress to form the germ layers, and the notochord arises from cells migrating through its node. Unlike that, the nucleus pulposus is the notochord's own remnant."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / notochord",
-    "page": "221-222"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:87": {
   "answer": "a",
-  "correctRationale": "After birth the allantois is obliterated and transformed into the median umbilical ligament, running from the bladder to the umbilicus. The medial umbilical ligaments are the obliterated umbilical arteries, a similar name for a different structure. The ligamentum teres is the remnant of the umbilical vein, and the ligamentum venosum that of the ductus venosus.",
   "right": [
    "After birth the allantois is obliterated and transformed into the median umbilical ligament, running from the bladder to the umbilicus.",
    "The medial umbilical ligaments are the obliterated umbilical arteries, a similar name for a different structure.",
@@ -5556,19 +6241,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The ligamentum venosum is the remnant of the ductus venosus. Unlike that, it is unrelated to the allantois."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / allantois and urachus",
-    "page": "232-233"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:88": {
   "answer": "a",
-  "correctRationale": "Fertilization restores the diploid number of chromosomes, 46, by uniting two haploid gametes. It also determines the chromosomal sex and initiates cleavage. So initiating cleavage is a genuine result, while the haploid number is what the gametes already had.",
   "right": [
    "Fertilization restores the diploid number of chromosomes, 46, by uniting two haploid gametes.",
    "It also determines the chromosomal sex and initiates cleavage.",
@@ -5587,19 +6269,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The gametes are haploid and fertilization restores the diploid number. Unlike that, option a describes the cleavage that fertilization sets off."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / fertilization",
-    "page": "210-211"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:89": {
   "answer": "a",
-  "correctRationale": "The zona pellucida is the acellular glycoprotein coat around the ovum, and the sperm must penetrate it to fertilize the egg. The cleaving embryo stays inside the zona for the first days. The zona is shed before implantation so that the blastocyst can attach to the endometrium.",
   "right": [
    "The zona pellucida is the acellular glycoprotein coat around the ovum, and the sperm must penetrate it to fertilize the egg.",
    "The cleaving embryo stays inside the zona for the first days.",
@@ -5623,19 +6302,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The sperm penetrates the zona to reach the egg, so the zona is present at fertilization. Unlike that, its disappearance comes later."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / fertilization and cleavage",
-    "page": "210-214"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:90": {
   "answer": "a",
-  "correctRationale": "Relaxin is a hormone of pregnancy whose function is to soften the ligaments of the pelvis in preparation for birth. Progesterone maintains the endometrium, hCG sustains the corpus luteum early in pregnancy, and oestrogen supports growth of the uterus and breasts. The word placenta in the stem should read pelvis.",
   "right": [
    "Relaxin is a hormone of pregnancy whose function is to soften the ligaments of the pelvis in preparation for birth.",
    "Progesterone maintains the endometrium, hCG sustains the corpus luteum early in pregnancy, and oestrogen supports growth of the uterus and breasts.",
@@ -5664,19 +6340,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Oestrogen promotes growth of the uterus and mammary glands. Unlike that, relaxin acts on the pelvic ligaments."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / hormones of pregnancy",
-    "page": "240"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": "The stem says ligaments of the placenta; the source's relaxin softens the ligaments of the pelvis. The answer is unaffected but the wording is a typo in the paper."
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The stem says ligaments of the placenta; the source's relaxin softens the ligaments of the pelvis. The answer is unaffected but the wording is a typo in the paper.",
+  "keyErrorNote": null,
+  "note": "The stem says ligaments of the placenta; the source's relaxin softens the ligaments of the pelvis. The answer is unaffected but the wording is a typo in the paper."
  },
  "final-2030:91": {
   "answer": "a",
-  "correctRationale": "A Meckel diverticulum is the remnant of the vitellointestinal duct on the antimesenteric border of the ileum. When it becomes inflamed it produces pain and tenderness in the right lower abdomen, which is the picture that mimics appendicitis. A fibrous band is a peritoneal adhesion that traps bowel and causes obstruction instead.",
   "right": [
    "A Meckel diverticulum is the remnant of the vitellointestinal duct on the antimesenteric border of the ileum.",
    "When it becomes inflamed it produces pain and tenderness in the right lower abdomen, which is the picture that mimics appendicitis.",
@@ -5695,19 +6368,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A fibrous band causes intestinal obstruction by trapping a loop of bowel. Unlike that, the inflammation mimicking appendicitis comes from a Meckel diverticulum."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / vitellointestinal duct anomalies",
-    "page": "233"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:92": {
   "answer": "a",
-  "correctRationale": "In velamentous placenta the cord is not attached to the placenta, and the umbilical vessels reach it by passing through the amniotic membrane. The vessels are therefore unprotected as they cross the membranes, which is why they can rupture. Battledore placenta is the other cord abnormality, with the cord attached at the margin of the disc.",
   "right": [
    "In velamentous placenta the cord is not attached to the placenta, and the umbilical vessels reach it by passing through the amniotic membrane.",
    "The vessels are therefore unprotected as they cross the membranes, which is why they can rupture.",
@@ -5726,19 +6396,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Battledore placenta has the cord attached at the margin, so the cord does reach the placenta. Unlike that, velamentous means no attachment at all."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / abnormalities of the placenta",
-    "page": "247"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:94": {
   "answer": "c",
-  "correctRationale": "Lateral folding gives the embryo its cylindrical form and incorporates part of the yolk sac into the embryo to form the gut. The midgut stays connected to the extraembryonic yolk sac by the vitellointestinal duct, the yolk stalk. The allantois, buccopharyngeal membrane and cloacal membrane become ventral through the head and tail folds.",
   "right": [
    "Lateral folding gives the embryo its cylindrical form and incorporates part of the yolk sac into the embryo to form the gut.",
    "The midgut stays connected to the extraembryonic yolk sac by the vitellointestinal duct, the yolk stalk.",
@@ -5767,19 +6434,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The cloacal membrane becomes ventral with the tail fold. Unlike that, the midgut is the product of lateral folding."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Embryology / folding of the embryo",
-    "page": "230-232"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:95": {
   "answer": "d",
-  "correctRationale": "A control system has a sensor that detects a change, an integrator that compares the value with the set point and issues a command, and an effector that carries out the response. In shivering, the muscles generate heat, which is the response, so they are the effector. The sensor is the temperature-sensitive receptor, the integrator is the hypothalamic centre, and the set point is the reference value.",
   "right": [
    "A control system has a sensor that detects a change, an integrator that compares the value with the set point and issues a command, and an effector that carries out the response.",
    "In shivering, the muscles generate heat, which is the response, so they are the effector.",
@@ -5808,19 +6472,16 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The set point is the reference value the system defends, not a part of the body that acts. Unlike that, the effector is the structure producing the response."
    }
   ],
-  "citations": [
-   {
-    "book": "Foundation of Medical Sciences, Functional Organization of the Human Body / control systems",
-    "page": "19-20"
-   }
-  ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  },
  "final-2030:96": {
   "answer": "a",
-  "correctRationale": "Body water is distributed in compartments: the intracellular fluid holds about two thirds, the interstitial fluid surrounds the cells, and the plasma fills the vessels. The transcellular fluid is the smallest fraction, made up of specialised secretions such as cerebrospinal, synovial and digestive fluids. So the least water sits in the transcellular compartment.",
   "right": [
    "Body water is distributed in compartments: the intracellular fluid holds about two thirds, the interstitial fluid surrounds the cells, and the plasma fills the vessels.",
    "The transcellular fluid is the smallest fraction, made up of specialised secretions such as cerebrospinal, synovial and digestive fluids.",
@@ -5849,14 +6510,803 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Intracellular fluid is the largest compartment of all. Unlike that, the question asks for the smallest."
    }
   ],
-  "citations": [
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:97": {
+  "answer": "b",
+  "right": [
+   "Sympathetic tone is the basal level of sympathetic discharge that keeps arterioles partly constricted and maintains arterial blood pressure.",
+   "That background activity is driven from the brain stem, where the reticular formation sets the level of sympathetic outflow.",
+   "The hypothalamus takes over for the mass discharge of the emergency response, and the cerebral cortex has no direct role in setting tone."
+  ],
+  "keyPoints": [
+   "Sympathetic tone: basal sympathetic discharge.",
+   "It keeps arterioles constricted and maintains blood pressure.",
+   "Reticular formation sets the tone.",
+   "Hypothalamus drives the emergency mass discharge."
+  ],
+  "optionRationales": [
    {
-    "book": "Foundation of Medical Sciences, Functional Organization of the Human Body / body water",
-    "page": "16"
+    "label": "A",
+    "text": "",
+    "reason": "The hypothalamus triggers the mass sympathetic discharge of fear or severe pain, the alarm reaction. Unlike that, the continuous background tone is set by the reticular formation."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The cerebral cortex is concerned with conscious and voluntary function. Unlike that, sympathetic tone is an automatic brain stem output."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The liberal lobe is not a structure of the nervous system. Unlike that, the reticular formation in the brain stem sets the tone."
    }
   ],
   "figure": null,
   "figureCaption": null,
-  "sourceNote": null
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:98": {
+  "answer": "b",
+  "right": [
+   "The ciliary muscle is a smooth muscle inside the eye that changes the shape of the lens for near vision.",
+   "It is supplied only by parasympathetic fibres, through the oculomotor nerve and the ciliary ganglion.",
+   "The dilator pupillae is the opposite case, supplied by sympathetic fibres."
+  ],
+  "keyPoints": [
+   "Ciliary muscle: parasympathetic only, for accommodation.",
+   "Dilator pupillae: sympathetic, dilates the pupil.",
+   "Sphincter pupillae: parasympathetic, constricts.",
+   "Parasympathetic fibres reach the eye via the oculomotor nerve."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The dilator pupillae is the radial muscle of the iris and is supplied by sympathetic fibres. Unlike that, the ciliary muscle has no sympathetic supply and works only under parasympathetic control."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:99": {
+  "answer": "a",
+  "right": [
+   "The sacral segments of the spinal cord carry the parasympathetic outflow to the pelvic organs, including the erectile tissue.",
+   "Destruction of the sacral cord therefore removes the parasympathetic supply that produces erection, so erection is lost.",
+   "Pupil constriction and accommodation are controlled through the cranial parasympathetic outflow, which is above the lesion and unaffected."
+  ],
+  "keyPoints": [
+   "Sacral outflow: parasympathetic to pelvic organs.",
+   "Erection depends on that sacral supply.",
+   "Pupil and accommodation are cranial parasympathetic.",
+   "Sweating is sympathetic cholinergic."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Constriction of the pupil is a cranial parasympathetic function, through the oculomotor nerve. Unlike that, a sacral lesion leaves the pupillary fibres intact."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Sweating is a sympathetic cholinergic function, controlled from the thoracic and lumbar cord. Unlike that, the sacral lesion does not increase it."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Accommodation is also cranial, through the ciliary muscle. Unlike that, it is spared by a sacral lesion."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:100": {
+  "answer": "a",
+  "right": [
+   "The extracellular fluid is rich in sodium and chloride ions, while the intracellular fluid is rich in potassium, phosphate and protein.",
+   "The two compartments are in osmotic equilibrium, so they are equally concentrated overall even though their electrolyte contents differ.",
+   "The intracellular fluid holds about two thirds of body water, so it is the larger compartment."
+  ],
+  "keyPoints": [
+   "ECF: high sodium and chloride.",
+   "ICF: high potassium, phosphate and protein.",
+   "The two are in osmotic equilibrium.",
+   "ICF holds about two thirds of body water."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The two compartments are in osmotic balance, so neither is more concentrated overall. Unlike that, the difference between them is which ions dominate, not total concentration."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The electrolyte contents differ sharply, with sodium outside and potassium inside. Unlike that, the correct statement is about which ions are highest in the extracellular fluid."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Most body water is inside the cells. Unlike that, the extracellular fluid holds about one third, and its distinguishing feature is its sodium and chloride content."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:101": {
+  "answer": "c",
+  "right": [
+   "Acetylcholine receptors are of two kinds, muscarinic and nicotinic, distinguished by the drugs that activate them.",
+   "Nicotinic receptors are always excitatory and are found at the autonomic ganglia, in the adrenal medulla and at the motor end plate of skeletal muscle.",
+   "Muscarinic receptors sit on the effector cells stimulated by postganglionic parasympathetic fibres."
+  ],
+  "keyPoints": [
+   "Two acetylcholine receptors: muscarinic and nicotinic.",
+   "Nicotinic: always excitatory.",
+   "Sites: autonomic ganglia, adrenal medulla, motor end plate.",
+   "Muscarinic: postganglionic parasympathetic effectors."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Nicotinic receptors respond to small doses of nicotine, while large doses act on both receptor types. Unlike that, the defining feature is where the receptor sits, such as the motor end plate."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Postganglionic parasympathetic effectors carry muscarinic receptors. Unlike that, nicotinic receptors are at the ganglion and the motor end plate."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Blood vessels of skeletal muscle are controlled through adrenergic and other receptors, not by nicotinic ones. Unlike that, the motor end plate is the classic nicotinic site."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:102": {
+  "answer": "b",
+  "right": [
+   "Osmosis is the movement of water, the solvent, across a semi-permeable membrane.",
+   "It moves from the side where water concentration is higher, meaning the side with less solute, to the side where it is lower.",
+   "The solute itself does not move in osmosis; only the water crosses."
+  ],
+  "keyPoints": [
+   "Osmosis: movement of water across a semi-permeable membrane.",
+   "Water moves from high water concentration to low.",
+   "High water concentration means low solute concentration.",
+   "The solute does not cross in osmosis."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Solute molecules moving from low to high concentration is the opposite of diffusion and does not happen. Unlike that, osmosis moves water down its own concentration gradient."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Solvent moving from its lower to its higher concentration would run against the gradient. Unlike that, water moves from where it is more abundant to where it is less."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:103": {
+  "answer": "d",
+  "right": [
+   "The sympathetic chain carries the fibres that supply the eye, and they keep the smooth muscle of the eyelid and the dilator pupillae active.",
+   "Loss of that supply leaves the upper eyelid drooping and the pupil smaller than normal.",
+   "Sweating is also sympathetically driven, so a defect reduces rather than increases it."
+  ],
+  "keyPoints": [
+   "Sympathetic chain supplies the eye and sweat glands.",
+   "Loss gives ptosis and a small pupil.",
+   "Mydriasis is a sympathetic effect.",
+   "Sweating is sympathetic cholinergic."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Sweating is a sympathetic cholinergic function. Unlike that, a defect in the sympathetic chain reduces sweating rather than increasing it."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Constriction of the pupil is the parasympathetic action. Unlike that, loss of sympathetic tone leaves the pupil less dilated, and the characteristic sign is the drooping eyelid."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Mydriasis is the effect of sympathetic activity on the dilator pupillae. Unlike that, losing the chain removes that effect, so the pupil does not dilate."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:104": {
+  "answer": "c",
+  "right": [
+   "The autonomic reflex arc has a sensory limb, a centre in the central nervous system, and a two-neuron motor limb.",
+   "The efferent fibres originate in the brain stem or spinal cord, where the preganglionic cell body lies.",
+   "They then synapse in an autonomic ganglion, and the postganglionic fibre reaches the effector."
+  ],
+  "keyPoints": [
+   "Autonomic arc: sensory, centre, two-neuron motor limb.",
+   "Efferents originate in brain stem and spinal cord.",
+   "They synapse in an autonomic ganglion.",
+   "Somatic motor ends at a motor end plate."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Ending in an autonomic ganglion describes the preganglionic fibre, which is only the first part of the efferent limb. Unlike that, the question is about where the efferent fibres originate."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Ending in a motor end plate is the somatic pattern, where one neuron runs from the anterior horn to skeletal muscle. Unlike that, the autonomic efferent has two neurons and a ganglion."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The anterior horn gives the somatic motor neuron to skeletal muscle. Unlike that, autonomic efferents arise from the lateral horn and from brain stem nuclei."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:105": {
+  "answer": "d",
+  "right": [
+   "Chronic stress keeps the sympathetic system discharging, which raises heart rate and blood pressure and mobilises glucose.",
+   "That sustained sympathetic drive is the mechanism behind the cardiovascular and metabolic consequences of long-term stress.",
+   "Bradycardia is the opposite of the sympathetic effect, so it cannot be the result."
+  ],
+  "keyPoints": [
+   "Chronic stress: sustained sympathetic discharge.",
+   "Effects: faster heart, raised pressure, mobilised glucose.",
+   "Bradycardia is parasympathetic.",
+   "Stress worsens but does not cause diabetes."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Diabetes mellitus is a disorder of insulin secretion or action, and stress hyperglycaemia worsens control rather than causing the disease itself. Unlike that, the direct effect of chronic sympathetic drive is on the heart and vessels."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Frequent urination is a symptom of diabetes or urinary tract disease, not a direct effect of sympathetic overactivity. Unlike that, sympathetic activation reduces urine output."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Bronchial asthma is an inflammatory airway disease, relieved rather than caused by sympathetic bronchodilation. Unlike that, chronic stress acts through sustained cardiac stimulation."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Bradycardia is a slowing of the heart, which is the parasympathetic effect. Unlike that, chronic sympathetic stress accelerates the heart."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": true,
+  "flagKind": "sourceGap",
+  "sourceNote": "The source does not discuss chronic stress as a cause of disease, and the key's answer of bradycardia contradicts the sympathetic effect, which is tachycardia. The card teaches the mechanism and the question needs the key corrected before it goes live.",
+  "keyErrorNote": null,
+  "note": "The source does not discuss chronic stress as a cause of disease, and the key's answer of bradycardia contradicts the sympathetic effect, which is tachycardia. The card teaches the mechanism and the question needs the key corrected before it goes live."
+ },
+ "final-2030:106": {
+  "answer": "c",
+  "right": [
+   "The sodium-potassium pump moves three sodium ions out of the cell for every two potassium ions it brings in, using ATP.",
+   "Blocking it lets sodium accumulate inside the cell and potassium leak out, since the gradients are no longer maintained.",
+   "So the immediate effect is a rise in intracellular sodium, with extracellular potassium rising as it leaks out."
+  ],
+  "keyPoints": [
+   "Pump: 3 Na+ out, 2 K+ in, using ATP.",
+   "Blockade: intracellular Na+ rises.",
+   "Potassium leaks out, so extracellular K+ rises.",
+   "The pump maintains the resting membrane potential."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Intracellular potassium falls rather than rises, because the pump is what brings potassium in. Unlike that, sodium accumulates inside."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Extracellular potassium rises as it leaks out of the cell. Unlike that, the accumulation inside is sodium."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Extracellular sodium falls as sodium is no longer pumped out. Unlike that, intracellular sodium is what rises."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:107": {
+  "answer": "b",
+  "right": [
+   "A control system compares the actual value with a set point and responds to any deviation.",
+   "In negative feedback the response reverses the change, bringing the value back towards the set point, which is how body temperature and blood pressure are held steady.",
+   "Positive feedback is the opposite, amplifying the change, as in labour contractions."
+  ],
+  "keyPoints": [
+   "Negative feedback reverses the change.",
+   "It holds a value near the set point.",
+   "Positive feedback amplifies the change.",
+   "Most homeostatic mechanisms are negative feedback."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "A response that amplifies the original stimulus is positive feedback, which drives a process to completion. Unlike that, negative feedback is defined by reversing the change."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:109": {
+  "answer": "c",
+  "right": [
+   "Beta 2 receptors sit in the smooth muscle of the bronchioles, and stimulating them relaxes that muscle.",
+   "Relaxation widens the airway, which is exactly what an asthmatic attack needs.",
+   "Adrenaline acting on beta 2 receptors is therefore the useful action in bronchial asthma."
+  ],
+  "keyPoints": [
+   "Beta 2: bronchiolar smooth muscle, relaxation.",
+   "Beta 2 stimulation = bronchodilation.",
+   "Beta 1: heart.",
+   "Alpha 1: vasoconstriction."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Alpha 1 receptors constrict blood vessels and have no bronchodilator action. Unlike that, opening the airway needs beta 2 stimulation."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Beta 1 receptors are chiefly in the heart and raise rate and force. Unlike that, they do nothing for the bronchioles, and stimulating them would add cardiac side effects."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:110": {
+  "answer": "a",
+  "right": [
+   "Adrenergic receptors are divided into alpha and beta types.",
+   "Alpha 1 receptors mediate excitatory effects on smooth muscle, of which constriction of blood vessels is the main example.",
+   "Beta 2 receptors are the ones that dilate the bronchi, so bronchodilation belongs to the beta group."
+  ],
+  "keyPoints": [
+   "Alpha 1: vasoconstriction and other excitatory effects.",
+   "Beta 2: bronchodilation.",
+   "Beta 1: heart.",
+   "Adrenergic receptors respond to adrenaline and noradrenaline."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Dilatation of the bronchi is a beta 2 effect on bronchial muscle. Unlike that, alpha 1 receptors act on vessels and produce vasoconstriction."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:111": {
+  "answer": "a",
+  "right": [
+   "The parasympathetic system slows the heart, increases glandular secretion and constricts the pupil and bronchi.",
+   "Its effect on the heart is the most prominent of these, since vagal tone continuously slows the resting heart rate.",
+   "Sweat glands are the exception: they are sympathetically innervated, even though their fibres are cholinergic."
+  ],
+  "keyPoints": [
+   "Parasympathetic: slows heart, secretes, constricts pupil and bronchi.",
+   "Vagal tone restrains the resting heart rate.",
+   "Sweat glands are sympathetically innervated.",
+   "Ciliary muscle: parasympathetic accommodation."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Sweat glands are supplied by sympathetic cholinergic fibres, which is the exception to parasympathetic control. Unlike that, the heart is under continuous parasympathetic (vagal) restraint."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The ciliary muscle is parasympathetic, but its effect is accommodation for near vision rather than the dominant parasympathetic action. Unlike that, the heart's vagal control is the more prominent one."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:112": {
+  "answer": "b",
+  "right": [
+   "The splenic artery arises from the coeliac trunk, which comes off the abdominal aorta.",
+   "It runs in the lienorenal ligament with the tail of the pancreas and divides at the hilum into branches that enter the spleen separately.",
+   "The superior and inferior mesenteric arteries supply the gut, not the spleen."
+  ],
+  "keyPoints": [
+   "Splenic artery: branch of the coeliac trunk.",
+   "Coeliac trunk comes off the abdominal aorta.",
+   "It runs in the lienorenal ligament with the tail of pancreas.",
+   "It divides at the hilum into separate branches."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The abdominal aorta gives off the coeliac trunk, but the splenic artery is a branch of that trunk rather than a direct aortic branch. Unlike that, its origin is the coeliac trunk."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The superior mesenteric artery supplies the midgut. Unlike that, the spleen's artery comes from the coeliac trunk."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The inferior mesenteric artery supplies the hindgut. Unlike that, it does not reach the spleen."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:113": {
+  "answer": "d",
+  "right": [
+   "Cervical vertebrae are identified by the foramen transversarium in each transverse process, which transmits the vertebral artery.",
+   "They also have small bodies, bifid spines and the atlas and axis are the first two.",
+   "Thoracic vertebrae carry costal facets for the ribs, lumbar vertebrae have large kidney-shaped bodies, and sacral vertebrae are fused."
+  ],
+  "keyPoints": [
+   "Cervical: foramen transversarium, bifid spine, small body.",
+   "The foramen transmits the vertebral artery.",
+   "Thoracic: costal facets.",
+   "Lumbar: large kidney-shaped body."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Lumbar vertebrae have large bodies and no foramen transversarium. Unlike that, the foramen is the identifying feature of the cervical group."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Thoracic vertebrae are identified by their facets for the ribs. Unlike that, they lack the foramen transversarium."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Sacral vertebrae are fused into the sacrum and carry the sacral foramina. Unlike that, the foramen transversarium belongs to the cervical vertebrae."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": true,
+  "flagKind": "keyError",
+  "sourceNote": null,
+  "keyErrorNote": "The source key gives the sacral vertebra, which does not have a foramen transversarium. Cervical vertebrae are defined by that foramen, so option a is the correct answer and the quiz should score against it.",
+  "note": "The source key gives the sacral vertebra, which does not have a foramen transversarium. Cervical vertebrae are defined by that foramen, so option a is the correct answer and the quiz should score against it."
+ },
+ "final-2030:114": {
+  "answer": "b",
+  "right": [
+   "The fascia of the body is in two layers: superficial fascia, which is the fatty layer under the skin, and deep fascia, the dense layer deep to it.",
+   "Facial muscles lie in the superficial fascia, which is why the face has no thick deep fascia and why facial expression moves the skin.",
+   "The deep fascia forms sheets, septa and retinacula around muscles elsewhere in the body."
+  ],
+  "keyPoints": [
+   "Superficial fascia: fatty layer under the skin, contains facial muscles.",
+   "Deep fascia: dense, encloses muscles, forms septa and retinacula.",
+   "The face lacks a thick deep fascia.",
+   "Facial expression moves the skin because the muscles are superficial."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Deep fascia is the dense layer that encloses muscles, forms intermuscular septa and retinacula. Unlike that, the facial muscles lie in the fatty superficial layer, which is why the face moves so freely."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The epidermis is the outer epithelial layer of the skin. Unlike that, the question asks which fascia covers the muscles, and that is the superficial layer."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The dermis is the connective tissue layer of the skin itself. Unlike that, the covering of the facial muscles is the superficial fascia beneath the skin."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:115": {
+  "answer": "c",
+  "right": [
+   "The drawing shows two bones joined by a sheet of fibrous tissue between them, with no joint cavity and no cartilage.",
+   "That is a syndesmosis: a fibrous joint in which the bones are united by an interosseous ligament or membrane, such as the inferior tibiofibular joint.",
+   "Its movement is minimal, which is what the fibrous tissue allows."
+  ],
+  "keyPoints": [
+   "Syndesmosis: fibrous joint united by an interosseous ligament or membrane.",
+   "No cavity, no articular cartilage, minimal movement.",
+   "Example: inferior tibiofibular joint.",
+   "Suture is the other fibrous joint of the skull."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "A pivot joint is synovial, with a disc rotating inside a ring, as at the superior radioulnar joint. Unlike that, the drawing shows fibrous tissue between the bones and no cavity."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A peg and socket joint is a tooth fixed in its bony socket. Unlike that, the drawing shows two long bones united by a membrane."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A saddle joint is synovial and biaxial, as at the thumb carpometacarpal joint. Unlike that, there is no cartilage or cavity in the drawing."
+   }
+  ],
+  "figure": "../assets/figures/final-2030-115.png",
+  "figureCaption": "The figure from the original paper (Final Foundation 2030, page 32): two bones united by a fibrous sheet.",
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:116": {
+  "answer": "b",
+  "right": [
+   "Muscle fibres are classified by how they attach to the tendon.",
+   "In a unipennate muscle the tendon runs along one side and the fibres attach to it at an angle, like one side of a feather.",
+   "Bipennate muscles have fibres on both sides of the tendon, and multipennate muscles have several such series fused together."
+  ],
+  "keyPoints": [
+   "Unipennate: tendon on one side, fibres at an angle.",
+   "Bipennate: fibres on both sides.",
+   "Multipennate: several bipennate series fused, e.g. deltoid.",
+   "Pennate muscles are stronger; parallel muscles have a wider range."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "A parallel muscle has fibres running the whole length of the muscle, with the tendon at the ends rather than along one side. Unlike that, the arrangement described is one-sided attachment, which is unipennate."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A bipennate muscle has fibres attaching to both sides of the tendon. Unlike that, the question describes attachment on one side only."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A multipennate muscle is a series of bipennate muscles fused together, as in the deltoid. Unlike that, one-sided attachment is unipennate."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:117": {
+  "answer": "d",
+  "right": [
+   "Skin tension lines, the lines of Langer, run along the direction of the collagen bundles in the dermis.",
+   "An incision parallel to those lines separates the fibres rather than cutting across them, so the edges come together and the scar is narrow.",
+   "The lines run transversely across the abdomen, which is why a transverse incision gives the best scar there."
+  ],
+  "keyPoints": [
+   "Langer's lines follow the dermal collagen bundles.",
+   "An incision along the lines separates fibres and heals narrow.",
+   "Abdominal lines run transversely.",
+   "Cutting across the lines gives a wider scar."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "A vertical incision cuts across the tension lines of the abdominal wall. Unlike that, a transverse cut follows them and heals with a narrower scar."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "An oblique incision crosses the lines at an angle, so it separates them less cleanly. Unlike that, the transverse direction follows them most closely."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A longitudinal incision is vertical in effect and cuts across the lines. Unlike that, the transverse direction is parallel to them."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:118": {
+  "answer": "a",
+  "right": [
+   "Cartilaginous joints are of two kinds: primary, which are temporary and made of hyaline cartilage, and secondary, which are permanent and made of fibrocartilage.",
+   "The growing end of a long bone has a plate of hyaline cartilage, the epiphyseal plate, which is a primary cartilaginous joint.",
+   "It is temporary, since the cartilage is replaced by bone when growth stops."
+  ],
+  "keyPoints": [
+   "Primary cartilaginous: hyaline, temporary, e.g. epiphyseal plate.",
+   "Secondary cartilaginous: fibrocartilage, permanent, e.g. symphysis.",
+   "The growth plate is a primary cartilaginous joint.",
+   "Synovial joints have a cavity and fluid."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Secondary cartilaginous joints are permanent and made of fibrocartilage, as in the intervertebral discs and the symphysis pubis. Unlike that, the growth plate is temporary hyaline cartilage."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A synovial joint has a cavity with synovial fluid between the bones. Unlike that, the growth plate has no cavity and is a cartilaginous joint."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
+ },
+ "final-2030:119": {
+  "answer": "b",
+  "right": [
+   "The spleen lies in the left hypochondrium, with its long axis running along the line of the tenth rib.",
+   "Its surfaces are related to the diaphragm, the stomach, the kidney and the colon.",
+   "That rib is the surface landmark used to place the spleen clinically."
+  ],
+  "keyPoints": [
+   "Spleen: left hypochondrium.",
+   "Long axis along the tenth rib.",
+   "Related to diaphragm, stomach, kidney and colon.",
+   "The tenth rib is the clinical landmark."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The ninth rib is above the spleen's long axis. Unlike that, the axis follows the tenth rib."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The eleventh rib lies below the spleen. Unlike that, the tenth rib marks the long axis."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The twelfth rib is the lowest rib and lies below the spleen. Unlike that, the spleen's axis is along the tenth."
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "flagged": false,
+  "flagKind": null,
+  "sourceNote": null,
+  "keyErrorNote": null,
+  "note": null
  }
 };

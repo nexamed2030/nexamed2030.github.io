@@ -1588,17 +1588,46 @@ select option { background: #0a2129; color: var(--ink); }
 .option.wrong .option-key { border-color: var(--red); color: var(--red); }
 
 .option-text { padding-top: 3px; min-width: 0; white-space: pre-line; }
-
-.feedback {
-  margin-top: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.028);
+.option-tag {
+  margin-left: auto; align-self: center; flex: none;
+  font-family: var(--mono); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--green);
 }
 
-.feedback.correct-box { border-color: rgba(116, 213, 173, 0.35); }
-.feedback.wrong-box { border-color: rgba(255, 143, 130, 0.34); }
+.feedback {
+  margin-top: 24px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+
+/* flagged question card */
+.quiz-panel.is-flagged { border-color: rgba(255, 143, 130, 0.55); box-shadow: inset 3px 0 0 var(--red), var(--shadow-panel); }
+
+.q-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.q-num {
+  display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 9px;
+  border: 1px solid rgba(239, 182, 74, 0.45); border-radius: 11px;
+  background: rgba(239, 182, 74, 0.10); color: var(--gold);
+  font-family: var(--mono); font-size: 0.95rem; font-weight: 800; letter-spacing: 0.04em;
+}
+.q-meta { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.09em; color: var(--dim); text-transform: uppercase; }
+.q-flag {
+  display: inline-flex; align-items: center; gap: 7px; margin-left: auto;
+  padding: 6px 12px; border: 1px solid rgba(255, 143, 130, 0.5); border-radius: 999px;
+  background: rgba(255, 143, 130, 0.10); color: var(--red);
+  font-family: var(--mono); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.q-flag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.q-status { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.q-status .progress-track { flex: 1; margin-bottom: 0; }
+.q-count { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+.badge--flag { color: var(--red); border-color: rgba(255,143,130,0.4); background: rgba(255,143,130,0.08); }
+.q-note {
+  margin: 20px 0 0; padding: 11px 13px; border-left: 3px solid var(--red); border-radius: 0 10px 10px 0;
+  background: rgba(255, 143, 130, 0.08); color: var(--red); font-size: 0.84rem; line-height: 1.6;
+}
 
 .feedback h3 { margin: 0 0 8px; font-size: 0.98rem; font-weight: 800; }
 .feedback.correct-box h3 { color: var(--green); }
@@ -1818,18 +1847,18 @@ select option { background: #0a2129; color: var(--ink); }
 }
 
 /* explanation card: figure and source note */
-.explanation-figure { margin: 14px 0 4px; padding: 0; }
-.explanation-figure img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #f7f7f4; }
-.explanation-figure figcaption { margin-top: 8px; color: var(--dim); font-size: 0.76rem; line-height: 1.55; }
-.feedback .source-note { margin: 14px 0 4px; padding: 10px 12px; border-left: 2px solid var(--gold); background: rgba(255,255,255,0.04); border-radius: 0 10px 10px 0; color: var(--dim); font-size: 0.8rem; line-height: 1.6; }
+.explanation-figure { margin: 0 0 4px; padding: 10px; background: #ffffff; border-radius: 12px; }
+.explanation-figure img { display: block; width: 100%; max-width: 660px; height: auto; border-radius: 6px; }
+.explanation-figure figcaption { margin-top: 9px; color: #5d6f75; font-size: 0.74rem; line-height: 1.5; }
 
 /* explanation card: labelled bullet blocks */
 .feedback .answer-line { margin: 10px 0 0; }
-.feedback .exp-block { margin: 20px 0 0; }
+.feedback .exp-block { margin: 22px 0 0; }
 .feedback .exp-block h4 { margin: 0 0 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
 .feedback .exp-list { margin: 0; padding-left: 20px; display: grid; gap: 7px; color: #c6d6da; font-size: 0.88rem; line-height: 1.6; }
 .feedback .exp-list li { margin: 0; padding-left: 2px; }
 .feedback .exp-list li::marker { color: var(--gold); }
+.feedback .exp-list--green li::marker { color: var(--green); }
 .feedback .exp-options { list-style: none; padding-left: 0; gap: 14px; }
 .feedback .exp-options li { border-left: 2px solid rgba(255,255,255,0.14); padding-left: 12px; }
 .feedback .opt-label { display: block; color: var(--ink); font-weight: 800; font-size: 0.86rem; }
