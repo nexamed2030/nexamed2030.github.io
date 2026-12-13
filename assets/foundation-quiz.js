@@ -194,7 +194,6 @@
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
     state.mode = 'practice'; state.list = fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
-    clearStrikes(state.list);
     openQuestionView(); renderQuestion();
   };
   byId('startPractice').addEventListener('click', startPractice);
@@ -210,7 +209,6 @@
     const lengthValue = byId('examLength').value;
     const requested = lengthValue === 'all' ? list.length : Math.min(Number(lengthValue), list.length);
     state.mode = 'exam'; state.list = fisherYates(list).slice(0, requested); state.index = 0; state.answers = {}; state.reviewed = false;
-    clearStrikes(state.list);
     state.endsAt = Date.now() + Number(byId('examMinutes').value) * 60 * 1000;
     openQuestionView(); renderQuestion(); clearInterval(state.timerId); updateTimer(); state.timerId = setInterval(updateTimer, 1000);
   };
