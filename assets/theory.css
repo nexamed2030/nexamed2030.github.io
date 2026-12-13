@@ -1,0 +1,78 @@
+/* NEXAMED Theory pages: long-form study layout on the site's dark teal + gold. */
+
+.theory-head { padding: clamp(26px, 4vw, 40px) 0 clamp(10px, 2vw, 16px); }
+.theory-head .eyebrow { margin-bottom: 14px; }
+.theory-head h1 { font-size: clamp(1.85rem, 3.8vw, 2.85rem); margin: 0 0 14px; letter-spacing: -0.02em; line-height: 1.12; }
+.theory-head .lede { max-width: 62ch; }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.78rem; color: var(--dim); margin-bottom: 16px; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--gold-lift); }
+.crumbs span.sep { opacity: 0.5; }
+
+.theory-layout { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: clamp(24px, 4vw, 48px); align-items: start; padding-bottom: clamp(20px, 4vw, 40px); }
+
+.prose { min-width: 0; font-size: 1rem; line-height: 1.72; color: #dbe8ec; }
+.prose > *:first-child { margin-top: 0; }
+.prose h2 {
+  font-size: clamp(1.22rem, 2.1vw, 1.5rem); color: var(--text); margin: 2.1em 0 0.7em;
+  padding-top: 0.9em; border-top: 1px solid var(--line); letter-spacing: -0.01em; scroll-margin-top: 24px;
+}
+.prose h2::before { content: ""; display: block; width: 34px; height: 2px; background: var(--gold); margin-bottom: 14px; }
+.prose h3 { font-size: 1.06rem; color: var(--gold-lift); margin: 1.7em 0 0.5em; scroll-margin-top: 24px; }
+.prose h4 { font-size: 0.95rem; color: var(--text); margin: 1.3em 0 0.35em; text-transform: uppercase; letter-spacing: 0.07em; }
+.prose p { margin: 0 0 1em; }
+.prose ul, .prose ol { margin: 0 0 1.1em; padding-left: 1.25em; }
+.prose li { margin: 0 0 0.42em; }
+.prose li::marker { color: var(--gold); }
+.prose strong { color: #fff; font-weight: 700; }
+.prose em { color: var(--gold-lift); font-style: italic; }
+.prose a { color: var(--gold-lift); }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: rgba(255,255,255,0.07); padding: 1px 5px; border-radius: 5px; }
+
+.keybox {
+  margin: 0 0 1.3em; padding: 16px 18px; border-left: 2px solid var(--gold);
+  background: linear-gradient(90deg, var(--gold-soft), rgba(239,182,74,0.02));
+  border-radius: 0 14px 14px 0; font-size: 0.96rem;
+}
+.keybox p:last-child { margin-bottom: 0; }
+.keybox .keybox-title { display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+
+.tblwrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--line); border-radius: 14px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.92rem; min-width: 420px; }
+.prose th, .prose td { padding: 9px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.prose th { background: rgba(255,255,255,0.05); color: var(--gold-lift); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.prose tr:last-child td { border-bottom: 0; }
+
+.figure { margin: 0 0 1.6em; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-b); }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption { margin-top: 12px; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.figure figcaption b { color: var(--gold-lift); font-weight: 700; }
+
+.chapnav { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--line); }
+.chapnav a { flex: 1 1 220px; text-decoration: none; color: var(--muted); font-size: 0.86rem; }
+.chapnav a:hover { color: var(--text); }
+.chapnav .dir { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+.chapnav .next { text-align: right; }
+
+.quizcta { margin: 34px 0 0; padding: 20px 22px; border: 1px solid var(--gold-line); border-radius: 18px; background: var(--gold-soft); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.quizcta p { margin: 0; font-size: 0.92rem; color: var(--text); }
+.quizcta .btn { flex: 0 0 auto; }
+
+.rail { position: sticky; top: 24px; font-size: 0.82rem; }
+.rail h2 { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.rail li { margin: 0; }
+.rail a { display: block; padding: 5px 0 5px 12px; color: var(--muted); text-decoration: none; line-height: 1.35; border-left: 2px solid transparent; margin-left: -1px; }
+.rail a:hover { color: var(--gold-lift); border-left-color: var(--gold); }
+
+.theory-index .grid--modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chap-card { display: block; text-decoration: none; }
+.chap-card .num { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; }
+.chap-card .card-title { font-size: 1.02rem; margin: 6px 0 6px; }
+.chap-card .meta { font-size: 0.78rem; color: var(--dim); margin: 0; }
+.chap-card .sum { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+
+@media (max-width: 1000px) { .theory-layout { grid-template-columns: 1fr; } .rail { display: none; } }
+@media (max-width: 900px) { .theory-index .grid--modules { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 680px) { .theory-index .grid--modules { grid-template-columns: 1fr; } .prose { font-size: 0.98rem; } .quizcta { flex-direction: column; align-items: flex-start; } }
