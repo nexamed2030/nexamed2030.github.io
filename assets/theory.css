@@ -91,3 +91,28 @@
 .block-card { border-color: var(--gold-line); background: linear-gradient(150deg, var(--gold-soft), rgba(255,255,255,0.02)); }
 
 @media (max-width: 680px) { .fig-grid { grid-template-columns: 1fr; } }
+
+/* doctors' lectures: one in-page player, opened under the row that was tapped */
+.lec {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(220, 236, 239, 0.18);
+  background: none;
+  color: #dcecef;
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+}
+.lec:hover, .lec[aria-expanded="true"] { color: #efb64a; border-bottom-color: #efb64a; }
+.lec:focus-visible { outline: 2px solid #6fe3e8; outline-offset: 3px; border-radius: 3px; }
+.lec-name { min-width: 0; }
+.lec-play { flex: none; font-size: 0.6rem; opacity: 0.7; }
+.lec-player { margin: 10px 0 14px; }
+.lec-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.lec-note { margin-left: 8px; font-size: 0.68rem; color: #93a9b1; white-space: nowrap; }
