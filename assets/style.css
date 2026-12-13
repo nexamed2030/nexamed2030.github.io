@@ -2106,3 +2106,16 @@ a.qsub-card:hover .qsub-media img { transform: scale(1.04); }
   .qsub-all { flex-wrap: wrap; gap: 10px 14px; }
   .qsub-all-go { margin-left: 0; width: 100%; }
 }
+
+/* the same pair inside a subject page, kept compact so the start button stays close */
+.qkinds--page { margin: 0 0 clamp(14px, 1.8vw, 20px); }
+.qkinds--page .qkind { gap: 6px; padding: clamp(13px, 1.5vw, 16px) clamp(14px, 1.8vw, 18px); }
+.qkinds--page .qkind-title { font-size: 1rem; }
+.qkinds--page .qkind-text { font-size: 0.82rem; line-height: 1.5; }
+.qkinds--page .qkind-count { font-size: 0.68rem; }
+
+@media (max-width: 720px) {
+  .qkinds--page .qkind { padding: 11px 13px; gap: 5px; }
+  .qkinds--page .qkind-title { font-size: 0.95rem; }
+  .qkinds--page .qkind-text { font-size: 0.76rem; line-height: 1.45; }
+}

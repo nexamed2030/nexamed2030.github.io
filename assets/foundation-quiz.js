@@ -32,13 +32,14 @@
   const pool = scope ? questions.filter((q) => subjectOf(q) === scope) : questions;
   const subjects = [...new Set(pool.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const sources = [...new Set(pool.map((q) => q.source).filter(Boolean))];
-  const fillFilter = (select, values, allLabel) => {
+  const paperLabel = (s) => String(s).replace(/^End Foundation /, 'End ').replace(/^Final Foundation /, 'Final ');
+  const fillFilter = (select, values, allLabel, labelOf) => {
     select.replaceChildren();
     const all = document.createElement('option'); all.value = 'all'; all.textContent = allLabel; select.appendChild(all);
-    values.forEach((value) => { const option = document.createElement('option'); option.value = value; option.textContent = value; select.appendChild(option); });
+    values.forEach((value) => { const option = document.createElement('option'); option.value = value; option.textContent = labelOf ? labelOf(value) : value; select.appendChild(option); });
   };
   [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, 'All subjects'));
-  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, 'All past papers'));
+  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, 'All past papers', paperLabel));
   byId('totalCount').textContent = String(pool.length);
   if (scope) {
     ['practiceSubject', 'examSubject'].forEach((id) => { const el = byId(id); if (el && el.parentElement) el.parentElement.hidden = true; });
