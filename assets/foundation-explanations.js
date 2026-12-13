@@ -1081,7 +1081,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "2 and 3 together is wrong because the intermediate filament plays no part, unlike the microtubule alone."
    }
   ],
-  "figure": "../assets/figures/end-2028-histology-3.png",
+  "figure": "/assets/figures/end-2028-histology-3.png",
   "figureCaption": "Three cytoskeletal structures numbered 1 to 3.",
   "flagged": false,
   "flagKind": null,
@@ -1251,7 +1251,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "3 and 4 mixes the desmosome with the gap junction, which has no cytokeratin."
    }
   ],
-  "figure": "../assets/figures/end-2028-histology-8.png",
+  "figure": "/assets/figures/end-2028-histology-8.png",
   "figureCaption": "The junctional complex, numbered 1 to 6.",
   "flagged": false,
   "flagKind": null,
@@ -1557,7 +1557,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A and B together is wrong because only A is glandular, unlike a single cell type."
    }
   ],
-  "figure": "../assets/figures/end-2028-histology-17.png",
+  "figure": "/assets/figures/end-2028-histology-17.png",
   "figureCaption": "An epithelium lettered a, b and c.",
   "flagged": false,
   "flagKind": null,
@@ -2032,7 +2032,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A structural protein is a long chain of more than 100 amino acids forming part of a tissue, whereas glutathione has only three residues, so it is a peptide with a chemical function, not a building material."
    }
   ],
-  "figure": "../assets/figures/glutathione-figure.png",
+  "figure": "/assets/figures/glutathione-figure.png",
   "figureCaption": "Glutamate - cysteine - glycine, with the cysteine thiol.",
   "flagged": false,
   "flagKind": null,
@@ -3006,7 +3006,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Semi-permeability is a property of the phospholipid bilayer as a whole, whereas structure 2 is one protein species on the surface, so it cannot be the property of the entire membrane."
    }
   ],
-  "figure": "../assets/figures/membrane-figure.png",
+  "figure": "/assets/figures/membrane-figure.png",
   "figureCaption": "Fluid mosaic model, with the structure labelled (2) being a glycoprotein.",
   "flagged": false,
   "flagKind": null,
@@ -3776,7 +3776,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Cadherins are the calcium-dependent adhesion molecules of desmosomes and adhering junctions, which hold cells together mechanically, whereas the figure shows a channel between the cells, not an adhesion plaque."
    }
   ],
-  "figure": "../assets/figures/gap-junction-figure.png",
+  "figure": "/assets/figures/gap-junction-figure.png",
   "figureCaption": "A gap junction, with the connexon pore between two cells.",
   "flagged": false,
   "flagKind": null,
@@ -4938,7 +4938,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Autocrine signalling acts on the cell that released it, unlike the neighbouring cell here."
    }
   ],
-  "figure": "../assets/figures/final-2028-28.png",
+  "figure": "/assets/figures/final-2028-28.png",
   "figureCaption": "Two neighbouring cells, one releasing messenger molecules that reach the other.",
   "flagged": false,
   "flagKind": null,
@@ -5380,7 +5380,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Cellular recognition is a function of the glycocalyx, unlike cholesterol."
    }
   ],
-  "figure": "../assets/figures/final-2028-41.png",
+  "figure": "/assets/figures/final-2028-41.png",
   "figureCaption": "A section of the cell membrane with an arrow pointing to a molecule lying between the phospholipids.",
   "flagged": false,
   "flagKind": null,
@@ -5448,7 +5448,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Exocytosis releases material, unlike uptake."
    }
   ],
-  "figure": "../assets/figures/final-2028-43.png",
+  "figure": "/assets/figures/final-2028-43.png",
   "figureCaption": "A ligand binding its receptor in a coated pit, and the coated vesicle pinching off.",
   "flagged": false,
   "flagKind": null,
@@ -5482,7 +5482,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Lysosomal vesicles also come from the Golgi, unlike the ribosome."
    }
   ],
-  "figure": "../assets/figures/final-2028-44.png",
+  "figure": "/assets/figures/final-2028-44.png",
   "figureCaption": "Two views of the same organelle: a network of membranes beside a field of dense granules.",
   "flagged": false,
   "flagKind": null,
@@ -5618,7 +5618,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "ATP production is mitochondrial, unlike the nucleolus."
    }
   ],
-  "figure": "../assets/figures/final-2028-48.png",
+  "figure": "/assets/figures/final-2028-48.png",
   "figureCaption": "A cell in section with arrows pointing into the nucleus at its dense central body.",
   "flagged": false,
   "flagKind": null,
@@ -5652,7 +5652,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Maximal chromosome condensation is metaphase, unlike the final separation shown."
    }
   ],
-  "figure": "../assets/figures/final-2028-49.png",
+  "figure": "/assets/figures/final-2028-49.png",
   "figureCaption": "A single cell pinched in the middle into two daughter cells.",
   "flagged": false,
   "flagKind": null,
@@ -5754,7 +5754,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Bowman's capsule has simple squamous and podocytes, unlike this duct."
    }
   ],
-  "figure": "../assets/figures/final-2028-52.png",
+  "figure": "/assets/figures/final-2028-52.png",
   "figureCaption": "A block of epithelium several layers thick, with rounded cells on the surface.",
   "flagged": false,
   "flagKind": null,
@@ -6978,7 +6978,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A cervical pregnancy implants in the cervix, unlike the tube."
    }
   ],
-  "figure": "../assets/figures/final-2028-89.png",
+  "figure": "/assets/figures/final-2028-89.png",
   "figureCaption": "The uterus and both uterine tubes, with a gestation sac lying inside one tube.",
   "flagged": false,
   "flagKind": null,
@@ -7182,7 +7182,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Branching tubules and vesicles describe the smooth ER, unlike the rough."
    }
   ],
-  "figure": "../assets/figures/final-2028-95.png",
+  "figure": "/assets/figures/final-2028-95.png",
   "figureCaption": "A three-dimensional drawing of a folded membrane network studded with small granules.",
   "flagged": false,
   "flagKind": null,
@@ -7624,7 +7624,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Ground substance is scanty in this tissue, unlike the claim that it is abundant."
    }
   ],
-  "figure": "../assets/figures/final-2028-108.png",
+  "figure": "/assets/figures/final-2028-108.png",
   "figureCaption": "A tissue section of parallel wavy bundles with flattened nuclei between them.",
   "flagged": false,
   "flagKind": null,
@@ -8354,7 +8354,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Sacral vertebrae are fused into the sacrum with sacral foramina, whereas the vertebra drawn is a single free bone with foramina in its transverse processes."
    }
   ],
-  "figure": "../assets/figures/final-2029-21.png",
+  "figure": "/assets/figures/final-2029-21.png",
   "figureCaption": "A vertebra seen from above.",
   "flagged": false,
   "flagKind": null,
@@ -8389,7 +8389,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The spine is the spinous process projecting backwards in the midline, whereas the arrow points to the plate leading up to it."
    }
   ],
-  "figure": "../assets/figures/final-2029-22.png",
+  "figure": "/assets/figures/final-2029-22.png",
   "figureCaption": "A vertebra with an arrow.",
   "flagged": false,
   "flagKind": null,
@@ -8833,7 +8833,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Endoderm gives the lining of the gut and its glands, whereas the genital organs are mesodermal in origin."
    }
   ],
-  "figure": "../assets/figures/final-2029-35.png",
+  "figure": "/assets/figures/final-2029-35.png",
   "figureCaption": "The uterus, tubes and ovaries.",
   "flagged": false,
   "flagKind": null,
@@ -9236,7 +9236,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The coronal plane runs vertically, dividing the body into anterior and posterior, whereas the marked plane divides upper from lower."
    }
   ],
-  "figure": "../assets/figures/final-2029-47.png",
+  "figure": "/assets/figures/final-2029-47.png",
   "figureCaption": "The planes of the body with an arrow.",
   "flagged": false,
   "flagKind": null,
@@ -9546,7 +9546,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Number 3 points to the endometrial tissue around the implanting blastocyst, whereas the trophoblast is part of the blastocyst."
    }
   ],
-  "figure": "../assets/figures/final-2029-56.png",
+  "figure": "/assets/figures/final-2029-56.png",
   "figureCaption": "The implanting blastocyst, numbered 1 to 3.",
   "flagged": false,
   "flagKind": null,
@@ -9576,7 +9576,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Number 3 marks the structure connecting the embryo to the chorion, whereas the amniotic cavity is the fluid space marked 1."
    }
   ],
-  "figure": "../assets/figures/final-2029-57.png",
+  "figure": "/assets/figures/final-2029-57.png",
   "figureCaption": "The embryo in its membranes, numbered 1 to 3.",
   "flagged": false,
   "flagKind": null,
@@ -10056,7 +10056,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Pseudostratified ciliated columnar epithelium lines the respiratory tract, not the uterine tube, whereas the tube's lining is simple columnar."
    }
   ],
-  "figure": "../assets/figures/final-2029-71.png",
+  "figure": "/assets/figures/final-2029-71.png",
   "figureCaption": "The uterine tube and ovary, lettered A to E.",
   "flagged": false,
   "flagKind": null,
@@ -10091,7 +10091,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "D marks the part of the tube close to the uterus, whereas the ampulla is the wide segment marked C."
    }
   ],
-  "figure": "../assets/figures/final-2029-72.png",
+  "figure": "/assets/figures/final-2029-72.png",
   "figureCaption": "The same diagram, lettered A to E.",
   "flagged": false,
   "flagKind": null,
@@ -11015,7 +11015,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Endocrine signalling sends the hormone through the blood to a distant target organ, whereas the two cells in the figure are adjacent."
    }
   ],
-  "figure": "../assets/figures/final-2029-99.png",
+  "figure": "/assets/figures/final-2029-99.png",
   "figureCaption": "Two adjacent cells with a signal passing between them.",
   "flagged": false,
   "flagKind": null,
@@ -13621,7 +13621,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "The small intestine is lined by simple columnar epithelium with a brush border, whereas the drawing's nuclei are at different levels, which is the pseudostratified look."
    }
   ],
-  "figure": "../assets/figures/epithelium-figure.png",
+  "figure": "/assets/figures/epithelium-figure.png",
   "figureCaption": "The epithelium whose site the question asks for.",
   "flagged": false,
   "flagKind": null,
@@ -13801,7 +13801,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Cytosolic protein is made on free ribosomes and polysomes, whereas the ribosomes here are attached to the ER, so their product leaves the cytosol."
    }
   ],
-  "figure": "../assets/figures/rer-figure.png",
+  "figure": "/assets/figures/rer-figure.png",
   "figureCaption": "The organelle whose function the question asks for.",
   "flagged": false,
   "flagKind": null,
@@ -13935,7 +13935,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Phagocytosis is a phagocyte engulfing material, whereas b shows the dying cell itself fragmenting, not being eaten."
    }
   ],
-  "figure": "../assets/figures/apoptosis-figure.png",
+  "figure": "/assets/figures/apoptosis-figure.png",
   "figureCaption": "Two forms of cell death, A and B.",
   "flagged": false,
   "flagKind": null,
@@ -13970,7 +13970,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Actin and myosin form the contractile apparatus of muscle, whereas neither builds a centriole."
    }
   ],
-  "figure": "../assets/figures/centrosome-figure.png",
+  "figure": "/assets/figures/centrosome-figure.png",
   "figureCaption": "The organelle whose composition the question asks for.",
   "flagged": false,
   "flagKind": null,
@@ -14030,7 +14030,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "Merkel cells sit in the basal layer, whereas the layer marked contains keratohyaline granules."
    }
   ],
-  "figure": "../assets/figures/skin-figure.png",
+  "figure": "/assets/figures/skin-figure.png",
   "figureCaption": "The skin section with the arrow.",
   "flagged": false,
   "flagKind": null,
@@ -15218,7 +15218,7 @@ window.FOUNDATION_EXPLANATIONS = {
     "reason": "A saddle joint is synovial and biaxial, as at the thumb carpometacarpal joint, whereas there is no cartilage or cavity in the drawing."
    }
   ],
-  "figure": "../assets/figures/final-2030-115.png",
+  "figure": "/assets/figures/final-2030-115.png",
   "figureCaption": "Two bones united by a fibrous sheet.",
   "flagged": false,
   "flagKind": null,
