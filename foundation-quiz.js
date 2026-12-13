@@ -1,0 +1,171 @@
+(() => {
+  'use strict';
+  const questions = Array.isArray(window.FOUNDATION_QUESTIONS) ? window.FOUNDATION_QUESTIONS : [];
+  const STORAGE_KEY = 'nexamed.foundation.quiz.progress.v1';
+  const byId = (id) => document.getElementById(id);
+  const state = { mode: 'practice', list: [], index: 0, selected: null, answers: {}, endsAt: null, timerId: null, reviewed: false };
+  const store = { answered: {}, exams: [] };
+  try { Object.assign(store, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (_) { /* use fresh local state if storage is unavailable */ }
+  if (!store.answered || typeof store.answered !== 'object') store.answered = {};
+  if (!Array.isArray(store.exams)) store.exams = [];
+
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
+  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) { /* app still works if storage is unavailable */ } updateStats(); };
+  const updateStats = () => {
+    const entries = Object.values(store.answered);
+    const correct = entries.filter((entry) => entry && entry.correct).length;
+    byId('answeredCount').textContent = String(entries.length);
+    byId('accuracyCount').textContent = entries.length ? `${Math.round(correct / entries.length * 100)}%` : '—';
+  };
+  const subjects = [...new Set(questions.map((q) => q.subject).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const sources = [...new Set(questions.map((q) => q.source).filter(Boolean))];
+  const fillFilter = (select, values, allLabel) => {
+    select.replaceChildren();
+    const all = document.createElement('option'); all.value = 'all'; all.textContent = allLabel; select.appendChild(all);
+    values.forEach((value) => { const option = document.createElement('option'); option.value = value; option.textContent = value; select.appendChild(option); });
+  };
+  [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, 'All subjects'));
+  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, 'All source exams'));
+  byId('totalCount').textContent = String(questions.length);
+
+  const filtered = (subject, source) => questions.filter((q) => (subject === 'all' || q.subject === subject) && (source === 'all' || q.source === source));
+  const fisherYates = (items) => { const out = [...items]; for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
+  const correctText = (q) => q.options.find((o) => o.label === q.correctLabel)?.text ?? 'Correct answer not available';
+  const selectedText = (q, label) => q.options.find((o) => String(o.label).toLowerCase() === String(label).toLowerCase())?.text ?? 'No answer selected';
+  const setMode = (mode) => {
+    state.mode = mode;
+    byId('practiceTab').setAttribute('aria-selected', String(mode === 'practice'));
+    byId('examTab').setAttribute('aria-selected', String(mode === 'exam'));
+    byId('practicePane').hidden = mode !== 'practice';
+    byId('examPane').hidden = mode !== 'exam';
+    byId('setupPane').hidden = false; byId('questionView').hidden = true; byId('resultsView').hidden = true;
+  };
+  byId('practiceTab').addEventListener('click', () => setMode('practice'));
+  byId('examTab').addEventListener('click', () => setMode('exam'));
+
+  const updateAvailability = () => {
+    const p = filtered(byId('practiceSubject').value, byId('practiceSource').value).length;
+    const e = filtered(byId('examSubject').value, byId('examSource').value).length;
+    byId('practiceCount').textContent = `${p} question${p === 1 ? '' : 's'} in this selection. Questions are shuffled for practice.`;
+    byId('startPractice').disabled = p === 0;
+    const lengthValue = byId('examLength').value;
+    const wanted = lengthValue === 'all' ? e : Math.min(Number(lengthValue), e);
+    byId('examCount').textContent = `${e} matching question${e === 1 ? '' : 's'}; this exam will use ${wanted}. Explanations stay hidden until you finish.`;
+    byId('startExam').disabled = e === 0;
+  };
+  ['practiceSubject','practiceSource','examSubject','examSource','examLength'].forEach((id) => byId(id).addEventListener('change', updateAvailability));
+  updateAvailability(); updateStats();
+
+  const showFeedback = (q, isCorrect) => {
+    const box = byId('feedback'); box.hidden = false; box.className = `feedback ${isCorrect ? 'correct-box' : 'wrong-box'}`;
+    if (!q.explanation) {
+      box.innerHTML = `<h3>${isCorrect ? 'Correct.' : 'Not quite.'}</h3><p><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><p class="not-validated">A source-validated explanation is not available for this question yet.</p><p class="source-cite">${escapeHtml(q.source)} · source page ${escapeHtml(q.sourcePage)}</p>`;
+      return;
+    }
+    const exp = q.explanation;
+    const rationales = Array.isArray(exp.optionRationales) ? exp.optionRationales : [];
+    box.innerHTML = `<h3>${isCorrect ? 'Correct.' : 'Not quite.'}</h3><p><strong>Correct answer: ${escapeHtml(q.correctLabel)}.</strong> ${escapeHtml(exp.correctRationale || correctText(q))}</p><p><strong>Key point:</strong> ${escapeHtml(exp.keyPoint || '')}</p>${rationales.length ? `<div class="option-explanations">${rationales.map((r) => `<div class="option-explanation"><strong>${escapeHtml(r.label)}. ${escapeHtml(selectedText(q, r.label))}</strong><br>${escapeHtml(r.reason)}</div>`).join('')}</div>` : ''}<p class="source-cite">${(exp.citations || []).map((c) => `${escapeHtml(c.book)}, p. ${escapeHtml(c.page)}`).join(' · ')}</p>`;
+  };
+  const recordAnswer = (q, label) => {
+    if (label === null) { delete store.answered[q.id]; save(); return; }
+    store.answered[q.id] = { selected: label, correct: label === q.correctLabel, at: new Date().toISOString() }; save();
+  };
+  const renderQuestion = () => {
+    const q = state.list[state.index]; if (!q) return;
+    state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
+    byId('questionCounter').textContent = `${state.index + 1} / ${state.list.length}`;
+    byId('questionSubject').textContent = q.subject || 'Foundation';
+    byId('questionSource').textContent = q.source;
+    byId('questionText').textContent = q.stem;
+    byId('progressFill').style.width = `${((state.index + 1) / state.list.length) * 100}%`;
+    byId('previousQuestion').disabled = state.index === 0;
+    byId('nextQuestion').textContent = state.index === state.list.length - 1 ? (state.mode === 'exam' ? 'Review answers →' : 'Finish practice →') : 'Next →';
+    byId('modeNote').textContent = state.mode === 'exam' ? 'Exam mode · explanations are hidden until the exam ends.' : 'Practice mode · choose an answer to see immediate feedback.';
+    const options = byId('options'); options.replaceChildren();
+    q.options.forEach((option) => {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'option'; button.dataset.label = option.label;
+      const label = document.createElement('span'); label.className = 'option-key'; label.textContent = option.label;
+      const text = document.createElement('span'); text.className = 'option-text'; text.textContent = option.text;
+      button.append(label, text);
+      if (state.selected === option.label) button.classList.add('selected');
+      if (state.mode === 'practice' && state.selected !== null) {
+        button.disabled = true;
+        if (option.label === q.correctLabel) button.classList.add('correct');
+        if (option.label === state.selected && state.selected !== q.correctLabel) button.classList.add('wrong');
+      }
+      button.addEventListener('click', () => selectAnswer(option.label)); options.appendChild(button);
+    });
+    byId('feedback').hidden = true;
+    if (state.mode === 'practice' && state.selected !== null) showFeedback(q, state.selected === q.correctLabel);
+    byId('submitExam').hidden = state.mode !== 'exam';
+    byId('timer').hidden = state.mode !== 'exam';
+  };
+  const selectAnswer = (label) => {
+    const q = state.list[state.index]; if (!q) return;
+    state.selected = label; state.answers[q.id] = label;
+    if (state.mode === 'practice') { recordAnswer(q, label); renderQuestion(); }
+    else { renderQuestion(); }
+  };
+  const openQuestionView = () => { byId('setupPane').hidden = true; byId('resultsView').hidden = true; byId('questionView').hidden = false; };
+  const startPractice = () => {
+    const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
+    if (!list.length) return;
+    state.mode = 'practice'; state.list = fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
+    openQuestionView(); renderQuestion();
+  };
+  byId('startPractice').addEventListener('click', startPractice);
+
+  const updateTimer = () => {
+    const remaining = Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000));
+    byId('timer').textContent = `${String(Math.floor(remaining / 60)).padStart(2,'0')}:${String(remaining % 60).padStart(2,'0')}`;
+    if (remaining <= 0) finishExam(true);
+  };
+  const startExam = () => {
+    const list = filtered(byId('examSubject').value, byId('examSource').value);
+    if (!list.length) return;
+    const lengthValue = byId('examLength').value;
+    const requested = lengthValue === 'all' ? list.length : Math.min(Number(lengthValue), list.length);
+    state.mode = 'exam'; state.list = fisherYates(list).slice(0, requested); state.index = 0; state.answers = {}; state.reviewed = false;
+    state.endsAt = Date.now() + Number(byId('examMinutes').value) * 60 * 1000;
+    openQuestionView(); renderQuestion(); clearInterval(state.timerId); updateTimer(); state.timerId = setInterval(updateTimer, 1000);
+  };
+  byId('startExam').addEventListener('click', startExam);
+
+  const finishExam = (timedOut = false) => {
+    if (state.mode !== 'exam' || state.reviewed) return;
+    state.reviewed = true; clearInterval(state.timerId);
+    state.list.forEach((q) => { if (state.answers[q.id] !== undefined) recordAnswer(q, state.answers[q.id]); });
+    const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
+    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
+    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
+    const score = state.list.length ? Math.round(correct / state.list.length * 100) : 0;
+    byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
+    byId('resultTitle').textContent = `${score}% · ${correct} of ${state.list.length} correct`;
+    byId('resultMessage').textContent = `${timedOut ? 'Time is up. ' : ''}${answered} answered, ${state.list.length - answered} unanswered. Review your missed questions below. Answers and score were saved on this device.`;
+    byId('examSummary').innerHTML = `<div class="quiz-stat"><strong>${correct}/${state.list.length}</strong><span>Correct</span></div><div class="quiz-stat"><strong>${wrong.length}</strong><span>Wrong answered</span></div><div class="quiz-stat"><strong>${answered}</strong><span>Answered</span></div>`;
+    const review = byId('reviewList');
+    if (!wrong.length) review.innerHTML = '<p class="small-note">No wrong answers in this exam. Unanswered questions were not scored as wrong.</p>';
+    else review.innerHTML = `<h3>Review missed questions</h3>${wrong.map((q) => {
+      const ex = q.explanation;
+      return `<article class="review-item"><div class="badges"><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span></div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(state.answers[q.id])}. ${escapeHtml(selectedText(q, state.answers[q.id]))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml(ex.correctRationale || '')}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml(ex.keyPoint || '')}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+    }).join('')}`;
+    store.exams.unshift({ at: new Date().toISOString(), total: state.list.length, answered, correct, score, wrong: wrong.map((q) => q.id) });
+    store.exams = store.exams.slice(0, 20); save(); byId('resultsView').scrollIntoView({ behavior:'smooth', block:'start' });
+  };
+  byId('submitExam').addEventListener('click', () => finishExam(false));
+  byId('previousQuestion').addEventListener('click', () => { if (state.index > 0) { state.index -= 1; renderQuestion(); } });
+  byId('nextQuestion').addEventListener('click', () => {
+    if (state.index < state.list.length - 1) { state.index += 1; renderQuestion(); }
+    else if (state.mode === 'exam') { finishExam(false); }
+    else { byId('questionView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); }
+  });
+  byId('exitQuiz').addEventListener('click', () => {
+    clearInterval(state.timerId); state.timerId = null;
+    if (state.mode === 'exam') {
+      Object.entries(state.answers).forEach(([id, selected]) => { const q = questions.find((item) => item.id === id); if (q) recordAnswer(q, selected); });
+    }
+    byId('questionView').hidden = true; byId('resultsView').hidden = true; byId('setupPane').hidden = false;
+  });
+  byId('backToSetup').addEventListener('click', () => { byId('resultsView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); });
+  byId('retryExam').addEventListener('click', () => { setMode('exam'); byId('startExam').click(); });
+})();
