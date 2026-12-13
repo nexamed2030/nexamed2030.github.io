@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXAMED | Anatomy · Mind maps</title>
+<meta name="description" content="Anatomical terms, the skeleton, joints, muscles and the lymphatic system.">
+<meta name="theme-color" content="#04161e">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/theory.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><img class="brand-mark" src="/assets/logo-mark.png" alt="" width="40" height="40"><span class="brand-text"><strong>NEXAMED</strong><span>Medical learning system</span></span></a><nav class="header-nav" aria-label="Primary"><a class="nav-link" href="/#years">Years</a><a class="nav-link" href="/modules/foundation">Foundation</a><a class="nav-link" href="/theory/">Theory</a><a class="nav-link" href="/foundation-quiz/videos/">Videos</a><a class="nav-link" href="/materials/">Materials</a><a class="header-cta" href="/foundation-quiz"><span class="cta-full">Foundation questions</span><span class="cta-mini">Questions</span> <span aria-hidden="true">&rarr;</span></span></a></nav></div></header>
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/year-1/">First Year</a><span class="sep">/</span><a href="/modules/foundation/">Foundation</a><span class="sep">/</span><a href="/theory/">Theory</a></nav>
+      <p class="eyebrow">Foundation &middot; Mind maps &middot; Anatomy</p>
+      <h1>Anatomy <span class="ar-inline" lang="ar" dir="rtl">التشريح</span></h1>
+      <p class="lede">Anatomical terms, the skeleton, joints, muscles and the lymphatic system.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>Chapters</h2><span>5 chapters</span></div>
+      <div class="grid grid--modules"><a class="card chap-card" href="../theory-23-anatomical-position.html">
+          <span class="num">Chapter 23</span>
+          <h3 class="card-title">Anatomical Position, Planes and Terms</h3>
+          <p class="sum">The position every description assumes, the planes that cut the body, the terms of position and movement, the layers of the body, and the two fasciae.</p>
+        </a><a class="card chap-card" href="../theory-24-bones.html">
+          <span class="num">Chapter 24</span>
+          <h3 class="card-title">Bones</h3>
+          <p class="sum">The skeleton axial and appendicular, bones classified by shape, the parts of a growing long bone, its nutrient artery, and the vertebral column.</p>
+        </a><a class="card chap-card" href="../theory-25-joints.html">
+          <span class="num">Chapter 25</span>
+          <h3 class="card-title">Joints</h3>
+          <p class="sum">Fibrous, cartilaginous and synovial joints with every subtype and example, the general structure of a synovial joint, Hilton&#x27;s law and osteoarthritis.</p>
+        </a><a class="card chap-card" href="../theory-26-muscles.html">
+          <span class="num">Chapter 26</span>
+          <h3 class="card-title">The Muscles</h3>
+          <p class="sum">The three muscle types, the parts of a skeletal muscle, the four roles a muscle can play, and how fibre arrangement decides range against strength.</p>
+        </a><a class="card chap-card" href="../theory-27-lymphatic-system.html">
+          <span class="num">Chapter 27</span>
+          <h3 class="card-title">Lymphatic System</h3>
+          <p class="sum">How excess tissue fluid returns to the veins, what a lymph node does, the two ducts and the territory of each, and the spleen&#x27;s position, shape, surfaces and blood supply.</p>
+        </a></div>
+      
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="footer-brand" href="/">
+      <img src="/assets/logo.png" alt="Nexamed, Home of Peace">
+    </a>
+    <span class="footer-note">Foundation theory, subject by subject.</span>
+  </div>
+</footer>
+<script src="/assets/site-extras.js" defer></script>
+
+<script>
+/* one player at a time, under the row that was tapped: opening a lecture closes
+   the one already open, and tapping the open row again puts the page back */
+(function () {
+  var open = null;
+  function close(holder) {
+    if (!holder) return;
+    holder.innerHTML = '';
+    holder.hidden = true;
+    var b = holder.parentElement.querySelector('.lec');
+    if (b) b.setAttribute('aria-expanded', 'false');
+    if (open === holder) open = null;
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lec') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var holder = btn.parentElement.querySelector('.lec-player');
+    if (!holder) return;
+    if (open && open !== holder) close(open);
+    if (!holder.hidden) { close(holder); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-vid') + '?autoplay=1&rel=0';
+    var name = btn.querySelector('.lec-name');
+    f.title = name ? name.textContent : 'Lecture';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.loading = 'lazy';
+    holder.appendChild(f);
+    holder.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    open = holder;
+  });
+})();
+</script>
+</body>
+</html>
