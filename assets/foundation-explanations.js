@@ -3983,5 +3983,1880 @@ window.FOUNDATION_EXPLANATIONS = {
   "figure": null,
   "figureCaption": null,
   "sourceNote": null
+ },
+ "final-2030:42": {
+  "answer": "a",
+  "correctRationale": "Transcription is the synthesis of a single-stranded RNA copy of one DNA strand, carried out by RNA polymerase II in the nucleus. Replication copies DNA into DNA, and translation reads mRNA on the ribosome to build protein. Reverse transcription runs the other way, from an RNA template back to DNA.",
+  "right": [
+   "Transcription is the synthesis of a single-stranded RNA copy of one DNA strand, carried out by RNA polymerase II in the nucleus.",
+   "Replication copies DNA into DNA, and translation reads mRNA on the ribosome to build protein.",
+   "Reverse transcription runs the other way, from an RNA template back to DNA."
+  ],
+  "keyPoints": [
+   "Transcription: DNA to RNA, in the nucleus, by RNA polymerase II.",
+   "The transcript is single-stranded.",
+   "Translation: mRNA to protein.",
+   "Replication: DNA to DNA."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Replication copies the whole DNA molecule into DNA. Unlike that, transcription makes a single-stranded RNA copy from a DNA template."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Translation is the reading of mRNA on the ribosome to build a protein. Unlike that, it starts from RNA and makes protein, not RNA from DNA."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Reverse transcription makes DNA from an RNA template. Unlike that, transcription goes from DNA to RNA."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Gene Expression / transcription",
+    "page": "135"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:43": {
+  "answer": "b",
+  "correctRationale": "The peroxisome is a single membrane-bounded organelle, in contrast with the mitochondrion and the nucleus, which have two membranes. It holds oxidases that produce hydrogen peroxide and catalase that destroys it, and it is abundant in liver cells. Its single membrane is the feature that distinguishes it from the double-membraned organelles.",
+  "right": [
+   "The peroxisome is a single membrane-bounded organelle, in contrast with the mitochondrion and the nucleus, which have two membranes.",
+   "It holds oxidases that produce hydrogen peroxide and catalase that destroys it, and it is abundant in liver cells.",
+   "Its single membrane is the feature that distinguishes it from the double-membraned organelles."
+  ],
+  "keyPoints": [
+   "Peroxisome: single membrane-bounded.",
+   "It holds oxidases and catalase.",
+   "Mitochondria and nucleus have double membranes.",
+   "Abundant in liver cells."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Eosinophilia is a staining property of cytoplasm rich in membranes or basic protein. Unlike that, the peroxisome is defined by its single membrane and its enzymes."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "ATP synthase sits in the inner mitochondrial membrane, which is where ATP is generated. Unlike that, the peroxisome makes no ATP."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A double membrane describes mitochondria and the nucleus. Unlike that, the peroxisome has only one membrane."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / peroxisomes",
+    "page": "29"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:44": {
+  "answer": "b",
+  "correctRationale": "The zonula occludens, or tight junction, is a belt-like junction around the whole perimeter of the cell, where the outer leaflets of adjacent membranes fuse. Its function is to restrict the passage of water, electrolytes and small molecules between cells, which is the barrier function. Its transmembrane proteins are occludin and claudin.",
+  "right": [
+   "The zonula occludens, or tight junction, is a belt-like junction around the whole perimeter of the cell, where the outer leaflets of adjacent membranes fuse.",
+   "Its function is to restrict the passage of water, electrolytes and small molecules between cells, which is the barrier function.",
+   "Its transmembrane proteins are occludin and claudin."
+  ],
+  "keyPoints": [
+   "Zonula occludens = tight junction, apical, belt-like.",
+   "Function: barrier between cells.",
+   "Proteins: occludin and claudin.",
+   "Adherens and desmosomes adhere; the nexus communicates."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The zonula adherens is a belt-like adhesion junction that holds cells together mechanically. Unlike that, the barrier that seals the space between cells is the zonula occludens."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The macula adherens, or desmosome, is a spot-like adhesion junction with intermediate filaments inserted into plaques. Unlike that, it does not seal the intercellular space."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The nexus is the gap junction, a communicating junction with a pore. Unlike that, it allows passage rather than blocking it."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / cell junctions",
+    "page": "162"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:45": {
+  "answer": "c",
+  "correctRationale": "Glands are classified by their secretion: serous glands produce a watery, enzyme-rich fluid, mucous glands produce mucus, and mixed glands produce both. The parotid salivary gland is the serous example. The mammary gland is apocrine, producing milk, and the sebaceous gland is holocrine.",
+  "right": [
+   "Glands are classified by their secretion: serous glands produce a watery, enzyme-rich fluid, mucous glands produce mucus, and mixed glands produce both.",
+   "The parotid salivary gland is the serous example.",
+   "The mammary gland is apocrine, producing milk, and the sebaceous gland is holocrine."
+  ],
+  "keyPoints": [
+   "Serous: watery, enzyme-rich, e.g. parotid.",
+   "Mucous: mucus.",
+   "Mixed: both.",
+   "Sebaceous holocrine; mammary apocrine."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The mammary gland is an apocrine gland producing milk. Unlike that, a watery enzyme-rich secretion is the serous pattern of the parotid."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The sublingual gland is predominantly mucous, so its secretion is viscous. Unlike that, the parotid's is watery."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The sebaceous gland is holocrine, releasing sebum as whole cells break down. Unlike that, the parotid secretes a watery fluid without cell loss."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / glandular epithelium",
+    "page": "157"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:46": {
+  "answer": "a",
+  "correctRationale": "The stratum basale is the deepest epidermal layer, a single layer of low columnar cells that renews the keratinocytes. Its cells are attached to one another by desmosomes and anchored to the basement membrane by hemidesmosomes. Only this layer touches the basement membrane, which is why it is the only one carrying both junctions.",
+  "right": [
+   "The stratum basale is the deepest epidermal layer, a single layer of low columnar cells that renews the keratinocytes.",
+   "Its cells are attached to one another by desmosomes and anchored to the basement membrane by hemidesmosomes.",
+   "Only this layer touches the basement membrane, which is why it is the only one carrying both junctions."
+  ],
+  "keyPoints": [
+   "Basal layer: single layer of low columnar cells, the renewing layer.",
+   "Desmosomes to neighbours, hemidesmosomes to the basement membrane.",
+   "Only the basal layer contacts the basement membrane.",
+   "Spinosum has many desmosomes but no hemidesmosomes."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The stratum spinosum is rich in desmosomes between adjacent cells, but it never reaches the basement membrane. Unlike that, the basal layer has both desmosomes and hemidesmosomes."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The stratum corneum is the dead, flattened surface layer with degenerated organelles. Unlike that, it has neither junction and no living attachment."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Integumentary System / skin",
+    "page": "175"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:47": {
+  "answer": "b",
+  "correctRationale": "Microvilli are non-motile finger-like projections of the apical surface, and their core is a bundle of actin filaments. Actin filaments are the microfilaments of the cytoskeleton. The microvilli enlarge the surface for absorption, which is why they are prominent in intestinal and kidney tubular cells.",
+  "right": [
+   "Microvilli are non-motile finger-like projections of the apical surface, and their core is a bundle of actin filaments.",
+   "Actin filaments are the microfilaments of the cytoskeleton.",
+   "The microvilli enlarge the surface for absorption, which is why they are prominent in intestinal and kidney tubular cells."
+  ],
+  "keyPoints": [
+   "Microvillus: non-motile, actin core.",
+   "Actin filaments are the microfilaments.",
+   "Function: increase absorptive surface.",
+   "Cilia and flagella are microtubule-based."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Microtubules form the axoneme of cilia and flagella, which are motile. Unlike that, the microvillus is non-motile and its core is actin."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Actin and myosin together form the contractile apparatus of muscle. Unlike that, the microvillus core is actin alone, without myosin."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Desmin is the intermediate filament of muscle cells. Unlike that, the microvillus core is made of microfilaments."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / epithelial polarity, and The Cytoplasmic Organelles / cytoskeleton",
+    "page": "159 and p. 30"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:48": {
+  "answer": "b",
+  "correctRationale": "The desmosome is a spot-like adhesion junction with a plaque on the cytoplasmic side of each membrane. Cadherins span the intercellular space and interact to connect the two cells. Cytokeratin intermediate filaments insert into the plaques, which anchors the cytoskeleton of one cell to the other.",
+  "right": [
+   "The desmosome is a spot-like adhesion junction with a plaque on the cytoplasmic side of each membrane.",
+   "Cadherins span the intercellular space and interact to connect the two cells.",
+   "Cytokeratin intermediate filaments insert into the plaques, which anchors the cytoskeleton of one cell to the other."
+  ],
+  "keyPoints": [
+   "Desmosome: cadherins connect the cells.",
+   "Plaques with cytokeratin filaments inserted.",
+   "Connexin builds gap junctions.",
+   "Integrin binds matrix in hemidesmosomes."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Integrin is the matrix-binding receptor of hemidesmosomes and focal adhesions. Unlike that, the intercellular protein of the desmosome is cadherin."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Connexin is the subunit of the gap junction's connexon pore. Unlike that, the desmosome is an adhesion junction, not a channel."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Actin inserts into the zonula adherens, not into the desmosome. Unlike that, the desmosome takes cytokeratin filaments."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / cell junctions",
+    "page": "163"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:49": {
+  "answer": "a",
+  "correctRationale": "Labile cells are fully differentiated cells that do not divide themselves; their renewal comes from less differentiated stem cells. They have a short life span, with blood cells, the epidermis and the gut epithelium as examples. That is why chemotherapy, which attacks dividing cells, damages bone marrow and hair.",
+  "right": [
+   "Labile cells are fully differentiated cells that do not divide themselves; their renewal comes from less differentiated stem cells.",
+   "They have a short life span, with blood cells, the epidermis and the gut epithelium as examples.",
+   "That is why chemotherapy, which attacks dividing cells, damages bone marrow and hair."
+  ],
+  "keyPoints": [
+   "Labile: renewed continuously from stem cells.",
+   "Examples: blood cells, epidermis, gut epithelium.",
+   "Stable: rest in G0, divide on demand.",
+   "Permanent: neurons and cardiac muscle."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Resting in G0 describes the stable population, which leaves the cycle and divides only when needed. Unlike that, labile cells are renewed continuously."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Smooth muscle belongs to the stable population, and the epidermis is labile, so the pair is wrong. Unlike that, labile examples are blood, epidermis and gut epithelium."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Permanent cells are those that never divide, such as neurons and cardiac muscle. Unlike that, labile cells are replaced all the time."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Cell Proliferation and Differentiation / cell populations",
+    "page": "45"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:50": {
+  "answer": "d",
+  "correctRationale": "The diagram is the Golgi apparatus, a stack of flattened cisternae with a convex cis face and a concave trans face. Transfer vesicles arriving from the rough endoplasmic reticulum fuse with the convex cis face, marked 2, which is where new protein enters. The vesicles on the concave trans face are the secretory vesicles leaving the stack.",
+  "right": [
+   "The diagram is the Golgi apparatus, a stack of flattened cisternae with a convex cis face and a concave trans face.",
+   "Transfer vesicles arriving from the rough endoplasmic reticulum fuse with the convex cis face, marked 2, which is where new protein enters.",
+   "The vesicles on the concave trans face are the secretory vesicles leaving the stack."
+  ],
+  "keyPoints": [
+   "Golgi: flattened cisternae, convex cis and concave trans face.",
+   "Transfer vesicles from the ER fuse with the cis face.",
+   "Secretory vesicles leave from the trans face.",
+   "The Golgi modifies, packages and sorts."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Number 1 marks vesicles at the maturing face, which releases product. Unlike that, the face receiving vesicles from the ER is the convex one, marked 2."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Number 3 also sits on the releasing face. Unlike that, entry from the ER happens at the opposite, convex face."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Number 4 marks a vesicle budding from the concave face, which is exit. Unlike that, the incoming side is the cis face."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / Golgi apparatus",
+    "page": "24"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:51": {
+  "answer": "a",
+  "correctRationale": "The connective tissue macrophage is derived from monocytes that migrate from the bloodstream into the tissue. It is a large irregular cell with an eccentric kidney-shaped nucleus and a cytoplasm full of lysosomes. Those lysosomes serve its function, phagocytosis of bacteria, dead cells and dust.",
+  "right": [
+   "The connective tissue macrophage is derived from monocytes that migrate from the bloodstream into the tissue.",
+   "It is a large irregular cell with an eccentric kidney-shaped nucleus and a cytoplasm full of lysosomes.",
+   "Those lysosomes serve its function, phagocytosis of bacteria, dead cells and dust."
+  ],
+  "keyPoints": [
+   "Macrophage: from the blood monocyte.",
+   "Kidney-shaped nucleus, many lysosomes.",
+   "Function: phagocytosis.",
+   "Deep basophilia marks protein-secreting cells."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Deep basophilia marks a cell packed with rough ER for protein secretion. Unlike that, the macrophage's cytoplasm is lysosome-rich, which is the organelle of digestion rather than synthesis."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Connective Tissue / CT cells",
+    "page": "169"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:52": {
+  "answer": "a",
+  "correctRationale": "The unilocular adipocyte stores fat in one large droplet that fills the cell. The droplet pushes the cytoplasm to a thin peripheral rim and flattens the nucleus against the edge, which produces the signet-ring appearance. The multilocular adipocyte instead has a central rounded nucleus and many small droplets.",
+  "right": [
+   "The unilocular adipocyte stores fat in one large droplet that fills the cell.",
+   "The droplet pushes the cytoplasm to a thin peripheral rim and flattens the nucleus against the edge, which produces the signet-ring appearance.",
+   "The multilocular adipocyte instead has a central rounded nucleus and many small droplets."
+  ],
+  "keyPoints": [
+   "Unilocular adipocyte: one droplet, peripheral nucleus, signet ring.",
+   "Multilocular: many droplets, central nucleus.",
+   "Unilocular is white fat, the store.",
+   "Fibroblasts make matrix; plasma cells make antibodies."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A fibroblast is an elongated cell that produces collagen and ground substance. Unlike that, the signet-ring look comes from one large lipid droplet, which a fibroblast does not have."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A plasma cell is round with an eccentric nucleus and a pale perinuclear Golgi zone. Unlike that, its cytoplasm is not a rim around a fat droplet."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Connective Tissue / adipose tissue",
+    "page": "169"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:53": {
+  "answer": "a",
+  "correctRationale": "The melanocyte synthesises melanin and passes it into neighbouring epidermal cells by cytocrine secretion. In cytocrine secretion the pigment is handed directly from cell to cell rather than released into a duct or the blood. Melanocytes sit in the basal layer, and the keratinocytes are the recipients.",
+  "right": [
+   "The melanocyte synthesises melanin and passes it into neighbouring epidermal cells by cytocrine secretion.",
+   "In cytocrine secretion the pigment is handed directly from cell to cell rather than released into a duct or the blood.",
+   "Melanocytes sit in the basal layer, and the keratinocytes are the recipients."
+  ],
+  "keyPoints": [
+   "Melanocyte: makes melanin, hands it to keratinocytes.",
+   "The transfer is cytocrine secretion.",
+   "Merkel sensory, Langerhans antigen-presenting.",
+   "Melanocytes lie in the basal layer."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Merkel cells are sensory cells of the basal layer attached to keratinocytes by desmosomes. Unlike that, they do not transfer pigment."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Langerhans cells are antigen-presenting cells of the epidermis. Unlike that, they take no part in pigment transfer."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Keratinocytes receive the melanin. Unlike that, the cell that secretes it by cytocrine transfer is the melanocyte."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Integumentary System / melanocytes",
+    "page": "177"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:54": {
+  "answer": "c",
+  "correctRationale": "Langerhans cells are antigen-presenting cells of the epidermis: they bind, process and present antigen to T lymphocytes. They are involved in the initiation of cutaneous contact hypersensitivity reactions. They sit between the cells of the stratum spinosum, with a folded nucleus, abundant lysosomes and no desmosomes.",
+  "right": [
+   "Langerhans cells are antigen-presenting cells of the epidermis: they bind, process and present antigen to T lymphocytes.",
+   "They are involved in the initiation of cutaneous contact hypersensitivity reactions.",
+   "They sit between the cells of the stratum spinosum, with a folded nucleus, abundant lysosomes and no desmosomes."
+  ],
+  "keyPoints": [
+   "Langerhans cell: antigen-presenting cell of the epidermis.",
+   "Presents antigen to T lymphocytes.",
+   "Initiates cutaneous contact hypersensitivity.",
+   "No desmosomes, folded nucleus, many lysosomes."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Melanocytes produce melanin and transfer it to keratinocytes. Unlike that, they play no part in the immune reaction."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Keratinocytes form the bulk of the epidermis and the keratin layer. Unlike that, the antigen-presenting cell that starts contact hypersensitivity is the Langerhans cell."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Integumentary System / Langerhans cells",
+    "page": "177"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:56": {
+  "answer": "a",
+  "correctRationale": "The eccrine sweat gland is a simple coiled tubular gland distributed all over the body, secreting a watery fluid rich in sodium chloride. Its secretory portion appears as small rounded acini, with myoepithelial cells around them and around the ducts, contracting to expel the secretion. Its duct is long and narrow and opens on the skin surface.",
+  "right": [
+   "The eccrine sweat gland is a simple coiled tubular gland distributed all over the body, secreting a watery fluid rich in sodium chloride.",
+   "Its secretory portion appears as small rounded acini, with myoepithelial cells around them and around the ducts, contracting to expel the secretion.",
+   "Its duct is long and narrow and opens on the skin surface."
+  ],
+  "keyPoints": [
+   "Eccrine: simple coiled tubular, all over the body.",
+   "Secretory acini surrounded by myoepithelial cells.",
+   "Watery secretion rich in sodium chloride.",
+   "Apocrine opens into hair follicles; sebaceous is holocrine."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A short duct with a wide lumen is not the eccrine arrangement, whose duct is long and narrow. Unlike that, the feature of the secretory portion is the myoepithelial cells around the acini."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Opening into a hair follicle is the apocrine gland's arrangement. Unlike that, the eccrine duct opens directly on the skin."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Fat with cell debris describes sebaceous secretion, which is holocrine. Unlike that, eccrine secretion is watery and merocrine."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Integumentary System / sweat glands",
+    "page": "180"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:58": {
+  "answer": "a",
+  "correctRationale": "The gap junction is the communicating junction: connexons from two cells line up to form a pore, and ions and small molecules pass directly between the cytoplasms. That pore needs no cytosolic filaments, which is what distinguishes it from the anchoring junctions. Desmosomes and hemidesmosomes anchor cells using intermediate filaments, and the zonula occludens seals the space with occludin and claudin.",
+  "right": [
+   "The gap junction is the communicating junction: connexons from two cells line up to form a pore, and ions and small molecules pass directly between the cytoplasms.",
+   "That pore needs no cytosolic filaments, which is what distinguishes it from the anchoring junctions.",
+   "Desmosomes and hemidesmosomes anchor cells using intermediate filaments, and the zonula occludens seals the space with occludin and claudin."
+  ],
+  "keyPoints": [
+   "Gap junction: connexon pore, no cytosolic filaments.",
+   "Desmosome and hemidesmosome anchor with intermediate filaments.",
+   "Zonula occludens: occludin and claudin, barrier.",
+   "Gap junctions couple cells electrically and metabolically."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The hemidesmosome anchors the basal cell to the basement membrane and uses intermediate filaments on its cytoplasmic side. Unlike that, the gap junction has no filament attachment."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The desmosome has plaques with cytokeratin intermediate filaments inserted into them. Unlike that, the gap junction is built only of connexons."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The zonula occludens seals the intercellular space through occludin and claudin. Unlike that, it does not use cytosolic filaments either, but its function is sealing rather than communication, and the question asks which junction is built without filaments of the cytoskeleton anchoring it."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / cell junctions",
+    "page": "162-164"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:60": {
+  "answer": "a",
+  "correctRationale": "Simple squamous epithelium is a single layer of flattened cells, characteristically thin to allow transport across it. It lines the alveoli of the lung for diffusion of gases, and it also forms the endothelium of vessels and the mesothelium of serous membranes. Thinness is what matters for gas exchange, because diffusion distance limits the rate.",
+  "right": [
+   "Simple squamous epithelium is a single layer of flattened cells, characteristically thin to allow transport across it.",
+   "It lines the alveoli of the lung for diffusion of gases, and it also forms the endothelium of vessels and the mesothelium of serous membranes.",
+   "Thinness is what matters for gas exchange, because diffusion distance limits the rate."
+  ],
+  "keyPoints": [
+   "Simple squamous: thin, for diffusion and transport.",
+   "Sites: alveoli, Bowman's capsule, endothelium, mesothelium.",
+   "Pseudostratified: ciliated clearance.",
+   "Columnar: absorption and secretion."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Pseudostratified ciliated epithelium lines the respiratory tract to move mucus. Unlike that, it is built for clearance rather than for diffusion."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Simple columnar epithelium is specialised for absorption and secretion, as in the intestine. Unlike that, gas exchange needs the thinnest possible barrier."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / epithelium",
+    "page": "154"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:61": {
+  "answer": "b",
+  "correctRationale": "The drawing shows a tall epithelium whose cells all rest on the basement membrane while their nuclei lie at different heights, which is the pseudostratified columnar pattern. One of its sites is the male genital ducts, where it lines the epididymis and carries stereocilia for absorption. The ureter is lined by transitional epithelium and the small intestine by simple columnar epithelium with microvilli.",
+  "right": [
+   "The drawing shows a tall epithelium whose cells all rest on the basement membrane while their nuclei lie at different heights, which is the pseudostratified columnar pattern.",
+   "One of its sites is the male genital ducts, where it lines the epididymis and carries stereocilia for absorption.",
+   "The ureter is lined by transitional epithelium and the small intestine by simple columnar epithelium with microvilli."
+  ],
+  "keyPoints": [
+   "Pseudostratified: all cells reach the basement membrane, nuclei at different levels.",
+   "Site: epididymis, with stereocilia.",
+   "Ureter: transitional.",
+   "Small intestine: simple columnar with microvilli."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The stratum corneum is the dead keratinised surface of the skin. Unlike that, the drawing shows a living epithelium with nuclei at several levels."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The ureter is lined by transitional epithelium, whose surface cells change shape with filling. Unlike that, the drawing shows nuclei at different heights in a pseudostratified arrangement."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The small intestine is lined by simple columnar epithelium with a brush border. Unlike that, the drawing's nuclei are at different levels, which is the pseudostratified look."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / epithelium",
+    "page": "155-159"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": "The bank's key says the epididymis while the paper's own key marks the ureter, and the drawing at this resolution reads as pseudostratified rather than transitional. The card follows the bank and the description of pseudostratified epithelium, but the question needs the original image or the teacher's word before it goes live."
+ },
+ "final-2030:62": {
+  "answer": "c",
+  "correctRationale": "Each cilium has three parts: a basal body, a shaft and rootlets. The shaft, or axoneme, has nine peripheral doublets of microtubules around a central pair of singlets. The basal body is a replicate of the centriole, built of nine triplets of microtubules with no central pair, and the shaft arises from it.",
+  "right": [
+   "Each cilium has three parts: a basal body, a shaft and rootlets.",
+   "The shaft, or axoneme, has nine peripheral doublets of microtubules around a central pair of singlets.",
+   "The basal body is a replicate of the centriole, built of nine triplets of microtubules with no central pair, and the shaft arises from it."
+  ],
+  "keyPoints": [
+   "Shaft (axoneme): 9 doublets + 2 central singlets.",
+   "Basal body: 9 triplets, no central pair.",
+   "The basal body replicates the centriole.",
+   "Rootlets anchor the cilium in the cytoplasm."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "A flagellum has the axoneme pattern, nine doublets with a central pair, the same as the shaft of a cilium. Unlike that, the structure with nine triplets and no central singlets is the basal body."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The shaft contains nine doublets plus a central pair. Unlike that, nine triplets without a central pair identifies the basal body."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Tissues / cilia and flagella",
+    "page": "159-160"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:63": {
+  "answer": "c",
+  "correctRationale": "Necrosis is accidental cell death from hypoxia, radiation or pathogens, and it begins with damage to the cell membrane. The membrane damage produces severe cell swelling and rupture, with denaturation of cytoplasmic proteins and breakdown of organelles. The released contents inflame the surrounding tissue, which is why necrosis damages its neighbourhood.",
+  "right": [
+   "Necrosis is accidental cell death from hypoxia, radiation or pathogens, and it begins with damage to the cell membrane.",
+   "The membrane damage produces severe cell swelling and rupture, with denaturation of cytoplasmic proteins and breakdown of organelles.",
+   "The released contents inflame the surrounding tissue, which is why necrosis damages its neighbourhood."
+  ],
+  "keyPoints": [
+   "Necrosis: accidental, pathological.",
+   "Membrane damage, swelling, rupture.",
+   "Protein denaturation, organelle breakdown, inflammation.",
+   "Apoptosis keeps membrane integrity."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Loss of intercellular junctions and microvilli is part of the apoptotic picture. Unlike that, necrosis is marked by swelling and rupture."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Hypercondensation of chromatin against the nuclear periphery is the apoptotic change. Unlike that, necrosis destroys the membrane and the organelles."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Cell Proliferation and Differentiation / cell death",
+    "page": "48"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:64": {
+  "answer": "c",
+  "correctRationale": "Mast cell granules contain heparin, an anticoagulant, and histamine, which raises vascular permeability and contracts smooth muscle. Plasma cells secrete antibodies, and they do so continuously by constitutive secretion. Macrophages carry out phagocytosis, engulfing bacteria, dead cells and dust.",
+  "right": [
+   "Mast cell granules contain heparin, an anticoagulant, and histamine, which raises vascular permeability and contracts smooth muscle.",
+   "Plasma cells secrete antibodies, and they do so continuously by constitutive secretion.",
+   "Macrophages carry out phagocytosis, engulfing bacteria, dead cells and dust."
+  ],
+  "keyPoints": [
+   "Mast cell granules: heparin and histamine.",
+   "Heparin anticoagulates; histamine raises permeability.",
+   "Plasma cell: antibodies, constitutive secretion.",
+   "Macrophage: phagocytosis, from the monocyte."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Antibodies are produced by the plasma cell, not the macrophage. Unlike that, the mast cell's granule content of heparin is the correct pairing."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Phagocytosis is the macrophage's function, and the plasma cell's is antibody secretion. Unlike that, the mast cell with heparin is the true pair."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Connective Tissue / CT cells",
+    "page": "169"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:65": {
+  "answer": "a",
+  "correctRationale": "Autophagy begins with the enclosure of the worn-out organelle by membranes from the smooth endoplasmic reticulum. That creates an autophagosome, which then fuses with a late endosome carrying lysosomal enzymes. The contents are digested, and any indigestible remnant stays as a residual body, accumulating as lipofuscin in long-lived cells.",
+  "right": [
+   "Autophagy begins with the enclosure of the worn-out organelle by membranes from the smooth endoplasmic reticulum.",
+   "That creates an autophagosome, which then fuses with a late endosome carrying lysosomal enzymes.",
+   "The contents are digested, and any indigestible remnant stays as a residual body, accumulating as lipofuscin in long-lived cells."
+  ],
+  "keyPoints": [
+   "Autophagy: organelle enclosed by smooth ER membranes.",
+   "Result: autophagosome.",
+   "It fuses with a late endosome.",
+   "Residual bodies become lipofuscin."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The rough endoplasmic reticulum makes protein for secretion and membranes. Unlike that, the isolation membrane that wraps the mitochondrion comes from the smooth ER."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The peroxisome carries oxidases and catalase to handle hydrogen peroxide. Unlike that, it does not supply the membrane that encloses an organelle for digestion."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / lysosomes and autophagy",
+    "page": "27"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:66": {
+  "answer": "a",
+  "correctRationale": "Pinocytosis, or cell drinking, is a non-selective process occurring in nearly all cell types for the uptake of fluid containing ions and small proteins. Its vesicles are small and have a smooth surface. Receptor-mediated endocytosis is the selective version, and it uses clathrin-coated vesicles to take up one specific molecule.",
+  "right": [
+   "Pinocytosis, or cell drinking, is a non-selective process occurring in nearly all cell types for the uptake of fluid containing ions and small proteins.",
+   "Its vesicles are small and have a smooth surface.",
+   "Receptor-mediated endocytosis is the selective version, and it uses clathrin-coated vesicles to take up one specific molecule."
+  ],
+  "keyPoints": [
+   "Pinocytosis: non-selective fluid uptake.",
+   "Vesicles small and smooth.",
+   "Receptor-mediated: selective, clathrin-coated.",
+   "Phagocytosis: large particles."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Coated vesicles are the mark of receptor-mediated endocytosis. Unlike that, pinocytosis uses small smooth-surfaced vesicles."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "A selective uptake is receptor-mediated endocytosis. Unlike that, pinocytosis takes in whatever is dissolved in the fluid."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Vesicular transport / endocytosis",
+    "page": "13-14"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:67": {
+  "answer": "c",
+  "correctRationale": "The picture shows flattened cisternae studded with ribosomes, which is the rough endoplasmic reticulum. Protein made on those attached ribosomes enters the ER lumen and is destined for secretion or for insertion into membranes. The smooth ER, which lacks ribosomes, handles detoxification and lipid and steroid synthesis.",
+  "right": [
+   "The picture shows flattened cisternae studded with ribosomes, which is the rough endoplasmic reticulum.",
+   "Protein made on those attached ribosomes enters the ER lumen and is destined for secretion or for insertion into membranes.",
+   "The smooth ER, which lacks ribosomes, handles detoxification and lipid and steroid synthesis."
+  ],
+  "keyPoints": [
+   "RER: cisternae with attached ribosomes.",
+   "Product: secretory and membrane protein.",
+   "Smooth ER: detoxification, lipid synthesis.",
+   "Free ribosomes: cytosolic protein."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Detoxification is a function of the smooth ER, whose membranes carry the enzymes and which has no ribosomes. Unlike that, the organelle in the picture is studded with ribosomes."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Cytosolic protein is made on free ribosomes and polysomes. Unlike that, the ribosomes here are attached to the ER, so their product leaves the cytosol."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / endoplasmic reticulum",
+    "page": "23"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:68": {
+  "answer": "a",
+  "correctRationale": "The mitochondrial outer membrane contains specific transmembrane proteins called porins. Porins make the outer membrane freely permeable to ions and small molecules, so it is not a barrier. The inner membrane is the opposite: highly impermeable, and the site of energy-dependent transport and of the cristae.",
+  "right": [
+   "The mitochondrial outer membrane contains specific transmembrane proteins called porins.",
+   "Porins make the outer membrane freely permeable to ions and small molecules, so it is not a barrier.",
+   "The inner membrane is the opposite: highly impermeable, and the site of energy-dependent transport and of the cristae."
+  ],
+  "keyPoints": [
+   "Outer membrane: porins, permeable to small molecules.",
+   "Inner membrane: impermeable, energy-dependent transport.",
+   "Cristae increase the inner membrane surface.",
+   "Intermembrane space lies between the two."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Energy-dependent ion transport belongs to the inner membrane. Unlike that, the outer membrane with its porins lets small molecules pass freely."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The highly selective barrier is the inner membrane. Unlike that, the porins make the outer membrane leaky."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Calcium regulation is a function of the inner membrane and the ER. Unlike that, porins are simple pores for small molecules."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / mitochondria",
+    "page": "28"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:70": {
+  "answer": "d",
+  "correctRationale": "G1 is the phase of cell growth after mitosis and before DNA replication, and it is the longest part of the cycle. During G1 the cell synthesises RNA and protein, regains its full size and performs its function, and centrioles duplicate near the G1-S transition. DNA replication is S phase, and storing the protein and energy for mitosis is G2.",
+  "right": [
+   "G1 is the phase of cell growth after mitosis and before DNA replication, and it is the longest part of the cycle.",
+   "During G1 the cell synthesises RNA and protein, regains its full size and performs its function, and centrioles duplicate near the G1-S transition.",
+   "DNA replication is S phase, and storing the protein and energy for mitosis is G2."
+  ],
+  "keyPoints": [
+   "G1: longest phase, growth, RNA and protein synthesis.",
+   "Cell regains its size and performs its function.",
+   "Centriole duplication near G1/S.",
+   "S replicates DNA; G2 prepares for mitosis."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "DNA replication is the S phase that follows G1. Unlike that, G1 grows the cell without copying its DNA."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Storing the proteins and energy needed for mitosis is the work of G2. Unlike that, G1 is growth and function."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cell Cycle",
+    "page": "40"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": "The source's sentence is that G1 is a phase of cell growth during which RNA and protein synthesis occurs, so options a and d are both supported by the same line. The key picks d and the card keeps it, but the question should be rewritten before it goes live."
+ },
+ "final-2030:71": {
+  "answer": "a",
+  "correctRationale": "Checkpoints are quality-control mechanisms that detect problems and stop the cycle until conditions are suitable, and there are five types. The restriction checkpoint in G1 is the commitment point, the most important one, taken before replication begins. The checkpoint that holds the cycle until DNA synthesis is complete guards the end of replication, and the chromosome segregation checkpoint guards the later separation of chromatids.",
+  "right": [
+   "Checkpoints are quality-control mechanisms that detect problems and stop the cycle until conditions are suitable, and there are five types.",
+   "The restriction checkpoint in G1 is the commitment point, the most important one, taken before replication begins.",
+   "The checkpoint that holds the cycle until DNA synthesis is complete guards the end of replication, and the chromosome segregation checkpoint guards the later separation of chromatids."
+  ],
+  "keyPoints": [
+   "Checkpoints stop the cycle until conditions are suitable.",
+   "Restriction checkpoint: commitment in G1.",
+   "Unreplicated DNA checkpoint: waits for replication to finish.",
+   "Segregation checkpoint: before chromatids separate."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The restriction checkpoint decides in G1 whether the cell commits to the cycle at all. Unlike that, the checkpoint waiting on completed DNA synthesis acts after replication."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The chromosome segregation checkpoint checks that chromosomes are properly attached before they separate. Unlike that, it guards a later step than the completion of synthesis."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The DNA damage checkpoint responds to damaged DNA. Unlike that, the unreplicated DNA checkpoint responds to whether replication has finished."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cell Cycle / checkpoints",
+    "page": "41"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:72": {
+  "answer": "b",
+  "correctRationale": "A shows one cell swollen with its membrane breaking down, which is the necrotic picture. B shows one cell fragmenting into several membrane-enclosed bodies of different sizes, which are apoptotic bodies. Shrinkage, chromatin condensation and fragmentation with the membrane intact are the features of apoptosis.",
+  "right": [
+   "A shows one cell swollen with its membrane breaking down, which is the necrotic picture.",
+   "B shows one cell fragmenting into several membrane-enclosed bodies of different sizes, which are apoptotic bodies.",
+   "Shrinkage, chromatin condensation and fragmentation with the membrane intact are the features of apoptosis."
+  ],
+  "keyPoints": [
+   "Apoptosis: shrinkage, chromatin condensation, apoptotic bodies.",
+   "Necrosis: swelling, membrane rupture.",
+   "Apoptotic bodies are removed by phagocytes.",
+   "Membrane integrity is kept in apoptosis."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Necrosis is the swollen, rupturing cell in A. Unlike that, B is the cell breaking into membrane-enclosed fragments, which is apoptosis."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Phagocytosis is a phagocyte engulfing material. Unlike that, B shows the dying cell itself fragmenting, not being eaten."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Cell Proliferation and Differentiation / cell death",
+    "page": "48"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:73": {
+  "answer": "a",
+  "correctRationale": "The picture shows two cylinders at right angles to each other, each built of parallel tubules: the pair of centrioles of the centrosome. A centriole is built of microtubules arranged as nine triplets in a cylinder. The centrosome is the organelle holding that pair, and it duplicates near the G1-S transition.",
+  "right": [
+   "The picture shows two cylinders at right angles to each other, each built of parallel tubules: the pair of centrioles of the centrosome.",
+   "A centriole is built of microtubules arranged as nine triplets in a cylinder.",
+   "The centrosome is the organelle holding that pair, and it duplicates near the G1-S transition."
+  ],
+  "keyPoints": [
+   "Centrosome: a pair of centrioles at right angles.",
+   "Centriole: nine triplets of microtubules.",
+   "It duplicates near G1/S.",
+   "Microfilaments are actin; desmin is muscle."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Microfilaments are the actin filaments responsible for movement and the core of microvilli. Unlike that, a centriole is built of microtubules."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Desmin is the intermediate filament of muscle cells. Unlike that, the centriole's tubules are microtubules."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Actin and myosin form the contractile apparatus of muscle. Unlike that, neither builds a centriole."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / centrosome",
+    "page": "32"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:74": {
+  "answer": "a",
+  "correctRationale": "Secretory granules are cytoplasmic inclusions, the non-living accumulations stored in the cytoplasm. They appear as electron-dense material, because they hold a concentrated product. A heterogeneous content belongs to the lysosome, whose material is at different stages of digestion.",
+  "right": [
+   "Secretory granules are cytoplasmic inclusions, the non-living accumulations stored in the cytoplasm.",
+   "They appear as electron-dense material, because they hold a concentrated product.",
+   "A heterogeneous content belongs to the lysosome, whose material is at different stages of digestion."
+  ],
+  "keyPoints": [
+   "Secretory granules: inclusions storing a product.",
+   "They appear electron-dense.",
+   "Lysosomes look heterogeneous.",
+   "Pancreatic acinar cells are the example."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A heterogeneous appearance is the lysosome's, with digestible material and residual bodies together. Unlike that, a secretory granule holds one concentrated product and looks uniformly dense."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / cytoplasmic inclusions",
+    "page": "33"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:75": {
+  "answer": "a",
+  "correctRationale": "The arrow points into the middle of the epidermis, to the layer of flattened diamond-shaped cells with flattened nuclei and keratohyaline granules. That is the stratum granulosum, five to three layers thick. The horny layer is the stratum corneum, and mitoses and Merkel cells belong to the basal layer.",
+  "right": [
+   "The arrow points into the middle of the epidermis, to the layer of flattened diamond-shaped cells with flattened nuclei and keratohyaline granules.",
+   "That is the stratum granulosum, five to three layers thick.",
+   "The horny layer is the stratum corneum, and mitoses and Merkel cells belong to the basal layer."
+  ],
+  "keyPoints": [
+   "Granulosum: flattened diamond-shaped cells, keratohyaline granules.",
+   "Corneum: horny layer, dead cells.",
+   "Basale: mitoses and Merkel cells.",
+   "Order: basale, spinosum, granulosum, lucidum, corneum."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The horny layer is the stratum corneum, the outermost dead layer. Unlike that, the arrow marks a living layer deeper in the epidermis."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Frequent mitotic figures are a feature of the basal layer. Unlike that, the granulosum's cells no longer divide."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Merkel cells sit in the basal layer. Unlike that, the layer marked contains keratohyaline granules."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Integumentary System / epidermis",
+    "page": "176"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": "The arrow in the scan is small and the layer is identified from the key's description of diamond-shaped cells, which is the description of the stratum granulosum; the original higher-resolution image should be checked before the card goes live."
+ },
+ "final-2030:76": {
+  "answer": "a",
+  "correctRationale": "Membrane proteins are either integral, embedded in the bilayer and often spanning it, or peripheral, lying at its surface. Peripheral proteins link the membrane to the cytoskeleton, which anchors the membrane and contributes to cell shape and movement. Glycoproteins with carbohydrate chains facing out are a separate feature and do not define the peripheral class.",
+  "right": [
+   "Membrane proteins are either integral, embedded in the bilayer and often spanning it, or peripheral, lying at its surface.",
+   "Peripheral proteins link the membrane to the cytoskeleton, which anchors the membrane and contributes to cell shape and movement.",
+   "Glycoproteins with carbohydrate chains facing out are a separate feature and do not define the peripheral class."
+  ],
+  "keyPoints": [
+   "Integral: embedded, often transmembrane.",
+   "Peripheral: surface, links membrane to cytoskeleton.",
+   "Glycoproteins: carbohydrate on the outer surface.",
+   "Proteins act as receptors, enzymes, transporters, channels."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Being found in the outer leaflet does not define a protein class; the carbohydrate-bearing glycoproteins face outward, which is a different statement. Unlike that, peripheral proteins are identified by their position at the surface and their link to the cytoskeleton."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cell / cell membrane proteins",
+    "page": "2-3"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:77": {
+  "answer": "a",
+  "correctRationale": "The phospholipid molecules of the bilayer are responsible for the semi-permeability of the membrane. They block water-soluble substances and ions while allowing small non-polar and fat-soluble substances through. Cholesterol regulates fluidity and stability, and proteins provide the specific routes across.",
+  "right": [
+   "The phospholipid molecules of the bilayer are responsible for the semi-permeability of the membrane.",
+   "They block water-soluble substances and ions while allowing small non-polar and fat-soluble substances through.",
+   "Cholesterol regulates fluidity and stability, and proteins provide the specific routes across."
+  ],
+  "keyPoints": [
+   "Phospholipid bilayer is the semi-permeable barrier.",
+   "Blocks water-soluble substances and ions.",
+   "Passes small non-polar and fat-soluble molecules.",
+   "Cholesterol regulates fluidity."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Cholesterol regulates membrane fluidity and stability. Unlike that, the selective barrier itself is the phospholipid bilayer."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Integral proteins provide channels, carriers and pumps for particular substances. Unlike that, they do not create the general barrier, which is the lipid bilayer's property."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The cytoskeleton gives shape and support. Unlike that, it has no part in permeability."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cell / cell membrane",
+    "page": "1-2"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:78": {
+  "answer": "a",
+  "correctRationale": "Adipose tissue stores fat and also fills the spaces between organs, cushioning and supporting them. White adipose tissue is the unilocular fat store, and brown adipose is the multilocular, heat-producing form. Areolar tissue is the loose packing tissue that binds cells and carries vessels, and elastic tissue provides recoil.",
+  "right": [
+   "Adipose tissue stores fat and also fills the spaces between organs, cushioning and supporting them.",
+   "White adipose tissue is the unilocular fat store, and brown adipose is the multilocular, heat-producing form.",
+   "Areolar tissue is the loose packing tissue that binds cells and carries vessels, and elastic tissue provides recoil."
+  ],
+  "keyPoints": [
+   "Adipose: stores fat, cushions and supports organs.",
+   "White unilocular and brown multilocular forms.",
+   "Areolar: loose packing and binding.",
+   "Elastic: recoil."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Areolar tissue binds cells and tissues and is the medium for diffusion. Unlike that, the organ-supporting and cushioning role described belongs to adipose tissue."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Elastic connective tissue provides recoil, as in elastic arteries and the ligamenta flava. Unlike that, it does not fill spaces to hold organs."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Connective Tissue / adipose tissue",
+    "page": "170"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": "The source gives adipose tissue its supporting and cushioning role without using the phrase holding organs in place, and describes areolar tissue as binding tissues together; the stem's wording sits between the two."
+ },
+ "final-2030:79": {
+  "answer": "a",
+  "correctRationale": "The early endosome receives the receptor-ligand complex from the cell surface. Its membrane pumps hydrogen ions inward, lowering the pH below 6, which uncouples the receptor from the ligand so the receptor can recycle to the membrane. The late endosome is the one at pH 5.5, lying deep in the cytoplasm near the Golgi, and it is the one that receives lysosomal enzymes.",
+  "right": [
+   "The early endosome receives the receptor-ligand complex from the cell surface.",
+   "Its membrane pumps hydrogen ions inward, lowering the pH below 6, which uncouples the receptor from the ligand so the receptor can recycle to the membrane.",
+   "The late endosome is the one at pH 5.5, lying deep in the cytoplasm near the Golgi, and it is the one that receives lysosomal enzymes."
+  ],
+  "keyPoints": [
+   "Early endosome: receptor-ligand complex, pH below 6.",
+   "Low pH uncouples receptor from ligand.",
+   "Late endosome: pH 5.5, near the Golgi.",
+   "Late endosome matures into a lysosome."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Being near the Golgi complex describes the late endosome. Unlike that, the early endosome is defined by receiving the receptor-ligand complex."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "pH 5.5 is the late endosome's acidity. Unlike that, the early endosome is below 6 but not that low."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, The Cytoplasmic Organelles / endosomes",
+    "page": "25-26"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:80": {
+  "answer": "d",
+  "correctRationale": "The umbilical cord forms after folding, when the amniotic membrane comes to cover the connecting stalk and the yolk stalk and allantois are enclosed within it. Its length varies widely, and the widest of the ranges offered, 30 to 90 cm, is the one that spans a short cord to an unusually long one. Wharton's jelly, rich in hyaluronic acid, surrounds its vessels.",
+  "right": [
+   "The umbilical cord forms after folding, when the amniotic membrane comes to cover the connecting stalk and the yolk stalk and allantois are enclosed within it.",
+   "Its length varies widely, and the widest of the ranges offered, 30 to 90 cm, is the one that spans a short cord to an unusually long one.",
+   "Wharton's jelly, rich in hyaluronic acid, surrounds its vessels."
+  ],
+  "keyPoints": [
+   "The cord forms when the amnion covers the connecting stalk.",
+   "It encloses the yolk stalk and allantois.",
+   "Length varies widely, about 30 to 90 cm.",
+   "Wharton's jelly surrounds the vessels."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "10 to 20 cm is shorter than a normal cord. Unlike that, the usual length is around half a metre, which only the widest range covers."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "20 to 30 cm is also below the usual length. Unlike that, 30 to 90 cm spans the normal range."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "30 to 40 cm covers only the lower end of the range. Unlike that, cords well over 40 cm are common."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / folding of the embryo and the umbilical cord",
+    "page": "231-232"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": "The source describes how the cord forms and what it contains but gives no length; the range in option d is the one that covers the normal span and the source does not settle the number."
+ },
+ "final-2030:81": {
+  "answer": "b",
+  "correctRationale": "Amniotic fluid volume depends on the fetus swallowing fluid and on the fetal kidneys producing urine. Oesophageal atresia blocks swallowing, so fluid accumulates and produces polyhydramnios. Renal agenesis removes urine output and causes the opposite, oligohydramnios.",
+  "right": [
+   "Amniotic fluid volume depends on the fetus swallowing fluid and on the fetal kidneys producing urine.",
+   "Oesophageal atresia blocks swallowing, so fluid accumulates and produces polyhydramnios.",
+   "Renal agenesis removes urine output and causes the opposite, oligohydramnios."
+  ],
+  "keyPoints": [
+   "Swallowing removes fluid; urine adds it.",
+   "Oesophageal atresia causes polyhydramnios.",
+   "Renal agenesis causes oligohydramnios.",
+   "Polyhydramnios = excess fluid."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Amniotic band syndrome traps and amputates fetal parts. Unlike that, polyhydramnios comes from a fetus that cannot swallow."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Renal agenesis reduces urine output and causes oligohydramnios. Unlike that, the stem describes too much fluid."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "A cardiac septal defect does not block swallowing or urine production. Unlike that, oesophageal atresia does."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / amniotic fluid and fetal membranes",
+    "page": ""
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": "The source's amniotic fluid section does not name oesophageal atresia or renal agenesis, so this explanation rests on the fluid-balance principle rather than on a sentence there."
+ },
+ "final-2030:82": {
+  "answer": "c",
+  "correctRationale": "The lateral plate mesoderm splits into a somatic layer applied to the ectoderm and a splanchnic layer applied to the endoderm, with the intraembryonic coelom between them. Somatic mesoderm with ectoderm forms the somatopleure, which gives the parietal layer of the serous membranes, including the parietal pleura. The splanchnic layer gives the visceral serosa and the smooth muscle and connective tissue of the gut wall.",
+  "right": [
+   "The lateral plate mesoderm splits into a somatic layer applied to the ectoderm and a splanchnic layer applied to the endoderm, with the intraembryonic coelom between them.",
+   "Somatic mesoderm with ectoderm forms the somatopleure, which gives the parietal layer of the serous membranes, including the parietal pleura.",
+   "The splanchnic layer gives the visceral serosa and the smooth muscle and connective tissue of the gut wall."
+  ],
+  "keyPoints": [
+   "Lateral plate: somatic and splanchnic layers.",
+   "Coelom between them.",
+   "Somatic + ectoderm = somatopleure, parietal serosa.",
+   "Splanchnic + endoderm = splanchnopleure, visceral serosa and gut muscle."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Involuntary muscle is the smooth muscle of the viscera, derived from the splanchnic layer. Unlike that, the somatic layer gives parietal serosa."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Smooth muscle of the gut comes from the splanchnic mesoderm. Unlike that, the somatic layer is the parietal one."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The visceral pleura belongs to the splanchnic layer. Unlike that, the somatic layer forms the parietal pleura."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / intraembryonic mesoderm",
+    "page": "228-229"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:83": {
+  "answer": "a",
+  "correctRationale": "A mass at the lower back of a newborn is the classic presentation of a sacrococcygeal teratoma. It arises from remnants of the primitive streak in the sacrococcygeal region and is the commonest tumour of the newborn. Choriocarcinoma is a trophoblastic tumour of the uterus, unrelated to a mass on a child's back.",
+  "right": [
+   "A mass at the lower back of a newborn is the classic presentation of a sacrococcygeal teratoma.",
+   "It arises from remnants of the primitive streak in the sacrococcygeal region and is the commonest tumour of the newborn.",
+   "Choriocarcinoma is a trophoblastic tumour of the uterus, unrelated to a mass on a child's back."
+  ],
+  "keyPoints": [
+   "Sacrococcygeal teratoma: from primitive streak remnants.",
+   "Site: lower back over sacrum and coccyx.",
+   "Commonest tumour of the newborn.",
+   "Choriocarcinoma: uterine trophoblastic tumour."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Choriocarcinoma arises from trophoblast in the uterus. Unlike that, a mass over the sacrum in an infant comes from primitive streak remnants."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / gastrulation and the primitive streak",
+    "page": "222"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:84": {
+  "answer": "b",
+  "correctRationale": "The amniotic cavity forms within the epiblast and then enlarges, and it is lined by the amnion. The amnion is ectoderm with a covering of extraembryonic somatopleuric mesoderm, which is the layer applied to the ectoderm. The splanchnopleuric mesoderm is the layer on the yolk sac, applied to the endoderm.",
+  "right": [
+   "The amniotic cavity forms within the epiblast and then enlarges, and it is lined by the amnion.",
+   "The amnion is ectoderm with a covering of extraembryonic somatopleuric mesoderm, which is the layer applied to the ectoderm.",
+   "The splanchnopleuric mesoderm is the layer on the yolk sac, applied to the endoderm."
+  ],
+  "keyPoints": [
+   "Amniotic cavity forms in the epiblast and enlarges.",
+   "Amnion = ectoderm + extraembryonic somatopleuric mesoderm.",
+   "Somatopleuric mesoderm surrounds the amniotic cavity.",
+   "Splanchnopleuric mesoderm covers the yolk sac."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "Splanchnopleuric mesoderm is the union of splanchnic mesoderm with endoderm, covering the yolk sac. Unlike that, the cavity lined by ectoderm is surrounded by somatopleuric mesoderm."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / second week, formation of the cavities",
+    "page": "219-220"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:85": {
+  "answer": "a",
+  "correctRationale": "Cleavage runs from two cells at about 30 hours to four at 40 hours, twelve at three days and sixteen at the fourth day. The 12 to 16 cell embryo is called the morula, from its resemblance to a mulberry. It enters the uterus about three days after fertilization, and a cavity then forms to make the blastocyst.",
+  "right": [
+   "Cleavage runs from two cells at about 30 hours to four at 40 hours, twelve at three days and sixteen at the fourth day.",
+   "The 12 to 16 cell embryo is called the morula, from its resemblance to a mulberry.",
+   "It enters the uterus about three days after fertilization, and a cavity then forms to make the blastocyst."
+  ],
+  "keyPoints": [
+   "Morula = 12-16 blastomeres.",
+   "2 cells at 30 h, 4 at 40 h, 16 at day 4.",
+   "It enters the uterus about 3 days after fertilization.",
+   "A cavity then forms the blastocyst."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Two to four blastomeres is the earliest cleavage stage at 30 and 40 hours. Unlike that, the morula is the 12 to 16 cell stage."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / cleavage",
+    "page": "213"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:86": {
+  "answer": "a",
+  "correctRationale": "The notochord forms the axis around which the axial skeleton develops, and it induces the overlying ectoderm to form the central nervous system. It degenerates as the vertebral bodies form. Its remnant persists as the nucleus pulposus of the intervertebral discs.",
+  "right": [
+   "The notochord forms the axis around which the axial skeleton develops, and it induces the overlying ectoderm to form the central nervous system.",
+   "It degenerates as the vertebral bodies form.",
+   "Its remnant persists as the nucleus pulposus of the intervertebral discs."
+  ],
+  "keyPoints": [
+   "Notochord: axis for the axial skeleton.",
+   "It induces the neural tube.",
+   "It degenerates as vertebrae form.",
+   "Remnant: nucleus pulposus."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The primitive streak is the groove through which cells ingress to form the germ layers, and the notochord arises from cells migrating through its node. Unlike that, the nucleus pulposus is the notochord's own remnant."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / notochord",
+    "page": "221-222"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:87": {
+  "answer": "a",
+  "correctRationale": "After birth the allantois is obliterated and transformed into the median umbilical ligament, running from the bladder to the umbilicus. The medial umbilical ligaments are the obliterated umbilical arteries, a similar name for a different structure. The ligamentum teres is the remnant of the umbilical vein, and the ligamentum venosum that of the ductus venosus.",
+  "right": [
+   "After birth the allantois is obliterated and transformed into the median umbilical ligament, running from the bladder to the umbilicus.",
+   "The medial umbilical ligaments are the obliterated umbilical arteries, a similar name for a different structure.",
+   "The ligamentum teres is the remnant of the umbilical vein, and the ligamentum venosum that of the ductus venosus."
+  ],
+  "keyPoints": [
+   "Allantois to median umbilical ligament.",
+   "Umbilical arteries to medial umbilical ligaments.",
+   "Umbilical vein to ligamentum teres.",
+   "Ductus venosus to ligamentum venosum."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The medial umbilical ligaments are the obliterated umbilical arteries. Unlike that, the allantois becomes the median umbilical ligament."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The ligamentum teres is the remnant of the umbilical vein. Unlike that, the allantois gives the median umbilical ligament."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The ligamentum venosum is the remnant of the ductus venosus. Unlike that, it is unrelated to the allantois."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / allantois and urachus",
+    "page": "232-233"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:88": {
+  "answer": "a",
+  "correctRationale": "Fertilization restores the diploid number of chromosomes, 46, by uniting two haploid gametes. It also determines the chromosomal sex and initiates cleavage. So initiating cleavage is a genuine result, while the haploid number is what the gametes already had.",
+  "right": [
+   "Fertilization restores the diploid number of chromosomes, 46, by uniting two haploid gametes.",
+   "It also determines the chromosomal sex and initiates cleavage.",
+   "So initiating cleavage is a genuine result, while the haploid number is what the gametes already had."
+  ],
+  "keyPoints": [
+   "Fertilization restores 46 chromosomes.",
+   "It determines chromosomal sex.",
+   "It initiates cleavage.",
+   "The zygote then divides into blastomeres."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The gametes are haploid and fertilization restores the diploid number. Unlike that, option a describes the cleavage that fertilization sets off."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / fertilization",
+    "page": "210-211"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:89": {
+  "answer": "a",
+  "correctRationale": "The zona pellucida is the acellular glycoprotein coat around the ovum, and the sperm must penetrate it to fertilize the egg. The cleaving embryo stays inside the zona for the first days. The zona is shed before implantation so that the blastocyst can attach to the endometrium.",
+  "right": [
+   "The zona pellucida is the acellular glycoprotein coat around the ovum, and the sperm must penetrate it to fertilize the egg.",
+   "The cleaving embryo stays inside the zona for the first days.",
+   "The zona is shed before implantation so that the blastocyst can attach to the endometrium."
+  ],
+  "keyPoints": [
+   "Zona pellucida: acellular glycoprotein coat.",
+   "Sperm penetrate it at fertilization.",
+   "It is shed before implantation.",
+   "Corona radiata lies outside the zona."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A zona still present at implantation would block attachment. Unlike that, it is lost before the blastocyst implants."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The sperm penetrates the zona to reach the egg, so the zona is present at fertilization. Unlike that, its disappearance comes later."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / fertilization and cleavage",
+    "page": "210-214"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:90": {
+  "answer": "a",
+  "correctRationale": "Relaxin is a hormone of pregnancy whose function is to soften the ligaments of the pelvis in preparation for birth. Progesterone maintains the endometrium, hCG sustains the corpus luteum early in pregnancy, and oestrogen supports growth of the uterus and breasts. The word placenta in the stem should read pelvis.",
+  "right": [
+   "Relaxin is a hormone of pregnancy whose function is to soften the ligaments of the pelvis in preparation for birth.",
+   "Progesterone maintains the endometrium, hCG sustains the corpus luteum early in pregnancy, and oestrogen supports growth of the uterus and breasts.",
+   "The word placenta in the stem should read pelvis."
+  ],
+  "keyPoints": [
+   "Relaxin softens pelvic ligaments before birth.",
+   "Progesterone maintains the endometrium.",
+   "hCG sustains the corpus luteum.",
+   "Oestrogen drives growth of uterus and breasts."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Progesterone maintains the decidua and inhibits uterine contraction. Unlike that, the ligament-softening hormone is relaxin."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "hCG maintains the corpus luteum in the first trimester. Unlike that, it does not soften ligaments."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Oestrogen promotes growth of the uterus and mammary glands. Unlike that, relaxin acts on the pelvic ligaments."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / hormones of pregnancy",
+    "page": "240"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": "The stem says ligaments of the placenta; the source's relaxin softens the ligaments of the pelvis. The answer is unaffected but the wording is a typo in the paper."
+ },
+ "final-2030:91": {
+  "answer": "a",
+  "correctRationale": "A Meckel diverticulum is the remnant of the vitellointestinal duct on the antimesenteric border of the ileum. When it becomes inflamed it produces pain and tenderness in the right lower abdomen, which is the picture that mimics appendicitis. A fibrous band is a peritoneal adhesion that traps bowel and causes obstruction instead.",
+  "right": [
+   "A Meckel diverticulum is the remnant of the vitellointestinal duct on the antimesenteric border of the ileum.",
+   "When it becomes inflamed it produces pain and tenderness in the right lower abdomen, which is the picture that mimics appendicitis.",
+   "A fibrous band is a peritoneal adhesion that traps bowel and causes obstruction instead."
+  ],
+  "keyPoints": [
+   "Meckel: remnant of the vitellointestinal duct.",
+   "Site: antimesenteric border of the ileum.",
+   "Inflammation mimics appendicitis.",
+   "Fibrous bands cause obstruction."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "A fibrous band causes intestinal obstruction by trapping a loop of bowel. Unlike that, the inflammation mimicking appendicitis comes from a Meckel diverticulum."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / vitellointestinal duct anomalies",
+    "page": "233"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:92": {
+  "answer": "a",
+  "correctRationale": "In velamentous placenta the cord is not attached to the placenta, and the umbilical vessels reach it by passing through the amniotic membrane. The vessels are therefore unprotected as they cross the membranes, which is why they can rupture. Battledore placenta is the other cord abnormality, with the cord attached at the margin of the disc.",
+  "right": [
+   "In velamentous placenta the cord is not attached to the placenta, and the umbilical vessels reach it by passing through the amniotic membrane.",
+   "The vessels are therefore unprotected as they cross the membranes, which is why they can rupture.",
+   "Battledore placenta is the other cord abnormality, with the cord attached at the margin of the disc."
+  ],
+  "keyPoints": [
+   "Velamentous: vessels run in the amnion.",
+   "Battledore: marginal insertion.",
+   "Normal: central insertion.",
+   "Velamentous vessels can rupture."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Battledore placenta has the cord attached at the margin, so the cord does reach the placenta. Unlike that, velamentous means no attachment at all."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / abnormalities of the placenta",
+    "page": "247"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:94": {
+  "answer": "c",
+  "correctRationale": "Lateral folding gives the embryo its cylindrical form and incorporates part of the yolk sac into the embryo to form the gut. The midgut stays connected to the extraembryonic yolk sac by the vitellointestinal duct, the yolk stalk. The allantois, buccopharyngeal membrane and cloacal membrane become ventral through the head and tail folds.",
+  "right": [
+   "Lateral folding gives the embryo its cylindrical form and incorporates part of the yolk sac into the embryo to form the gut.",
+   "The midgut stays connected to the extraembryonic yolk sac by the vitellointestinal duct, the yolk stalk.",
+   "The allantois, buccopharyngeal membrane and cloacal membrane become ventral through the head and tail folds."
+  ],
+  "keyPoints": [
+   "Lateral folding: cylindrical form and the gut.",
+   "Head fold: buccopharyngeal membrane, heart, septum transversum ventral.",
+   "Tail fold: cloacal membrane and allantois ventral.",
+   "Midgut connected by the vitellointestinal duct."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The allantois becomes ventral with the tail fold. Unlike that, forming the midgut is the result of lateral folding."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The oral, or buccopharyngeal, membrane becomes ventral with the head fold. Unlike that, lateral folding is what forms the gut."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "The cloacal membrane becomes ventral with the tail fold. Unlike that, the midgut is the product of lateral folding."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Embryology / folding of the embryo",
+    "page": "230-232"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:95": {
+  "answer": "d",
+  "correctRationale": "A control system has a sensor that detects a change, an integrator that compares the value with the set point and issues a command, and an effector that carries out the response. In shivering, the muscles generate heat, which is the response, so they are the effector. The sensor is the temperature-sensitive receptor, the integrator is the hypothalamic centre, and the set point is the reference value.",
+  "right": [
+   "A control system has a sensor that detects a change, an integrator that compares the value with the set point and issues a command, and an effector that carries out the response.",
+   "In shivering, the muscles generate heat, which is the response, so they are the effector.",
+   "The sensor is the temperature-sensitive receptor, the integrator is the hypothalamic centre, and the set point is the reference value."
+  ],
+  "keyPoints": [
+   "Control system: sensor, integrator, effector.",
+   "Sensor detects; integrator compares with the set point.",
+   "Effector produces the response, here shivering.",
+   "Shivering generates heat."
+  ],
+  "optionRationales": [
+   {
+    "label": "A",
+    "text": "",
+    "reason": "The integrator is the control centre that compares the detected value with the set point. Unlike that, the muscles carry out the response."
+   },
+   {
+    "label": "B",
+    "text": "",
+    "reason": "The sensor detects the change in temperature. Unlike that, the muscles act rather than sense."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "The set point is the reference value the system defends, not a part of the body that acts. Unlike that, the effector is the structure producing the response."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Functional Organization of the Human Body / control systems",
+    "page": "19-20"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
+ },
+ "final-2030:96": {
+  "answer": "a",
+  "correctRationale": "Body water is distributed in compartments: the intracellular fluid holds about two thirds, the interstitial fluid surrounds the cells, and the plasma fills the vessels. The transcellular fluid is the smallest fraction, made up of specialised secretions such as cerebrospinal, synovial and digestive fluids. So the least water sits in the transcellular compartment.",
+  "right": [
+   "Body water is distributed in compartments: the intracellular fluid holds about two thirds, the interstitial fluid surrounds the cells, and the plasma fills the vessels.",
+   "The transcellular fluid is the smallest fraction, made up of specialised secretions such as cerebrospinal, synovial and digestive fluids.",
+   "So the least water sits in the transcellular compartment."
+  ],
+  "keyPoints": [
+   "Largest: intracellular fluid.",
+   "Then interstitial fluid, then plasma.",
+   "Smallest: transcellular fluid.",
+   "Transcellular includes CSF, synovial and digestive secretions."
+  ],
+  "optionRationales": [
+   {
+    "label": "B",
+    "text": "",
+    "reason": "Interstitial fluid is a large compartment surrounding the cells. Unlike that, the smallest share is the transcellular fraction."
+   },
+   {
+    "label": "C",
+    "text": "",
+    "reason": "Plasma within the vessels is larger than the transcellular fraction. Unlike that, the transcellular fluid is the minor one."
+   },
+   {
+    "label": "D",
+    "text": "",
+    "reason": "Intracellular fluid is the largest compartment of all. Unlike that, the question asks for the smallest."
+   }
+  ],
+  "citations": [
+   {
+    "book": "Foundation of Medical Sciences, Functional Organization of the Human Body / body water",
+    "page": "16"
+   }
+  ],
+  "figure": null,
+  "figureCaption": null,
+  "sourceNote": null
  }
 };
