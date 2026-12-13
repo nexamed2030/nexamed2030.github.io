@@ -2,7 +2,13 @@
   'use strict';
   const questions = Array.isArray(window.FOUNDATION_QUESTIONS) ? window.FOUNDATION_QUESTIONS : [];
   const explanations = (window.FOUNDATION_EXPLANATIONS && typeof window.FOUNDATION_EXPLANATIONS === 'object') ? window.FOUNDATION_EXPLANATIONS : {};
-  questions.forEach((q) => { const entry = explanations[q.id]; if (entry) q.explanation = entry; });
+  questions.forEach((q) => {
+    const entry = explanations[q.id];
+    if (!entry) return;
+    q.explanation = entry;
+    // the payload's answer is authoritative where it differs from the bank's stored key
+    if (entry.answer) q.correctLabel = String(entry.answer).toLowerCase();
+  });
   const isFlagged = (q) => !!(q.explanation && q.explanation.flagged);
   const cardPanel = document.querySelector('.quiz-panel');
   const STORAGE_KEY = 'nexamed.foundation.quiz.progress.v1';

@@ -3699,7 +3699,7 @@ window.FOUNDATION_EXPLANATIONS = {
   "note": null
  },
  "final-2030:11": {
-  "answer": "a",
+  "answer": "d",
   "right": [
    "Nucleic acid chains grow by adding each new nucleotide to the free 3' hydroxyl of the growing chain, so synthesis runs 5' to 3'.",
    "The template strand is therefore read in the opposite direction, 3' to 5', and the two DNA strands are antiparallel.",
@@ -4363,7 +4363,7 @@ window.FOUNDATION_EXPLANATIONS = {
   "note": null
  },
  "final-2030:29": {
-  "answer": "c",
+  "answer": "a",
   "right": [
    "Hair is made of keratin, and keratin's strength comes from disulphide bonds between cysteine residues.",
    "A disulphide bond is the covalent cross-link between two cysteines, and it is what stabilises proteins such as keratin, albumin and insulin.",
@@ -5115,11 +5115,6 @@ window.FOUNDATION_EXPLANATIONS = {
     "label": "C",
     "text": "",
     "reason": "Number 3 also sits on the releasing face. Unlike that, entry from the ER happens at the opposite, convex face."
-   },
-   {
-    "label": "D",
-    "text": "",
-    "reason": "Number 4 marks a vesicle budding from the concave face, which is exit. Unlike that, the incoming side is the cis face."
    }
   ],
   "figure": "../assets/figures/golgi-figure.png",
@@ -5230,7 +5225,7 @@ window.FOUNDATION_EXPLANATIONS = {
   "note": null
  },
  "final-2030:54": {
-  "answer": "c",
+  "answer": "a",
   "right": [
    "Langerhans cells are antigen-presenting cells of the epidermis: they bind, process and present antigen to T lymphocytes.",
    "They are involved in the initiation of cutaneous contact hypersensitivity reactions.",
@@ -6835,11 +6830,6 @@ window.FOUNDATION_EXPLANATIONS = {
     "label": "C",
     "text": "",
     "reason": "Bronchial asthma is an inflammatory airway disease, relieved rather than caused by sympathetic bronchodilation. Unlike that, chronic stress acts through sustained cardiac stimulation."
-   },
-   {
-    "label": "D",
-    "text": "",
-    "reason": "Bradycardia is a slowing of the heart, which is the parasympathetic effect. Unlike that, chronic sympathetic stress accelerates the heart."
    }
   ],
   "figure": null,
@@ -7049,7 +7039,7 @@ window.FOUNDATION_EXPLANATIONS = {
   "note": null
  },
  "final-2030:113": {
-  "answer": "d",
+  "answer": "a",
   "right": [
    "Cervical vertebrae are identified by the foramen transversarium in each transverse process, which transmits the vertebral artery.",
    "They also have small bodies, bifid spines and the atlas and axis are the first two.",
