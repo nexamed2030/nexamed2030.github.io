@@ -98,6 +98,7 @@
       .then(function (res) {
         flushing = false;
         if (!res || !res.ok) return false;
+        q.forEach(function (item) { forget(item.qid); });
         write(QUEUE_KEY, []);
         return true;
       })
@@ -107,9 +108,19 @@
       });
   }
 
+  function forget(qid) {
+    var all = read(CACHE_KEY, {});
+    if (!all || typeof all !== "object" || !all[qid]) return;
+    delete all[qid];
+    write(CACHE_KEY, all);
+  }
+
   function record(qid, label) {
     if (optedOut()) return;
     enqueue(qid, label);
+    // the student's own answer must move the bars now, so drop the cached
+    // counts for this question and let the next render fetch fresh ones
+    forget(qid);
     flush();
   }
 
@@ -141,6 +152,9 @@
     var all = read(CACHE_KEY, {});
     var row = all && all[qid];
     if (!row || typeof row.fetchedAt !== "number") return null;
+    // never serve a cached "nobody has answered" result: the first real answer
+    // must show up immediately, not when the cache expires
+    if (!row.counts || !Object.keys(row.counts).length) return null;
     return row;
   }
 
