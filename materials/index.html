@@ -58,7 +58,8 @@
     var btn = e.target.closest ? e.target.closest('[data-video]') : null;
     if (!btn) return;
     e.preventDefault();
-    var holder = btn.parentElement.querySelector('.vplayer');
+    var item = btn.closest('.vitem') || btn.parentElement;
+    var holder = item.querySelector('.vplayer');
     if (!holder) return;
     if (openHolder && openHolder !== holder) { openHolder.innerHTML = ''; openHolder.hidden = true; }
     if (!holder.hidden) { holder.innerHTML = ''; holder.hidden = true; openHolder = null; return; }
