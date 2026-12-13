@@ -2287,3 +2287,26 @@ button.video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px
 @media (max-width: 480px) {
   .option-stat { font-size: 0.68rem; padding: 2px 6px; }
 }
+
+/* ---------- course materials ---------- */
+
+.mat-player-bar { position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(5, 24, 33, 0.94); }
+.mat-now { flex: 1 1 auto; min-width: 0; font-size: 0.78rem; color: var(--muted); }
+.mat-player-bar audio { flex: 0 0 auto; width: min(340px, 55%); height: 34px; }
+.mat-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.mat-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.mat-link, .mat-audio { font: inherit; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); text-decoration: none; padding: 4px 9px; border: 1px solid var(--gold-line-soft); border-radius: 999px; background: none; cursor: pointer; white-space: nowrap; }
+.mat-link:hover, .mat-audio:hover, .mat-link:focus-visible, .mat-audio:focus-visible { border-color: var(--gold); background: var(--gold-soft); }
+.mat-audio.is-playing { background: var(--gold-soft); border-color: var(--gold); }
+.mat-video { display: block; width: 100%; border-radius: 10px; margin-top: 8px; background: #000; }
+.mat-note { margin: 14px 0 0; font-size: 0.74rem; line-height: 1.5; color: var(--muted); }
+.mat-quiet { margin: 0 0 clamp(14px, 1.8vw, 20px); font-size: 0.84rem; }
+.mat-quiet a { color: var(--gold); font-weight: 700; text-decoration: none; }
+.mat-quiet a:hover, .mat-quiet a:focus-visible { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .mat-row { flex-wrap: wrap; }
+  .mat-actions { width: 100%; margin-left: 0; justify-content: flex-start; }
+  .mat-player-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .mat-player-bar audio { width: 100%; }
+}
