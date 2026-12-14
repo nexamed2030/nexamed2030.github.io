@@ -529,6 +529,24 @@
     "ZagKIql4w0I": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-02-Nucleic-acid-structure.pdf",
     "ggXTjVe62_M": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-03-DNA-replication.pdf",
     "aDCGkBDea1w": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-05-Transcription.pdf",
+    /* QfuMpNp2Mm0: a lecture that spans 2 of our files, in reading order */
+    "QfuMpNp2Mm0": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf"],
+    /* s0-EU427jUQ: a lecture that spans 3 of our files, in reading order */
+    "s0-EU427jUQ": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf"],
+    /* VvVlLDLIqp4: a lecture that spans 1 of our files, in reading order */
+    "VvVlLDLIqp4": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf"],
+    /* OcPO2pI0vyM: a lecture that spans 1 of our files, in reading order */
+    "OcPO2pI0vyM": ["/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf"],
+    /* 3ik0Hz11fvQ: a lecture that spans 2 of our files, in reading order */
+    "3ik0Hz11fvQ": ["/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf", "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf"],
+    /* rgniz_XC2MA: a lecture that spans 2 of our files, in reading order */
+    "rgniz_XC2MA": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-01-Nucleotide-chemistry.pdf", "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-02-Nucleic-acid-structure.pdf"],
+    /* 4iJqTuABWtk: a lecture that spans 1 of our files, in reading order */
+    "4iJqTuABWtk": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-03-DNA-replication.pdf"],
+    /* 1YtZZsCfh5w: a lecture that spans 2 of our files, in reading order */
+    "1YtZZsCfh5w": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-05-Transcription.pdf", "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-06-Protein-biosynthesis.pdf"],
+    /* vUa7irfzpic: a lecture that spans 2 of our files, in reading order */
+    "vUa7irfzpic": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-07-Regulation-of-gene-expression.pdf", "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-08-Gene-mutations.pdf"],
     /* chapter 13 cell signaling: Dr Mohamed Salama's one lecture */
     "dqTnbY4WITI": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-09-Cell-signaling.pdf",
     "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
@@ -566,6 +584,35 @@
     return a;
   }
 
+  /* a lecture that runs across more than one file: the word Summary, then the
+     parts in reading order, so the row shows a small ordered set */
+  function summarySet(hrefs) {
+    var wrap = document.createElement("span");
+    wrap.className = "lec-file-set";
+    var lead = document.createElement("span");
+    lead.className = "lec-file-lead";
+    lead.appendChild(document.createTextNode("Summary"));
+    wrap.appendChild(lead);
+    for (var i = 0; i < hrefs.length; i += 1) {
+      var a = document.createElement("a");
+      a.className = "lec-file lec-file--part";
+      a.href = hrefs[i];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("data-summary", "1");
+      a.setAttribute("aria-label",
+        "Open part " + (i + 1) + " of " + hrefs.length + " of this lecture's summary, in a new tab");
+      a.appendChild(document.createTextNode(String(i + 1)));
+      wrap.appendChild(a);
+    }
+    return wrap;
+  }
+
+  function linksOf(value) {
+    if (!value) return [];
+    return Object.prototype.toString.call(value) === "[object Array]" ? value : [value];
+  }
+
   function noSummary(className) {
     var note = document.createElement("span");
     note.className = className;
@@ -583,24 +630,31 @@
     for (var i = 0; i < rows.length; i += 1) {
       var li = rows[i].parentElement;
       if (!li) continue;
-      var href = LECTURE_SUMMARY[rows[i].getAttribute("data-vid")];
-      if (!href) {
+      var files = linksOf(LECTURE_SUMMARY[rows[i].getAttribute("data-vid")]);
+      if (!files.length) {
         if (!saysNone(li) && !li.querySelector(".lec-file")) li.appendChild(noSummary("lec-note"));
         continue;
       }
-      var existing = li.querySelector('a[href="' + href + '"]');
-      if (existing) {
-        // the row already carries the file under another name: give it the one
-        // wording used everywhere instead of a second link to the same PDF
-        if (existing.getAttribute("data-summary") === "1") continue;
-        existing.setAttribute("data-summary", "1");
-        existing.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
-        existing.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
+      if (files.length === 1) {
+        var href = files[0];
+        var existing = li.querySelector('a[href="' + href + '"]');
+        if (existing) {
+          // the row already carries the file under another name: give it the one
+          // wording used everywhere instead of a second link to the same PDF
+          if (existing.getAttribute("data-summary") === "1") continue;
+          existing.setAttribute("data-summary", "1");
+          existing.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
+          existing.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
+          continue;
+        }
+        if (li.querySelector(".lec-file")) continue;
+        var player = li.querySelector(".lec-player");
+        li.insertBefore(summaryLink(href), player || null);
         continue;
       }
-      if (li.querySelector(".lec-file")) continue;
-      var player = li.querySelector(".lec-player");
-      li.insertBefore(summaryLink(href), player || null);
+      if (li.querySelector(".lec-file-set")) continue;
+      var holder = li.querySelector(".lec-player");
+      li.insertBefore(summarySet(files), holder || null);
     }
 
     // the same rows on the all-videos pages, which use their own classes
@@ -608,23 +662,31 @@
     for (var v = 0; v < vids.length; v += 1) {
       var vli = vids[v].parentElement;
       if (!vli) continue;
-      var vhref = LECTURE_SUMMARY[vids[v].getAttribute("data-vid")];
-      if (!vhref) {
+      var vfiles = linksOf(LECTURE_SUMMARY[vids[v].getAttribute("data-vid")]);
+      if (!vfiles.length) {
         if (!saysNone(vli)) vli.appendChild(noSummary("video-note"));
         continue;
       }
       if (vli.querySelector('a[data-summary="1"]')) continue;
-      var a = document.createElement("a");
-      a.className = "video-ext";
-      a.setAttribute("data-summary", "1");
-      a.href = vhref;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
-      a.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
       var ext = vli.querySelector(".video-ext");
-      if (ext) vli.insertBefore(a, ext.nextSibling);
-      else vli.appendChild(a);
+      for (var k = 0; k < vfiles.length; k += 1) {
+        var a = document.createElement("a");
+        a.className = "video-ext";
+        a.setAttribute("data-summary", "1");
+        a.href = vfiles[k];
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.setAttribute("aria-label",
+          "Open part " + (k + 1) + " of this lecture's summary as a PDF, in a new tab");
+        a.innerHTML = (vfiles.length > 1 ? "Summary " + (k + 1) : "Summary") +
+                      ' <span aria-hidden="true">&#8599;</span>';
+        if (ext) {
+          vli.insertBefore(a, ext.nextSibling);
+          ext = a;
+        } else {
+          vli.appendChild(a);
+        }
+      }
     }
 
     var readings = document.querySelectorAll(".lec-list audio");

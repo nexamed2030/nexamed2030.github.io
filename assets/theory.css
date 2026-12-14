@@ -158,6 +158,11 @@
   vertical-align: middle;
 }
 .lec-file:hover { border-color: var(--gold); }
+
+/* a lecture that spans several files: the word Summary, then the parts in order */
+.lec-file-set { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; vertical-align: middle; }
+.lec-file-lead { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+.lec-file--part { min-width: 30px; justify-content: center; padding: 0 9px; margin-left: 0; }
 .lec-file:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 /* the doctors' cards on a chapter page: the same shape the subject pages use,
