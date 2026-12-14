@@ -528,6 +528,7 @@
     /* chapter 15, an inferred placement: the row already carries its own note */
     "ZagKIql4w0I": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-02-Nucleic-acid-structure.pdf",
     "ggXTjVe62_M": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-03-DNA-replication.pdf",
+    "aDCGkBDea1w": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-05-Transcription.pdf",
     "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
   };
 
