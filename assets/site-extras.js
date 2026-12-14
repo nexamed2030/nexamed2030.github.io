@@ -157,9 +157,38 @@
     });
   }
 
+  /* a screenshot, preview or test browser reads the figure without being counted */
+  function automatedBrowser() {
+    try {
+      if (navigator.webdriver) return true;
+    } catch (err) { /* a person's browser */ }
+    return false;
+  }
+
+  function peek(el) {
+    var req;
+    try {
+      req = window.fetch(STATS_ENDPOINT.replace(/\/+$/, "") + "/stats", { cache: "no-store" });
+    } catch (err) {
+      return;
+    }
+    req.then(function (res) {
+      if (!res || !res.ok) throw new Error("unavailable");
+      return res.json();
+    }).then(function (data) {
+      render(el, data);
+    }).catch(function () {
+      /* backend unavailable: leave the figure hidden rather than guess */
+    });
+  }
+
   function startStats() {
     var el = statsSlot();
     if (!el) return;
+    if (automatedBrowser()) {
+      peek(el);
+      return;
+    }
     var id = statsId();
     if (!id) return;
     beat(el, id);
