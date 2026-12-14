@@ -529,6 +529,8 @@
     "ZagKIql4w0I": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-02-Nucleic-acid-structure.pdf",
     "ggXTjVe62_M": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-03-DNA-replication.pdf",
     "aDCGkBDea1w": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-05-Transcription.pdf",
+    /* chapter 13 cell signaling: Dr Mohamed Salama's one lecture */
+    "dqTnbY4WITI": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-09-Cell-signaling.pdf",
     "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
   };
 
