@@ -524,6 +524,7 @@
     "DlNp-tiXYcc": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf",
     "wRiN04oXDPw": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-03-Control-and-Isoenzymes.pdf",
     "DtJEzdOv_DY": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-03-Control-and-Isoenzymes.pdf",
+    "3YNdktztDRI": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-04-Clinical-importance-classification-coenzymes.pdf",
     "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
   };
 
@@ -535,7 +536,8 @@
     "agha-read-11.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf",
     "agha-read-12.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-01-Definition-specificity-mechanism.pdf",
     "agha-read-13.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf",
-    "agha-read-14.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-03-Control-and-Isoenzymes.pdf"
+    "agha-read-14.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-03-Control-and-Isoenzymes.pdf",
+    "agha-read-15.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-04-Clinical-importance-classification-coenzymes.pdf"
   };
 
   function summaryLink(href) {
