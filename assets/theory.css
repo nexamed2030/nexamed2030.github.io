@@ -159,6 +159,17 @@
 }
 .lec-file:hover { border-color: var(--gold); }
 
+/* the summary line: always its own line under the title, one control or three */
+.lec-sum-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.lec-sum-line .lec-file { margin-left: 0; }
+.lec-sum-line .lec-note { margin-left: 0; }
+
 /* a lecture that spans several files: the word Summary, then the parts in order */
 .lec-file-set { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; vertical-align: middle; }
 .lec-file-lead { font-size: 0.68rem; font-weight: 600; color: var(--muted); }

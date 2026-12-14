@@ -569,6 +569,15 @@
     "agha-read-15.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-04-Clinical-importance-classification-coenzymes.pdf"
   };
 
+  /* every summary control sits on its own line under the title, so the column
+     reads the same whether a row opens one file or three */
+  function sumLine(node) {
+    var line = document.createElement("span");
+    line.className = "lec-sum-line";
+    line.appendChild(node);
+    return line;
+  }
+
   function summaryLink(href) {
     var a = document.createElement("a");
     a.className = "lec-file";
@@ -581,14 +590,14 @@
     arrow.setAttribute("aria-hidden", "true");
     arrow.innerHTML = "&#8599;";
     a.appendChild(arrow);
-    return a;
+    return sumLine(a);
   }
 
   /* a lecture that runs across more than one file: the word Summary, then the
      parts in reading order, so the row shows a small ordered set */
   function summarySet(hrefs) {
     var wrap = document.createElement("span");
-    wrap.className = "lec-file-set";
+    wrap.className = "lec-sum-line";
     var lead = document.createElement("span");
     lead.className = "lec-file-lead";
     lead.appendChild(document.createTextNode("Summary"));
@@ -606,11 +615,6 @@
       wrap.appendChild(a);
     }
     return wrap;
-  }
-
-  function linksOf(value) {
-    if (!value) return [];
-    return Object.prototype.toString.call(value) === "[object Array]" ? value : [value];
   }
 
   function noSummary(className) {
@@ -632,7 +636,9 @@
       if (!li) continue;
       var files = linksOf(LECTURE_SUMMARY[rows[i].getAttribute("data-vid")]);
       if (!files.length) {
-        if (!saysNone(li) && !li.querySelector(".lec-file")) li.appendChild(noSummary("lec-note"));
+        if (!saysNone(li) && !li.querySelector(".lec-file")) {
+          li.appendChild(sumLine(noSummary("lec-note")));
+        }
         continue;
       }
       if (files.length === 1) {
@@ -641,10 +647,15 @@
         if (existing) {
           // the row already carries the file under another name: give it the one
           // wording used everywhere instead of a second link to the same PDF
-          if (existing.getAttribute("data-summary") === "1") continue;
           existing.setAttribute("data-summary", "1");
           existing.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
           existing.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
+          if (!existing.parentElement || existing.parentElement.className !== "lec-sum-line") {
+            var line = document.createElement("span");
+            line.className = "lec-sum-line";
+            existing.parentNode.insertBefore(line, existing);
+            line.appendChild(existing);
+          }
           continue;
         }
         if (li.querySelector(".lec-file")) continue;
