@@ -26,6 +26,29 @@
     return (out || "d") + "-" + Date.now().toString(16) + "-" + Math.random().toString(16).slice(2, 10);
   }
 
+  var STATS_ENDPOINT = (typeof window.STATS_ENDPOINT === "string" && window.STATS_ENDPOINT)
+    || "https://nexamed-cohort.nexamed.workers.dev";
+  var STATS_KEY = "nexamed.stats.id";
+  var STATS_RE = /^[a-z0-9]{8,40}$/;
+
+  /* a random id for the counter alone: deliberately not the id used for answers,
+     so the visit counts and the quiz answers cannot be joined to each other */
+  function statsId() {
+    try {
+      var id = window.localStorage.getItem(STATS_KEY);
+      if (id && STATS_RE.test(id)) return id;
+      id = "";
+      var bytes = new Uint8Array(12);
+      window.crypto.getRandomValues(bytes);
+      for (var i = 0; i < bytes.length; i += 1) id += ("0" + bytes[i].toString(16)).slice(-2);
+      if (!STATS_RE.test(id)) return "";
+      window.localStorage.setItem(STATS_KEY, id);
+      return id;
+    } catch (err) {
+      return "";
+    }
+  }
+
   function deviceId() {
     try {
       var id = window.localStorage.getItem(DEVICE_KEY);
@@ -60,16 +83,21 @@
   }
 
   function render(el, data) {
-    if (!data || data.ok !== true) return;
-    if (typeof data.visitors !== "number" || typeof data.online !== "number") return;
-    el.textContent = number(data.visitors) + " visits \u00b7 " + number(data.online) + " online now";
+    if (!data || typeof data.online !== "number" || typeof data.devices !== "number") return;
+    var line = document.createElement("span");
+    line.textContent = number(data.online) + " on the site now \u00b7 "
+      + number(data.devices) + " devices have visited";
+    var note = document.createElement("span");
+    note.className = "site-stats-note";
+    note.textContent = "Counted from a random id on this device. No IP address, no tracking.";
+    el.replaceChildren(line, note);
     el.hidden = false;
   }
 
   function beat(el, id) {
     var req;
     try {
-      req = window.fetch("/api/stats", {
+      req = window.fetch(STATS_ENDPOINT.replace(/\/+$/, "") + "/stats", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ id: id }),
@@ -92,7 +120,7 @@
   function startStats() {
     var el = statsSlot();
     if (!el) return;
-    var id = deviceId();
+    var id = statsId();
     if (!id) return;
     beat(el, id);
     window.setInterval(function () {

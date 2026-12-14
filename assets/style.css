@@ -2766,3 +2766,7 @@ html[data-theme="light"] {
   .tg-year { gap: 10px; }
   .tg-year-name { min-width: 0; width: 100%; }
 }
+
+/* the live counter in the footer */
+.site-stats { display: block; margin-top: 10px; font-size: 0.74rem; color: var(--muted); }
+.site-stats-note { display: block; margin-top: 3px; font-size: 0.68rem; color: var(--dim); }
