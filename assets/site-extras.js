@@ -257,10 +257,119 @@
   function startWorker() {
     if (!("serviceWorker" in navigator)) return;
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/sw.js").catch(function () {
+      navigator.serviceWorker.register("/sw.js").then(function (reg) {
+        watchForUpdate(reg);
+        // look for a new version now, and again when the tab comes back
+        reg.update().catch(function () { /* offline: nothing to check */ });
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") {
+            reg.update().catch(function () { /* still offline */ });
+          }
+        });
+      }).catch(function () {
         /* no worker, no install prompt; the site works exactly as before */
       });
     });
+  }
+
+  /* ---------------------------------------------------------------- update
+     A deploy is picked up on the next open because pages are network-first.
+     This is for the tab that is already open: it says a new version is here,
+     and offers one clean reload. Ignored, it waits and applies on the next
+     open; it never nags. */
+  var HAD_CONTROLLER = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  var UPD_DISMISSED = "nexamed.update.dismissed";
+  var UPD_PLACE = "nexamed.update.place";
+  var updNote = null;
+
+  function dismissed() {
+    try { return sessionStorage.getItem(UPD_DISMISSED) === "1"; } catch (err) { return false; }
+  }
+
+  function buildNote() {
+    if (updNote) return updNote;
+    var box = document.createElement("div");
+    box.className = "update-note";
+    box.id = "update-note";
+    box.setAttribute("role", "status");
+    box.innerHTML = '<span class="update-note-text">'
+      + '<span lang="ar" dir="rtl">نسخة جديدة متاحة</span>'
+      + '<span class="update-note-en">A new version is available</span>'
+      + '</span>'
+      + '<button class="update-note-go" type="button" lang="ar">تحديث<span class="update-note-sep" aria-hidden="true"> · </span><span class="update-note-en">Update</span></button>'
+      + '<button class="update-note-x" type="button" aria-label="Dismiss this notice">\u2715</button>';
+    box.querySelector(".update-note-x").addEventListener("click", function () {
+      box.classList.remove("is-shown");
+      try { sessionStorage.setItem(UPD_DISMISSED, "1"); } catch (err) { /* it just may come back */ }
+    });
+    box.querySelector(".update-note-go").addEventListener("click", function () {
+      box.classList.remove("is-shown");
+      // keep the place across the reload
+      try {
+        sessionStorage.setItem(UPD_PLACE, JSON.stringify({
+          href: location.pathname + location.search, y: window.scrollY || 0, at: Date.now()
+        }));
+      } catch (err) { /* nothing to restore */ }
+      var reg = box._reg;
+      var waiting = reg && reg.waiting;
+      if (waiting) {
+        var done = false;
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (done) return;
+          done = true;
+          location.reload();
+        });
+        waiting.postMessage({ type: "SKIP_WAITING" });
+        // if the handshake is slow, reload anyway: the new version is already installed
+        setTimeout(function () { if (!done) { done = true; location.reload(); } }, 2500);
+      } else {
+        location.reload();
+      }
+    });
+    document.body.appendChild(box);
+    updNote = box;
+    return box;
+  }
+
+  function showNote(reg) {
+    if (dismissed()) return;
+    var box = buildNote();
+    box._reg = reg;
+    requestAnimationFrame(function () { box.classList.add("is-shown"); });
+  }
+
+  function watchForUpdate(reg) {
+    if (reg.waiting && HAD_CONTROLLER) showNote(reg);
+    // the worker itself says when a new version has taken over
+    navigator.serviceWorker.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "NEXAMED_UPDATED" && HAD_CONTROLLER) {
+        showNote(reg);
+      }
+    });
+    reg.addEventListener("updatefound", function () {
+      var fresh = reg.installing;
+      if (!fresh) return;
+      fresh.addEventListener("statechange", function () {
+        // a worker only means "new version" if one was already in charge
+        if (fresh.state === "installed" && HAD_CONTROLLER) showNote(reg);
+      });
+    });
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (updNote && updNote.classList.contains("is-shown")) return; /* the reload path handles it */
+    });
+  }
+
+  /* put them back where they were after an update reload */
+  function restorePlace() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(UPD_PLACE); } catch (err) { return; }
+    if (!raw) return;
+    var saved;
+    try { saved = JSON.parse(raw); } catch (err) { return; }
+    try { sessionStorage.removeItem(UPD_PLACE); } catch (err) { /* fine */ }
+    if (!saved || saved.href !== location.pathname + location.search) return;
+    if (Date.now() - saved.at > 120000) return;
+    if (saved.y > 0) window.scrollTo(0, saved.y);
   }
 
   function init() {
@@ -268,6 +377,7 @@
     startStats();
     startMenu();
     startWorker();
+    restorePlace();
   }
 
   if (document.readyState === "loading") {

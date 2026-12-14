@@ -4,8 +4,10 @@
      - HTML: network first, cache only as the offline fallback.
      - images and fonts: cache first, they are content-addressed by URL and change rarely.
      - everything else (JS, CSS, PDFs, audio, the Worker API): untouched, straight to the network.
-   Bump CACHE when the fallback rules change; old caches are dropped on activate. */
-var CACHE = "nexamed-shell-v4";
+   Bump CACHE when the fallback rules change; old caches are dropped on activate.
+   A new version installs and then WAITS: the page offers the update, and it also
+   takes over by itself the next time every tab is closed. */
+var CACHE = "nexamed-shell-v8";
 var MEDIA = "nexamed-media-v1";
 var SHELL = ["/", "/offline.html", "/icons/icon-192.png", "/icons/icon-512.png"];
 
@@ -13,8 +15,13 @@ self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
       return cache.addAll(SHELL).catch(function () { /* a missing shell file must not block install */ });
-    }).then(function () { return self.skipWaiting(); })
+    })
   );
+});
+
+/* the page asks for this when someone taps the update notice */
+self.addEventListener("message", function (event) {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", function (event) {
@@ -23,7 +30,14 @@ self.addEventListener("activate", function (event) {
       return Promise.all(keys.map(function (key) {
         return (key === CACHE || key === MEDIA) ? null : caches.delete(key);
       }));
-    }).then(function () { return self.clients.claim(); })
+    }).then(function () { return self.clients.claim(); }).then(function () {
+      /* tell any open tab that a new version has just taken over */
+      return self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+        list.forEach(function (client) {
+          try { client.postMessage({ type: "NEXAMED_UPDATED" }); } catch (err) { /* nothing to tell */ }
+        });
+      });
+    })
   );
 });
 
