@@ -138,6 +138,28 @@
 .lec-slides:hover { border-color: var(--gold); background: var(--gold-soft); }
 .lec-slides:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
+/* the lecture's summary file, where one covers that lecture: same pill as the
+   slides link, so a summary link looks the same wherever it is wired */
+.lec-file {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  margin-left: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.lec-file:hover { border-color: var(--gold); }
+.lec-file:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
 /* the doctors' cards on a chapter page: the same shape the subject pages use,
    in the site's own colours so both themes read correctly */
 .doctors { margin-top: 46px; }

@@ -497,8 +497,62 @@
     if (saved.y > 0) window.scrollTo(0, saved.y);
   }
 
+  /* ---------- each lecture's summary file ---------- */
+
+  /* One link per lecture row, to the summary file that covers that lecture and
+     no other. Keyed by the row's video id, so a rebuilt chapter page keeps its
+     links, and a lecture with no file simply has no entry and no link. */
+  var LECTURE_SUMMARY = {
+    "Lb-Of1GQwbA": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf",
+    "x3QNUR_xZb8": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf",
+    "TR4vCZunkCw": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf",
+    "4dxdrpV4Jhw": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf",
+    "NkxfEgESwzI": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf",
+    "iHTGUIulICg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf",
+    "Y86TR9pvgPg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf"
+  };
+
+  function summaryLink(href) {
+    var a = document.createElement("a");
+    a.className = "lec-file";
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
+    a.appendChild(document.createTextNode("Summary "));
+    var arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.innerHTML = "&#8599;";
+    a.appendChild(arrow);
+    return a;
+  }
+
+  function startSummaries() {
+    var rows = document.querySelectorAll(".lec[data-vid]");
+    for (var i = 0; i < rows.length; i += 1) {
+      var href = LECTURE_SUMMARY[rows[i].getAttribute("data-vid")];
+      if (!href) continue;
+      var li = rows[i].parentElement;
+      if (!li) continue;
+      var existing = li.querySelector('a[href="' + href + '"]');
+      if (existing) {
+        // the row already carries the file under another name: give it the one
+        // wording used everywhere instead of a second link to the same PDF
+        if (existing.getAttribute("data-summary") === "1") continue;
+        existing.setAttribute("data-summary", "1");
+        existing.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
+        existing.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
+        continue;
+      }
+      if (li.querySelector(".lec-file")) continue;
+      var player = li.querySelector(".lec-player");
+      li.insertBefore(summaryLink(href), player || null);
+    }
+  }
+
   function init() {
     startBanner();
+    startSummaries();
     startStats();
     startMenu();
     startWorker();
