@@ -2379,15 +2379,15 @@ body.nav-open { overflow: hidden; }
 
 /* ---------- question index: the whole set, one tap away ---------- */
 
-.quiz-view.has-index { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 20px; align-items: start; }
+.quiz-view.has-index { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; align-items: start; }
 .qindex { order: -1; position: sticky; top: 84px; max-height: calc(100vh - 120px); overflow: auto; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(6, 32, 42, 0.55); }
 .qindex-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .qindex-close { display: none; }
-.qindex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.qindex-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .qindex-item {
-  display: grid; place-items: center; min-height: 34px; padding: 0;
-  border: 1px solid var(--line-2); border-radius: 9px; background: none;
-  color: var(--muted); font: inherit; font-size: 0.8rem; font-weight: 700;
+  display: grid; place-items: center; min-height: 42px; padding: 0;
+  border: 1px solid var(--line-2); border-radius: 10px; background: none;
+  color: var(--muted); font: inherit; font-size: 0.9rem; font-weight: 700;
   font-variant-numeric: tabular-nums; cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
@@ -2419,10 +2419,23 @@ body.nav-open { overflow: hidden; }
   .qindex-head { font-size: 0.72rem; }
   .qindex-close { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-2); border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
   .qindex-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .qindex-item { min-height: 42px; font-size: 0.86rem; }
+  .qindex-item { min-height: 46px; font-size: 0.9rem; }
   .qindex-scrim { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(2, 10, 15, 0.62); opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
   .qindex.is-open ~ .qindex-scrim { opacity: 1; pointer-events: auto; }
 }
 
 /* the honest empty state under the options */
 .cohort-note { margin: 12px 0 0; font-size: 0.76rem; line-height: 1.5; color: var(--dim); }
+
+/* ---------- offline recordings ---------- */
+.offline-summary { margin: 0 0 14px; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+.offline-save.is-saved { border-color: rgba(116, 213, 173, 0.55); color: var(--green); background: rgba(116, 213, 173, 0.10); }
+.offline-save[disabled] { opacity: 0.6; cursor: default; }
+.offline-dl { border-color: var(--line-2); }
+.offline-note { display: block; width: 100
+/* ---------- offline recordings ---------- */
+.offline-summary { margin: 0 0 14px; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+.offline-save.is-saved { border-color: rgba(116, 213, 173, 0.55); color: var(--green); background: rgba(116, 213, 173, 0.10); }
+.offline-save[disabled] { opacity: 0.6; cursor: default; }
+.offline-note { display: block; width: 100%; margin-top: 6px; font-size: 0.72rem; color: var(--gold); }
+.lec-list--audio .offline-dl, .lec-list--audio .offline-save { font-size: 0.66rem; padding: 3px 8px; }

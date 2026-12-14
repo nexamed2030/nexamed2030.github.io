@@ -5,7 +5,8 @@
      - images and fonts: cache first, they are content-addressed by URL and change rarely.
      - everything else (JS, CSS, PDFs, audio, the Worker API): untouched, straight to the network.
    Bump CACHE when the fallback rules change; old caches are dropped on activate. */
-var CACHE = "nexamed-shell-v3";
+var CACHE = "nexamed-shell-v4";
+var MEDIA = "nexamed-media-v1";
 var SHELL = ["/", "/offline.html", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", function (event) {
@@ -20,7 +21,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        return key === CACHE ? null : caches.delete(key);
+        return (key === CACHE || key === MEDIA) ? null : caches.delete(key);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -37,6 +38,17 @@ self.addEventListener("fetch", function (event) {
   var url;
   try { url = new URL(request.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;   /* fonts from Google, YouTube embeds: leave alone */
+
+
+  /* saved recordings: only ever the ones the student chose */
+  if (/\.(m4a|mp4|mp3)$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.open(MEDIA).then(function (cache) {
+        return cache.match(request).then(function (hit) { return hit || fetch(request); });
+      })
+    );
+    return;
+  }
 
   if (isAsset(url)) {
     event.respondWith(
