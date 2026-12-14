@@ -2824,3 +2824,14 @@ a.mat-row:hover, a.mat-row:focus-visible { border-color: var(--gold-line); backg
 @media (max-width: 480px) {
   .header-inner .header-cta { display: none; }
 }
+
+/* the exam's review, after submitting: every question back, with the split on
+   each option. These rows are read, not clicked, so they carry no hover. */
+.review-options { display: grid; gap: 8px; margin: 10px 0 14px; }
+.review-options .option { cursor: default; }
+.review-options .option:hover,
+.review-options .option:hover:not(:disabled) { transform: none; }
+.review-options .option.correct:hover { border-color: var(--state-ok-line); background: var(--state-ok-bg); }
+.review-options .option.wrong:hover { border-color: var(--state-bad-line); background: var(--state-bad-bg); }
+.review-options .option:not(.correct):not(.wrong):hover { border-color: var(--line); background: rgb(var(--wash) / 0.025); }
+.option-tag--mine { color: var(--red); }

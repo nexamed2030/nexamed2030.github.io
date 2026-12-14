@@ -289,7 +289,9 @@
     });
     byId('feedback').hidden = true;
     if (state.mode === 'practice' && state.selected !== null) showFeedback(q, state.selected === q.correctLabel);
-    if (cohort()) cohort().paint(byId('options'), q.id, q.options.map((option) => option.label), state.selected !== null);
+    // practice only: an exam shows nothing until it is submitted, so the split
+    // cannot hint at the right answer while the paper is still open
+    if (cohort()) cohort().paint(byId('options'), q.id, q.options.map((option) => option.label), state.mode === 'practice' && state.selected !== null);
     byId('submitExam').hidden = state.mode !== 'exam';
     byId('timer').hidden = state.mode !== 'exam';
     paintIndex();
@@ -340,11 +342,29 @@
     byId('resultMessage').textContent = `${timedOut ? 'Time is up. ' : ''}${answered} answered, ${state.list.length - answered} unanswered. Review your missed questions below. Answers and score were saved on this device.`;
     byId('examSummary').innerHTML = `<div class="quiz-stat"><strong>${correct}/${state.list.length}</strong><span>Correct</span></div><div class="quiz-stat"><strong>${wrong.length}</strong><span>Wrong answered</span></div><div class="quiz-stat"><strong>${answered}</strong><span>Answered</span></div>`;
     const review = byId('reviewList');
-    if (!wrong.length) review.innerHTML = '<p class="small-note">No wrong answers in this exam. Unanswered questions were not scored as wrong.</p>';
-    else review.innerHTML = `<h3>Review missed questions</h3>${wrong.map((q) => {
+    // every question comes back after submitting, not just the missed ones: the
+    // correct answer and the split per option are what the exam was withholding
+    const reviewItem = (q, i) => {
       const ex = q.explanation;
-      return `<article class="review-item"><div class="badges"><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(state.answers[q.id])}. ${escapeHtml(selectedText(q, state.answers[q.id]))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key points:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
-    }).join('')}`;
+      const mine = state.answers[q.id];
+      const answeredThis = mine !== undefined;
+      const optionRows = q.options.map((option) => {
+        const isCorrect = option.label === q.correctLabel;
+        const isMine = answeredThis && option.label === mine;
+        const cls = ['option'];
+        if (isCorrect) cls.push('correct');
+        else if (isMine) cls.push('wrong');
+        return `<div class="opt-row"><div class="${cls.join(' ')}" data-label="${escapeHtml(option.label)}"><span class="option-key">${escapeHtml(option.label)}</span><span class="option-text">${escapeHtml(option.text)}</span>${isMine ? '<span class="option-tag option-tag--mine">Your answer</span>' : ''}${isCorrect && !isMine ? '<span class="option-tag">Answer</span>' : ''}</div></div>`;
+      }).join('');
+      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? `${escapeHtml(mine)}. ${escapeHtml(selectedText(q, mine))}` : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><div class="review-options" data-qid="${escapeHtml(q.id)}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key points:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+    };
+    review.innerHTML = `<h3>Every question in this exam</h3>${state.list.map(reviewItem).join('')}`;
+    if (cohort()) {
+      review.querySelectorAll('.review-options').forEach((box) => {
+        const labels = (box.dataset.labels || '').split(',').filter(Boolean);
+        cohort().paint(box, box.dataset.qid, labels, true);
+      });
+    }
     store.exams.unshift({ at: new Date().toISOString(), total: state.list.length, answered, correct, score, wrong: wrong.map((q) => q.id) });
     store.exams = store.exams.slice(0, 20); save(); byId('resultsView').scrollIntoView({ behavior:'smooth', block:'start' });
   };
