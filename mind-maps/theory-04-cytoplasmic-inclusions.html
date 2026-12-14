@@ -58,6 +58,16 @@
 <aside class="rail"><h2>On this page</h2><ol><li><a href="#what-an-inclusion-is">What an inclusion is</a></li><li><a href="#a-glycogen">A. Glycogen</a></li><li><a href="#b-lipids">B. Lipids</a></li><li><a href="#c-proteins">C. Proteins</a></li><li><a href="#d-pigments">D. Pigments</a></li></ol></aside>
     </div>
   </section>
+<section class="doctors" id="videos"><div class="wrap">
+<div class="section-head"><h2>Doctors who explain this chapter</h2><span>1 video</span></div>
+<div class="doc-grid">
+<article class="doc-card"><h3 class="doc-name">Dr Iman Nabil <a class="doc-link" href="https://www.youtube.com/playlist?list=PLAlbG9dixa2h0FoB7SydRDcCTySUixPU0" target="_blank" rel="noopener">playlist &nearr;</a></h3>
+<p class="doc-meta">1 video</p>
+<h4 class="block-label">Explanation <span>1</span></h4><ol class="lec-list">
+<li><button class="lec" type="button" data-vid="r3rb9eT6iuY" aria-expanded="false"><span class="lec-name">Centrosome and cell inclusions</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+</ol>
+</article>
+</div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -68,5 +78,41 @@
   </div>
 </footer>
 <script src="/assets/site-extras.js" defer></script>
+<script>
+/* one player at a time, under the row that was tapped: opening a lecture closes
+   the one already open, and tapping the open row again puts the page back */
+(function () {
+  var open = null;
+  function close(holder) {
+    if (!holder) return;
+    holder.innerHTML = '';
+    holder.hidden = true;
+    var b = holder.parentElement.querySelector('.lec');
+    if (b) b.setAttribute('aria-expanded', 'false');
+    if (open === holder) open = null;
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lec') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var holder = btn.parentElement.querySelector('.lec-player');
+    if (!holder) return;
+    if (open && open !== holder) close(open);
+    if (!holder.hidden) { close(holder); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-vid') + '?autoplay=1&rel=0';
+    var name = btn.querySelector('.lec-name');
+    f.title = name ? name.textContent : 'Lecture';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.loading = 'lazy';
+    holder.appendChild(f);
+    holder.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    open = holder;
+  });
+})();
+</script>
+
 </body>
 </html>

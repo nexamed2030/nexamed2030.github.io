@@ -15,12 +15,12 @@
 .prose { min-width: 0; font-size: 1rem; line-height: 1.72; color: #dbe8ec; }
 .prose > *:first-child { margin-top: 0; }
 .prose h2 {
-  font-size: clamp(1.22rem, 2.1vw, 1.5rem); color: var(--text); margin: 2.1em 0 0.7em;
+  font-size: clamp(1.22rem, 2.1vw, 1.5rem); color: var(--ink); margin: 2.1em 0 0.7em;
   padding-top: 0.9em; border-top: 1px solid var(--line); letter-spacing: -0.01em; scroll-margin-top: 24px;
 }
 .prose h2::before { content: ""; display: block; width: 34px; height: 2px; background: var(--gold); margin-bottom: 14px; }
 .prose h3 { font-size: 1.06rem; color: var(--gold-lift); margin: 1.7em 0 0.5em; scroll-margin-top: 24px; }
-.prose h4 { font-size: 0.95rem; color: var(--text); margin: 1.3em 0 0.35em; text-transform: uppercase; letter-spacing: 0.07em; }
+.prose h4 { font-size: 0.95rem; color: var(--ink); margin: 1.3em 0 0.35em; text-transform: uppercase; letter-spacing: 0.07em; }
 .prose p { margin: 0 0 1em; }
 .prose ul, .prose ol { margin: 0 0 1.1em; padding-left: 1.25em; }
 .prose li { margin: 0 0 0.42em; }
@@ -51,12 +51,12 @@
 
 .chapnav { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--line); }
 .chapnav a { flex: 1 1 220px; text-decoration: none; color: var(--muted); font-size: 0.86rem; }
-.chapnav a:hover { color: var(--text); }
+.chapnav a:hover { color: var(--ink); }
 .chapnav .dir { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
 .chapnav .next { text-align: right; }
 
 .quizcta { margin: 34px 0 0; padding: 20px 22px; border: 1px solid var(--gold-line); border-radius: 18px; background: var(--gold-soft); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-.quizcta p { margin: 0; font-size: 0.92rem; color: var(--text); }
+.quizcta p { margin: 0; font-size: 0.92rem; color: var(--ink); }
 .quizcta .btn { flex: 0 0 auto; }
 
 .rail { position: sticky; top: 24px; font-size: 0.82rem; }
@@ -137,3 +137,22 @@
 }
 .lec-slides:hover { border-color: #efb64a; background: rgba(239, 182, 74, 0.16); }
 .lec-slides:focus-visible { outline: 2px solid #6fe3e8; outline-offset: 2px; }
+
+/* the doctors' cards on a chapter page: the same shape the subject pages use,
+   in the site's own colours so both themes read correctly */
+.doctors { margin-top: 46px; }
+.doctors .doc-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 8px; }
+.doc-card { border: 1px solid var(--gold-line-soft); border-radius: 16px; padding: 20px 22px; background: var(--surface-rail); }
+.doc-name { margin: 0 0 4px; font-size: 1.06rem; letter-spacing: .01em; color: var(--ink); }
+.doc-link { font-size: .72rem; font-weight: 600; color: var(--gold); text-decoration: none; white-space: nowrap; }
+.doc-link:hover { text-decoration: underline; }
+.doc-meta { margin: 0 0 14px; font-size: .78rem; color: var(--muted); }
+.block-label { margin: 16px 0 8px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.block-label span { color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.lec-list { margin: 0; padding-left: 1.25em; font-size: .86rem; line-height: 1.55; color: var(--ink); }
+.lec-list li { margin: 2px 0; }
+.lec-list li:has(> audio) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.lec-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.lec-list a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.read-name { min-width: 104px; font-size: .82rem; color: var(--ink); }
+.lec-list audio { height: 32px; max-width: 100%; vertical-align: middle; }

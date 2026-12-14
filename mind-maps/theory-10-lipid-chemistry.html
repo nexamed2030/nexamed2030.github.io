@@ -111,6 +111,33 @@
 <aside class="rail"><h2>On this page</h2><ol><li><a href="#what-a-lipid-is">What a lipid is</a></li><li><a href="#classification">Classification</a></li><li><a href="#true-fats">True fats</a></li><li><a href="#fatty-acids">Fatty acids</a></li><li><a href="#phospholipids">Phospholipids</a></li><li><a href="#glycolipids-glycosphingolipids">Glycolipids (glycosphingolipids)</a></li><li><a href="#derived-lipids">Derived lipids</a></li><li><a href="#steroids">Steroids</a></li><li><a href="#bile-acids">Bile acids</a></li></ol></aside>
     </div>
   </section>
+<section class="doctors" id="videos"><div class="wrap">
+<div class="section-head"><h2>Doctors who explain this chapter</h2><span>8 videos</span></div>
+<div class="doc-grid">
+<article class="doc-card"><h3 class="doc-name">Dr Adham Saleh</h3>
+<p class="doc-meta">3 videos</p>
+<h4 class="block-label">Explanation <span>3</span></h4><ol class="lec-list">
+<li><button class="lec" type="button" data-vid="NkxfEgESwzI" aria-expanded="false"><span class="lec-name">Simple lipids · Biochemistry · Foundation module · Lecture 1</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><a class="lec-slides" href="/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf" target="_blank" rel="noopener">Slides (PDF)&nbsp;&#8599;</a><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="iHTGUIulICg" aria-expanded="false"><span class="lec-name">Complex lipids · Lipid Biochemistry · Foundation module · Lecture 6</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><a class="lec-slides" href="/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf" target="_blank" rel="noopener">Slides (PDF)&nbsp;&#8599;</a><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="Y86TR9pvgPg" aria-expanded="false"><span class="lec-name">Derived lipids · Lipid Biochemistry · Foundation module · Lecture 7</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><a class="lec-slides" href="/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf" target="_blank" rel="noopener">Slides (PDF)&nbsp;&#8599;</a><div class="lec-player" hidden></div></li>
+</ol>
+</article>
+<article class="doc-card"><h3 class="doc-name">Dr Mohamed Salama <a class="doc-link" href="https://www.youtube.com/playlist?list=PLBvry2d_-9qQwbCEq1e6LD55Dhy_xdLh7" target="_blank" rel="noopener">playlist &nearr;</a></h3>
+<p class="doc-meta">2 videos</p>
+<h4 class="block-label">Explanation <span>2</span></h4><ol class="lec-list">
+<li><button class="lec" type="button" data-vid="OcPO2pI0vyM" aria-expanded="false"><span class="lec-name">Lipid Chemistry Part 1</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="3ik0Hz11fvQ" aria-expanded="false"><span class="lec-name">Lipid Chemistry Part 2</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+</ol>
+</article>
+<article class="doc-card"><h3 class="doc-name">Dr Mohamed El-Agha</h3>
+<p class="doc-meta">3 videos</p>
+<h4 class="block-label">Revision <span>3</span></h4><ol class="lec-list">
+<li><span class="read-name">Lipids 1</span><audio controls preload="none" src="https://nexamed2030.github.io/assets/materials/biochem/audio/agha-read-5.m4a"></audio></li>
+<li><span class="read-name">Lipids 2</span><audio controls preload="none" src="https://nexamed2030.github.io/assets/materials/biochem/audio/agha-read-6.m4a"></audio></li>
+<li><span class="read-name">Lipids 3</span><audio controls preload="none" src="https://nexamed2030.github.io/assets/materials/biochem/audio/agha-read-7.m4a"></audio></li>
+</ol>
+</article>
+</div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -121,5 +148,41 @@
   </div>
 </footer>
 <script src="/assets/site-extras.js" defer></script>
+<script>
+/* one player at a time, under the row that was tapped: opening a lecture closes
+   the one already open, and tapping the open row again puts the page back */
+(function () {
+  var open = null;
+  function close(holder) {
+    if (!holder) return;
+    holder.innerHTML = '';
+    holder.hidden = true;
+    var b = holder.parentElement.querySelector('.lec');
+    if (b) b.setAttribute('aria-expanded', 'false');
+    if (open === holder) open = null;
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lec') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var holder = btn.parentElement.querySelector('.lec-player');
+    if (!holder) return;
+    if (open && open !== holder) close(open);
+    if (!holder.hidden) { close(holder); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-vid') + '?autoplay=1&rel=0';
+    var name = btn.querySelector('.lec-name');
+    f.title = name ? name.textContent : 'Lecture';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.loading = 'lazy';
+    holder.appendChild(f);
+    holder.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    open = holder;
+  });
+})();
+</script>
+
 </body>
 </html>

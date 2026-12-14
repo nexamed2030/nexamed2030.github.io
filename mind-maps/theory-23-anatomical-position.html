@@ -72,6 +72,17 @@
 <aside class="rail"><h2>On this page</h2><ol><li><a href="#the-anatomical-position">The anatomical position</a></li><li><a href="#the-anatomical-planes">The anatomical planes</a></li><li><a href="#terms-of-position">Terms of position</a></li><li><a href="#terms-of-movement">Terms of movement</a></li><li><a href="#layers-of-the-body">Layers of the body</a></li></ol></aside>
     </div>
   </section>
+<section class="doctors" id="videos"><div class="wrap">
+<div class="section-head"><h2>Doctors who explain this chapter</h2><span>2 videos</span></div>
+<div class="doc-grid">
+<article class="doc-card"><h3 class="doc-name">Dr Adham Saleh <a class="doc-link" href="https://youtube.com/playlist?list=PLocRZ0aCgqkUVNZU91XCN18y1ghA9iESH" target="_blank" rel="noopener">playlist &nearr;</a></h3>
+<p class="doc-meta">2 videos</p>
+<h4 class="block-label">Explanation <span>2</span></h4><ol class="lec-list">
+<li><button class="lec" type="button" data-vid="5YlEADKis60" aria-expanded="false"><span class="lec-name">Introduction</span><span class="lec-play" aria-hidden="true">&#9654;</span></button> <span class="lec-note">By playlist order</span><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="wm15RyYwLrU" aria-expanded="false"><span class="lec-name">Layers of the body</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+</ol>
+</article>
+</div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -82,5 +93,41 @@
   </div>
 </footer>
 <script src="/assets/site-extras.js" defer></script>
+<script>
+/* one player at a time, under the row that was tapped: opening a lecture closes
+   the one already open, and tapping the open row again puts the page back */
+(function () {
+  var open = null;
+  function close(holder) {
+    if (!holder) return;
+    holder.innerHTML = '';
+    holder.hidden = true;
+    var b = holder.parentElement.querySelector('.lec');
+    if (b) b.setAttribute('aria-expanded', 'false');
+    if (open === holder) open = null;
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lec') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var holder = btn.parentElement.querySelector('.lec-player');
+    if (!holder) return;
+    if (open && open !== holder) close(open);
+    if (!holder.hidden) { close(holder); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-vid') + '?autoplay=1&rel=0';
+    var name = btn.querySelector('.lec-name');
+    f.title = name ? name.textContent : 'Lecture';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.loading = 'lazy';
+    holder.appendChild(f);
+    holder.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    open = holder;
+  });
+})();
+</script>
+
 </body>
 </html>

@@ -103,6 +103,37 @@
 <aside class="rail"><h2>On this page</h2><ol><li><a href="#what-carbohydrates-are">What carbohydrates are</a></li><li><a href="#classification">Classification</a></li><li><a href="#monosaccharides">Monosaccharides</a></li><li><a href="#derivatives-of-monosaccharides">Derivatives of monosaccharides</a></li><li><a href="#the-glycosidic-bond">The glycosidic bond</a></li><li><a href="#polysaccharides">Polysaccharides</a></li><li><a href="#glycosaminoglycans-gags">Glycosaminoglycans (GAGs)</a></li><li><a href="#proteoglycans">Proteoglycans</a></li><li><a href="#glycoproteins">Glycoproteins</a></li></ol></aside>
     </div>
   </section>
+<section class="doctors" id="videos"><div class="wrap">
+<div class="section-head"><h2>Doctors who explain this chapter</h2><span>10 videos</span></div>
+<div class="doc-grid">
+<article class="doc-card"><h3 class="doc-name">Dr Adham Saleh</h3>
+<p class="doc-meta">5 videos</p>
+<h4 class="block-label">Explanation <span>4</span></h4><ol class="lec-list">
+<li><button class="lec" type="button" data-vid="Lb-Of1GQwbA" aria-expanded="false"><span class="lec-name">Introduction to biochemistry · CHO chemistry · Foundation module · Lecture 1</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><a class="lec-slides" href="/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf" target="_blank" rel="noopener">Slides (PDF)&nbsp;&#8599;</a><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="x3QNUR_xZb8" aria-expanded="false"><span class="lec-name">Monosaccharides part 2 · CHO chemistry · Foundation module · Lecture 2</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><a class="lec-slides" href="/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf" target="_blank" rel="noopener">Slides (PDF)&nbsp;&#8599;</a><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="TR4vCZunkCw" aria-expanded="false"><span class="lec-name">Disaccharides · CHO chemistry · Foundation module · Lecture 3</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><a class="lec-slides" href="/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf" target="_blank" rel="noopener">Slides (PDF)&nbsp;&#8599;</a><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="4dxdrpV4Jhw" aria-expanded="false"><span class="lec-name">Polysaccharides · CHO Chemistry · Foundation Module · Lecture 4</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><a class="lec-slides" href="/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf" target="_blank" rel="noopener">Slides (PDF)&nbsp;&#8599;</a><div class="lec-player" hidden></div></li>
+</ol>
+<h4 class="block-label">Revision <span>1</span></h4><ol class="lec-list">
+<li><button class="lec" type="button" data-vid="M_-MEvAuuy8" aria-expanded="false"><span class="lec-name">Revision · CHO chemistry · Biochemistry · Foundation module</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+</ol>
+</article>
+<article class="doc-card"><h3 class="doc-name">Dr Mohamed Salama <a class="doc-link" href="https://www.youtube.com/playlist?list=PLBvry2d_-9qQwbCEq1e6LD55Dhy_xdLh7" target="_blank" rel="noopener">playlist &nearr;</a></h3>
+<p class="doc-meta">3 videos</p>
+<h4 class="block-label">Explanation <span>3</span></h4><ol class="lec-list">
+<li><button class="lec" type="button" data-vid="QfuMpNp2Mm0" aria-expanded="false"><span class="lec-name">Carbohydrate Chemistry Part 1</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="s0-EU427jUQ" aria-expanded="false"><span class="lec-name">Carbohydrate Chemistry Part 2</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+<li><button class="lec" type="button" data-vid="VvVlLDLIqp4" aria-expanded="false"><span class="lec-name">Carbohydrate Chemistry Part 3</span><span class="lec-play" aria-hidden="true">&#9654;</span></button><div class="lec-player" hidden></div></li>
+</ol>
+</article>
+<article class="doc-card"><h3 class="doc-name">Dr Mohamed El-Agha</h3>
+<p class="doc-meta">2 videos</p>
+<h4 class="block-label">Revision <span>2</span></h4><ol class="lec-list">
+<li><span class="read-name">CHO 2</span><audio controls preload="none" src="https://nexamed2030.github.io/assets/materials/biochem/audio/agha-read-2.m4a"></audio></li>
+<li><span class="read-name">CHO 4</span><audio controls preload="none" src="https://nexamed2030.github.io/assets/materials/biochem/audio/agha-read-4.m4a"></audio></li>
+</ol>
+</article>
+</div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -113,5 +144,41 @@
   </div>
 </footer>
 <script src="/assets/site-extras.js" defer></script>
+<script>
+/* one player at a time, under the row that was tapped: opening a lecture closes
+   the one already open, and tapping the open row again puts the page back */
+(function () {
+  var open = null;
+  function close(holder) {
+    if (!holder) return;
+    holder.innerHTML = '';
+    holder.hidden = true;
+    var b = holder.parentElement.querySelector('.lec');
+    if (b) b.setAttribute('aria-expanded', 'false');
+    if (open === holder) open = null;
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lec') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var holder = btn.parentElement.querySelector('.lec-player');
+    if (!holder) return;
+    if (open && open !== holder) close(open);
+    if (!holder.hidden) { close(holder); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-vid') + '?autoplay=1&rel=0';
+    var name = btn.querySelector('.lec-name');
+    f.title = name ? name.textContent : 'Lecture';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.loading = 'lazy';
+    holder.appendChild(f);
+    holder.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    open = holder;
+  });
+})();
+</script>
+
 </body>
 </html>
