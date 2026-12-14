@@ -1,7 +1,11 @@
 (() => {
   'use strict';
-  const questions = Array.isArray(window.FOUNDATION_QUESTIONS) ? window.FOUNDATION_QUESTIONS : [];
-  const explanations = (window.FOUNDATION_EXPLANATIONS && typeof window.FOUNDATION_EXPLANATIONS === 'object') ? window.FOUNDATION_EXPLANATIONS : {};
+  // a page may hand the engine its own bank (window.QUIZ_QUESTIONS); the Foundation
+  // pages keep using the two Foundation files exactly as before
+  const questions = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS
+    : (Array.isArray(window.FOUNDATION_QUESTIONS) ? window.FOUNDATION_QUESTIONS : []);
+  const explanations = (window.QUIZ_EXPLANATIONS && typeof window.QUIZ_EXPLANATIONS === 'object') ? window.QUIZ_EXPLANATIONS
+    : ((window.FOUNDATION_EXPLANATIONS && typeof window.FOUNDATION_EXPLANATIONS === 'object') ? window.FOUNDATION_EXPLANATIONS : {});
   questions.forEach((q) => {
     const entry = explanations[q.id];
     if (!entry) return;
@@ -11,7 +15,7 @@
   });
   const isFlagged = (q) => !!(q.explanation && q.explanation.flagged);
   const cardPanel = document.querySelector('.quiz-panel');
-  const STORAGE_KEY = 'nexamed.foundation.quiz.progress.v1';
+  const STORAGE_KEY = window.QUIZ_STORAGE_KEY || 'nexamed.foundation.quiz.progress.v1';
   const SIDE_KEY = 'nexamed.quiz.indexside';
   const byId = (id) => document.getElementById(id);
   const state = { mode: 'practice', list: [], index: 0, selected: null, answers: {}, endsAt: null, timerId: null, reviewed: false };
