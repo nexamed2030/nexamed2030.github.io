@@ -2767,6 +2767,29 @@ html[data-theme="light"] {
   .tg-year-name { min-width: 0; width: 100%; }
 }
 
-/* the live counter in the footer */
-.site-stats { display: block; margin-top: 10px; font-size: 0.74rem; color: var(--muted); }
-.site-stats-note { display: block; margin-top: 3px; font-size: 0.68rem; color: var(--dim); }
+/* the live counter in the footer: the same numerals the stat cards use */
+.site-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 30px;
+  margin-top: 14px;
+}
+.site-stats-pair { display: grid; gap: 1px; }
+.site-stats-num { font-variant-numeric: tabular-nums; transition: opacity 0.22s ease; }
+.site-stats-num.is-tick { opacity: 0.45; }
+.site-stats .stat-label { font-size: 9px; }
+.site-stats-note {
+  flex-basis: 100%;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--dim);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-stats-num { transition: none; }
+}
+@media (max-width: 520px) {
+  .site-stats { gap: 12px 22px; }
+  .site-stats-num { font-size: 1.35rem; }
+}

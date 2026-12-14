@@ -82,15 +82,55 @@
     return el;
   }
 
+  var REDUCE_MOTION = false;
+  try {
+    REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  } catch (err) { /* motion is fine */ }
+
+  function figure(el, key, label, gold) {
+    var pair = document.createElement("span");
+    pair.className = "site-stats-pair";
+    var num = document.createElement("span");
+    num.className = "stat-num site-stats-num" + (gold ? " gold" : "");
+    num.setAttribute("data-stat", key);
+    num.textContent = "0";
+    var cap = document.createElement("span");
+    cap.className = "stat-label";
+    cap.textContent = label;
+    pair.append(num, cap);
+    el.appendChild(pair);
+    return num;
+  }
+
+  function setFigure(node, value) {
+    if (!node || node.textContent === value) return;
+    node.textContent = value;
+    if (REDUCE_MOTION) return;
+    node.classList.add("is-tick");
+    window.setTimeout(function () { node.classList.remove("is-tick"); }, 240);
+  }
+
   function render(el, data) {
     if (!data || typeof data.online !== "number" || typeof data.devices !== "number") return;
-    var line = document.createElement("span");
-    line.textContent = number(data.online) + " on the site now \u00b7 "
-      + number(data.devices) + (data.devices === 1 ? " device has visited" : " devices have visited");
-    var note = document.createElement("span");
-    note.className = "site-stats-note";
-    note.textContent = "Counted from a random id on this device. No IP address, no tracking.";
-    el.replaceChildren(line, note);
+    var online = el.querySelector('[data-stat="online"]');
+    var devices = el.querySelector('[data-stat="devices"]');
+    if (!online || !devices) {
+      // first paint: the numbers land solid, no fade on arrival
+      el.replaceChildren();
+      online = figure(el, "online", "On the site now", true);
+      devices = figure(el, "devices", "Devices have visited", false);
+      var note = document.createElement("span");
+      note.className = "site-stats-note";
+      note.textContent = "Counted from a random id on this device. No IP address, no tracking.";
+      el.appendChild(note);
+      online.textContent = number(data.online);
+      devices.textContent = number(data.devices);
+      el.hidden = false;
+      return;
+    }
+    // after that, a change fades rather than snaps
+    setFigure(online, number(data.online));
+    setFigure(devices, number(data.devices));
     el.hidden = false;
   }
 
