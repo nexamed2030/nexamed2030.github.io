@@ -12,6 +12,9 @@
   var QUEUE_KEY = "nexamed-cohort-queue";
   var CACHE_KEY = "nexamed-cohort-cache";
   var MIN_ANSWERS = 20;
+  // our own checks open pages with ?test=1: they must never reach the store,
+  // so the cohort numbers and the visit counter only ever hold real students
+  var TEST = /[?&]test=1(&|$)/.test(window.location.search);
   var CACHE_MS = 10 * 60 * 1000;
 
   function read(key, fallback) {
@@ -66,7 +69,7 @@
   }
 
   function enqueue(qid, label) {
-    if (!qid || !label) return;
+    if (!qid || !label || TEST) return;
     var q = queue();
     for (var i = 0; i < q.length; i += 1) {
       if (q[i].qid === qid) {
@@ -84,7 +87,7 @@
 
   function flush() {
     var base = endpoint();
-    if (!base || optedOut() || flushing) return Promise.resolve(false);
+    if (!base || optedOut() || flushing || TEST) return Promise.resolve(false);
     var q = queue();
     if (!q.length) return Promise.resolve(false);
     flushing = true;
