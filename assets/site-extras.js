@@ -110,6 +110,14 @@
     window.setTimeout(function () { node.classList.remove("is-tick"); }, 240);
   }
 
+  function setDeviceLabel(el, n) {
+    var num = el.querySelector('[data-stat="devices"]');
+    var cap = num && num.parentNode ? num.parentNode.querySelector(".stat-label") : null;
+    if (!cap) return;
+    var text = n === 1 ? "Device has visited" : "Devices have visited";
+    if (cap.textContent !== text) cap.textContent = text;
+  }
+
   function render(el, data) {
     if (!data || typeof data.online !== "number" || typeof data.devices !== "number") return;
     var online = el.querySelector('[data-stat="online"]');
@@ -125,12 +133,14 @@
       el.appendChild(note);
       online.textContent = number(data.online);
       devices.textContent = number(data.devices);
+      setDeviceLabel(el, data.devices);
       el.hidden = false;
       return;
     }
     // after that, a change fades rather than snaps
     setFigure(online, number(data.online));
     setFigure(devices, number(data.devices));
+    setDeviceLabel(el, data.devices);
     el.hidden = false;
   }
 
