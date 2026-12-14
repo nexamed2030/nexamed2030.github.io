@@ -509,7 +509,23 @@
     "4dxdrpV4Jhw": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf",
     "NkxfEgESwzI": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf",
     "iHTGUIulICg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf",
-    "Y86TR9pvgPg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf"
+    "Y86TR9pvgPg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf",
+    /* chapter 11 protein, split into its four lecture topics */
+    "Zt6NNhCnScw": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
+    "dC1lF_hvFUA": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
+    "ox4tN81UJ2A": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
+    "XZxpxZIwZu0": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
+    "3aPESKT47_8": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
+    "IEvToNuvoME": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
+    "UNf1Bm-brfs": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf"
+  };
+
+  /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
+  var READING_SUMMARY = {
+    "agha-read-8.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
+    "agha-read-9.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
+    "agha-read-10.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
+    "agha-read-11.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf"
   };
 
   function summaryLink(href) {
@@ -547,6 +563,16 @@
       if (li.querySelector(".lec-file")) continue;
       var player = li.querySelector(".lec-player");
       li.insertBefore(summaryLink(href), player || null);
+    }
+    var readings = document.querySelectorAll(".lec-list audio");
+    for (var j = 0; j < readings.length; j += 1) {
+      var src = readings[j].getAttribute("src") || "";
+      var name = src.split("?")[0].split("/").pop();
+      var file = READING_SUMMARY[name];
+      if (!file) continue;
+      var row = readings[j].parentElement;
+      if (!row || row.querySelector(".lec-file")) continue;
+      row.appendChild(summaryLink(file));
     }
   }
 
