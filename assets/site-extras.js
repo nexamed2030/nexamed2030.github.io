@@ -86,7 +86,7 @@
     if (!data || typeof data.online !== "number" || typeof data.devices !== "number") return;
     var line = document.createElement("span");
     line.textContent = number(data.online) + " on the site now \u00b7 "
-      + number(data.devices) + " devices have visited";
+      + number(data.devices) + (data.devices === 1 ? " device has visited" : " devices have visited");
     var note = document.createElement("span");
     note.className = "site-stats-note";
     note.textContent = "Counted from a random id on this device. No IP address, no tracking.";
