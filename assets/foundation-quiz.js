@@ -139,6 +139,103 @@
     });
     return control;
   };
+  // ---- question index: every question in the set, one tap away ----
+  // A rail beside the quiz on a wide screen, a sheet from the bottom on a phone.
+  // It reads state.answers, so it can never disagree with the card.
+  let indexEl = null, indexGrid = null, indexToggle = null;
+
+  const closeIndex = () => {
+    if (!indexEl) return;
+    indexEl.classList.remove('is-open');
+    if (indexToggle) indexToggle.setAttribute('aria-expanded', 'false');
+  };
+  const openIndex = () => {
+    if (!indexEl) return;
+    indexEl.classList.add('is-open');
+    if (indexToggle) indexToggle.setAttribute('aria-expanded', 'true');
+  };
+
+  const buildIndex = () => {
+    const view = byId('questionView');
+    if (!view) return;
+    let nav = byId('qindex');
+    if (!nav) {
+      nav = document.createElement('nav');
+      nav.className = 'qindex'; nav.id = 'qindex';
+      nav.setAttribute('aria-label', 'Questions in this set');
+      nav.innerHTML = '<div class="qindex-head"><span>Questions</span>'
+        + '<button class="qindex-close" type="button" aria-label="Close the question list">\u2715</button></div>'
+        + '<div class="qindex-grid"></div>';
+      view.appendChild(nav);
+      const scrim = document.createElement('div');
+      scrim.className = 'qindex-scrim'; scrim.setAttribute('aria-hidden', 'true');
+      view.appendChild(scrim);
+      nav.querySelector('.qindex-close').addEventListener('click', closeIndex);
+      scrim.addEventListener('click', closeIndex);
+      nav.addEventListener('click', (event) => {
+        const item = event.target.closest ? event.target.closest('.qindex-item') : null;
+        if (!item) return;
+        const at = Number(item.dataset.i);
+        if (Number.isNaN(at)) return;
+        state.index = at;
+        renderQuestion();
+        closeIndex();
+      });
+    }
+    indexEl = nav;
+    indexGrid = nav.querySelector('.qindex-grid');
+    view.classList.add('has-index');
+
+    if (!indexToggle) {
+      indexToggle = document.createElement('button');
+      indexToggle.type = 'button';
+      indexToggle.className = 'qindex-toggle';
+      indexToggle.setAttribute('aria-expanded', 'false');
+      indexToggle.setAttribute('aria-controls', 'qindex');
+      indexToggle.innerHTML = 'Questions <span></span>';
+      indexToggle.addEventListener('click', () => {
+        if (indexEl.classList.contains('is-open')) closeIndex(); else openIndex();
+      });
+      const status = view.querySelector('.q-status');
+      if (status) status.appendChild(indexToggle);
+    }
+
+    indexGrid.replaceChildren();
+    state.list.forEach((q, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'qindex-item'; b.dataset.i = String(i);
+      b.textContent = String(i + 1);
+      indexGrid.appendChild(b);
+    });
+    closeIndex();
+  };
+
+  const paintIndex = () => {
+    if (!indexGrid) return;
+    const items = indexGrid.children;
+    for (let i = 0; i < items.length; i += 1) {
+      const q = state.list[i]; const b = items[i];
+      if (!q || !b) continue;
+      const answered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
+      const right = answered && state.mode === 'practice' && state.answers[q.id] === q.correctLabel;
+      const wrong = answered && state.mode === 'practice' && state.answers[q.id] !== q.correctLabel;
+      b.classList.toggle('is-current', i === state.index);
+      b.classList.toggle('is-answered', answered);
+      b.classList.toggle('is-right', right);
+      b.classList.toggle('is-wrong', wrong);
+      if (i === state.index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      b.setAttribute('aria-label', 'Question ' + (i + 1) + (answered ? ', answered' : ''));
+    }
+    if (indexToggle) {
+      const span = indexToggle.querySelector('span');
+      if (span) span.textContent = (state.index + 1) + '/' + state.list.length;
+    }
+  };
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeIndex();
+  });
+
   const renderQuestion = () => {
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
@@ -181,6 +278,7 @@
     if (cohort()) cohort().paint(byId('options'), q.id, q.options.map((option) => option.label));
     byId('submitExam').hidden = state.mode !== 'exam';
     byId('timer').hidden = state.mode !== 'exam';
+    paintIndex();
   };
   const selectAnswer = (label) => {
     const q = state.list[state.index]; if (!q) return;
@@ -194,7 +292,7 @@
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
     state.mode = 'practice'; state.list = fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
-    openQuestionView(); renderQuestion();
+    buildIndex(); openQuestionView(); renderQuestion();
   };
   byId('startPractice').addEventListener('click', startPractice);
 
@@ -210,7 +308,7 @@
     const requested = lengthValue === 'all' ? list.length : Math.min(Number(lengthValue), list.length);
     state.mode = 'exam'; state.list = fisherYates(list).slice(0, requested); state.index = 0; state.answers = {}; state.reviewed = false;
     state.endsAt = Date.now() + Number(byId('examMinutes').value) * 60 * 1000;
-    openQuestionView(); renderQuestion(); clearInterval(state.timerId); updateTimer(); state.timerId = setInterval(updateTimer, 1000);
+    buildIndex(); openQuestionView(); renderQuestion(); clearInterval(state.timerId); updateTimer(); state.timerId = setInterval(updateTimer, 1000);
   };
   byId('startExam').addEventListener('click', startExam);
 
