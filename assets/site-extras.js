@@ -617,6 +617,11 @@
     return wrap;
   }
 
+  function linksOf(value) {
+    if (!value) return [];
+    return Object.prototype.toString.call(value) === "[object Array]" ? value : [value];
+  }
+
   function noSummary(className) {
     var note = document.createElement("span");
     note.className = className;
