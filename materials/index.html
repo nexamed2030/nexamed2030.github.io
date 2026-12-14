@@ -79,6 +79,25 @@
     openHolder = holder;
     v.play();
   });
+  var openEmbed = null;
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-embed]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var item = btn.closest('.vitem') || btn.parentElement;
+    var holder = item.querySelector('.vplayer');
+    if (!holder) return;
+    if (openEmbed && openEmbed !== holder) { openEmbed.innerHTML = ''; openEmbed.hidden = true; }
+    if (!holder.hidden) { holder.innerHTML = ''; holder.hidden = true; openEmbed = null; return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-embed') + '?autoplay=1&rel=0';
+    f.title = btn.getAttribute('data-label') || 'Smart board';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    holder.appendChild(f);
+    holder.hidden = false;
+    openEmbed = holder;
+  });
 })();
 </script>
 </body>
