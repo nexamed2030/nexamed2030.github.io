@@ -536,6 +536,11 @@
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
   var READING_SUMMARY = {
+    "agha-read-2.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf",
+    "agha-read-4.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf",
+    "agha-read-5.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf",
+    "agha-read-6.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf",
+    "agha-read-7.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf",
     "agha-read-8.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
     "agha-read-9.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
     "agha-read-10.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
@@ -561,13 +566,28 @@
     return a;
   }
 
+  function noSummary(className) {
+    var note = document.createElement("span");
+    note.className = className;
+    note.setAttribute("data-nosummary", "1");
+    note.appendChild(document.createTextNode("No summary yet"));
+    return note;
+  }
+
+  function saysNone(li) {
+    return !!li.querySelector('[data-nosummary="1"]');
+  }
+
   function startSummaries() {
     var rows = document.querySelectorAll(".lec[data-vid]");
     for (var i = 0; i < rows.length; i += 1) {
-      var href = LECTURE_SUMMARY[rows[i].getAttribute("data-vid")];
-      if (!href) continue;
       var li = rows[i].parentElement;
       if (!li) continue;
+      var href = LECTURE_SUMMARY[rows[i].getAttribute("data-vid")];
+      if (!href) {
+        if (!saysNone(li) && !li.querySelector(".lec-file")) li.appendChild(noSummary("lec-note"));
+        continue;
+      }
       var existing = li.querySelector('a[href="' + href + '"]');
       if (existing) {
         // the row already carries the file under another name: give it the one
@@ -582,14 +602,43 @@
       var player = li.querySelector(".lec-player");
       li.insertBefore(summaryLink(href), player || null);
     }
+
+    // the same rows on the all-videos pages, which use their own classes
+    var vids = document.querySelectorAll(".video[data-vid]");
+    for (var v = 0; v < vids.length; v += 1) {
+      var vli = vids[v].parentElement;
+      if (!vli) continue;
+      var vhref = LECTURE_SUMMARY[vids[v].getAttribute("data-vid")];
+      if (!vhref) {
+        if (!saysNone(vli)) vli.appendChild(noSummary("video-note"));
+        continue;
+      }
+      if (vli.querySelector('a[data-summary="1"]')) continue;
+      var a = document.createElement("a");
+      a.className = "video-ext";
+      a.setAttribute("data-summary", "1");
+      a.href = vhref;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
+      a.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
+      var ext = vli.querySelector(".video-ext");
+      if (ext) vli.insertBefore(a, ext.nextSibling);
+      else vli.appendChild(a);
+    }
+
     var readings = document.querySelectorAll(".lec-list audio");
     for (var j = 0; j < readings.length; j += 1) {
       var src = readings[j].getAttribute("src") || "";
       var name = src.split("?")[0].split("/").pop();
       var file = READING_SUMMARY[name];
-      if (!file) continue;
       var row = readings[j].parentElement;
-      if (!row || row.querySelector(".lec-file")) continue;
+      if (!row) continue;
+      if (!file) {
+        if (!saysNone(row)) row.appendChild(noSummary("lec-note"));
+        continue;
+      }
+      if (row.querySelector(".lec-file")) continue;
       row.appendChild(summaryLink(file));
     }
   }
