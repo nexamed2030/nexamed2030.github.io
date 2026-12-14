@@ -100,22 +100,22 @@
   max-width: 100%;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid rgba(220, 236, 239, 0.18);
+  border-bottom: 1px solid var(--line);
   background: none;
-  color: #dcecef;
+  color: var(--ink);
   font: inherit;
   font-size: 0.86rem;
   line-height: 1.55;
   text-align: left;
   cursor: pointer;
 }
-.lec:hover, .lec[aria-expanded="true"] { color: #efb64a; border-bottom-color: #efb64a; }
-.lec:focus-visible { outline: 2px solid #6fe3e8; outline-offset: 3px; border-radius: 3px; }
+.lec:hover, .lec[aria-expanded="true"] { color: var(--gold); border-bottom-color: var(--gold); }
+.lec:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 3px; }
 .lec-name { min-width: 0; }
 .lec-play { flex: none; font-size: 0.6rem; opacity: 0.7; }
 .lec-player { margin: 10px 0 14px; }
 .lec-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
-.lec-note { margin-left: 8px; font-size: 0.68rem; color: #93a9b1; white-space: nowrap; }
+.lec-note { margin-left: 8px; font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
 
 /* the lecture's own slides, where the lecture plays */
 .lec-slides {
@@ -124,10 +124,10 @@
   min-height: 30px;
   margin-left: 8px;
   padding: 0 11px;
-  border: 1px solid rgba(239, 182, 74, 0.38);
+  border: 1px solid var(--gold-line);
   border-radius: 999px;
-  background: rgba(239, 182, 74, 0.08);
-  color: #efb64a;
+  background: var(--gold-soft);
+  color: var(--gold);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -135,8 +135,8 @@
   white-space: nowrap;
   vertical-align: middle;
 }
-.lec-slides:hover { border-color: #efb64a; background: rgba(239, 182, 74, 0.16); }
-.lec-slides:focus-visible { outline: 2px solid #6fe3e8; outline-offset: 2px; }
+.lec-slides:hover { border-color: var(--gold); background: var(--gold-soft); }
+.lec-slides:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 /* the doctors' cards on a chapter page: the same shape the subject pages use,
    in the site's own colours so both themes read correctly */
