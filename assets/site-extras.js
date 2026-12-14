@@ -517,7 +517,10 @@
     "XZxpxZIwZu0": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
     "3aPESKT47_8": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
     "IEvToNuvoME": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
-    "UNf1Bm-brfs": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf"
+    "UNf1Bm-brfs": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf",
+    /* chapter 12 enzymes, lecture 02 */
+    "DlNp-tiXYcc": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf",
+    "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
@@ -525,7 +528,8 @@
     "agha-read-8.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
     "agha-read-9.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
     "agha-read-10.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
-    "agha-read-11.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf"
+    "agha-read-11.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf",
+    "agha-read-13.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
   };
 
   function summaryLink(href) {
