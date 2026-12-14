@@ -2776,7 +2776,7 @@ html[data-theme="light"] {
   margin-top: 14px;
 }
 .site-stats-pair { display: grid; gap: 1px; }
-.site-stats-num { font-variant-numeric: tabular-nums; transition: opacity 0.22s ease; }
+.site-stats-num { font-family: var(--font); font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; transition: opacity 0.22s ease; }
 .site-stats-num.is-tick { opacity: 0.45; }
 .site-stats .stat-label { font-size: 9px; }
 .site-stats-note {
