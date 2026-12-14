@@ -253,10 +253,21 @@
     header.appendChild(panel);
   }
 
+  /* the site is installable: register the shell worker, quietly */
+  function startWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {
+        /* no worker, no install prompt; the site works exactly as before */
+      });
+    });
+  }
+
   function init() {
     startBanner();
     startStats();
     startMenu();
+    startWorker();
   }
 
   if (document.readyState === "loading") {
