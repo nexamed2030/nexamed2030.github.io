@@ -144,10 +144,11 @@
     el.hidden = false;
   }
 
-  function beat(el, id) {
+  function beat(el, id, marked) {
     var req;
+    var url = STATS_ENDPOINT.replace(/\/+$/, "") + "/stats" + (marked ? "?test=1" : "");
     try {
-      req = window.fetch(STATS_ENDPOINT.replace(/\/+$/, "") + "/stats", {
+      req = window.fetch(url, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ id: id }),
@@ -175,10 +176,26 @@
     return false;
   }
 
-  function peek(el) {
-    var req;
+  /* our own checks: this browser is marked once and stays marked, so a QA,
+     preview or screenshot visit is answered but can never be counted */
+  var QA_KEY = "nexamed_qa";
+  function qaMarked() {
+    var marked = false;
     try {
-      req = window.fetch(STATS_ENDPOINT.replace(/\/+$/, "") + "/stats", { cache: "no-store" });
+      if (/[?&]test=1(&|$)/.test(window.location.search)) {
+        marked = true;
+        if (window.localStorage) window.localStorage.setItem(QA_KEY, "1");
+      }
+      if (window.localStorage && window.localStorage.getItem(QA_KEY) === "1") marked = true;
+    } catch (err) { /* storage blocked: no marker, ordinary visitor */ }
+    return marked;
+  }
+
+  function peek(el, marked) {
+    var req;
+    var url = STATS_ENDPOINT.replace(/\/+$/, "") + "/stats" + (marked ? "?test=1" : "");
+    try {
+      req = window.fetch(url, { cache: "no-store" });
     } catch (err) {
       return;
     }
@@ -195,18 +212,19 @@
   function startStats() {
     var el = statsSlot();
     if (!el) return;
+    var marked = qaMarked();
     if (automatedBrowser()) {
-      peek(el);
+      peek(el, true);
       return;
     }
     var id = statsId();
     if (!id) return;
-    beat(el, id);
+    beat(el, id, marked);
     window.setInterval(function () {
-      if (document.visibilityState === "visible") beat(el, id);
+      if (document.visibilityState === "visible") beat(el, id, marked);
     }, 60000);
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") beat(el, id);
+      if (document.visibilityState === "visible") beat(el, id, marked);
     });
   }
 
