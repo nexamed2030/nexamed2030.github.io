@@ -2267,6 +2267,17 @@ button.video { width: 100%; font: inherit; text-align: left; cursor: pointer; ba
 button.video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .video.is-noembed { cursor: default; }
 .video-note { flex: none; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* the row has no summary file yet: its own quiet line under the YouTube link,
+   the same weight as that link, so the absence reads as deliberate */
+.vitem .video-note[data-nosummary] {
+  display: block;
+  margin: 4px 0 0 34px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .video-ext { display: inline-block; margin: 4px 0 0 34px; font-size: 0.72rem; color: var(--muted); text-decoration: none; }
 .video-ext:hover, .video-ext:focus-visible { color: var(--gold); text-decoration: underline; }
 .vplayer { margin: 8px 0 10px; }
