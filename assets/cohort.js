@@ -105,7 +105,7 @@
         // on screen, otherwise the first render wins the race and stays empty
         if (lastRender) {
           for (var k = 0; k < q.length; k += 1) {
-            if (q[k].qid === lastRender.qid) { paint(lastRender.el, lastRender.qid, lastRender.labels); break; }
+            if (q[k].qid === lastRender.qid) { paint(lastRender.el, lastRender.qid, lastRender.labels, lastRender.answered); break; }
           }
         }
         return true;
@@ -215,13 +215,42 @@
   // The percentage belongs on the option itself, so this paints each option
   // row instead of building a panel. Nothing is painted until somebody has
   // answered the question, and a question nobody has answered looks untouched.
-  function paint(optionsEl, qid, labels) {
+  // the note that stands in for a split nobody has produced yet
+  function setNote(optionsEl, text) {
+    var host = optionsEl.parentElement;
+    if (!host) return;
+    var note = host.querySelector(".cohort-note");
+    if (!text) { if (note) note.remove(); return; }
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "cohort-note";
+      optionsEl.insertAdjacentElement("afterend", note);
+    }
+    note.textContent = text;
+  }
+
+  function clearStats(optionsEl) {
+    var stats = optionsEl.querySelectorAll(".option-stat");
+    for (var i = 0; i < stats.length; i += 1) stats[i].remove();
+    var thin = optionsEl.querySelectorAll(".option.is-thin");
+    for (var j = 0; j < thin.length; j += 1) thin[j].classList.remove("is-thin");
+  }
+
+  // answered: the split is shown only after the student has committed to an answer,
+  // never before, so it cannot colour their choice.
+  function paint(optionsEl, qid, labels, answered) {
     if (!optionsEl) return;
-    lastRender = { el: optionsEl, qid: qid, labels: labels };
-    if (!endpoint()) return;
+    lastRender = { el: optionsEl, qid: qid, labels: labels, answered: answered };
+    if (!endpoint()) { setNote(optionsEl, ""); return; }
+    if (!answered) { clearStats(optionsEl); setNote(optionsEl, ""); return; }
     fetchCounts(qid).then(function (row) {
       var summary = summarise(row, labels);
-      if (!summary) return;
+      if (!summary) {
+        clearStats(optionsEl);
+        setNote(optionsEl, "The cohort split appears once other students answer this one.");
+        return;
+      }
+      setNote(optionsEl, "");
       var byLabel = {};
       summary.options.forEach(function (o) { byLabel[o.label] = o; });
       var buttons = optionsEl.querySelectorAll(".option");

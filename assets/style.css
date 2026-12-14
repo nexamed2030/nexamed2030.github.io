@@ -2423,3 +2423,6 @@ body.nav-open { overflow: hidden; }
   .qindex-scrim { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(2, 10, 15, 0.62); opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
   .qindex.is-open ~ .qindex-scrim { opacity: 1; pointer-events: auto; }
 }
+
+/* the honest empty state under the options */
+.cohort-note { margin: 12px 0 0; font-size: 0.76rem; line-height: 1.5; color: var(--dim); }
