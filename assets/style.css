@@ -2380,8 +2380,15 @@ body.nav-open { overflow: hidden; }
 /* ---------- question index: the whole set, one tap away ---------- */
 
 .quiz-view.has-index { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; align-items: start; }
-.qindex { order: -1; position: sticky; top: 84px; max-height: calc(100vh - 120px); overflow: auto; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(6, 32, 42, 0.55); }
+.quiz-view.has-index .qindex { order: -1; }
+.quiz-view.has-index.index-right { grid-template-columns: minmax(0, 1fr) 320px; }
+.quiz-view.has-index.index-right .qindex { order: 1; }
+.qindex { position: sticky; top: 84px; max-height: calc(100vh - 120px); overflow: auto; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(6, 32, 42, 0.55); }
 .qindex-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.qindex-tools { display: flex; align-items: center; gap: 6px; }
+.qindex-side { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: 0.8rem; line-height: 1; cursor: pointer; }
+.qindex-side:hover { color: var(--ink); border-color: var(--cyan-line); }
+.qindex-side:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .qindex-close { display: none; }
 .qindex-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .qindex-item {
@@ -2417,6 +2424,7 @@ body.nav-open { overflow: hidden; }
   }
   .qindex.is-open { transform: translateY(0); }
   .qindex-head { font-size: 0.72rem; }
+  .qindex-side { display: none; }
   .qindex-close { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-2); border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
   .qindex-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
   .qindex-item { min-height: 46px; font-size: 0.9rem; }

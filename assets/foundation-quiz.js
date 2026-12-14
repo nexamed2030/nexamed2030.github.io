@@ -12,6 +12,7 @@
   const isFlagged = (q) => !!(q.explanation && q.explanation.flagged);
   const cardPanel = document.querySelector('.quiz-panel');
   const STORAGE_KEY = 'nexamed.foundation.quiz.progress.v1';
+  const SIDE_KEY = 'nexamed.quiz.indexside';
   const byId = (id) => document.getElementById(id);
   const state = { mode: 'practice', list: [], index: 0, selected: null, answers: {}, endsAt: null, timerId: null, reviewed: false };
   const store = { answered: {}, exams: [] };
@@ -164,13 +165,22 @@
       nav.className = 'qindex'; nav.id = 'qindex';
       nav.setAttribute('aria-label', 'Questions in this set');
       nav.innerHTML = '<div class="qindex-head"><span>Questions</span>'
-        + '<button class="qindex-close" type="button" aria-label="Close the question list">\u2715</button></div>'
+        + '<span class="qindex-tools">'
+        + '<button class="qindex-side" type="button" aria-label="Move the question list to the other side" title="Move to the other side">\u21c4</button>'
+        + '<button class="qindex-close" type="button" aria-label="Close the question list">\u2715</button>'
+        + '</span></div>'
         + '<div class="qindex-grid"></div>';
       view.appendChild(nav);
       const scrim = document.createElement('div');
       scrim.className = 'qindex-scrim'; scrim.setAttribute('aria-hidden', 'true');
       view.appendChild(scrim);
       nav.querySelector('.qindex-close').addEventListener('click', closeIndex);
+      nav.querySelector('.qindex-side').addEventListener('click', () => {
+        const right = !view.classList.contains('index-right');
+        view.classList.toggle('index-right', right);
+        try { localStorage.setItem(SIDE_KEY, right ? 'right' : 'left'); } catch (err) { /* the choice just will not persist */ }
+        paintIndex();
+      });
       scrim.addEventListener('click', closeIndex);
       nav.addEventListener('click', (event) => {
         const item = event.target.closest ? event.target.closest('.qindex-item') : null;
@@ -199,6 +209,10 @@
       const status = view.querySelector('.q-status');
       if (status) status.appendChild(indexToggle);
     }
+
+    let side = 'left';
+    try { side = localStorage.getItem(SIDE_KEY) === 'right' ? 'right' : 'left'; } catch (err) { /* default left */ }
+    view.classList.toggle('index-right', side === 'right');
 
     indexGrid.replaceChildren();
     state.list.forEach((q, i) => {
