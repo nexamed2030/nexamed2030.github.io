@@ -573,8 +573,9 @@
     "ZagKIql4w0I": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-02-Nucleic-acid-structure.pdf",
     "ggXTjVe62_M": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-03-DNA-replication.pdf",
     "aDCGkBDea1w": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-05-Transcription.pdf",
-    /* QfuMpNp2Mm0: a lecture that spans 2 of our files, in reading order */
-    "QfuMpNp2Mm0": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf"],
+    /* QfuMpNp2Mm0: two lectures behind one recording, the introduction then the monosaccharides,
+       which it takes as far as the anomeric carbon and stops */
+    "QfuMpNp2Mm0": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf", "/assets/materials/biochem/pdf/NEXAMED-Salama-Carbohydrate-Part-1-Monosaccharides.pdf"],
     /* s0-EU427jUQ: Dr Salama's part 2, trimmed to what he teaches: from anomers
        on, then disaccharides, then the homo polysaccharides */
     "s0-EU427jUQ": "/assets/materials/biochem/pdf/NEXAMED-Salama-Carbohydrate-Part-2-Monosaccharides-and-Polysaccharides.pdf",
@@ -582,8 +583,9 @@
     "VvVlLDLIqp4": "/assets/materials/biochem/pdf/NEXAMED-Salama-Carbohydrate-Part-3-Heteropolysaccharides.pdf",
     /* OcPO2pI0vyM: a lecture that spans 1 of our files, in reading order */
     "OcPO2pI0vyM": ["/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf"],
-    /* 3ik0Hz11fvQ: a lecture that spans 2 of our files, in reading order */
-    "3ik0Hz11fvQ": ["/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf", "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf"],
+    /* 3ik0Hz11fvQ: two lectures behind one recording, the complex lipids then the derived ones,
+       without the phosphatidyl serine and lipositol he skips */
+    "3ik0Hz11fvQ": ["/assets/materials/biochem/pdf/NEXAMED-Salama-Lipid-Part-2-Complex-lipids.pdf", "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf"],
     /* rgniz_XC2MA: a lecture that spans 2 of our files, in reading order */
     "rgniz_XC2MA": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-01-Nucleotide-chemistry.pdf", "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-02-Nucleic-acid-structure.pdf"],
     /* 4iJqTuABWtk: a lecture that spans 1 of our files, in reading order */
