@@ -24,6 +24,7 @@
   var MAX_URI = 4000000;
   var MAX_PHOTO_SIDE = 1400;
   var HISTORY_TURNS = 6;
+  var lastCtx = [];
   var STORE_KEY = 'nexamed.ai.thread.v2';
   var STORE_MAX = 40;
 
@@ -514,10 +515,12 @@
     }
 
     var messages = thread.slice(-HISTORY_TURNS).concat([{ role: 'user', content: text }]);
+    var fresh = contextFor(text) || [];
+    if (fresh.length) lastCtx = fresh;
     fetch(API + '/chat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: messages, cards: contextFor(text) })
+      body: JSON.stringify({ messages: messages, cards: fresh.length ? fresh : lastCtx })
     }).then(function (r) { return r.json(); }).then(done).catch(fail);
   }
 
