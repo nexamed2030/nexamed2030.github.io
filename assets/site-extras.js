@@ -613,14 +613,17 @@
     "agha-read-6.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf",
     "agha-read-7.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf",
     "agha-read-8.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
-    "agha-read-9.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
+    /* Proteins 2: the amino acids without a codon, then properties and peptides */
+    "agha-read-9.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Protein-2-Amino-acid-properties-and-peptides.pdf",
     "agha-read-10.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
     /* Proteins 4: classification and collagen, without the denaturation */
     "agha-read-11.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Protein-4-Classification-and-Collagen.pdf",
     "agha-read-12.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-01-Definition-specificity-mechanism.pdf",
     "agha-read-13.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf",
-    "agha-read-14.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-03-Control-and-Isoenzymes.pdf",
-    "agha-read-15.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-04-Clinical-importance-classification-coenzymes.pdf"
+    /* Enzymes 3: the cell's control of its enzymes, then the clinical uses */
+    "agha-read-14.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Enzymes-3-Control-and-clinical-importance.pdf",
+    /* Enzymes 4: classification and coenzymes, without the clinical section read in Enzymes 3 */
+    "agha-read-15.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Enzymes-4-Classification-and-coenzymes.pdf"
   };
 
   /* every summary control sits on its own line under the title, so the column
