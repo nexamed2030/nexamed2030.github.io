@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXAMED | CNS questions</title>
-<meta name="description" content="79 questions from the Final CNS 2029 paper, each with the right answer and why it is right, then the other three options and why each is wrong.">
+<meta name="description" content="The CNS question bank: theory questions from the Final CNS 2029 paper, each with the four options as in the exam and an explanation underneath.">
 <meta name="theme-color" content="#06131d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -35,12 +35,16 @@
       <nav class="crumbs"><a href="/">Home</a><span class="sep"> / </span><a href="/year-2/">Second Year</a><span class="sep"> / </span><a href="/modules/cns/">CNS</a></nav>
       <p class="eyebrow">Year 02 &middot; Module 03 &middot; Questions</p>
       <h1>Questions</h1>
-      <p class="lede">79 questions from the Final CNS 2029 paper. Read the stem and the four options, answer it yourself, then open the explanation: the right answer and why it is right, then the other three options in paper order and why each is wrong.</p>
-      <p class="quiz-prov" style="font-size:.92rem;opacity:.82;max-width:70ch">The questions and options are the paper&rsquo;s own. The explanations are study notes built from the CNS book. Open a question after you have answered it yourself.</p>
+      <p class="lede">Theory questions come from the Final CNS 2029 paper: the stem, the four options as they appear in the exam, then the explanation underneath. Read the options, answer it yourself, then open the explanation.</p>
     </div>
   </div>
   <section class="theory-index">
     <div class="wrap">
+      <div class="mode-tabs" role="tablist" aria-label="Question route">
+        <button class="mode-tab" id="theoryTab" role="tab" aria-selected="true" aria-controls="theoryPane">Theory</button>
+        <button class="mode-tab" id="practicalTab" role="tab" aria-selected="false" aria-controls="practicalPane">Practical</button>
+      </div>
+      <div class="mode-pane" id="theoryPane" role="tabpanel" aria-labelledby="theoryTab">
 <style>.qopts .option{cursor:default}.qopts .option:hover{transform:none;border-color:var(--line);background:rgb(var(--wash) / 0.025)}</style>
 <h2 id="final-2029">Final CNS 2029</h2>
 <article class="spot" id="f2029-q1">
@@ -1307,9 +1311,34 @@
 <li><strong>C. Direct activation of Golgi tendon organs.</strong> No book line makes reinforcement act through Golgi tendon organs; the book&#x27;s reinforcement route is the gamma motor neuron and the spindle.</li>
 <li><strong>D. Decreased excitability of spinal motor neurons.</strong> The book says the opposite of decreased excitability: increased gamma activity increases spindle sensitivity during stretch and both a- and y-motor neurons are activated.</li>
 </ul></details></article>
+      </div>
+      <div class="mode-pane" id="practicalPane" role="tabpanel" aria-labelledby="practicalTab" hidden>
+        <h2 id="practical">Practical questions</h2>
+        <p class="lede">The practical questions are the spot images from the CNS practical papers: an image or a slide, the question asked on it, and the model answer. They live on the CNS practical page.</p>
+        <p style="margin-top:18px"><a class="btn" href="/practical/cns/">Open the CNS practical spots <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
     </div>
   </section>
 </main>
+<script>
+(function () {
+  var tabs = [['theoryTab', 'theoryPane'], ['practicalTab', 'practicalPane']];
+  function show(id) {
+    tabs.forEach(function (pair) {
+      var tab = document.getElementById(pair[0]), pane = document.getElementById(pair[1]);
+      var on = pair[0] === id;
+      if (!tab || !pane) return;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      pane.hidden = !on;
+    });
+  }
+  tabs.forEach(function (pair) {
+    var tab = document.getElementById(pair[0]);
+    if (tab) tab.addEventListener('click', function () { show(pair[0]); });
+  });
+  if (location.hash === '#practical') show('practicalTab');
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap">
     <a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Nexamed, Home of Peace"></a>
