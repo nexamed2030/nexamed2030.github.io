@@ -610,7 +610,8 @@
     "Wl5lQoFvUhQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-07-Cleavage.pdf",
     "-ZqOoCBLgJQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Fertilization.pdf",
     "cOAA5hEUiIc": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-26-Implantation.pdf",
-    "wpgBEP9ZzQY": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-27-Second-week-development.pdf"
+    "wpgBEP9ZzQY": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-27-Second-week-development.pdf",
+    "Dhgu4sH-umI": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-30-Folding.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
