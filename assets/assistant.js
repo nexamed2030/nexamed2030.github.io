@@ -12,7 +12,9 @@
   'use strict';
 
   var INDEX_URL = '/assets/materials/tropical-medicine/osce-day-1-index.json';
+  var LECTURE_URL = '/assets/materials/search-index.json';
   var MAX_RESULTS = 5;
+  var MAX_PAGES = 4;
 
   /* ---------------------------------------------------------------------
      Two vocabularies the file does not use: the everyday English a student
@@ -163,6 +165,7 @@
   var examplesEl = document.getElementById('asExamples');
 
   var cards = [];
+  var pages = [];   /* every page of every lecture PDF, as text */
   var df = {};
   var total = 0;
   var docName = '';
@@ -374,6 +377,14 @@
     }
 
     if (!out.hits.length) {
+      var onlyPages = searchPages(q);
+      if (onlyPages.length) {
+        statusEl.textContent = 'No card matches those words, but ' + onlyPages.length +
+          (onlyPages.length === 1 ? ' page of the lecture files does' : ' pages of the lecture files do') + '.';
+        resultsEl.appendChild(el('p', 'as-group', 'In the lecture files'));
+        onlyPages.forEach(function (hit) { resultsEl.appendChild(renderPage(hit)); });
+        return;
+      }
       statusEl.textContent = 'No card in the ' + docName + ' file matches those words.';
       var empty = el('p', 'as-empty',
         'It only knows the ' + total + ' cards in this one file, and it matches words, not meaning. ' +
@@ -390,6 +401,78 @@
       (words_used ? ' (matched on: ' + words_used + (swapped ? ' \u2014 a word it swapped for one the file uses' : '') + ')' : '') + '.';
 
     out.hits.forEach(function (hit) { resultsEl.appendChild(renderCard(hit)); });
+
+    var pageHits = searchPages(q);
+    if (pageHits.length) {
+      resultsEl.appendChild(el('p', 'as-group', 'In the lecture files'));
+      pageHits.forEach(function (hit) { resultsEl.appendChild(renderPage(hit)); });
+    }
+  }
+
+  /* every query word, expanded the same way the cards use */
+  function queryTerms(query) {
+    var qs = words(query).filter(function (w) { return !STOP[w]; });
+    var out = [];
+    for (var i = 0; i < qs.length; i += 1) {
+      var ex = expansions(qs[i]);
+      for (var j = 0; j < ex.length; j += 1) out.push(ex[j].t);
+    }
+    var phrase = normalise(query).replace(/\s+/g, ' ').trim();
+    var extra = phraseTerms(phrase);
+    for (var k = 0; k < extra.length; k += 1) out.push(extra[k]);
+    return { words: qs, terms: out };
+  }
+
+  function searchPages(query) {
+    if (!pages.length) return [];
+    var q = queryTerms(query);
+    if (!q.terms.length) return [];
+    var hits = [];
+    for (var i = 0; i < pages.length; i += 1) {
+      var page = pages[i];
+      var found = 0, firstAt = -1;
+      for (var t = 0; t < q.terms.length; t += 1) {
+        var term = q.terms[t];
+        if (term.length < 4) continue;
+        var at = page.low.indexOf(term);
+        if (at === -1) continue;
+        found += 1;
+        if (firstAt === -1 || at < firstAt) firstAt = at;
+      }
+      if (!found) continue;
+      hits.push({ page: page, found: found, at: firstAt });
+    }
+    hits.sort(function (a, b) { return b.found - a.found || a.at - b.at; });
+    var best = hits.length ? hits[0].found : 0;
+    return hits.filter(function (h) { return h.found >= Math.max(1, best - 1); }).slice(0, MAX_PAGES);
+  }
+
+  function snippet(text, at) {
+    var start = Math.max(0, at - 90);
+    var piece = text.slice(start, start + 240);
+    if (start > 0) piece = '\u2026' + piece;
+    if (start + 240 < text.length) piece += '\u2026';
+    return piece;
+  }
+
+  function renderPage(hit) {
+    var p = hit.page;
+    var card = el('article', 'as-card as-card--page');
+    var head = el('div', 'as-head');
+    head.appendChild(el('span', 'as-tag', p.subject));
+    head.appendChild(el('span', 'as-page', 'page ' + p.page));
+    card.appendChild(head);
+    card.appendChild(el('h3', 'as-q', p.title));
+    card.appendChild(el('p', 'as-snippet', snippet(p.text, hit.at)));
+    var link = el('a', 'as-open', 'Open page ' + p.page + ' of the file ');
+    link.href = p.url + '#page=' + p.page;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    var arrow = el('span', '', '\u2197');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.appendChild(arrow);
+    card.appendChild(link);
+    return card;
   }
 
   var timer = null;
@@ -432,6 +515,21 @@
       buildIndex(data);
       cards.forEach(function (item) { item.file = data.file; });
       run(input.value);
+      return fetch(LECTURE_URL, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (lect) {
+          if (!lect) return;
+          (lect.docs || []).forEach(function (doc) {
+            for (var i = 0; i < doc.p.length; i += 1) {
+              pages.push({
+                title: doc.t, subject: doc.s, url: doc.u, page: i + 1,
+                text: doc.p[i], low: normalise(doc.p[i])
+              });
+            }
+          });
+          if (input.value) run(input.value);
+        })
+        .catch(function () { /* the lecture index is optional */ });
     })
     .catch(function () {
       statusEl.textContent = 'The card index did not load, so search is off for now. Reload the page; if it keeps happening the index file is missing.';

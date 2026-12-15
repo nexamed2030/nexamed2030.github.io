@@ -175,6 +175,21 @@
 }
 .as-open:hover, .as-open:focus-visible { border-bottom-color: var(--gold); }
 
+.as-group {
+  margin: 6px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.as-snippet {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
 .as-empty {
   margin: 0;
   padding: 16px 18px;
