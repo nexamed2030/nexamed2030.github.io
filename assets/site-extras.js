@@ -646,7 +646,9 @@
     "TCf6O_24t0w": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf",
     "QfuMpNp2Mm0": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Chemistry-Part-1.pdf",
     "OcPO2pI0vyM": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Chemistry-Part-1.pdf",
-    "3ik0Hz11fvQ": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Chemistry-Part-2.pdf"
+    "3ik0Hz11fvQ": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Chemistry-Part-2.pdf",
+    "18oYsCJRcDQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-28-Third-week-development.pdf",
+    "o4pz3G5nVbk": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-29-Derivatives-of-3rd-8th-week.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
