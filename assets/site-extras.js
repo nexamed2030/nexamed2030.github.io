@@ -623,7 +623,9 @@
     "QXWewImw6P8": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-35-Resting-membrane-potential-and-body-fluid-exchange.pdf",
     "xZfmho8T_iE": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-35-Resting-membrane-potential-and-body-fluid-exchange.pdf",
     "VlDx1JK30ik": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-36-Homeostasis.pdf",
-    "FIQcox6540w": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-36-Homeostasis.pdf"
+    "FIQcox6540w": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-36-Homeostasis.pdf",
+    "QLlnEeiJfK8": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-37-The-nervous-system.pdf",
+    "MllAw9bw6ow": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-37-The-nervous-system.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
