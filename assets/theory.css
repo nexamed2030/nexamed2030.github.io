@@ -177,6 +177,44 @@
 }
 .lec-yt:hover { border-color: var(--gold); color: var(--gold); }
 
+/* a lecture we host, opened wide over the page on a laptop */
+body.lb-open { overflow: hidden; }
+.lec-player.is-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  margin: 0;
+  padding: 28px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 18, 24, 0.94);
+  backdrop-filter: blur(3px);
+}
+.lec-player.is-lb video {
+  width: min(1180px, 94vw);
+  max-height: 86vh;
+  border-radius: 14px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+}
+.lec-lb-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: rgba(4, 22, 30, 0.85);
+  color: var(--gold);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lec-lb-close:hover { border-color: var(--gold); }
+
 /* the lecture's one-line summary: under the title, above its file, so a row
    says what the file covers before anyone opens it */
 .lec-line {
