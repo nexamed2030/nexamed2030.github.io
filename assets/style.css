@@ -2284,6 +2284,7 @@ button.video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px
 }
 .video-ext { display: inline-block; margin: 4px 0 0 34px; font-size: 0.72rem; color: var(--muted); text-decoration: none; }
 .video-ext:hover, .video-ext:focus-visible { color: var(--gold); text-decoration: underline; }
+.video-xref { display: inline-block; margin: 4px 0 0 34px; font-size: 0.72rem; color: var(--muted); }
 .vplayer { margin: 8px 0 10px; }
 .vplayer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 10px; background: #000; }
 

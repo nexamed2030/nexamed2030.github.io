@@ -187,6 +187,11 @@
 .lec-file--part { min-width: 30px; justify-content: center; padding: 0 9px; margin-left: 0; }
 .lec-file:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
+/* the same summary file is already offered higher on this page: name that
+   lecture instead of repeating the link, so a page never offers one file twice */
+.lec-xref { font-size: 0.68rem; color: var(--muted); }
+.lec-xref--part { padding: 0 2px; }
+
 /* the doctors' cards on a chapter page: the same shape the subject pages use,
    in the site's own colours so both themes read correctly */
 .doctors { margin-top: 46px; }
