@@ -1,7 +1,9 @@
 /* ==========================================================================
    NEXAMED — the AI entry point
-   One persistent "NEXAMED AI" pill in the top right corner of every page.
-   It opens /materials/assistant/, which focuses its own question box on load.
+   One persistent "NEXAMED AI" pill. On a wide screen it sits fixed in the top
+   right corner of every page; on a phone it joins the row that already owns the
+   top of the page (the site header, or the reader's own toolbar) so it never
+   covers content. It opens /materials/assistant/, which focuses its own box.
    ========================================================================== */
 (function () {
   'use strict';
@@ -20,19 +22,20 @@
     'transition:border-color .15s ease,transform .15s ease}' +
     '.nx-ai:hover,.nx-ai:focus-visible{border-color:var(--gold,#f0c56c);transform:translateY(-1px)}' +
     '.nx-ai svg{display:block;width:21px;height:21px;flex:0 0 auto}' +
-    /* the announcement strip runs to the edge on some pages: keep its text and
-       its close button clear of the pill */
+    /* wide screens: keep the strip at the top and the reader bar clear of it */
     'body.has-nx-ai .news-banner-inner{padding-right:168px}' +
-    /* keep the floating theme switch beside the pill, never under it */
     'body.has-nx-ai .theme-switch--float{right:136px}' +
-    /* the reader bar owns the top strip: clear the pill and the switch */
     'body.has-nx-ai .vw-bar{padding-right:180px}' +
-    '@media (max-width:520px){' +
-    '.nx-ai{height:31px;padding:0 11px 0 7px;font-size:.7rem;gap:6px}' +
-    '.nx-ai svg{width:19px;height:19px}' +
-    'body.has-nx-ai .theme-switch--float{right:126px;top:14px}' +
-    'body.has-nx-ai .news-banner-inner{padding-right:142px}' +
-    'body.has-nx-ai .vw-bar{padding-right:166px}}';
+    /* phones: the pill joins the top row instead of sitting over content, so the
+       announcement keeps its full width and nothing is covered */
+    '@media (max-width:720px){' +
+    '.nx-ai--inbar{position:static;height:30px;padding:0 10px;font-size:.64rem;' +
+    'letter-spacing:.05em;margin-left:8px;box-shadow:none;gap:0}' +
+    '.nx-ai--inbar svg{display:none}' +
+    'body.has-nx-ai .news-banner-inner{padding-right:18px}' +
+    'body.has-nx-ai .theme-switch--float{display:none}' +
+    'body.has-nx-ai .site-header .theme-switch{display:none}' +
+    'body.has-nx-ai .vw-bar{padding-right:50px}}';
 
   var SVG =
     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
@@ -45,30 +48,39 @@
     '<path d="M1.8 11.2v3.2M22.2 11.2v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
     '</svg>';
 
+  var narrow = window.matchMedia('(max-width: 720px)');
+  var pill = null;
+
+  function place() {
+    if (!pill) return;
+    var host = document.querySelector('.header-inner') || document.querySelector('.vw-bar');
+    var inBar = narrow.matches && host;
+    pill.classList.toggle('nx-ai--inbar', !!inBar);
+    if (inBar) {
+      var menu = host.querySelector('.nav-toggle');
+      if (menu && menu.parentElement === host) host.insertBefore(pill, menu);
+      else host.appendChild(pill);
+    } else if (pill.parentElement !== document.body) {
+      document.body.appendChild(pill);
+    }
+  }
+
   function build() {
     var style = document.createElement('style');
     style.appendChild(document.createTextNode(css));
     document.head.appendChild(style);
     document.body.classList.add('has-nx-ai');
 
-    var a = document.createElement('a');
-    a.className = 'nx-ai';
-    var narrow = window.matchMedia('(max-width: 720px)');
-    var header = document.querySelector('.header-inner');
-    function place() {
-      var inBar = narrow.matches && header;
-      a.classList.toggle('nx-ai--inbar', !!inBar);
-      if (inBar) { header.appendChild(a); }
-      else if (a.parentElement !== document.body) { document.body.appendChild(a); }
-    }
-    a.href = HREF;
-    a.setAttribute('aria-label', 'NEXAMED AI, ask a question');
-    a.title = 'NEXAMED AI';
-    a.innerHTML = SVG;
+    pill = document.createElement('a');
+    pill.className = 'nx-ai';
+    pill.href = HREF;
+    pill.setAttribute('aria-label', 'NEXAMED AI, ask a question');
+    pill.title = 'NEXAMED AI';
+    pill.innerHTML = SVG;
     var word = document.createElement('span');
     word.textContent = 'NEXAMED AI';
-    a.appendChild(word);
-    document.body.appendChild(a);
+    pill.appendChild(word);
+    document.body.appendChild(pill);
     place();
     if (narrow.addEventListener) narrow.addEventListener('change', place);
   }
