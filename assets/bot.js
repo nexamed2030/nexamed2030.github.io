@@ -1,25 +1,37 @@
 /* ==========================================================================
-   NEXAMED — the assistant, one tap away
-   A small bot mark in the header of every page that opens /materials/assistant/.
-   It is a bot, not a search box: the point is that there is someone to ask.
+   NEXAMED — the AI entry point
+   One persistent "NEXAMED AI" pill in the top right corner of every page.
+   It opens /materials/assistant/ with the question box already focused, so a
+   student can type the moment they arrive. On the assistant page itself the
+   same pill just puts the cursor back in the box.
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.__nexamedBot) return;
-  window.__nexamedBot = 1;
+  if (window.__nexamedAI) return;
+  window.__nexamedAI = 1;
 
-  var HREF = '/materials/assistant/';
+  var HREF = '/materials/assistant/?focus=1';
+  var ON_ASSISTANT = /^\/materials\/assistant\/?$/.test(location.pathname);
 
   var css =
-    '.nx-bot{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px 0 6px;' +
-    'border-radius:999px;border:1px solid var(--gold-line,rgba(229,188,94,.42));' +
-    'background:radial-gradient(circle at 30% 25%,rgba(239,182,74,.22),rgba(6,34,44,.9));' +
-    'color:var(--gold,#f0c56c);font:inherit;font-size:.8rem;font-weight:700;text-decoration:none;' +
-    'flex:0 0 auto;margin-right:6px;transition:border-color .15s ease,transform .15s ease}' +
-    '.nx-bot:hover,.nx-bot:focus-visible{border-color:var(--gold,#f0c56c);transform:translateY(-1px)}' +
-    '.nx-bot svg{display:block;width:24px;height:24px}' +
-    '.nx-bot .nx-bot-word{display:none}' +
-    '@media (min-width:1040px){.nx-bot .nx-bot-word{display:inline}}';
+    '.nx-ai{position:fixed;top:12px;right:12px;z-index:70;display:inline-flex;align-items:center;' +
+    'gap:7px;height:34px;padding:0 13px 0 8px;border-radius:999px;' +
+    'border:1px solid var(--gold-line,rgba(229,188,94,.45));' +
+    'background:radial-gradient(circle at 28% 22%,rgba(239,182,74,.26),rgba(6,34,44,.94));' +
+    'color:var(--gold,#f0c56c);font:inherit;font-size:.76rem;font-weight:800;letter-spacing:.05em;' +
+    'text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px -14px rgba(0,0,0,.7);' +
+    'transition:border-color .15s ease,transform .15s ease}' +
+    '.nx-ai:hover,.nx-ai:focus-visible{border-color:var(--gold,#f0c56c);transform:translateY(-1px)}' +
+    '.nx-ai svg{display:block;width:21px;height:21px;flex:0 0 auto}' +
+    /* keep the floating theme switch beside the pill, never under it */
+    'body.has-nx-ai .theme-switch--float{right:136px}' +
+    /* the reader bar owns the top strip: clear the pill and the switch */
+    'body.has-nx-ai .vw-bar{padding-right:180px}' +
+    '@media (max-width:520px){' +
+    '.nx-ai{height:31px;padding:0 11px 0 7px;font-size:.7rem;gap:6px}' +
+    '.nx-ai svg{width:19px;height:19px}' +
+    'body.has-nx-ai .theme-switch--float{right:126px;top:14px}' +
+    'body.has-nx-ai .vw-bar{padding-right:166px}}';
 
   var SVG =
     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
@@ -32,26 +44,35 @@
     '<path d="M1.8 11.2v3.2M22.2 11.2v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
     '</svg>';
 
-  function build() {
-    var inner = document.querySelector('.header-inner');
-    if (!inner) return;
+  function focusBox() {
+    var box = document.getElementById('asInput');
+    if (!box) return;
+    box.focus();
+    if (box.setSelectionRange) { try { box.setSelectionRange(box.value.length, box.value.length); } catch (e) {} }
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
 
+  function build() {
     var style = document.createElement('style');
     style.appendChild(document.createTextNode(css));
     document.head.appendChild(style);
+    document.body.classList.add('has-nx-ai');
 
     var a = document.createElement('a');
-    a.className = 'nx-bot';
+    a.className = 'nx-ai';
     a.href = HREF;
-    a.setAttribute('aria-label', 'Ask the assistant');
-    a.title = 'Ask the assistant';
+    a.setAttribute('aria-label', 'NEXAMED AI, ask a question');
+    a.title = 'NEXAMED AI';
     a.innerHTML = SVG;
     var word = document.createElement('span');
-    word.className = 'nx-bot-word';
-    word.textContent = 'Ask';
+    word.textContent = 'NEXAMED AI';
     a.appendChild(word);
+    document.body.appendChild(a);
 
-    inner.appendChild(a);
+    if (ON_ASSISTANT) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); focusBox(); });
+      if (/[?&]focus=1/.test(location.search)) setTimeout(focusBox, 120);
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -59,4 +80,4 @@
   } else {
     build();
   }
-}());
+})();
