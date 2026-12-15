@@ -552,17 +552,18 @@
     "dQS7g3M8wV4": "The introduction to the autonomic nervous system; the file is the nervous system chapter that it opens.",
     "bvbMMwxydC0": "The sympathetic and the parasympathetic divisions, a chapter each, two files.",
     "CfIe6MF8A2U": "Autonomic control and tone; the file is the chemical transmission chapter.",
+  /* what the junctions file covers, row by row */
+    "nH-5a0XRNS0": "Her fourth epithelium lecture, the lateral surface and the junctions between cells; the file is the junctions chapter, the tight junction, the zonula adherens, the desmosome, the gap junction and the hemidesmosome.",
+    "5PraXRNvCJ8": "The lateral surface and what holds one cell to the next; the file is the intercellular junctions chapter.",
+    "GRlfphFQfnA": "The junctions, part 1: the occluding tight junction and the anchoring junctions, as the book names them.",
+    "4lzg_gdqYtg": "The gap junction and the hemidesmosome; the file carries both, with the desmosome between them.",
+    "mKCyq9JF09g": "Her animated walk through all five junctions; the file is the same ground in the book's own words.",
   };
 
   /* rows we cannot point at a file, and why, in the page's own voice */
+  /* every row that used to carry a "no file yet" note now has its file; the map stays
+     here for the next lecture that arrives without one */
   var LECTURE_NOTE = {
-    /* Nada's fourth epithelium lecture is the lateral surface and the junctions;
-       the polarity file stops at the basal surface, so this row has no file yet */
-    "nH-5a0XRNS0": "No file yet: the lateral surface and the junctions between cells",
-    "5PraXRNvCJ8": "No file built for this lecture yet",
-    "GRlfphFQfnA": "No file built for this lecture yet",
-    "4lzg_gdqYtg": "No file built for this lecture yet",
-    "mKCyq9JF09g": "No file built for this lecture yet",
   };
 
   var LECTURE_SUMMARY = {
@@ -717,6 +718,13 @@
     "dQS7g3M8wV4": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-37-The-nervous-system.pdf",
     "bvbMMwxydC0": ["/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-38-The-sympathetic-nervous-system.pdf", "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-39-The-parasympathetic-nervous-system.pdf"],
     "CfIe6MF8A2U": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-40-Chemical-transmission-in-the-autonomic-nervous-system.pdf",
+  /* the junctions chapter, built from printed 161-164: it stands behind every row that
+     teaches the lateral surface and the junctions, from any of the three doctors */
+    "nH-5a0XRNS0": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
+    "5PraXRNvCJ8": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
+    "GRlfphFQfnA": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
+    "4lzg_gdqYtg": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
+    "mKCyq9JF09g": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
