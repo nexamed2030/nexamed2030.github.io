@@ -14,6 +14,131 @@
   var INDEX_URL = '/assets/materials/tropical-medicine/osce-day-1-index.json';
   var MAX_RESULTS = 5;
 
+  /* ---------------------------------------------------------------------
+     Two vocabularies the file does not use: the everyday English a student
+     types, and Arabic. Both map onto words that are actually in this file, so
+     a hit is still a real hit in the file, never an invention. A synonym hit
+     counts a little less than the word itself, and the status line always says
+     which word it swapped, so the student can see the guess.
+     --------------------------------------------------------------------- */
+  var SYNONYM = {
+    /* everyday English -> the file's own words */
+    belly: ['abdomen', 'abdominal'],
+    tummy: ['abdomen', 'abdominal'],
+    stomach: ['abdomen', 'abdominal'],
+    gut: ['abdomen', 'abdominal'],
+    navel: ['umbilicus', 'umbilical'],
+    'belly button': ['umbilicus', 'umbilical'],
+    'belly button out': ['everted', 'umbilicus'],
+    yellow: ['jaundice'],
+    yellowish: ['jaundice'],
+    yellowness: ['jaundice'],
+    'yellow eyes': ['jaundice'],
+    water: ['ascites', 'fluid'],
+    'water in the belly': ['ascites'],
+    'water in the tummy': ['ascites'],
+    fluid: ['ascites'],
+    big: ['enlarged'],
+    large: ['enlarged'],
+    huge: ['huge', 'massive'],
+    'big spleen': ['splenomegaly', 'splenic'],
+    'large spleen': ['splenomegaly'],
+    'big liver': ['hepatomegaly'],
+    'large liver': ['hepatomegaly'],
+    swollen: ['swelling', 'enlarged', 'distension'],
+    lump: ['mass', 'swelling', 'lipoma'],
+    bruise: ['ecchymosis'],
+    bruising: ['ecchymosis'],
+    spots: ['petechiae', 'purpura'],
+    rash: ['petechiae', 'purpura'],
+    'red spots': ['petechiae'],
+    itch: ['scratch'],
+    vomit: ['vomiting', 'haematemesis'],
+    vomiting: ['haematemesis'],
+    'throwing up': ['vomiting', 'haematemesis'],
+    'black stool': ['melaena'],
+    stool: ['melaena', 'flatus'],
+    touch: ['palpate', 'palpation', 'palpable'],
+    feel: ['palpate', 'palpation', 'palpable'],
+    press: ['pressure', 'palpation'],
+    tap: ['paracentesis'],
+    needle: ['paracentesis'],
+    drain: ['paracentesis'],
+    scan: ['ultrasound'],
+    sonar: ['ultrasound'],
+    'stretch marks': ['striae'],
+    marks: ['striae', 'scratch'],
+    scar: ['scars'],
+    platelets: ['platelets'],
+    clotting: ['PT', 'INR'],
+    kidney: ['renal'],
+    heart: ['cardiac', 'heart'],
+    lungs: ['chest', 'respiratory'],
+    lung: ['chest', 'respiratory'],
+    breathing: ['respiratory', 'movements'],
+    spleen: ['splenic'],
+    liver: ['hepatic'],
+    stomach_pain: ['epigastric', 'pain'],
+    pain: ['tender', 'pain'],
+    hurts: ['pain', 'tender'],
+    ache: ['pain', 'tender'],
+    swelling: ['distension', 'swelling'],
+    cause: ['causes'],
+    reasons: ['causes'],
+    treatment: ['treat', 'management'],
+    manage: ['management', 'treat'],
+    diagnose: ['diagnosis', 'diagnose'],
+    'how do i' : ['how'],
+    /* Arabic -> the English words this file uses */
+    '\u0628\u0637\u0646': ['abdomen', 'abdominal'],
+    '\u0643\u0631\u0634': ['abdomen', 'abdominal'],
+    '\u0637\u062D\u0627\u0644': ['spleen', 'splenic'],
+    '\u0643\u0628\u062F': ['liver', 'hepatic'],
+    '\u0627\u0633\u062A\u0633\u0642\u0627\u0621': ['ascites'],
+    '\u0645\u0627\u0621': ['ascites', 'fluid'],
+    '\u064A\u0631\u0642\u0627\u0646': ['jaundice'],
+    '\u0635\u0641\u0627\u0631': ['jaundice'],
+    '\u0635\u0641\u0631\u0647': ['jaundice'],
+    '\u0633\u0631\u0647': ['umbilicus', 'umbilical'],
+    '\u0641\u062A\u0642': ['hernia'],
+    '\u062A\u0636\u062E\u0645': ['enlarged', 'splenomegaly', 'hepatomegaly'],
+    '\u0627\u0644\u0645': ['pain', 'tender'],
+    '\u0648\u062C\u0639': ['pain', 'tender'],
+    '\u0646\u0632\u064A\u0641': ['bleeding', 'haemorrhage'],
+    '\u062D\u0645\u0649': ['fever'],
+    '\u0633\u062E\u0648\u0646\u064A\u0647': ['fever'],
+    '\u0643\u062F\u0645\u0647': ['ecchymosis'],
+    '\u062D\u0628\u0648\u0628': ['petechiae', 'purpura'],
+    '\u0637\u0641\u062D': ['petechiae', 'purpura'],
+    '\u062A\u0644\u064A\u0641': ['cirrhosis'],
+    '\u0635\u0641\u0627\u0626\u062D': ['platelets'],
+    '\u0627\u0644\u0628\u0648\u0645\u064A\u0646': ['albumin'],
+    '\u0628\u064A\u0644\u064A\u0631\u0648\u0628\u064A\u0646': ['bilirubin'],
+    '\u0627\u0646\u0632\u064A\u0645\u0627\u062A': ['enzymes'],
+    '\u062F\u0648\u0627\u0644\u064A': ['varices'],
+    '\u0642\u064A\u0621': ['vomiting', 'haematemesis'],
+    '\u062F\u0645': ['blood', 'bleeding'],
+    '\u062A\u0646\u0641\u0633': ['respiratory', 'movements'],
+    '\u0642\u0644\u0628': ['cardiac', 'heart'],
+    '\u0631\u0626\u0647': ['chest', 'respiratory'],
+    '\u0643\u0644\u064A\u0647': ['kidney', 'renal'],
+    '\u062D\u0645\u0644': ['pregnancy', 'pregnant'],
+    '\u0633\u0645\u0646\u0647': ['obesity', 'obese'],
+    '\u0643\u0628\u064A\u0631': ['enlarged', 'huge'],
+    '\u0639\u064A\u0646': ['jaundice'],
+    '\u0639\u0644\u0627\u0645\u0647': ['sign', 'signs'],
+    '\u0639\u0644\u0627\u0645\u0627\u062A': ['signs'],
+    '\u0627\u0633\u0628\u0627\u0628': ['causes'],
+    '\u0627\u0646\u0648\u0627\u0639': ['types'],
+    '\u0639\u0644\u0627\u062C': ['treat', 'management'],
+    '\u062A\u0634\u062E\u064A\u0635': ['diagnosis', 'diagnose'],
+    '\u0643\u064A\u0641': ['how'],
+    '\u0644\u0645\u0633': ['palpation', 'palpate'],
+    '\u0633\u0627\u0626\u0644': ['fluid', 'ascites'],
+    '\u0635\u062F\u0631': ['chest'],
+    '\u0636\u0631\u0628\u0627\u0646': ['pulsation', 'pulse', 'thrill']
+  };
+
   /* only function words: every other word in the file is a real search term */
   var STOP = {};
   ('a an and are as at be been but by can could did do does for from had has have how i if in into is it its me my no not of on or our should so than that the their them then there these they this to was we were what when where which who why will with would you your').split(' ')
@@ -36,13 +161,23 @@
   function normalise(s) {
     s = String(s == null ? '' : s).toLowerCase();
     if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    /* Arabic: drop the vowel marks, then fold the letter shapes students type
+       interchangeably, so الطحال and طحال and طحأل all meet in one place */
+    s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+    s = s.replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647');
     return s;
   }
 
   function words(s) {
-    var out = normalise(s).replace(/[^a-z0-9]+/g, ' ').split(' ');
+    var out = normalise(s).replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ').split(' ');
     var kept = [];
-    for (var i = 0; i < out.length; i += 1) if (out[i]) kept.push(out[i]);
+    for (var i = 0; i < out.length; i += 1) {
+      var w = out[i];
+      if (!w) continue;
+      kept.push(w);
+      /* the Arabic definite article is glued on: الطحال -> طحال */
+      if (/^[\u0600-\u06FF]{4,}$/.test(w) && w.slice(0, 2) === '\u0627\u0644') kept.push(w.slice(2));
+    }
     return kept;
   }
 
@@ -82,11 +217,42 @@
     });
   }
 
+  /* a whole phrase the student typed that has its own mapping, e.g. "big spleen" */
+  function phraseTerms(phrase) {
+    var extra = [];
+    for (var k in SYNONYM) {
+      if (k.indexOf(' ') === -1) continue;
+      if (phrase.indexOf(k) !== -1) {
+        for (var i = 0; i < SYNONYM[k].length; i += 1) extra.push(SYNONYM[k][i]);
+      }
+    }
+    return extra;
+  }
+
+  /* every word a query word may stand for, itself first */
+  function expansions(qt) {
+    var out = [{ t: qt, weight: 1, via: '' }];
+    var mapped = SYNONYM[qt] || [];
+    for (var i = 0; i < mapped.length; i += 1) {
+      if (mapped[i] === qt) continue;
+      out.push({ t: mapped[i], weight: 0.78, via: qt });
+    }
+    return out;
+  }
+
   function search(query) {
     var qs = words(query).filter(function (w) { return !STOP[w]; });
     var phrase = normalise(query).replace(/\s+/g, ' ').trim();
     var idQuery = /^m\d{1,2}$/.test(qs.join(''));
     var hits = [];
+
+    /* the words each query word may stand for, including phrase mappings */
+    var wanted = [];
+    for (var w0 = 0; w0 < qs.length; w0 += 1) wanted = wanted.concat(expansions(qs[w0]));
+    var phraseExtra = phraseTerms(phrase);
+    for (var p0 = 0; p0 < phraseExtra.length; p0 += 1) {
+      wanted.push({ t: phraseExtra[p0], weight: 1, via: 'phrase' });
+    }
 
     cards.forEach(function (item) {
       var score = 0;
@@ -94,11 +260,12 @@
 
       if (idQuery && normalise(item.c.id) === qs.join('')) score += 60;
 
-      for (var q = 0; q < qs.length; q += 1) {
-        var qt = qs[q];
+      for (var q = 0; q < wanted.length; q += 1) {
+        var qt = wanted[q].t;
+        var scale = wanted[q].weight;
         var best = 0;
         for (var f = 0; f < FIELDS.length; f += 1) {
-          var weight = FIELDS[f][1];
+          var weight = FIELDS[f][1] * scale;
           var toks = item.f[FIELDS[f][0]];
           for (var i = 0; i < toks.length; i += 1) {
             if (toks[i] === qt) {
@@ -110,7 +277,11 @@
             }
           }
         }
-        if (best > 0) { score += best; matched.push(qt); }
+        if (best > 0) {
+          score += best;
+          var label = wanted[q].via ? wanted[q].via + '\u2192' + qt : qt;
+          if (matched.indexOf(label) === -1) matched.push(label);
+        }
       }
 
       if (!score) return;
@@ -188,15 +359,17 @@
       statusEl.textContent = 'No card in the ' + docName + ' file matches those words.';
       var empty = el('p', 'as-empty',
         'It only knows the ' + total + ' cards in this one file, and it matches words, not meaning. ' +
-        'Try one word you remember from the question or the answer (spleen, ascites, umbilicus, SAAG), or a card number such as M29.');
+        'Try one word you remember from the question or the answer (spleen, ascites, umbilicus, SAAG), ' +
+        'a plain word for it (belly, big spleen, yellow eyes, water in the belly), the Arabic word, or a card number such as M29.');
       resultsEl.appendChild(empty);
       return;
     }
 
     var words_used = out.hits[0].matched.join(', ');
+    var swapped = /\u2192/.test(words_used);
     statusEl.textContent = out.hits.length + (out.hits.length === 1 ? ' card matches' : ' cards match') +
       ' \u201c' + q + '\u201d in the ' + docName + ' file' +
-      (words_used ? ' (matched on: ' + words_used + ')' : '') + '.';
+      (words_used ? ' (matched on: ' + words_used + (swapped ? ' \u2014 a word it swapped for one the file uses' : '') + ')' : '') + '.';
 
     out.hits.forEach(function (hit) { resultsEl.appendChild(renderCard(hit)); });
   }
