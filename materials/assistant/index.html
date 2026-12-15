@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/assistant.css">
-<link rel="stylesheet" href="/assets/ai.css?v=6">
+<link rel="stylesheet" href="/assets/ai.css?v=7">
 <script src="/assets/theme.js"></script>
 </head>
 <body>
@@ -41,22 +41,7 @@
 </section>
 
 <section class="ai-panel" aria-label="NEXAMED AI conversation">
-  <div class="ai-thread" id="aiThread" role="log" aria-live="polite" aria-label="Conversation"></div>
-  <form class="ai-composer" id="aiForm" autocomplete="off">
-    <div class="ai-attach-row" id="aiAttachRow" hidden></div>
-    <div class="ai-menu" id="aiMenu" hidden role="menu" aria-label="Attach a file">
-      <button type="button" data-kind="photo" role="menuitem">Photo of a slide</button>
-      <button type="button" data-kind="pdf" role="menuitem">A PDF</button>
-    </div>
-    <div class="ai-box">
-      <button type="button" class="ai-plus" id="aiPlus" aria-label="Attach a photo or a PDF" aria-haspopup="menu">+</button>
-      <textarea class="ai-input" id="aiInput" name="q" rows="1" enterkeyhint="send" placeholder="اسأل أي حاجة&hellip; / Ask anything&hellip;" aria-describedby="aiStatus"></textarea>
-      <button class="ai-send" id="aiGo" type="submit" aria-label="Send">&rarr;</button>
-    </div>
-    <input id="aiPhoto" type="file" accept="image/*" capture="environment" hidden>
-    <input id="aiPdf" type="file" accept="application/pdf,.pdf" hidden>
-  </form>
-  <p class="ai-status" id="aiStatus" role="status" aria-live="polite"></p>
+  <div id="aiApp"></div>
 </section>
 
 <h2 class="ai-search-head">Search the Day 1 cards</h2>
@@ -91,7 +76,7 @@
     <span class="footer-note">Team NEXAMED &middot; Alexandria</span>
   </div>
 </footer>
-<script src="/assets/ai.js?v=6" defer></script>
+<script src="/assets/ai.js?v=7" defer></script>
 <script src="/assets/assistant.js" defer></script>
 <script src="/assets/back.js" defer></script>
 <script src="/assets/bot.js" defer></script>

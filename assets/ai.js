@@ -1,14 +1,17 @@
 /* ==========================================================================
    NEXAMED — NEXAMED AI
-   A conversation at the top of /materials/assistant.
+   One assistant, two shapes:
 
-   A message goes to the site's Worker, which answers in the student's own
-   language: small talk like a person, medical answers from the material.
-   A photo or a PDF can ride along with any message. Nothing secret lives in
-   this file: the Worker holds the account, this page only calls it.
+     - the full page at /materials/assistant/  (a conversation, page height)
+     - a panel that opens in place on the question pages, so a student can ask
+       something without leaving the question they are answering.
 
-   When the daily free allowance is spent the assistant says so in one line
-   and hands the question to the card search that already works.
+   Both read and write the same saved thread, so a question asked in the panel
+   is still there on the full page, and the other way round.
+
+   Nothing secret lives in this file: the Worker holds the account, this page
+   only calls it. When the daily free allowance is spent the assistant says so
+   in one line and hands the question to the card search that already works.
    ========================================================================== */
 (function () {
   'use strict';
@@ -21,26 +24,32 @@
   var MAX_URI = 4000000;
   var MAX_PHOTO_SIDE = 1400;
   var HISTORY_TURNS = 6;
-
-  var form = document.getElementById('aiForm');
-  var input = document.getElementById('aiInput');
-  var statusEl = document.getElementById('aiStatus');
-  var threadEl = document.getElementById('aiThread');
-  var photoInput = document.getElementById('aiPhoto');
-  var pdfInput = document.getElementById('aiPdf');
-  var plusBtn = document.getElementById('aiPlus');
-  var menuEl = document.getElementById('aiMenu');
-  var attachRow = document.getElementById('aiAttachRow');
-  var sendBtn = document.getElementById('aiGo');
-  /* A cached older page can still be open with this newer script. If the chat
-     markup is not there, leave the page alone rather than dying half-wired. */
-  if (!form || !input || !threadEl || !plusBtn || !menuEl || !sendBtn) return;
+  var STORE_KEY = 'nexamed.ai.thread.v2';
+  var STORE_MAX = 40;
 
   var cards = [];
   var pages = [];
-  var history = [];
+  var thread = [];
   var busy = false;
-  var attached = null;   /* {kind:'image'|'pdf', name, file|dataUri} */
+  var attached = null;
+  var ui = null;
+
+  /* ---------- the saved thread, shared by the page and the panel ---------- */
+
+  function loadThread() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (m) {
+        return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string';
+      }).slice(-STORE_MAX);
+    } catch (e) { return []; }
+  }
+
+  function saveThread() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(thread.slice(-STORE_MAX))); } catch (e) { /* private mode */ }
+  }
 
   /* ---------- small helpers ---------- */
 
@@ -88,7 +97,6 @@
     return wrap;
   }
 
-  /* a small markdown renderer: headings, lists, tables, bold, code */
   function md(text) {
     var lines = String(text || '').split(/\r?\n/);
     var frag = document.createDocumentFragment();
@@ -155,28 +163,163 @@
     return frag;
   }
 
+  function mb(bytes) { return (Math.round(bytes / 104857.6) / 10) + ' MB'; }
+
+  /* ---------- styles: injected, so the panel works on any page ---------- */
+
+  var CSS = [
+    '.ai-thread{display:grid;gap:12px;overflow-y:auto;padding:4px 2px 8px;scroll-behavior:smooth}',
+    '.ai-row{display:flex}',
+    '.ai-row--me{justify-content:flex-end}',
+    '.ai-row--them{justify-content:flex-start}',
+    '.ai-bubble{max-width:86%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.6;color:var(--ink-soft,#cfd8e3);word-wrap:break-word}',
+    '.ai-bubble--me{background:rgba(140,160,180,.14);border:1px solid var(--line,rgba(255,255,255,.14));border-bottom-right-radius:6px;color:var(--ink,#eef3f8)}',
+    '.ai-bubble--them{background:var(--surface-inset,rgba(255,255,255,.05));border:1px solid var(--line,rgba(255,255,255,.14));border-bottom-left-radius:6px}',
+    '.ai-bubble p{margin:0 0 8px}.ai-bubble p:last-child{margin-bottom:0}',
+    '.ai-bubble strong{color:var(--ink,#eef3f8);font-weight:700}',
+    '.ai-bubble ul,.ai-bubble ol{margin:6px 0 8px;padding-left:1.15em}.ai-bubble li{margin:0 0 4px}',
+    '.ai-bubble code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;padding:1px 5px;border-radius:5px;background:rgba(140,160,180,.16)}',
+    '.ai-bubble h4{margin:12px 0 6px;font-size:.95rem;color:var(--ink,#eef3f8)}.ai-bubble h4:first-child{margin-top:0}',
+    '.ai-bubble-file{display:inline-block;margin-bottom:6px;font-size:.74rem;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--gold-line-soft,rgba(212,175,55,.35));color:var(--gold,#d4af37)}',
+    '.ai-table-wrap{overflow-x:auto;margin:4px 0 10px}',
+    '.ai-bubble table{border-collapse:collapse;width:100%;font-size:.86rem}',
+    '.ai-bubble th,.ai-bubble td{border:1px solid var(--line,rgba(255,255,255,.14));padding:7px 9px;text-align:left;vertical-align:top}',
+    '.ai-bubble th{color:var(--ink,#eef3f8);background:rgba(140,160,180,.10);font-weight:700}',
+    '.ai-typing{display:inline-flex;gap:4px;align-items:center;height:1.2em}',
+    '.ai-typing i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4;animation:ai-blink 1.1s infinite ease-in-out}',
+    '.ai-typing i:nth-child(2){animation-delay:.18s}.ai-typing i:nth-child(3){animation-delay:.36s}',
+    '@keyframes ai-blink{0%,80%,100%{opacity:.25}40%{opacity:1}}',
+    '.ai-composer{position:relative;margin-top:6px}',
+    '.ai-attach-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}',
+    '.ai-chip-file{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;padding:6px 8px 6px 12px;border-radius:999px;border:1px solid var(--gold-line,rgba(212,175,55,.45));color:var(--ink-soft,#cfd8e3);background:rgba(140,160,180,.10)}',
+    '.ai-chip-x{font:inherit;font-size:.95rem;line-height:1;padding:2px 6px;color:inherit;background:none;border:0;cursor:pointer;opacity:.7}',
+    '.ai-box{display:flex;align-items:flex-end;gap:8px;padding:7px 7px 7px 9px;border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:20px;background:var(--surface-input,rgba(255,255,255,.06))}',
+    '.ai-plus{flex:0 0 auto;width:36px;height:36px;font-size:1.3rem;line-height:1;color:var(--gold,#d4af37);background:rgba(140,160,180,.12);border:1px solid var(--gold-line-soft,rgba(212,175,55,.35));border-radius:50%;cursor:pointer}',
+    '.ai-input{flex:1 1 auto;min-width:0;font:inherit;font-size:1rem;line-height:1.45;padding:7px 3px;min-height:36px;max-height:140px;resize:none;color:var(--ink,#eef3f8);background:none;border:0;outline:none}',
+    '.ai-input::placeholder{color:var(--ink-faint,#8fa3b8)}',
+    '.ai-send{flex:0 0 auto;width:36px;height:36px;font-size:1rem;font-weight:800;color:#17240f;background:linear-gradient(180deg,var(--gold-hi,#e8c65a),var(--gold-lo,#b8901f));border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:50%;cursor:pointer}',
+    '.ai-send[disabled],.ai-plus[disabled]{opacity:.55;cursor:progress}',
+    '.ai-menu{position:absolute;bottom:calc(100% - 2px);left:0;z-index:5;display:grid;gap:2px;padding:6px;min-width:180px;border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:14px;background:var(--surface-hero,#0b1a26);box-shadow:0 18px 40px rgba(0,0,0,.35)}',
+    '.ai-menu[hidden]{display:none}',
+    '.ai-menu button{font:inherit;font-size:.9rem;text-align:left;padding:9px 11px;border:0;border-radius:10px;color:var(--ink-soft,#cfd8e3);background:none;cursor:pointer}',
+    '.ai-menu button:hover{background:rgba(140,160,180,.14)}',
+    '.ai-status{margin:8px 0 0;font-size:.8rem;line-height:1.5;color:var(--muted,#9db0c4);min-height:1.1em}',
+    '.ai-status--resting{color:var(--ink-soft,#cfd8e3)}',
+    /* the panel */
+    '.nx-ai-panel{position:fixed;z-index:2147483000;right:22px;bottom:96px;width:380px;height:min(560px,72vh);display:flex;flex-direction:column;padding:12px 14px 10px;border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:18px;background:var(--surface-hero,#0b1a26);box-shadow:0 24px 60px rgba(0,0,0,.45)}',
+    '.nx-ai-panel[hidden]{display:none}',
+    '.nx-ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px}',
+    '.nx-ai-title{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#d4af37);font-weight:700}',
+    '.nx-ai-close{font:inherit;font-size:1.2rem;line-height:1;padding:4px 8px;color:inherit;background:none;border:0;cursor:pointer;opacity:.7}',
+    '.nx-ai-close:hover{opacity:1}',
+    '.nx-ai-body{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}',
+    '.nx-ai-body .ai-thread{flex:1 1 auto;min-height:0}',
+    '.nx-ai-grip{display:none}',
+    '@media (min-width:1280px){body.nx-ai-open{padding-right:404px}}',
+    '@media (max-width:760px){',
+    '.nx-ai-panel{right:0;left:0;bottom:0;width:auto;height:78vh;border-radius:18px 18px 0 0;padding-bottom:14px}',
+    '.nx-ai-grip{display:block;width:44px;height:4px;margin:0 auto 8px;border-radius:2px;background:currentColor;opacity:.3}',
+    '}'
+  ].join('');
+
+  function injectCSS() {
+    if (document.getElementById('nx-ai-style')) return;
+    var st = document.createElement('style');
+    st.id = 'nx-ai-style';
+    st.appendChild(document.createTextNode(CSS));
+    document.head.appendChild(st);
+  }
+
+  /* ---------- the chat, built once and reused in both shapes ---------- */
+
+  function buildChat(host) {
+    host.innerHTML = '';
+    var threadEl = document.createElement('div');
+    threadEl.className = 'ai-thread';
+    threadEl.setAttribute('role', 'log');
+    threadEl.setAttribute('aria-live', 'polite');
+    threadEl.setAttribute('aria-label', 'Conversation');
+
+    var form = document.createElement('form');
+    form.className = 'ai-composer';
+    form.setAttribute('autocomplete', 'off');
+    form.innerHTML =
+      '<div class="ai-attach-row" hidden></div>' +
+      '<div class="ai-menu" hidden role="menu" aria-label="Attach a file">' +
+        '<button type="button" data-kind="photo" role="menuitem">Photo of a slide</button>' +
+        '<button type="button" data-kind="pdf" role="menuitem">A PDF</button>' +
+      '</div>' +
+      '<div class="ai-box">' +
+        '<button type="button" class="ai-plus" aria-label="Attach a photo or a PDF" aria-haspopup="menu">+</button>' +
+        '<textarea class="ai-input" rows="1" enterkeyhint="send" placeholder="اسأل أي حاجة… / Ask anything…" aria-label="Your message"></textarea>' +
+        '<button class="ai-send" type="submit" aria-label="Send">\u2192</button>' +
+      '</div>' +
+      '<input type="file" accept="image/*" capture="environment" hidden>' +
+      '<input type="file" accept="application/pdf,.pdf" hidden>';
+
+    var status = document.createElement('p');
+    status.className = 'ai-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    host.appendChild(threadEl);
+    host.appendChild(form);
+    host.appendChild(status);
+
+    ui = {
+      host: host,
+      threadEl: threadEl,
+      form: form,
+      status: status,
+      attachRow: form.querySelector('.ai-attach-row'),
+      menu: form.querySelector('.ai-menu'),
+      plus: form.querySelector('.ai-plus'),
+      input: form.querySelector('.ai-input'),
+      send: form.querySelector('.ai-send'),
+      photoInput: form.querySelectorAll('input[type=file]')[0],
+      pdfInput: form.querySelectorAll('input[type=file]')[1]
+    };
+    wire();
+    paint();
+    return ui;
+  }
+
+  function paint() {
+    if (!ui) return;
+    ui.threadEl.innerHTML = '';
+    thread.forEach(function (m) {
+      if (m.role === 'user') addMine(m.content, null, false);
+      else addTheirs(m.content);
+    });
+    if (!thread.length) {
+      setStatus('اسأل أي حاجة عن المادة… / Ask anything from the material.');
+    } else {
+      setStatus('');
+    }
+    scrollDown();
+  }
+
   function setStatus(text, resting) {
-    statusEl.textContent = text || '';
-    if (resting) statusEl.classList.add('ai-status--resting');
-    else statusEl.classList.remove('ai-status--resting');
+    if (!ui) return;
+    ui.status.textContent = text || '';
+    if (resting) ui.status.classList.add('ai-status--resting');
+    else ui.status.classList.remove('ai-status--resting');
   }
 
   function lock(on) {
     busy = on;
-    if (sendBtn) sendBtn.disabled = on;
-    if (plusBtn) plusBtn.disabled = on;
+    if (!ui) return;
+    ui.send.disabled = on;
+    ui.plus.disabled = on;
   }
-
-  /* ---------- the thread ---------- */
 
   function scrollDown() {
-    var panel = threadEl;
-    if (panel && panel.lastElementChild && panel.lastElementChild.scrollIntoView) {
-      panel.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
+    if (!ui) return;
+    var last = ui.threadEl.lastElementChild;
+    if (last && last.scrollIntoView) last.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
-  function addMine(text, file) {
+  function addMine(text, file, remember) {
     var row = document.createElement('div');
     row.className = 'ai-row ai-row--me';
     var bubble = document.createElement('div');
@@ -194,35 +337,32 @@
       bubble.appendChild(p);
     }
     row.appendChild(bubble);
-    threadEl.appendChild(row);
-    scrollDown();
+    ui.threadEl.appendChild(row);
+    if (remember !== false) scrollDown();
+    return bubble;
   }
 
-  function addTheirs() {
+  function addTheirs(text) {
     var row = document.createElement('div');
     row.className = 'ai-row ai-row--them';
     var bubble = document.createElement('div');
     bubble.className = 'ai-bubble ai-bubble--them';
     bubble.setAttribute('dir', 'auto');
-    bubble.innerHTML = '<span class="ai-typing"><i></i><i></i><i></i></span>';
+    if (text) bubble.appendChild(md(text));
+    else bubble.innerHTML = '<span class="ai-typing"><i></i><i></i><i></i></span>';
     row.appendChild(bubble);
-    threadEl.appendChild(row);
+    ui.threadEl.appendChild(row);
     scrollDown();
     return bubble;
   }
 
-  function fillTheirs(bubble, text) {
-    bubble.textContent = '';
-    bubble.appendChild(md(text));
-    scrollDown();
-  }
-
-  /* ---------- a photo or a PDF waiting to go with the next message ---------- */
+  /* ---------- attachments ---------- */
 
   function showAttached() {
-    attachRow.textContent = '';
-    if (!attached) { attachRow.hidden = true; return; }
-    attachRow.hidden = false;
+    if (!ui) return;
+    ui.attachRow.textContent = '';
+    if (!attached) { ui.attachRow.hidden = true; return; }
+    ui.attachRow.hidden = false;
     var chip = document.createElement('span');
     chip.className = 'ai-chip-file';
     chip.textContent = (attached.kind === 'image' ? 'Photo' : 'PDF') + ': ' + attached.name;
@@ -233,10 +373,8 @@
     x.textContent = '\u00d7';
     x.addEventListener('click', function () { attached = null; showAttached(); });
     chip.appendChild(x);
-    attachRow.appendChild(chip);
+    ui.attachRow.appendChild(chip);
   }
-
-  function mb(bytes) { return (Math.round(bytes / 104857.6) / 10) + ' MB'; }
 
   function takeImage(file) {
     if (!/^image\//.test(file.type)) {
@@ -268,7 +406,7 @@
       attached = { kind: 'image', name: file.name || 'photo.jpg', dataUri: uri };
       showAttached();
       setStatus('');
-      input.focus();
+      ui.input.focus();
     };
     img.onerror = function () {
       URL.revokeObjectURL(url);
@@ -289,54 +427,57 @@
     attached = { kind: 'pdf', name: file.name || 'file.pdf', file: file };
     showAttached();
     setStatus('');
-    input.focus();
+    ui.input.focus();
   }
 
   /* ---------- sending ---------- */
 
   function send() {
-    if (busy) return;
-    var text = String(input.value || '').trim();
-    if (!text && !attached) { input.focus(); return; }
+    if (busy || !ui) return;
+    var text = String(ui.input.value || '').trim();
+    if (!text && !attached) { ui.input.focus(); return; }
 
     var file = attached;
     attached = null;
     showAttached();
-    input.value = '';
-    input.style.height = 'auto';
+    ui.input.value = '';
+    ui.input.style.height = 'auto';
     lock(true);
     setStatus('');
 
     addMine(text, file);
-    var bubble = addTheirs();
+    var bubble = addTheirs(null);
     var t0 = Date.now();
     var ticker = setInterval(function () {
       var s = Math.round((Date.now() - t0) / 1000);
-      if (s > 3 && statusEl.textContent === '') setStatus('Thinking\u2026 ' + s + 's');
+      if (s > 3 && !ui.status.textContent) setStatus('Thinking\u2026 ' + s + 's');
     }, 1000);
 
-    var done = function (o) {
+    function done(o) {
       clearInterval(ticker);
       lock(false);
       if (o && o.ok && o.answer) {
-        fillTheirs(bubble, o.answer);
-        history.push({ role: 'user', content: text || '(a file)' });
-        history.push({ role: 'assistant', content: o.answer });
-        if (history.length > 12) history = history.slice(-12);
+        bubble.textContent = '';
+        bubble.appendChild(md(o.answer));
+        scrollDown();
+        thread.push({ role: 'user', content: text || '(a file)' });
+        thread.push({ role: 'assistant', content: o.answer });
+        thread = thread.slice(-STORE_MAX);
+        saveThread();
         noteAllowance(o);
       } else {
         bubble.parentNode.removeChild(bubble);
-        handle(o || {}, text, file);
+        handle(o || {}, text);
       }
-      input.focus();
-    };
+      ui.input.focus();
+    }
 
-    var fail = function () {
+    function fail() {
       clearInterval(ticker);
       lock(false);
       bubble.parentNode.removeChild(bubble);
       setStatus('The connection dropped before the answer came back. Try again.');
-    };
+    }
 
     if (file) {
       var body, type;
@@ -347,12 +488,13 @@
         body = JSON.stringify({ dataUri: file.dataUri, name: file.name, question: text || '' });
         type = 'application/json';
       }
-      fetch(API + '/doc', { method: 'POST', headers: { 'content-type': type }, body: body })
+      var url = API + '/doc' + (text ? '?q=' + encodeURIComponent(text) : '');
+      fetch(url, { method: 'POST', headers: { 'content-type': type }, body: body })
         .then(function (r) { return r.json(); }).then(done).catch(fail);
       return;
     }
 
-    var messages = history.slice(-HISTORY_TURNS).concat([{ role: 'user', content: text }]);
+    var messages = thread.slice(-HISTORY_TURNS).concat([{ role: 'user', content: text }]);
     fetch(API + '/chat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -360,23 +502,19 @@
     }).then(function (r) { return r.json(); }).then(done).catch(fail);
   }
 
-  function handle(o, q, file) {
+  function handle(o, q) {
     var reason = o.reason || '';
     if (reason === 'resting') { degrade(q); return; }
-    if (reason === 'slow') {
-      setStatus('That is a lot of messages from this connection at once. Try again in ' + (o.retryMinutes || 10) + ' minutes, or use the card search below.');
-      return;
-    }
+    if (reason === 'slow') { setStatus('That is a lot of messages from this connection at once. Try again in ' + (o.retryMinutes || 10) + ' minutes.'); return; }
     if (reason === 'busy') { setStatus('The assistant is busy right now. Try again in a moment.'); return; }
     if (reason === 'pdf-too-big') { setStatus('That PDF is ' + mb(o.bytes) + '. The limit is 30 MB, so send a smaller file, or a photo of the pages you need.'); return; }
     if (reason === 'image-too-big') { setStatus('That photo is still too large after resizing. Try a smaller one, or send the slide as a PDF.'); return; }
     if (reason === 'unsupported-image') { setStatus('That image type (' + (o.found || 'unknown') + ') is not supported. Send a JPEG, PNG or WebP photo.'); return; }
     if (reason === 'unsupported') { setStatus('That file is not a photo or a PDF. Send a JPEG, PNG or WebP photo, or a PDF.'); return; }
     if (reason === 'pdf-unreadable') { setStatus('That PDF has no text the reader can extract. It is probably a scan of images or a locked file, so send photos of the pages instead.'); return; }
-    setStatus('That one did not come back. Try again, or use the card search below.');
+    setStatus('That one did not come back. Try again.');
   }
 
-  /* the allowance is spent: hand the question to the search that always works */
   function degrade(q) {
     setStatus('The assistant is resting until it resets. The card search below still has your question.', true);
     var searchInput = document.getElementById('asInput');
@@ -386,7 +524,6 @@
     }
   }
 
-  /* the allowance, said once and quietly, and only when it is nearly gone */
   function noteAllowance(o) {
     var cap = o && o.cap, today = o && o.today;
     if (!cap || !today) { setStatus(''); return; }
@@ -395,6 +532,52 @@
     } else {
       setStatus('');
     }
+  }
+
+  /* ---------- wiring the built chat ---------- */
+
+  function wire() {
+    var i = ui.input;
+
+    ui.form.addEventListener('submit', function (e) { e.preventDefault(); send(); });
+
+    i.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
+    });
+
+    i.addEventListener('input', function () {
+      i.style.height = 'auto';
+      i.style.height = Math.min(i.scrollHeight, 140) + 'px';
+    });
+
+    ui.plus.addEventListener('click', function (e) {
+      e.preventDefault();
+      ui.menu.hidden = !ui.menu.hidden;
+    });
+
+    ui.menu.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-kind]') : null;
+      if (!b) return;
+      ui.menu.hidden = true;
+      if (b.getAttribute('data-kind') === 'photo') ui.photoInput.click();
+      else ui.pdfInput.click();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (ui && !ui.menu.hidden && !ui.menu.contains(e.target) && e.target !== ui.plus) ui.menu.hidden = true;
+    });
+
+    ui.photoInput.addEventListener('change', function () {
+      var f = ui.photoInput.files && ui.photoInput.files[0];
+      ui.photoInput.value = '';
+      if (f) takeImage(f);
+    });
+
+    ui.pdfInput.addEventListener('change', function () {
+      var f = ui.pdfInput.files && ui.pdfInput.files[0];
+      ui.pdfInput.value = '';
+      if (f) takePdf(f);
+    });
   }
 
   /* ---------- the material an answer is built from ---------- */
@@ -667,71 +850,124 @@
   }
 
   /* AR-LEXICON END */
-  /* ---------- wiring ---------- */
+  /* ---------- the two shapes ---------- */
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    send();
-  });
-
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
-      e.preventDefault();
-      send();
-    }
-  });
-
-  input.addEventListener('input', function () {
-    input.style.height = 'auto';
-    input.style.height = Math.min(input.scrollHeight, 160) + 'px';
-  });
-
-  plusBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    menuEl.hidden = !menuEl.hidden;
-  });
-
-  menuEl.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-kind]');
-    if (!b) return;
-    menuEl.hidden = true;
-    if (b.getAttribute('data-kind') === 'photo') photoInput.click();
-    else pdfInput.click();
-  });
-
-  document.addEventListener('click', function (e) {
-    if (!menuEl.hidden && !menuEl.contains(e.target) && e.target !== plusBtn) menuEl.hidden = true;
-  });
-
-  photoInput.addEventListener('change', function () {
-    var f = photoInput.files && photoInput.files[0];
-    photoInput.value = '';
-    if (f) takeImage(f);
-  });
-
-  pdfInput.addEventListener('change', function () {
-    var f = pdfInput.files && pdfInput.files[0];
-    pdfInput.value = '';
-    if (f) takePdf(f);
-  });
-
-  /* land on the page ready to talk: the button on a lecture page hands over ?q= */
-  var params = new URLSearchParams(location.search);
-  var prefill = params.get('q') || params.get('ask') || '';
-  if (prefill) {
-    input.value = prefill;
-    input.style.height = 'auto';
-    input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+  function isQuestionPage() {
+    var p = location.pathname;
+    if (/^\/materials\/assistant/.test(p)) return false;
+    return /^\/(foundation-quiz|cns-quiz|concept-2-quiz|practical)(\/|$)/.test(p) || /quiz/i.test(p);
   }
-  setTimeout(function () {
-    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
-  }, 60);
+
+  function mountFullPage() {
+    var host = document.getElementById('aiApp');
+    if (!host) return;
+    injectCSS();
+    buildChat(host);
+    var params = new URLSearchParams(location.search);
+    var prefill = params.get('q') || params.get('ask') || '';
+    if (prefill) {
+      ui.input.value = prefill;
+      ui.input.style.height = 'auto';
+      ui.input.style.height = Math.min(ui.input.scrollHeight, 140) + 'px';
+    }
+    setTimeout(function () {
+      try { ui.input.focus({ preventScroll: true }); } catch (e) { ui.input.focus(); }
+    }, 60);
+  }
+
+  var panel = null;
+  var panelBody = null;
+  var panelOpen = false;
+
+  function buildPanel() {
+    injectCSS();
+    panel = document.createElement('div');
+    panel.className = 'nx-ai-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'NEXAMED AI');
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="nx-ai-grip" aria-hidden="true"></div>' +
+      '<div class="nx-ai-head"><span class="nx-ai-title">NEXAMED AI</span>' +
+      '<button class="nx-ai-close" type="button" aria-label="Close">\u00d7</button></div>' +
+      '<div class="nx-ai-body"></div>';
+    document.body.appendChild(panel);
+    panelBody = panel.querySelector('.nx-ai-body');
+    buildChat(panelBody);
+
+    panel.querySelector('.nx-ai-close').addEventListener('click', closePanel);
+
+    /* swipe the sheet down to dismiss, on a phone */
+    var startY = null;
+    var grip = panel.querySelector('.nx-ai-grip');
+    var onStart = function (e) { startY = e.touches ? e.touches[0].clientY : null; };
+    var onMove = function (e) {
+      if (startY === null || !e.touches) return;
+      var dy = e.touches[0].clientY - startY;
+      if (dy > 0) panel.style.transform = 'translateY(' + dy + 'px)';
+    };
+    var onEnd = function () {
+      if (startY === null) return;
+      var dy = parseFloat((panel.style.transform.match(/translateY\(([-\d.]+)px\)/) || [0, 0])[1]) || 0;
+      panel.style.transform = '';
+      startY = null;
+      if (dy > 90) closePanel();
+    };
+    [grip, panel.querySelector('.nx-ai-head')].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('touchstart', onStart, { passive: true });
+      el.addEventListener('touchmove', onMove, { passive: true });
+      el.addEventListener('touchend', onEnd);
+    });
+  }
+
+  function openPanel() {
+    if (!panel) buildPanel();
+    thread = loadThread();
+    paint();
+    panel.hidden = false;
+    panelOpen = true;
+    document.body.classList.add('nx-ai-open');
+    setTimeout(function () { try { ui.input.focus({ preventScroll: true }); } catch (e) {} }, 80);
+  }
+
+  function closePanel() {
+    if (!panel) return;
+    panel.hidden = true;
+    panelOpen = false;
+    document.body.classList.remove('nx-ai-open');
+  }
+
+  function mountPanel() {
+    /* the pill is built by bot.js and links to the full page; on a question page
+       it opens the panel in place instead, so the question stays where it is */
+    document.addEventListener('click', function (e) {
+      var pill = e.target && e.target.closest ? e.target.closest('a.nx-ai') : null;
+      if (!pill) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      if (panelOpen) closePanel();
+      else openPanel();
+    }, true);
+  }
+
+  /* ---------- start ---------- */
+
+  thread = loadThread();
+
+  function start() {
+    if (document.getElementById('aiApp')) { mountFullPage(); }
+    else if (isQuestionPage()) { mountPanel(); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 
   /* the material, for grounding the answer */
   fetch(CARD_INDEX, { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) { if (data && data.cards) cards = data.cards; })
-    .catch(function () { /* the lecture index alone still grounds an answer */ })
+    .catch(function () {})
     .then(function () {
       return fetch(LECTURE_INDEX, { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
