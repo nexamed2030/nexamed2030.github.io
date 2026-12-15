@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>NEXAMED | Reader</title>
+<meta name="theme-color" content="#06131d">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/viewer.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<div class="vw-bar" role="toolbar" aria-label="Reading tools">
+  <span class="vw-title" id="vwTitle">Lecture</span>
+  <button class="vw-btn" id="vw-pen" type="button" aria-pressed="true" aria-label="Pen">&#9998; Pen</button>
+  <button class="vw-btn" id="vw-highlighter" type="button" aria-pressed="false" aria-label="Highlighter">&#9645; Highlight</button>
+  <button class="vw-btn" id="vw-eraser" type="button" aria-pressed="false" aria-label="Eraser">Erase</button>
+  <button class="vw-btn" id="vw-laser" type="button" aria-pressed="false" aria-label="Laser pointer">&#9679; Laser</button>
+  <span class="vw-swatches" role="group" aria-label="Pen colour">
+    <button class="vw-swatch" type="button" data-colour="#111111" aria-pressed="true" style="background:#111111" aria-label="Black pen"></button>
+    <button class="vw-swatch" type="button" data-colour="#1a4fd6" aria-pressed="false" style="background:#1a4fd6" aria-label="Blue pen"></button>
+    <button class="vw-swatch" type="button" data-colour="#c62828" aria-pressed="false" style="background:#c62828" aria-label="Red pen"></button>
+  </span>
+  <a class="vw-btn vw-btn--link" id="vwPlain" href="#" download>Download PDF</a>
+  <a class="vw-btn vw-btn--link" id="vwNotes" href="#">Download with notes</a>
+</div>
+<p class="vw-status" id="vwStatus">Opening&hellip;</p>
+<p class="vw-hint">Draw with a finger or a mouse. The pen, highlighter and eraser save themselves on this device as you go, and come back when you open the same file again. The laser leaves no mark.</p>
+<div class="vw-stage" id="vwStage"></div>
+<div class="vw-laser" id="vwLaser" aria-hidden="true"></div>
+<script type="module" src="/assets/viewer.js"></script>
+<script src="/assets/back.js" defer></script>
+</body>
+</html>

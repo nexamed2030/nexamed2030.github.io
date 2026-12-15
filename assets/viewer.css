@@ -1,0 +1,133 @@
+/* ==========================================================================
+   NEXAMED — the reader
+   The lecture PDFs opened in our own viewer, with a pen, a highlighter, an
+   eraser and a laser pointer over the page. Annotations are kept on the device
+   in IndexedDB, keyed by file and page, and can be exported into a real PDF.
+   ========================================================================== */
+
+.vw-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px clamp(10px, 2vw, 18px);
+  background: var(--surface-menu, #06131d);
+  border-bottom: 1px solid var(--gold-line-soft, rgba(229, 188, 94, 0.22));
+}
+
+.vw-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink, #f0fbf9);
+  margin-right: auto;
+  max-width: 44ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft, #c6d6da);
+  background: rgb(var(--wash, 255 255 255) / 0.06);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.vw-btn[aria-pressed="true"] {
+  color: #17240f;
+  background: linear-gradient(180deg, var(--gold-hi, #edd075), var(--gold-lo, #bc8429));
+  border-color: var(--gold, #f0c56c);
+}
+
+.vw-btn--link { text-decoration: none; }
+
+.vw-swatches { display: flex; gap: 6px; }
+
+.vw-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.vw-swatch[aria-pressed="true"] { border-color: var(--gold, #f0c56c); }
+
+.vw-stage {
+  padding: clamp(8px, 2vw, 20px) 0 40px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.vw-page {
+  position: relative;
+  width: min(100%, 980px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  background: #fff;
+}
+
+.vw-page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vw-page canvas.vw-ink {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.vw-laser {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 60, 60, 0.95), rgba(255, 0, 0, 0.15) 70%);
+  box-shadow: 0 0 12px 4px rgba(255, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 60;
+}
+
+.vw-laser.is-on { opacity: 1; }
+
+.vw-status {
+  padding: 6px clamp(10px, 2vw, 18px);
+  font-size: 0.78rem;
+  color: var(--ink-faint, rgba(226, 248, 248, 0.52));
+}
+
+.vw-hint {
+  padding: 10px clamp(10px, 2vw, 18px);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-faint, rgba(226, 248, 248, 0.52));
+  max-width: 70ch;
+}
+
+@media (max-width: 620px) {
+  .vw-title { display: none; }
+  .vw-bar { gap: 6px; }
+  .vw-btn { padding: 0 10px; font-size: 0.78rem; }
+}
