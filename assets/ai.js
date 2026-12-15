@@ -1,15 +1,14 @@
 /* ==========================================================================
    NEXAMED — NEXAMED AI
-   The ask box at the top of /materials/assistant.
+   A conversation at the top of /materials/assistant.
 
-   A question goes to the site's Worker, which answers from the material the
-   student is studying. A photo of a slide or a PDF can be sent instead.
-   Nothing secret lives in this file: the Worker holds the account, this page
-   only calls it.
+   A message goes to the site's Worker, which answers in the student's own
+   language: small talk like a person, medical answers from the material.
+   A photo or a PDF can ride along with any message. Nothing secret lives in
+   this file: the Worker holds the account, this page only calls it.
 
-   When the daily free allowance is spent, the assistant says so in one line
-   and hands the question to the card search that already works, instead of
-   failing.
+   When the daily free allowance is spent the assistant says so in one line
+   and hands the question to the card search that already works.
    ========================================================================== */
 (function () {
   'use strict';
@@ -29,13 +28,17 @@
   var threadEl = document.getElementById('aiThread');
   var photoInput = document.getElementById('aiPhoto');
   var pdfInput = document.getElementById('aiPdf');
-  var goBtn = document.getElementById('aiGo');
+  var plusBtn = document.getElementById('aiPlus');
+  var menuEl = document.getElementById('aiMenu');
+  var attachRow = document.getElementById('aiAttachRow');
+  var sendBtn = document.getElementById('aiGo');
   if (!form || !input) return;
 
   var cards = [];
   var pages = [];
   var history = [];
   var busy = false;
+  var attached = null;   /* {kind:'image'|'pdf', name, file|dataUri} */
 
   /* ---------- small helpers ---------- */
 
@@ -52,8 +55,7 @@
   }
 
   function cells(line) {
-    var t = line.trim().replace(/^\|/, '').replace(/\|$/, '');
-    return t.split('|').map(function (c) { return c.trim(); });
+    return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); });
   }
 
   function table(head, rows) {
@@ -159,37 +161,242 @@
 
   function lock(on) {
     busy = on;
-    goBtn.disabled = on;
-    photoInput.disabled = on;
-    pdfInput.disabled = on;
+    sendBtn.disabled = on;
+    plusBtn.disabled = on;
   }
 
-  function turn(question) {
-    var box = document.createElement('div');
-    box.className = 'ai-turn';
-    var q = document.createElement('p');
-    q.className = 'ai-q';
-    q.textContent = question;
-    box.appendChild(q);
-    var a = document.createElement('div');
-    a.className = 'ai-a';
-    a.setAttribute('dir', 'auto');
-    box.appendChild(a);
-    threadEl.appendChild(box);
-    box.scrollIntoView({ block: 'nearest' });
-    return { box: box, answer: a };
+  /* ---------- the thread ---------- */
+
+  function scrollDown() {
+    var panel = threadEl;
+    if (panel && panel.lastElementChild && panel.lastElementChild.scrollIntoView) {
+      panel.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
   }
 
-  function say(text) {
-    var p = document.createElement('p');
-    p.textContent = text;
-    statusEl.textContent = '';
-    statusEl.appendChild(p);
+  function addMine(text, file) {
+    var row = document.createElement('div');
+    row.className = 'ai-row ai-row--me';
+    var bubble = document.createElement('div');
+    bubble.className = 'ai-bubble ai-bubble--me';
+    bubble.setAttribute('dir', 'auto');
+    if (file) {
+      var chip = document.createElement('span');
+      chip.className = 'ai-bubble-file';
+      chip.textContent = (file.kind === 'image' ? 'Photo' : 'PDF') + ': ' + file.name;
+      bubble.appendChild(chip);
+    }
+    if (text) {
+      var p = document.createElement('p');
+      p.textContent = text;
+      bubble.appendChild(p);
+    }
+    row.appendChild(bubble);
+    threadEl.appendChild(row);
+    scrollDown();
   }
 
-  /* ---------- the material the answer is built from ---------- */
+  function addTheirs() {
+    var row = document.createElement('div');
+    row.className = 'ai-row ai-row--them';
+    var bubble = document.createElement('div');
+    bubble.className = 'ai-bubble ai-bubble--them';
+    bubble.setAttribute('dir', 'auto');
+    bubble.innerHTML = '<span class="ai-typing"><i></i><i></i><i></i></span>';
+    row.appendChild(bubble);
+    threadEl.appendChild(row);
+    scrollDown();
+    return bubble;
+  }
 
-  /* AR-LEXICON START */
+  function fillTheirs(bubble, text) {
+    bubble.textContent = '';
+    bubble.appendChild(md(text));
+    scrollDown();
+  }
+
+  /* ---------- a photo or a PDF waiting to go with the next message ---------- */
+
+  function showAttached() {
+    attachRow.textContent = '';
+    if (!attached) { attachRow.hidden = true; return; }
+    attachRow.hidden = false;
+    var chip = document.createElement('span');
+    chip.className = 'ai-chip-file';
+    chip.textContent = (attached.kind === 'image' ? 'Photo' : 'PDF') + ': ' + attached.name;
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'ai-chip-x';
+    x.setAttribute('aria-label', 'Remove the attachment');
+    x.textContent = '\u00d7';
+    x.addEventListener('click', function () { attached = null; showAttached(); });
+    chip.appendChild(x);
+    attachRow.appendChild(chip);
+  }
+
+  function mb(bytes) { return (Math.round(bytes / 104857.6) / 10) + ' MB'; }
+
+  function takeImage(file) {
+    if (!/^image\//.test(file.type)) {
+      setStatus('That is not an image (' + (file.type || 'unknown type') + '). Send a JPEG, PNG or WebP photo, or a PDF.');
+      return;
+    }
+    if (file.size > MAX_PHOTO) {
+      setStatus('That photo is ' + mb(file.size) + '. The limit is 12 MB, so take a smaller photo.');
+      return;
+    }
+    setStatus('Preparing the photo\u2026');
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      var w = img.width, h = img.height;
+      if (w > h && w > MAX_PHOTO_SIDE) { h = Math.round(h * MAX_PHOTO_SIDE / w); w = MAX_PHOTO_SIDE; }
+      else if (h >= w && h > MAX_PHOTO_SIDE) { w = Math.round(w * MAX_PHOTO_SIDE / h); h = MAX_PHOTO_SIDE; }
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      var uri;
+      try { uri = canvas.toDataURL('image/jpeg', 0.82); } catch (e) { uri = ''; }
+      if (!uri || uri.length > MAX_URI) {
+        setStatus('That photo is too large to send even after resizing. Try a smaller one.');
+        return;
+      }
+      attached = { kind: 'image', name: file.name || 'photo.jpg', dataUri: uri };
+      showAttached();
+      setStatus('');
+      input.focus();
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      setStatus('This browser cannot open that image format (iPhone HEIC photos often fail). Take the photo with the camera, or send a PDF.');
+    };
+    img.src = url;
+  }
+
+  function takePdf(file) {
+    if (file.type && file.type !== 'application/pdf') {
+      setStatus('That is not a PDF (' + file.type + '). Send a PDF, or a photo of the pages.');
+      return;
+    }
+    if (file.size > MAX_PDF) {
+      setStatus('That PDF is ' + mb(file.size) + '. The limit is 8 MB, so send a smaller file or a photo of the pages you need.');
+      return;
+    }
+    attached = { kind: 'pdf', name: file.name || 'file.pdf', file: file };
+    showAttached();
+    setStatus('');
+    input.focus();
+  }
+
+  /* ---------- sending ---------- */
+
+  function send() {
+    if (busy) return;
+    var text = String(input.value || '').trim();
+    if (!text && !attached) { input.focus(); return; }
+
+    var file = attached;
+    attached = null;
+    showAttached();
+    input.value = '';
+    input.style.height = 'auto';
+    lock(true);
+    setStatus('');
+
+    addMine(text, file);
+    var bubble = addTheirs();
+    var t0 = Date.now();
+    var ticker = setInterval(function () {
+      var s = Math.round((Date.now() - t0) / 1000);
+      if (s > 3 && statusEl.textContent === '') setStatus('Thinking\u2026 ' + s + 's');
+    }, 1000);
+
+    var done = function (o) {
+      clearInterval(ticker);
+      lock(false);
+      if (o && o.ok && o.answer) {
+        fillTheirs(bubble, o.answer);
+        history.push({ role: 'user', content: text || '(a file)' });
+        history.push({ role: 'assistant', content: o.answer });
+        if (history.length > 12) history = history.slice(-12);
+        noteAllowance(o);
+      } else {
+        bubble.parentNode.removeChild(bubble);
+        handle(o || {}, text, file);
+      }
+      input.focus();
+    };
+
+    var fail = function () {
+      clearInterval(ticker);
+      lock(false);
+      bubble.parentNode.removeChild(bubble);
+      setStatus('The connection dropped before the answer came back. Try again.');
+    };
+
+    if (file) {
+      var body, type;
+      if (file.kind === 'pdf') {
+        body = file.file;
+        type = 'application/pdf';
+      } else {
+        body = JSON.stringify({ dataUri: file.dataUri, name: file.name, question: text || '' });
+        type = 'application/json';
+      }
+      fetch(API + '/doc', { method: 'POST', headers: { 'content-type': type }, body: body })
+        .then(function (r) { return r.json(); }).then(done).catch(fail);
+      return;
+    }
+
+    var messages = history.slice(-HISTORY_TURNS).concat([{ role: 'user', content: text }]);
+    fetch(API + '/chat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ messages: messages, cards: contextFor(text) })
+    }).then(function (r) { return r.json(); }).then(done).catch(fail);
+  }
+
+  function handle(o, q, file) {
+    var reason = o.reason || '';
+    if (reason === 'resting') { degrade(q); return; }
+    if (reason === 'slow') {
+      setStatus('That is a lot of messages from this connection at once. Try again in ' + (o.retryMinutes || 10) + ' minutes, or use the card search below.');
+      return;
+    }
+    if (reason === 'busy') { setStatus('The assistant is busy right now. Try again in a moment.'); return; }
+    if (reason === 'pdf-too-big') { setStatus('That PDF is ' + mb(o.bytes) + '. The limit is 8 MB, so send a smaller file or a photo of the pages you need.'); return; }
+    if (reason === 'image-too-big') { setStatus('That photo is still too large after resizing. Try a smaller one, or send the slide as a PDF.'); return; }
+    if (reason === 'unsupported-image') { setStatus('That image type (' + (o.found || 'unknown') + ') is not supported. Send a JPEG, PNG or WebP photo.'); return; }
+    if (reason === 'unsupported') { setStatus('That file is not a photo or a PDF. Send a JPEG, PNG or WebP photo, or a PDF.'); return; }
+    if (reason === 'pdf-unreadable') { setStatus('That PDF has no text the reader can extract. It is probably a scan of images or a locked file, so send photos of the pages instead.'); return; }
+    setStatus('That one did not come back. Try again, or use the card search below.');
+  }
+
+  /* the allowance is spent: hand the question to the search that always works */
+  function degrade(q) {
+    setStatus('The assistant is resting until it resets. The card search below still has your question.', true);
+    var searchInput = document.getElementById('asInput');
+    if (searchInput && q) {
+      searchInput.value = q;
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+
+  /* the allowance, said once and quietly, and only when it is nearly gone */
+  function noteAllowance(o) {
+    var cap = o && o.cap, today = o && o.today;
+    if (!cap || !today) { setStatus(''); return; }
+    if (cap - today <= Math.max(3, Math.round(cap * 0.1))) {
+      setStatus('The assistant is close to its daily limit and may rest until it resets.');
+    } else {
+      setStatus('');
+    }
+  }
+
+  /* ---------- the material an answer is built from ---------- */
+/* AR-LEXICON START */
 
   /* Arabic letters are written several ways; the material is English, so every
      Arabic word the student types is folded to one spelling before it is looked
@@ -458,226 +665,62 @@
   }
 
   /* AR-LEXICON END */
-
-  /* ---------- talking to the Worker ---------- */
-
-  function ask(text) {
-    var q = String(text || '').trim();
-    if (!q) { setStatus('Type a question first.'); input.focus(); return; }
-    if (busy) return;
-    lock(true);
-    var t0 = Date.now();
-    setStatus('Thinking\u2026 0s');
-    var ticker = setInterval(function () {
-      setStatus('Thinking\u2026 ' + Math.round((Date.now() - t0) / 1000) + 's');
-    }, 1000);
-
-    var messages = history.slice(-HISTORY_TURNS).concat([{ role: 'user', content: q }]);
-    var box = turn(q);
-    box.answer.textContent = '\u2026';
-
-    fetch(API + '/chat', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: messages, cards: contextFor(q) })
-    }).then(function (r) { return r.json(); }).then(function (o) {
-      clearInterval(ticker);
-      lock(false);
-      if (o && o.ok && o.answer) {
-        box.answer.textContent = '';
-        box.answer.appendChild(md(o.answer));
-        history = messages.concat([{ role: 'assistant', content: o.answer }]);
-        noteAllowance(o);
-      } else {
-        box.box.parentNode.removeChild(box.box);
-        handle(o || {}, q);
-      }
-    }).catch(function () {
-      clearInterval(ticker);
-      lock(false);
-      box.box.parentNode.removeChild(box.box);
-      setStatus('The connection dropped before the answer came back. Try again.');
-    });
-  }
-
-  function handle(o, q) {
-    var reason = o.reason || '';
-    if (reason === 'resting') { degrade(q); return; }
-    if (reason === 'slow') {
-      setStatus('That is a lot of questions from this connection at once. Try again in ' + (o.retryMinutes || 10) + ' minutes, or use the card search below.');
-      return;
-    }
-    if (reason === 'busy') { setStatus('The model is busy right now. Try again in a moment.'); return; }
-    if (reason === 'pdf-too-big') {
-      setStatus('That PDF is ' + mb(o.bytes) + '. The limit is 8 MB, so send a smaller file or a photo of the pages you need.');
-      return;
-    }
-    if (reason === 'image-too-big') {
-      setStatus('That photo is still too large after resizing. Try a smaller one, or send the slide as a PDF.');
-      return;
-    }
-    if (reason === 'unsupported-image') {
-      setStatus('That image type (' + (o.found || 'unknown') + ') is not supported. Send a JPEG, PNG or WebP photo.');
-      return;
-    }
-    if (reason === 'unsupported') {
-      setStatus('That file is not a photo or a PDF. Send a JPEG, PNG or WebP photo, or a PDF.');
-      return;
-    }
-    if (reason === 'pdf-unreadable') {
-      setStatus('That PDF has no text the reader can extract. It is probably a scan of images or a locked file, so send photos of the pages instead.');
-      return;
-    }
-    setStatus('The assistant could not answer that one. Try again, or use the card search below.');
-  }
-
-  /* the allowance, said once and quietly, and only when it is nearly gone */
-  function noteAllowance(o) {
-    var cap = o && o.cap, today = o && o.today;
-    if (!cap || !today) { setStatus(''); return; }
-    var left = cap - today;
-    if (left <= Math.max(3, Math.round(cap * 0.1))) {
-      setStatus('The assistant is close to its daily limit and may rest until it resets.');
-    } else {
-      setStatus('');
-    }
-  }
-
-  /* the allowance is spent: hand the question to the search that always works */
-  function degrade(q) {
-    setStatus('The assistant is resting until it resets. The card search below still has your question.', true);
-    var searchInput = document.getElementById('asInput');
-    if (searchInput) {
-      searchInput.value = q || '';
-      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-      var panel = document.querySelector('.as-panel');
-      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  /* ---------- a photo or a PDF ---------- */
-
-  function mb(bytes) { return (Math.round(bytes / 104857.6) / 10) + ' MB'; }
-
-  function sendImage(file) {
-    if (!/^image\//.test(file.type)) {
-      setStatus('That is not an image (' + (file.type || 'unknown type') + '). Send a JPEG, PNG or WebP photo, or a PDF.');
-      return;
-    }
-    if (file.size > MAX_PHOTO) {
-      setStatus('That photo is ' + mb(file.size) + '. The limit is 12 MB, so take a smaller photo.');
-      return;
-    }
-    setStatus('Reading the photo\u2026');
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function () {
-      var w = img.width, h = img.height;
-      if (w > h && w > MAX_PHOTO_SIDE) { h = Math.round(h * MAX_PHOTO_SIDE / w); w = MAX_PHOTO_SIDE; }
-      else if (h >= w && h > MAX_PHOTO_SIDE) { w = Math.round(w * MAX_PHOTO_SIDE / h); h = MAX_PHOTO_SIDE; }
-      var canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url);
-      var uri;
-      try { uri = canvas.toDataURL('image/jpeg', 0.82); } catch (e) { uri = ''; }
-      if (!uri || uri.length > MAX_URI) {
-        setStatus('That photo is too large to send even after resizing. Try a smaller one.');
-        return;
-      }
-      sendDoc(JSON.stringify({ dataUri: uri, name: file.name }), 'application/json', 'the photo');
-    };
-    img.onerror = function () {
-      URL.revokeObjectURL(url);
-      setStatus('This browser cannot open that image format (iPhone HEIC photos often fail). Take the photo with the camera button, or send a PDF.');
-    };
-    img.src = url;
-  }
-
-  function sendPdf(file) {
-    if (file.type && file.type !== 'application/pdf') {
-      setStatus('That is not a PDF (' + file.type + '). Send a PDF, or a photo of the pages.');
-      return;
-    }
-    if (file.size > MAX_PDF) {
-      setStatus('That PDF is ' + mb(file.size) + '. The limit is 8 MB, so send a smaller file or a photo of the pages you need.');
-      return;
-    }
-    setStatus('Reading the PDF\u2026');
-    sendDoc(file, 'application/pdf', 'the PDF');
-  }
-
-  function sendDoc(body, type, label) {
-    if (busy) return;
-    lock(true);
-    var t0 = Date.now();
-    setStatus('Reading ' + label + '\u2026 0s');
-    var ticker = setInterval(function () {
-      setStatus('Reading ' + label + '\u2026 ' + Math.round((Date.now() - t0) / 1000) + 's');
-    }, 1000);
-    var box = turn(label.charAt(0).toUpperCase() + label.slice(1) + ': what is in it?');
-    box.answer.textContent = '\u2026';
-
-    fetch(API + '/doc', { method: 'POST', headers: { 'content-type': type }, body: body })
-      .then(function (r) { return r.json(); }).then(function (o) {
-        clearInterval(ticker);
-        lock(false);
-        if (o && o.ok && o.answer) {
-          box.answer.textContent = '';
-          box.answer.appendChild(md(o.answer));
-          if (o.truncated) {
-            var note = document.createElement('p');
-            note.className = 'ai-cost';
-            note.textContent = 'This file is long, so this covers the first part of it.';
-            box.box.appendChild(note);
-          }
-          noteAllowance(o);
-        } else {
-          box.box.parentNode.removeChild(box.box);
-          handle(o || {}, '');
-        }
-      }).catch(function () {
-        clearInterval(ticker);
-        lock(false);
-        box.box.parentNode.removeChild(box.box);
-        setStatus('The connection dropped before the answer came back. Try again.');
-      });
-  }
-
   /* ---------- wiring ---------- */
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    ask(input.value);
-    input.value = '';
-    input.focus();
+    send();
   });
 
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
-      ask(input.value);
-      input.value = '';
+      send();
     }
+  });
+
+  input.addEventListener('input', function () {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+  });
+
+  plusBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    menuEl.hidden = !menuEl.hidden;
+  });
+
+  menuEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-kind]');
+    if (!b) return;
+    menuEl.hidden = true;
+    if (b.getAttribute('data-kind') === 'photo') photoInput.click();
+    else pdfInput.click();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!menuEl.hidden && !menuEl.contains(e.target) && e.target !== plusBtn) menuEl.hidden = true;
   });
 
   photoInput.addEventListener('change', function () {
     var f = photoInput.files && photoInput.files[0];
     photoInput.value = '';
-    if (f) sendImage(f);
+    if (f) takeImage(f);
   });
 
   pdfInput.addEventListener('change', function () {
     var f = pdfInput.files && pdfInput.files[0];
     pdfInput.value = '';
-    if (f) sendPdf(f);
+    if (f) takePdf(f);
   });
 
-  /* land on the page ready to type: the button on a lecture page hands over ?q= */
+  /* land on the page ready to talk: the button on a lecture page hands over ?q= */
   var params = new URLSearchParams(location.search);
   var prefill = params.get('q') || params.get('ask') || '';
-  if (prefill) input.value = prefill;
+  if (prefill) {
+    input.value = prefill;
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+  }
   setTimeout(function () {
     try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
   }, 60);
@@ -692,10 +735,5 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) { if (data && data.docs) pages = data.docs; })
         .catch(function () {});
-    })
-    .then(function () {
-      if (!statusEl.textContent) {
-        setStatus('Ask anything from the material, or send a photo of a slide or a PDF.');
-      }
     });
 })();

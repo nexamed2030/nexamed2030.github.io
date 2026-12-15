@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXAMED AI | Ask the material</title>
-<meta name="description" content="Ask NEXAMED AI a question, or send a photo of a slide or a PDF, and get an answer from the material with the cards and pages one search away.">
+<title>NEXAMED AI | Talk to your material</title>
+<meta name="description" content="Talk to NEXAMED AI in Arabic or English, send a photo of a slide or a PDF with any message, and get the answer from your material. The Day 1 card search is on the same page.">
 <meta name="theme-color" content="#06131d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/assistant.css">
-<link rel="stylesheet" href="/assets/ai.css?v=3">
+<link rel="stylesheet" href="/assets/ai.css?v=4">
 <script src="/assets/theme.js"></script>
 </head>
 <body>
@@ -36,27 +36,27 @@
 <div class="quiz-topline"><a href="/materials/">&larr; All materials</a><span>NEXAMED AI</span></div>
 <section class="quiz-hero">
   <p class="eyebrow">NEXAMED / NEXAMED AI</p>
-  <h1>Ask <span class="gold">NEXAMED AI</span></h1>
-  <p>A question in your own words, or a photo of a slide, or a PDF. The answer comes back here, and the Day 1 cards stay one search below it.</p>
+  <h1>Talk to <span class="gold">NEXAMED AI</span></h1>
+  <p>Ask it anything, in Arabic or English, the way you would ask a colleague. Press plus to send a photo of a slide or a PDF with your message.</p>
 </section>
 
-<section class="ai-panel" aria-label="Ask NEXAMED AI">
-  <form id="aiForm" autocomplete="off">
-    <label class="ai-label" for="aiInput">Your question</label>
-    <div class="ai-field">
-      <textarea class="ai-input" id="aiInput" name="q" rows="1" enterkeyhint="send" placeholder="Why is the umbilicus everted in ascites?" aria-describedby="aiStatus"></textarea>
-      <button class="ai-go" id="aiGo" type="submit">Ask</button>
+<section class="ai-panel" aria-label="NEXAMED AI conversation">
+  <div class="ai-thread" id="aiThread" role="log" aria-live="polite" aria-label="Conversation"></div>
+  <form class="ai-composer" id="aiForm" autocomplete="off">
+    <div class="ai-attach-row" id="aiAttachRow" hidden></div>
+    <div class="ai-menu" id="aiMenu" hidden role="menu" aria-label="Attach a file">
+      <button type="button" data-kind="photo" role="menuitem">Photo of a slide</button>
+      <button type="button" data-kind="pdf" role="menuitem">A PDF</button>
     </div>
-    <div class="ai-send-row">
-      <label class="ai-file-btn" for="aiPhoto">Photo of a slide</label>
-      <input id="aiPhoto" type="file" accept="image/*" capture="environment" hidden>
-      <label class="ai-file-btn" for="aiPdf">Send a PDF</label>
-      <input id="aiPdf" type="file" accept="application/pdf,.pdf" hidden>
-      <span class="ai-hint">Photos up to 12 MB, PDFs up to 8 MB. Arabic and English both work.</span>
+    <div class="ai-box">
+      <button type="button" class="ai-plus" id="aiPlus" aria-label="Attach a photo or a PDF" aria-haspopup="menu">+</button>
+      <textarea class="ai-input" id="aiInput" name="q" rows="1" enterkeyhint="send" placeholder="اسأل أي حاجة&hellip; / Ask anything&hellip;" aria-describedby="aiStatus"></textarea>
+      <button class="ai-send" id="aiGo" type="submit" aria-label="Send">&rarr;</button>
     </div>
+    <input id="aiPhoto" type="file" accept="image/*" capture="environment" hidden>
+    <input id="aiPdf" type="file" accept="application/pdf,.pdf" hidden>
   </form>
-  <p class="ai-status" id="aiStatus" role="status" aria-live="polite">Ask anything from the material, or send a photo of a slide or a PDF.</p>
-  <div class="ai-thread" id="aiThread" aria-live="polite"></div>
+  <p class="ai-status" id="aiStatus" role="status" aria-live="polite"></p>
 </section>
 
 <h2 class="ai-search-head">Search the Day 1 cards</h2>
@@ -81,7 +81,7 @@
   <div class="as-results" id="asResults" aria-live="polite"></div>
 </section>
 
-<p class="mat-note">NEXAMED AI answers from the material on this site, and it says so when something is not covered there yet. It runs on a small free daily allowance on the site's own account: nothing to pay and no card behind it, but the allowance is shared, so when it runs out the assistant rests until it resets and the card search below keeps working on its own. The search matches words in the Day 1 Tropical OSCE file and shows you the card itself, with its page.</p>
+<p class="mat-note">NEXAMED AI answers your questions from the material on this site, and it says so plainly when something is not there yet. It runs on a small free daily allowance on the site's own account: nothing to pay and no card behind it, but the allowance is shared, so when it runs out the assistant rests until it resets and the card search below keeps working on its own. The search matches words in the Day 1 Tropical OSCE file and shows you the card itself, with its page.</p>
 </div>
 </main>
 <footer class="site-footer">
@@ -91,7 +91,7 @@
     <span class="footer-note">Team NEXAMED &middot; Alexandria</span>
   </div>
 </footer>
-<script src="/assets/ai.js?v=3" defer></script>
+<script src="/assets/ai.js?v=4" defer></script>
 <script src="/assets/assistant.js" defer></script>
 <script src="/assets/back.js" defer></script>
 <script src="/assets/bot.js" defer></script>
