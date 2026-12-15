@@ -204,7 +204,7 @@
     '.ai-box{display:flex;align-items:flex-end;gap:8px;padding:7px 7px 7px 9px;border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:20px;background:var(--surface-input,rgba(255,255,255,.06))}',
     '.ai-plus{flex:0 0 auto;width:36px;height:36px;font-size:1.3rem;line-height:1;color:var(--gold,#d4af37);background:rgba(140,160,180,.12);border:1px solid var(--gold-line-soft,rgba(212,175,55,.35));border-radius:50%;cursor:pointer}',
     '.ai-input{flex:1 1 auto;min-width:0;font:inherit;font-size:1rem;line-height:1.45;padding:7px 3px;min-height:36px;max-height:140px;resize:none;color:var(--ink,#eef3f8);background:none;border:0;outline:none}',
-    '.ai-input::placeholder{color:var(--ink-faint,#8fa3b8)}',
+    '.ai-input::placeholder{color:var(--ink-faint,#8fa3b8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.ai-send{flex:0 0 auto;width:36px;height:36px;font-size:1rem;font-weight:800;color:#17240f;background:linear-gradient(180deg,var(--gold-hi,#e8c65a),var(--gold-lo,#b8901f));border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:50%;cursor:pointer}',
     '.ai-send[disabled],.ai-plus[disabled]{opacity:.55;cursor:progress}',
     '.ai-menu{position:absolute;bottom:calc(100% - 2px);left:0;z-index:5;display:grid;gap:2px;padding:6px;min-width:180px;border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:14px;background:var(--surface-menu,#06131d);box-shadow:0 18px 40px rgba(0,0,0,.35)}',
@@ -271,7 +271,7 @@
       '</div>' +
       '<div class="ai-box">' +
         '<button type="button" class="ai-plus" aria-label="Attach a photo or a PDF" aria-haspopup="menu">+</button>' +
-        '<textarea class="ai-input" rows="1" enterkeyhint="send" placeholder="اسأل أي حاجة… / Ask anything…" aria-label="Your message"></textarea>' +
+        '<textarea class="ai-input" rows="1" enterkeyhint="send" aria-label="Your message"></textarea>' +
         '<button class="ai-send" type="submit" aria-label="Send">\u2192</button>' +
       '</div>' +
       '<input type="file" accept="image/*" capture="environment" hidden>' +
@@ -296,6 +296,15 @@
       menu: form.querySelector('.ai-menu'),
       plus: form.querySelector('.ai-plus'),
       input: form.querySelector('.ai-input'),
+      /* a phone composer has no room for both languages: one short line, never clipped */
+      _ph: (function (el) {
+        var set = function () {
+          el.setAttribute('placeholder', window.matchMedia('(max-width:760px)').matches ? '\u0627\u0633\u0623\u0644 \u0623\u064A \u062D\u0627\u062C\u0629\u2026' : '\u0627\u0633\u0623\u0644 \u0623\u064A \u062D\u0627\u062C\u0629\u2026 / Ask anything\u2026');
+        };
+        set();
+        window.addEventListener('resize', set);
+        return true;
+      })(form.querySelector('.ai-input')),
       send: form.querySelector('.ai-send'),
       head: head,
       refresh: head.querySelector('.ai-refresh'),
@@ -1003,10 +1012,12 @@
            the hamburger already carries the same links, so the strip goes rather
            than a chip being cut in half under the menu button */
         'body.nx-ai-question .header-nav{display:none!important}' +
-        'a.nx-ai{width:48px!important;height:48px!important;padding:0!important;border-radius:50%!important;' +
-        'right:14px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 88px)!important;top:auto!important;' +
-        'justify-content:center!important}' +
+        'body.nx-ai-question{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)!important}' +
+        'a.nx-ai{width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important;' +
+        'right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;top:auto!important;' +
+        'justify-content:center!important;box-shadow:0 8px 22px rgba(0,0,0,.32)!important}' +
         'a.nx-ai span{display:none!important}' +
+        'a.nx-ai svg{display:block!important;width:23px!important;height:23px!important;color:var(--ink,#f2f7fb)!important}' +
         '}'
       ));
       document.head.appendChild(st);
