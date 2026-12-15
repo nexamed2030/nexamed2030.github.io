@@ -604,6 +604,7 @@
     "XcgLBLFrlO4": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Joints.pdf",
     "xjbdJNtlNEo": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Muscles.pdf",
     "tHBlVBm6D9s": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lymphatic.pdf",
+    "UWReiJ53vGU": "/assets/materials/histology/pdf/NEXAMED-Histology-The-cell-cycle.pdf",
     "Wl5lQoFvUhQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-07-Cleavage.pdf"
   };
 
