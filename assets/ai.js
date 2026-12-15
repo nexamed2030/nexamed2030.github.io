@@ -938,7 +938,28 @@
     document.body.classList.remove('nx-ai-open');
   }
 
+  /* on a question page the mark floats: it stays put while the student scrolls,
+     whatever bot.js does with it elsewhere */
+  function floatPill() {
+    var pill = document.querySelector('a.nx-ai');
+    if (!pill) { setTimeout(floatPill, 300); return; }
+    if (!document.getElementById('nx-ai-pill-style')) {
+      var st = document.createElement('style');
+      st.id = 'nx-ai-pill-style';
+      st.appendChild(document.createTextNode(
+        'a.nx-ai{position:fixed!important;right:14px!important;bottom:18px!important;top:auto!important;' +
+        'left:auto!important;transform:none!important;z-index:2147482000!important}' +
+        '@media (max-width:760px){a.nx-ai{right:12px!important;bottom:auto!important;top:46%!important;' +
+        'transform:translateY(-50%)!important}}'
+      ));
+      document.head.appendChild(st);
+    }
+    if (pill.parentElement !== document.body) document.body.appendChild(pill);
+  }
+
   function mountPanel() {
+    floatPill();
+    window.addEventListener('resize', floatPill);
     /* the pill is built by bot.js and links to the full page; on a question page
        it opens the panel in place instead, so the question stays where it is */
     document.addEventListener('click', function (e) {
