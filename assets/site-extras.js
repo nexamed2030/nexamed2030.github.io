@@ -627,7 +627,9 @@
     "QLlnEeiJfK8": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-37-The-nervous-system.pdf",
     "MllAw9bw6ow": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-37-The-nervous-system.pdf",
     "wfkT8-yCaYc": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-38-The-sympathetic-nervous-system.pdf",
-    "-BY20ZSp4NU": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-38-The-sympathetic-nervous-system.pdf"
+    "-BY20ZSp4NU": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-38-The-sympathetic-nervous-system.pdf",
+    "BKtIMq0jLZg": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-39-The-parasympathetic-nervous-system.pdf",
+    "Ln0OAGq1-Mw": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-39-The-parasympathetic-nervous-system.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
