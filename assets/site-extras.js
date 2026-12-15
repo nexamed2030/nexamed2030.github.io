@@ -533,6 +533,8 @@
     "x3QNUR_xZb8": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf",
     "TR4vCZunkCw": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf",
     "4dxdrpV4Jhw": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf",
+    /* El-Agha's CHO Chemistry 1 Smart Board recording: his own CHO 1 lecture */
+    "tFNRGD3oWSQ": "/assets/materials/biochem/pdf/NEXAMED-Agha-Carbohydrate-1-Introduction-and-Isomerism.pdf",
     "NkxfEgESwzI": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf",
     "iHTGUIulICg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf",
     "Y86TR9pvgPg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf",
@@ -598,19 +600,23 @@
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
   var READING_SUMMARY = {
-    /* CHO 1: the paper reading, summarised from Chapter 1 like the rest */
-    "agha-read-1.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf",
+    /* CHO 1: the reading covers the introduction and the isomerism of the
+       monosaccharide, so it has its own file rather than the introduction one */
+    "agha-read-1.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Carbohydrate-1-Introduction-and-Isomerism.pdf",
     /* CHO 3 is the recorded lecture, and its ground runs across two of the files, in reading order */
     "agha-cho3-lecture.m4a": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf"],
-    "agha-read-2.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf",
-    "agha-read-4.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf",
+    /* CHO 2: optical activity and the monosaccharide derivatives */
+    "agha-read-2.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Carbohydrate-2-Monosaccharide-derivatives.pdf",
+    /* CHO 4: the heteropolysaccharides only, which is all the reading covers */
+    "agha-read-4.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Carbohydrate-4-Heteropolysaccharides.pdf",
     "agha-read-5.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf",
     "agha-read-6.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf",
     "agha-read-7.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf",
     "agha-read-8.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
     "agha-read-9.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
     "agha-read-10.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
-    "agha-read-11.m4a": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf",
+    /* Proteins 4: classification and collagen, without the denaturation */
+    "agha-read-11.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Protein-4-Classification-and-Collagen.pdf",
     "agha-read-12.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-01-Definition-specificity-mechanism.pdf",
     "agha-read-13.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf",
     "agha-read-14.m4a": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-03-Control-and-Isoenzymes.pdf",
