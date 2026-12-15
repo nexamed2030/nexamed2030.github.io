@@ -602,6 +602,7 @@
     "wm15RyYwLrU": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lecture-08-Layers-of-the-body.pdf",
     "fy3RVxoA6QM": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Bones.pdf",
     "XcgLBLFrlO4": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Joints.pdf",
+    "xjbdJNtlNEo": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Muscles.pdf",
     "Wl5lQoFvUhQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-07-Cleavage.pdf"
   };
 
