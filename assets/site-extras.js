@@ -516,6 +516,8 @@
     "o_cZo1WyAeA": "Neuroepithelium, germinal epithelium and myoepithelial cells, then the functions of epithelium. The file stops at printed 158; the surfaces of the cell are in the Epithelial polarity lecture.",
     "jW7O92lf-No": "Cell polarity: the apical, basal and lateral surfaces and the modification each one carries.",
     "nH-5a0XRNS0": "Polarity carried further, surface by surface, with what sits on each one.",
+    "K-kgNLdWJ9A": "The three surfaces of the cell and what sits on each: microvilli and cilia on the apical surface, the basal surface, then the basement membrane and how the cell anchors to it. The lateral surface is left to the next lecture.",
+    "1gqMiXc-CK8": "The nucleus from its envelope and pores through chromatin, the nucleosome and the two forms of chromatin, to karyotyping, the Barr body and the nucleolus.",
   };
 
   /* rows we cannot point at a file, and why, in the page's own voice */
@@ -546,6 +548,9 @@
     /* the polarity lecture is the file behind both Nada rows, Epithelium 3 and Epithelium 4 */
     "jW7O92lf-No": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
     "nH-5a0XRNS0": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
+    /* Sami's own Epithelial Polarity row, and his The Nucleus lecture */
+    "K-kgNLdWJ9A": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
+    "1gqMiXc-CK8": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-05-The-nucleus.pdf",
     /* chapter 11 protein, split into its four lecture topics */
     "Zt6NNhCnScw": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
     "dC1lF_hvFUA": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
