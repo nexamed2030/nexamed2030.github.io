@@ -643,7 +643,8 @@
     "k--w25BI4lw": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-division.pdf",
     "0brvgDu6ekY": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-division.pdf",
     "Jy_fsR1PtD8": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf",
-    "TCf6O_24t0w": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf"
+    "TCf6O_24t0w": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf",
+    "QfuMpNp2Mm0": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Chemistry-Part-1.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
