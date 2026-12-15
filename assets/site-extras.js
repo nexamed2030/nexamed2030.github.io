@@ -597,7 +597,10 @@
     "vUa7irfzpic": "/assets/materials/biochem/pdf/NEXAMED-Salama-DNA-Part-4-Regulation-and-Mutations.pdf",
     /* chapter 13 cell signaling: Dr Mohamed Salama's one lecture */
     "dqTnbY4WITI": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-09-Cell-signaling.pdf",
-    "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
+    "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf",
+    /* anatomy 08 and embryology 07, the two files that arrived last */
+    "wm15RyYwLrU": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lecture-08-Layers-of-the-body.pdf",
+    "Wl5lQoFvUhQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-07-Cleavage.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
