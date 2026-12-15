@@ -1017,7 +1017,7 @@
         'right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;top:auto!important;' +
         'justify-content:center!important;box-shadow:0 8px 22px rgba(0,0,0,.32)!important}' +
         'a.nx-ai span{display:none!important}' +
-        'a.nx-ai svg{display:block!important;width:23px!important;height:23px!important;color:var(--ink,#f2f7fb)!important}' +
+        'a.nx-ai svg{display:block!important;width:23px!important;height:23px!important;color:#f7fafc!important}' +
         '}'
       ));
       document.head.appendChild(st);
