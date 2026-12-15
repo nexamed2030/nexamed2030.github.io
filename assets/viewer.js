@@ -27,6 +27,30 @@ var laserEl = document.getElementById('vwLaser');
 var plainLink = document.getElementById('vwPlain');
 var notesLink = document.getElementById('vwNotes');
 
+/* the status line is a toast: it shows a message for a moment and fades, so it
+   never holds a strip of the screen for the whole lecture */
+var hintEl = document.querySelector('.vw-hint');
+var toastTimer = null;
+function toast(msg, ms) {
+  if (!statusEl) return;
+  statusEl.textContent = msg;
+  statusEl.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { statusEl.classList.remove('is-on'); }, ms || 3200);
+}
+window.__vwToast = toast;
+
+/* the hint is only needed before the first stroke: once he draws, it goes for
+   good on this device, so the page starts at the top of the screen */
+function retireHint() {
+  if (!hintEl) return;
+  hintEl.classList.add('is-gone');
+  try { localStorage.setItem('nexamed-reader:hint', '1'); } catch (e) {}
+}
+try {
+  if (localStorage.getItem('nexamed-reader:hint') === '1' && hintEl) hintEl.classList.add('is-gone');
+} catch (e) {}
+
 var tool = 'pen';
 var colour = '#111111';
 var penWidth = 2.4;
@@ -136,7 +160,7 @@ function eraseAt(page, pt) {
 
 function savePage(page) {
   dbSet(pageKey(page.num), page.strokes).then(function (ok) {
-    if (!ok) statusEl.textContent = 'Could not save on this device. The notes stay on screen but will not come back.';
+    if (!ok) toast('Could not save on this device. The notes stay on screen but will not come back.', 6000);
   });
 }
 
@@ -145,6 +169,7 @@ function attachInk(page) {
   ink.addEventListener('pointerdown', function (ev) {
     if (tool === 'laser') { moveLaser(ev); return; }
     ev.preventDefault();
+    retireHint();
     ink.setPointerCapture(ev.pointerId);
     var pt = pointFrom(page, ev);
     if (tool === 'eraser') { eraseAt(page, pt); drawing = { page: page, erase: true }; return; }
@@ -229,7 +254,7 @@ async function renderPage(doc, num) {
 /* ---------- export ---------- */
 
 async function exportAnnotated() {
-  statusEl.textContent = 'Building the annotated PDF\u2026';
+  toast('Building the annotated PDF\u2026', 12000);
   try {
     var PDFLib = window.PDFLib;
     if (!PDFLib) {
@@ -274,9 +299,10 @@ async function exportAnnotated() {
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    statusEl.textContent = 'Saved ' + name;
+    toast('Saved ' + name, 4500);
   } catch (err) {
-    statusEl.textContent = 'The annotated PDF could not be built: ' + (err && err.message ? err.message : err);
+    toast('The annotated PDF could not be built. Try Download PDF instead.', 6000);
+    if (window.console) console.error(err);
   }
 }
 
@@ -301,7 +327,7 @@ function setTool(t) {
 
 function init() {
   if (!FILE) {
-    statusEl.textContent = 'No file given. Open a lecture from Materials or Theory.';
+    toast('No file given. Open a lecture from Materials or Theory.', 8000);
     return;
   }
   titleEl.textContent = FILE.split('/').pop().replace(/\.pdf$/i, '').replace(/-/g, ' ');
@@ -326,10 +352,10 @@ function init() {
      the saved strokes join each page as soon as the database is open */
   var loadTask = pdfjsLib.getDocument(FILE).promise;
   setTimeout(function () {
-    if (!pages.length) statusEl.textContent = 'Still opening. A large file can take a few seconds on a phone.';
+    if (!pages.length) toast('Still opening. A large file can take a few seconds on a phone.', 6000);
   }, 8000);
   loadTask.then(async function (doc) {
-    statusEl.textContent = doc.numPages + (doc.numPages === 1 ? ' page' : ' pages');
+    toast(doc.numPages + (doc.numPages === 1 ? ' page' : ' pages'));
     for (var n = 1; n <= doc.numPages; n += 1) {
       await renderPage(doc, n);
     }
@@ -337,7 +363,8 @@ function init() {
       pages[START_PAGE - 1].ink.scrollIntoView({ block: 'start' });
     }
   }).catch(function (err) {
-    statusEl.textContent = 'This file could not be opened: ' + (err && err.message ? err.message : err);
+    toast('This file could not be opened. Try Download PDF instead.', 8000);
+    if (window.console) console.error(err);
   });
 
   window.addEventListener('resize', function () {

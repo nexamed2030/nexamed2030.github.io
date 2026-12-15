@@ -113,11 +113,34 @@
 
 .vw-laser.is-on { opacity: 1; }
 
+/* the status line is a toast over the page, not a strip in the layout */
 .vw-status {
-  padding: 6px clamp(10px, 2vw, 18px);
-  font-size: 0.78rem;
-  color: var(--ink-faint, rgba(226, 248, 248, 0.52));
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 0px) + 14px);
+  transform: translate(-50%, 8px);
+  margin: 0;
+  padding: 9px 16px;
+  max-width: min(92vw, 46ch);
+  border-radius: 999px;
+  background: rgba(6, 19, 29, 0.92);
+  color: #eafcff;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 80;
 }
+
+.vw-status.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.vw-hint.is-gone { display: none; }
 
 .vw-hint {
   padding: 10px clamp(10px, 2vw, 18px) 10px clamp(10px, 2vw, 18px);
@@ -130,6 +153,10 @@
 
 @media (max-width: 620px) {
   .vw-title { display: none; }
-  .vw-bar { gap: 6px; }
-  .vw-btn { padding: 0 10px; font-size: 0.78rem; }
+  /* a phone cannot spare three rows for the bar: tighter buttons fit the same
+     tools in two */
+  .vw-bar { gap: 5px; padding: 7px 50px 7px 8px; }
+  .vw-btn { min-width: 0; height: 38px; padding: 0 9px; font-size: 0.72rem; gap: 4px; }
+  .vw-swatch { width: 26px; height: 26px; }
+  .vw-swatches { gap: 4px; }
 }

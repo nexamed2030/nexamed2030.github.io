@@ -33,7 +33,7 @@
 <p class="vw-hint">Draw with a finger or a mouse. The pen, highlighter and eraser save themselves on this device as you go, and come back when you open the same file again. The laser leaves no mark.</p>
 <div class="vw-stage" id="vwStage"></div>
 <div class="vw-laser" id="vwLaser" aria-hidden="true"></div>
-<script>window.addEventListener("error",function(e){var s=document.getElementById("vwStatus");if(s)s.textContent="Error: "+(e.message||e.type)+" @ "+(e.filename||"")+":"+(e.lineno||0);});</script>
+<script>window.addEventListener("error",function(e){if(window.console)console.error(e.message||e.type);if(window.__vwToast)window.__vwToast("Something went wrong opening this file. Try Download PDF instead.",6000);});</script>
 <script src="/assets/pdfjs/pdf.min.js" defer></script>
 <script src="/assets/viewer.js" defer></script>
 </body>
