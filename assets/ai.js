@@ -949,8 +949,16 @@
       st.appendChild(document.createTextNode(
         'a.nx-ai{position:fixed!important;right:14px!important;bottom:18px!important;top:auto!important;' +
         'left:auto!important;transform:none!important;z-index:2147482000!important}' +
-        '@media (max-width:760px){a.nx-ai{right:12px!important;bottom:auto!important;top:46%!important;' +
-        'transform:translateY(-50%)!important}}'
+        '@media (max-width:760px){' +
+        /* a phone header has no room for the inline nav strip once the mark floats;
+           the hamburger already carries the same links, so the strip goes rather
+           than a chip being cut in half under the menu button */
+        'body.nx-ai-question .header-nav{display:none!important}' +
+        'a.nx-ai{width:48px!important;height:48px!important;padding:0!important;border-radius:50%!important;' +
+        'right:14px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 88px)!important;top:auto!important;' +
+        'justify-content:center!important}' +
+        'a.nx-ai span{display:none!important}' +
+        '}'
       ));
       document.head.appendChild(st);
     }
@@ -958,6 +966,7 @@
   }
 
   function mountPanel() {
+    document.body.classList.add('nx-ai-question');
     floatPill();
     window.addEventListener('resize', floatPill);
     /* the pill is built by bot.js and links to the full page; on a question page
