@@ -94,13 +94,11 @@
     const rationales = Array.isArray(exp.optionRationales) ? exp.optionRationales : [];
     const listBlock = (title, items, mod) => (items.length ? `<div class="exp-block"><h4>${title}</h4><ul class="exp-list${mod ? ' ' + mod : ''}">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : '');
     const wrongBlock = rationales.length ? `<div class="exp-block"><h4>Why the others are wrong</h4><ul class="exp-list">${rationales.map((r) => `<li><strong>${escapeHtml(r.label)}.</strong> ${escapeHtml(r.reason || '')}</li>`).join('')}</ul></div>` : '';
-    const figure = exp.figure ? `<figure class="explanation-figure"><img src="${escapeHtml(exp.figure)}" alt="${escapeHtml(exp.figureCaption || 'Figure from the source paper')}" loading="lazy">${exp.figureCaption ? `<figcaption>${escapeHtml(exp.figureCaption)}</figcaption>` : ''}</figure>` : '';
     const note = exp.note ? `<p class="q-note">${escapeHtml(exp.note)}</p>` : '';
     box.className = 'feedback';
-    box.innerHTML = figure
-      + listBlock('Why this is right', right)
+    box.innerHTML = listBlock('Why this is right', right)
       + wrongBlock
-      + listBlock('Key points', keyPoints, 'exp-list--green')
+      + listBlock('Key point', keyPoints, 'exp-list--green')
       + note;
   };
   const cohort = () => window.COHORT || null;
@@ -254,6 +252,31 @@
     if (event.key === 'Escape') closeIndex();
   });
 
+  // The paper prints a figure above the options, so the page does too. The slot is made
+  // here rather than in each page's markup, so every page on this engine gets it.
+  const questionFigure = () => {
+    let slot = byId('questionFigure');
+    if (!slot) {
+      slot = document.createElement('figure');
+      slot.id = 'questionFigure';
+      slot.className = 'question-figure';
+      const options = byId('options');
+      options.parentNode.insertBefore(slot, options);
+    }
+    return slot;
+  };
+  const paintQuestionFigure = (q) => {
+    const slot = questionFigure();
+    const src = q && q.explanation ? q.explanation.figure : '';
+    if (!src) { slot.replaceChildren(); slot.hidden = true; return; }
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = (q.explanation && q.explanation.figureCaption) || 'Figure from the source paper';
+    img.loading = 'lazy';
+    slot.replaceChildren(img);
+    slot.hidden = false;
+  };
+
   const renderQuestion = () => {
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
@@ -261,6 +284,7 @@
     byId('questionNum').textContent = String(q.source || '');
     byId('questionMeta').textContent = `${String(q.id).toUpperCase()} · ${String(q.source || '').toUpperCase()}`;
     byId('questionText').textContent = q.stem;
+    paintQuestionFigure(q);
     byId('questionFlag').hidden = !isFlagged(q);
     if (cardPanel) cardPanel.classList.toggle('is-flagged', isFlagged(q));
     byId('progressFill').style.width = `${((state.index + 1) / state.list.length) * 100}%`;

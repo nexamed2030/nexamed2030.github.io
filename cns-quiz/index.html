@@ -61,22 +61,6 @@
 </main>
 <script>
 (function () {
-  var box = document.getElementById('feedback');
-  if (!box || !window.MutationObserver) return;
-  var lift = function () {
-    var green = box.querySelector('.exp-list--green');
-    if (!green) return;
-    var block = green.closest('.exp-block');
-    if (!block) return;
-    var head = block.querySelector('h4');
-    if (head) head.textContent = 'Key point';
-    if (box.firstElementChild !== block) box.insertBefore(block, box.firstElementChild);
-  };
-  new MutationObserver(lift).observe(box, { childList: true });
-})();
-</script>
-<script>
-(function () {
   var pairs = [['theoryTab', 'theoryPane'], ['practicalTab', 'practicalPane']];
   function show(id) {
     pairs.forEach(function (p) {
