@@ -53,6 +53,14 @@
 
     var a = document.createElement('a');
     a.className = 'nx-ai';
+    var narrow = window.matchMedia('(max-width: 720px)');
+    var header = document.querySelector('.header-inner');
+    function place() {
+      var inBar = narrow.matches && header;
+      a.classList.toggle('nx-ai--inbar', !!inBar);
+      if (inBar) { header.appendChild(a); }
+      else if (a.parentElement !== document.body) { document.body.appendChild(a); }
+    }
     a.href = HREF;
     a.setAttribute('aria-label', 'NEXAMED AI, ask a question');
     a.title = 'NEXAMED AI';
@@ -61,6 +69,8 @@
     word.textContent = 'NEXAMED AI';
     a.appendChild(word);
     document.body.appendChild(a);
+    place();
+    if (narrow.addEventListener) narrow.addEventListener('change', place);
   }
 
   if (document.readyState === 'loading') {
