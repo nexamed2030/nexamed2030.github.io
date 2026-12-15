@@ -603,8 +603,9 @@
     /* CHO 1: the reading covers the introduction and the isomerism of the
        monosaccharide, so it has its own file rather than the introduction one */
     "agha-read-1.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Carbohydrate-1-Introduction-and-Isomerism.pdf",
-    /* CHO 3 is the recorded lecture, and its ground runs across two of the files, in reading order */
-    "agha-cho3-lecture.m4a": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf"],
+    /* CHO 3 is the recorded lecture: the disaccharides, then the polysaccharides he takes
+       the same day, so it has one file of its own */
+    "agha-cho3-lecture.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Carbohydrate-3-Disaccharides-and-polysaccharides.pdf",
     /* CHO 2: optical activity and the monosaccharide derivatives */
     "agha-read-2.m4a": "/assets/materials/biochem/pdf/NEXAMED-Agha-Carbohydrate-2-Monosaccharide-derivatives.pdf",
     /* CHO 4: the heteropolysaccharides only, which is all the reading covers */
