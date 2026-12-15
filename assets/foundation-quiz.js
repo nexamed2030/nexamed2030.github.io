@@ -281,8 +281,10 @@
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
     byId('questionCounter').textContent = `${state.index + 1} / ${state.list.length}`;
-    byId('questionNum').textContent = String(q.source || '');
-    byId('questionMeta').textContent = `${String(q.id).toUpperCase()} · ${String(q.source || '').toUpperCase()}`;
+    // The card header carries the question's place in the current selection, then the paper.
+    // The bank's own id is for the engine, never for the page.
+    byId('questionNum').textContent = String(state.index + 1);
+    byId('questionMeta').textContent = String(q.source || '').toUpperCase();
     byId('questionText').textContent = q.stem;
     paintQuestionFigure(q);
     byId('questionFlag').hidden = !isFlagged(q);
@@ -384,7 +386,7 @@
         else if (isMine) cls.push('wrong');
         return `<div class="opt-row"><div class="${cls.join(' ')}" data-label="${escapeHtml(option.label)}"><span class="option-key">${escapeHtml(option.label)}</span><span class="option-text">${escapeHtml(option.text)}</span>${isMine ? '<span class="option-tag option-tag--mine">Your answer</span>' : ''}${isCorrect && !isMine ? '<span class="option-tag">Answer</span>' : ''}</div></div>`;
       }).join('');
-      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? `${escapeHtml(mine)}. ${escapeHtml(selectedText(q, mine))}` : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><div class="review-options" data-qid="${escapeHtml(q.id)}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key points:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? `${escapeHtml(mine)}. ${escapeHtml(selectedText(q, mine))}` : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><div class="review-options" data-qid="${escapeHtml(q.id)}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     };
     review.innerHTML = `<h3>Every question in this exam</h3>${state.list.map(reviewItem).join('')}`;
     if (cohort()) {
