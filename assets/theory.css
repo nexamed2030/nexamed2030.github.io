@@ -115,6 +115,7 @@
 .lec-play { flex: none; font-size: 0.6rem; opacity: 0.7; }
 .lec-player { margin: 10px 0 14px; }
 .lec-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.lec-player video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; object-fit: contain; }
 .lec-note { margin-left: 8px; font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
 
 /* the lecture's own slides, where the lecture plays */
