@@ -118,14 +118,18 @@
    guessed - a frame from the lecture on the left and a Play pill where the arrow was */
 .lec--own {
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   width: 100%;
-  padding: 6px 0;
+  padding: 7px 8px;
+  border-bottom: 0;
+  border-radius: 10px;
+  background: rgba(239, 182, 74, 0.07);
 }
+.lec--own:hover, .lec--own[aria-expanded="true"] { background: rgba(239, 182, 74, 0.13); }
 .lec-thumb {
   flex: none;
-  width: 80px;
-  height: 45px;
+  width: 56px;
+  height: 32px;
   object-fit: cover;
   border-radius: 7px;
   border: 1px solid var(--gold-line);
