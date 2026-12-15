@@ -613,7 +613,8 @@
     "wpgBEP9ZzQY": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-27-Second-week-development.pdf",
     "Dhgu4sH-umI": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-30-Folding.pdf",
     "FqVQ7mTXby4": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-31-Yolk-sac-and-allantois.pdf",
-    "Ejk_hd57M0A": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-32-Amnion-amniotic-fluid-and-umbilical-cord.pdf"
+    "Ejk_hd57M0A": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-32-Amnion-amniotic-fluid-and-umbilical-cord.pdf",
+    "Sa-uOf-n6JY": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-33-The-placenta.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
