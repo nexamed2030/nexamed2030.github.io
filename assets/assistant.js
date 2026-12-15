@@ -262,18 +262,43 @@
        student's words beats a card that answers one of them twice */
     var groupsOf = [];
     for (var w0 = 0; w0 < qs.length; w0 += 1) groupsOf.push(expansions(qs[w0]));
+    /* the rarest word the student typed is the one a card has to contain:
+       "long bone" must find a card that says bone, not one that says long */
+    var mustGroup = -1, mustIdf = -1;
+    for (var mg = 0; mg < groupsOf.length; mg += 1) {
+      for (var mi = 0; mi < groupsOf[mg].length; mi += 1) {
+        var term = groupsOf[mg][mi].t;
+        if (!df[term]) continue;   /* a word the file never uses cannot be required */
+        var cand = idf(term) * groupsOf[mg][mi].weight;
+        if (cand > mustIdf) { mustIdf = cand; mustGroup = mg; }
+      }
+    }
+    /* if any word the student typed (or its file-side equivalent) is absent
+       from the cards altogether, the cards cannot answer that query: leave it
+       to the lecture pages instead of showing a card that matched half of it */
+    var cardsCanAnswer = true;
+    for (var ca = 0; ca < groupsOf.length; ca += 1) {
+      var anyTerm = false;
+      for (var cb = 0; cb < groupsOf[ca].length; cb += 1) {
+        if (df[groupsOf[ca][cb].t]) { anyTerm = true; break; }
+      }
+      if (!anyTerm) { cardsCanAnswer = false; break; }
+    }
     var phraseExtra = phraseTerms(phrase);
     for (var p0 = 0; p0 < phraseExtra.length; p0 += 1) {
       groupsOf.push([{ t: phraseExtra[p0], weight: 1, via: 'phrase' }]);
     }
 
     cards.forEach(function (item) {
+      if (!cardsCanAnswer) return;
       var score = 0;
       var matched = [];
       var groups = 0;   /* how many of the student's ideas this card answers */
 
       if (idQuery && normalise(item.c.id) === qs.join('')) score += 60;
 
+      var exactHit = false;
+      var mustHit = false;
       for (var g = 0; g < groupsOf.length; g += 1) {
         var groupHit = 0;
         for (var q = 0; q < groupsOf[g].length; q += 1) {
@@ -289,6 +314,7 @@
             for (var i = 0; i < toks.length; i += 1) {
               if (toks[i] === qt) {
                 if (weight * idf(qt) > groupHit) groupHit = weight * idf(qt);
+                exactHit = true;
                 break;
               }
               if (alike(toks[i], qt) && weight * idf(qt) * 0.72 > groupHit) {
@@ -301,10 +327,18 @@
             if (matched.indexOf(label) === -1) matched.push(label);
           }
         }
-        if (groupHit > 0) { score += groupHit; groups += 1; }
+        if (groupHit > 0) {
+          score += groupHit;
+          groups += 1;
+          if (g === mustGroup) mustHit = true;
+        }
       }
 
       if (!score) return;
+      /* a near-match (palpate / palpation) may only add to a card that also
+         contains the word itself; on its own it never puts a card above a page */
+      if (!exactHit && !(idQuery && normalise(item.c.id) === qs.join(''))) return;
+      if (mustGroup >= 0 && !mustHit) return;
       if (groups > 1) score *= 1 + 0.35 * (groups - 1);
       if (qs.length > 1 && phrase.length > 6 && item.hay.indexOf(phrase) !== -1) {
         score += 6 * qs.length;   /* the exact wording of the question */
