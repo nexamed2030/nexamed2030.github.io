@@ -386,13 +386,14 @@
         else if (isMine) cls.push('wrong');
         return `<div class="opt-row"><div class="${cls.join(' ')}" data-label="${escapeHtml(option.label)}"><span class="option-key">${escapeHtml(option.label)}</span><span class="option-text">${escapeHtml(option.text)}</span>${isMine ? '<span class="option-tag option-tag--mine">Your answer</span>' : ''}${isCorrect && !isMine ? '<span class="option-tag">Answer</span>' : ''}</div></div>`;
       }).join('');
-      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? `${escapeHtml(mine)}. ${escapeHtml(selectedText(q, mine))}` : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><div class="review-options" data-qid="${escapeHtml(q.id)}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? `${escapeHtml(mine)}. ${escapeHtml(selectedText(q, mine))}` : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><div class="review-options" data-i="${i}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     };
     review.innerHTML = `<h3>Every question in this exam</h3>${state.list.map(reviewItem).join('')}`;
     if (cohort()) {
       review.querySelectorAll('.review-options').forEach((box) => {
         const labels = (box.dataset.labels || '').split(',').filter(Boolean);
-        cohort().paint(box, box.dataset.qid, labels, true);
+        const item = state.list[Number(box.dataset.i)];
+        cohort().paint(box, item ? item.id : '', labels, true);
       });
     }
     store.exams.unshift({ at: new Date().toISOString(), total: state.list.length, answered, correct, score, wrong: wrong.map((q) => q.id) });
