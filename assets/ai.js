@@ -189,45 +189,275 @@
 
   /* ---------- the material the answer is built from ---------- */
 
-  function terms(q) {
-    return String(q || '').toLowerCase().replace(/[^\w\u0600-\u06FF\s]/g, ' ')
-      .split(/\s+/).filter(function (w) { return w.length > 2; });
+  /* AR-LEXICON START */
+
+  /* Arabic letters are written several ways; the material is English, so every
+     Arabic word the student types is folded to one spelling before it is looked
+     up: diacritics and tatweel dropped, alef unified, ya/yaa and ta-marbuta
+     folded to the forms Egyptians actually type. */
+  function arNorm(w) {
+    return String(w || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\u0624/g, '\u0648')
+      .replace(/\u0626/g, '\u064A');
   }
 
-  function score(text, ts) {
-    var t = String(text || '').toLowerCase();
-    var n = 0;
-    for (var i = 0; i < ts.length; i += 1) if (t.indexOf(ts[i]) !== -1) n += 1;
-    return n;
+  /* The everyday Arabic (Egyptian and formal) a student types, mapped onto the
+     words the material is actually written in. Nothing here invents material:
+     it only lets an Arabic question reach the English passage that answers it. */
+  var AR_RAW = {
+    /* the exam verbs and the question words */
+    'الفرق': 'difference', 'فرق': 'difference', 'يفرق': 'difference', 'تفرق': 'difference', 'بيفرق': 'difference', 'بتفرق': 'difference',
+    'قارن': 'compare', 'مقارنه': 'comparison', 'اشرح': 'explain', 'فسر': 'explain', 'وضح': 'explain', 'عرف': 'definition',
+    'اذكر': 'list', 'عدد': 'list', 'انواع': 'types', 'نوع': 'type', 'وظيفه': 'function', 'وظيفته': 'function', 'فايده': 'importance', 'اهميه': 'importance',
+    'اسباب': 'causes', 'سبب': 'cause', 'اعراض': 'symptoms', 'علامات': 'signs', 'علامه': 'sign', 'تشخيص': 'diagnosis',
+    'علاج': 'treatment', 'مضاعفات': 'complications', 'وقايه': 'prevention', 'خطوات': 'steps', 'مراحل': 'stages',
+    'مكونات': 'structure', 'تركيب': 'structure', 'تعريف': 'definition', 'معني': 'meaning', 'درجه': 'degree', 'معدل': 'rate',
+    /* examination and the abdomen */
+    'فحص': 'examination', 'جس': 'palpation', 'بتحس': 'palpation', 'تحس': 'palpation', 'لمس': 'palpation',
+    'سماع': 'auscultation', 'دق': 'percussion', 'طرقعه': 'percussion', 'نظره': 'inspection', 'بالبصر': 'inspection',
+    'بطن': 'abdomen abdominal', 'البطن': 'abdomen abdominal', 'صدر': 'chest thorax', 'حوض': 'pelvis', 'سره': 'umbilicus', 'السره': 'umbilicus',
+    'نازله': 'shifted down', 'طالعه': 'everted', 'لبره': 'everted', 'غاطسه': 'inverted', 'غويطه': 'inverted',
+    'انتفاخ': 'distension', 'منفوخ': 'distended', 'سوائل': 'fluid', 'مايه': 'fluid', 'مياه': 'fluid', 'سائل': 'fluid',
+    'دالينس': 'dullness', 'تقليبيه': 'shifting', 'شيفتنج': 'shifting',
+    /* organs and systems */
+    'طحال': 'spleen splenic', 'الطحال': 'spleen splenic', 'كبد': 'liver hepatic', 'الكبد': 'liver hepatic',
+    'كليه': 'kidney renal', 'الكليه': 'kidney renal', 'قلب': 'heart cardiac', 'القلب': 'heart cardiac',
+    'رئه': 'lung pulmonary', 'الرئه': 'lung pulmonary', 'مخ': 'brain', 'المخ': 'brain', 'دماغ': 'brain',
+    'عصب': 'nerve nervous', 'اعصاب': 'nerves nervous', 'شريان': 'artery arterial', 'وريد': 'vein venous',
+    'معده': 'stomach gastric', 'امعاء': 'intestine', 'قولون': 'colon', 'مستقيم': 'rectum', 'مثانه': 'bladder',
+    'رحم': 'uterus uterine', 'مبيض': 'ovary ovarian', 'خصيه': 'testis', 'مشيمه': 'placenta', 'جنين': 'embryo fetal',
+    'حمل': 'pregnancy pregnant', 'ولاده': 'birth delivery', 'بويضه': 'ovum oocyte', 'حيوان منوي': 'sperm',
+    'حبل شوكي': 'spinal cord', 'نخاع': 'marrow spinal', 'حنجره': 'larynx', 'قصبه': 'trachea bronchus',
+    'جلد': 'skin cutaneous', 'الجلد': 'skin cutaneous', 'شعر': 'hair', 'اظافر': 'nails', 'عرق': 'sweat',
+    'عين': 'eye ocular', 'ودن': 'ear', 'انف': 'nose', 'لسان': 'tongue', 'اسنان': 'teeth',
+    /* tissues and cells */
+    'خليه': 'cell cellular', 'الخليه': 'cell cellular', 'خلايا': 'cells cellular', 'نسيج': 'tissue', 'النسيج': 'tissue',
+    'ظهاره': 'epithelium epithelial', 'طلائي': 'epithelial', 'ضام': 'connective', 'عضله': 'muscle muscular', 'عضلات': 'muscles muscle',
+    'عضم': 'bone osseous', 'عظم': 'bone osseous', 'عظام': 'bones bone', 'مفصل': 'joint', 'مفاصل': 'joints',
+    'غضروف': 'cartilage', 'رباط': 'ligament', 'وتر': 'tendon', 'لمفاوي': 'lymphatic lymph', 'لمفاويه': 'lymphatic',
+    'نواه': 'nucleus nuclear', 'النواه': 'nucleus nuclear', 'سيتوبلازم': 'cytoplasm', 'غشاء': 'membrane',
+    'ميتوكوندريا': 'mitochondria', 'رايبوسوم': 'ribosome', 'ليسوسوم': 'lysosome', 'جولجي': 'golgi',
+    'انوبلازميه': 'endoplasmic', 'هيكل': 'cytoskeleton', 'كروموسوم': 'chromosome', 'جين': 'gene genetic', 'جينات': 'genes',
+    'انقسام': 'division', 'ميتوز': 'mitosis', 'ميوز': 'meiosis', 'تضاعف': 'replication', 'نسخ': 'transcription',
+    'ترجمه': 'translation', 'طفره': 'mutation', 'تمايز': 'differentiation', 'تكاثر': 'proliferation',
+    'دوره': 'cycle', 'الخلويه': 'cell', 'حويصله': 'vesicle', 'نقل': 'transport', 'انتشار': 'diffusion',
+    'اسموزيه': 'osmosis osmotic', 'ضغط': 'pressure', 'توازن': 'homeostasis balance', 'جهد': 'potential',
+    /* chemistry */
+    'هرمون': 'hormone', 'هرمونات': 'hormones', 'انزيم': 'enzyme', 'انزيمات': 'enzymes', 'خميره': 'enzyme',
+    'بروتين': 'protein', 'بروتينات': 'proteins', 'دهون': 'lipid fat', 'دهن': 'lipid fat', 'كوليسترول': 'cholesterol',
+    'سكر': 'carbohydrate glucose sugar', 'سكريات': 'carbohydrates sugars', 'نشويات': 'starch', 'جلوكوز': 'glucose',
+    'حمض': 'acid', 'حامض': 'acid', 'قلوي': 'alkali base', 'تفاعل': 'reaction', 'تفاعلات': 'reactions',
+    'تكسير': 'breakdown', 'بناء': 'synthesis', 'تخزين': 'storage', 'طاقه': 'energy', 'ايض': 'metabolism',
+    'تمثيل': 'metabolism', 'تنفس': 'respiration', 'هضم': 'digestion', 'امتصاص': 'absorption', 'افراز': 'secretion',
+    'املاح': 'salts', 'ملح': 'salt', 'ماء': 'water', 'احماض': 'acids', 'اماعيه': 'amino', 'نيوكليك': 'nucleic',
+    ' dna': 'dna', 'rna': 'rna', 'فيتامين': 'vitamin', 'فيتامينات': 'vitamins', 'حديد': 'iron', 'كالسيوم': 'calcium',
+    'صوديوم': 'sodium', 'بوتاسيوم': 'potassium', 'اكسجين': 'oxygen', 'ثاني اكسيد الكربون': 'carbon dioxide',
+    /* disease words */
+    'التهاب': 'inflammation inflammatory', 'ورم': 'tumour tumor', 'سرطان': 'cancer malignant', 'تليف': 'fibrosis',
+    'عدوي': 'infection', 'بكتيريا': 'bacteria bacterial', 'فيروس': 'virus viral', 'طفيل': 'parasite parasitic',
+    'فطريات': 'fungi fungal', 'حمي': 'fever', 'صفار': 'jaundice', 'انيميا': 'anaemia anemia', 'نزيف': 'bleeding haemorrhage',
+    'جلطه': 'thrombosis clot', 'سكته': 'stroke', 'فشل': 'failure', 'تسمم': 'toxicity poisoning', 'دوخه': 'dizziness',
+    'الم': 'pain', 'وجع': 'pain', 'تعب': 'fatigue', 'ترجيع': 'vomiting', 'اسهال': 'diarrhoea diarrhea', 'امساك': 'constipation',
+    'كحه': 'cough', 'ضيق نفس': 'dyspnoea breathlessness', 'دوالي': 'varices', 'قرحه': 'ulcer', 'خراج': 'abscess',
+    'استسقاء': 'ascites', 'الاستسقاء': 'ascites', 'سمنه': 'obesity obese', 'السمنه': 'obesity obese', 'نحافه': 'thin weight loss',
+    'سكر': 'diabetes glucose', 'ضغط الدم': 'blood pressure', 'مناعه': 'immunity immune', 'حساسيه': 'allergy allergic',
+    /* blood */
+    'دم': 'blood', 'الدم': 'blood', 'بلازما': 'plasma', 'صفائح': 'platelets', 'تخثر': 'coagulation clotting',
+    'هيموجلوبين': 'haemoglobin hemoglobin', 'كريات': 'blood cells corpuscles', 'فصيله': 'group', 'فصائل': 'groups',
+    /* care */
+    'دواء': 'drug treatment', 'ادويه': 'drugs', 'جراحه': 'surgery surgical', 'عمليه': 'operation', 'اشعه': 'radiology x-ray',
+    'تحليل': 'analysis test', 'عینه': 'sample', 'تطعيم': 'vaccine vaccination', 'مضاد حيوي': 'antibiotic',
+    /* anatomy regions */
+    'راس': 'head', 'رقبه': 'neck', 'ظهر': 'back', 'صدر': 'chest', 'اطراف': 'limbs', 'ايد': 'hand upper limb',
+    'رجل': 'leg lower limb', 'قدم': 'foot', 'كتف': 'shoulder', 'كوع': 'elbow', 'رسغ': 'wrist', 'ركبه': 'knee',
+    'ورك': 'hip', 'فخذ': 'thigh femur', 'ساق': 'leg tibia', 'ضلع': 'rib', 'ضلوع': 'ribs', 'فقرات': 'vertebrae vertebral',
+    'عمود فقري': 'vertebral column', 'جمجمه': 'skull', 'حوض': 'pelvis pelvic', 'حجاب حاجز': 'diaphragm',
+    /* muscle and movement */
+    'انقباض': 'contraction', 'ارتخاء': 'relaxation', 'حركه': 'movement', 'توتر': 'tone tension', 'شد': 'tension',
+    /* nerve */
+    'سمبثاوي': 'sympathetic', 'باراسمبثاوي': 'parasympathetic', 'مستقبل': 'receptor', 'مستقبلات': 'receptors',
+    'ناقل': 'transmitter', 'اشاره': 'signal signalling', 'سيال': 'impulse', 'راحه': 'resting'
+  };
+
+  var AR_LEX = {};
+  for (var arKey in AR_RAW) {
+    if (Object.prototype.hasOwnProperty.call(AR_RAW, arKey)) AR_LEX[arNorm(arKey).replace(/\s+/g, ' ')] = AR_RAW[arKey];
+  }
+
+  var AR_STOP = {};
+  ('في من عن علي على اللي ال هو هي هم ان انه انها اني انا احنا مع بعد قبل كل بس ده دي دا كده كدا ممكن عايز عاوز عايزه قولي قوللي احكي حكايه يا و او ثم لكن كذلك برضه برضو حتي جدا اوي اوي قوي زي ازاي ازاى ليه ليش امتي فين مين كام ايه ايه؟ يعني يعنى ممكن اشرحلي اشرح لي بين ازاى').split(' ')
+    .forEach(function (w) { AR_STOP[arNorm(w)] = 1; });
+
+  /* phrases: they carry the intent, so they add their terms as well */
+  var AR_PHRASES = [
+    ['الفرق بين', 'difference'], ['افرق بين', 'difference'], ['بتفرق بين', 'difference'], ['بين', ''],
+    ['يعني ايه', ''], ['يعني اي', ''], ['ايه معني', 'meaning'], ['ايه هي', ''], ['ايه هو', ''],
+    ['بتحسها ازاي', 'palpation how'], ['بتحسه ازاي', 'palpation how'], ['بتتشخص ازاي', 'diagnosis'],
+    ['اسبابها ايه', 'causes'], ['علاجها ايه', 'treatment'], ['بيحصل ليه', 'why causes'], ['بتحصل ليه', 'why causes'],
+    ['بتتكون ازاي', 'formation'], ['بيتكون ازاي', 'formation'], ['بتشتغل ازاي', 'mechanism function']
+  ];
+  var AR_PHRASES_N = AR_PHRASES.map(function (p) { return [arNorm(p[0]), p[1]]; });
+
+  /* One query, turned into the English words the material uses. Latin words the
+     student typed are kept as they are, so a mixed question works too. */
+  function terms(q) {
+    var s = String(q || '').toLowerCase();
+    var out = [];
+    var latin = s.match(/[a-z][a-z0-9-]{2,}/g) || [];
+    for (var i = 0; i < latin.length; i += 1) out.push(latin[i]);
+
+    var arWords = s.match(/[\u0600-\u06FF]+/g) || [];
+    var arJoined = arNorm(arWords.join(' '));
+    for (var j = 0; j < arWords.length; j += 1) {
+      var n = arNorm(arWords[j]);
+      if (!n || AR_STOP[n]) continue;
+      var hit = AR_LEX[n];
+      if (!hit && n.length > 3 && n.slice(0, 2) === '\u0627\u0644') hit = AR_LEX[n.slice(2)];
+      if (!hit) {
+        var cut = n.replace(/^[\u0648\u0628\u0644\u0643\u0641]/, '');
+        hit = AR_LEX[cut] || (cut.length > 3 && cut.slice(0, 2) === '\u0627\u0644' ? AR_LEX[cut.slice(2)] : '');
+      }
+      if (hit) {
+        var parts = hit.split(' ');
+        for (var k = 0; k < parts.length; k += 1) if (parts[k]) out.push(parts[k]);
+      }
+    }
+
+    for (var p = 0; p < AR_PHRASES_N.length; p += 1) {
+      if (arJoined.indexOf(AR_PHRASES_N[p][0]) !== -1) {
+        var t = AR_PHRASES_N[p][1].split(' ');
+        for (var m = 0; m < t.length; m += 1) if (t[m]) out.push(t[m]);
+      }
+    }
+
+    var seen = {}, res = [];
+    for (var z = 0; z < out.length; z += 1) {
+      if (out[z] && !seen[out[z]]) { seen[out[z]] = 1; res.push(out[z]); }
+    }
+    return res;
+  }
+
+  /* Rare words carry the question; common ones (types, function) carry almost
+     nothing. Weights are learned once from the material itself. */
+  var IDF = null;
+  var UNITS = null;
+
+  function units() {
+    if (UNITS) return UNITS;
+    var list = [];
+    for (var c = 0; c < cards.length; c += 1) {
+      var card = cards[c];
+      list.push({ kind: 'card', ref: card, title: String(card.q || ''), body: String(card.q || '') + ' ' + (card.a || []).join(' ') });
+    }
+    for (var d = 0; d < pages.length; d += 1) {
+      var doc = pages[d];
+      list.push({ kind: 'doc', ref: doc, title: String(doc.t || '') + ' ' + String(doc.s || ''), body: (doc.p || []).join(' ') });
+    }
+    for (var u = 0; u < list.length; u += 1) {
+      list[u].low = (list[u].title + ' ' + list[u].body).toLowerCase();
+      list[u].titleLow = list[u].title.toLowerCase();
+      list[u].bodyLow = list[u].body.toLowerCase();
+    }
+    UNITS = list;
+    return UNITS;
+  }
+
+  function buildIdf(ts) {
+    var list = units();
+    var idf = {};
+    for (var i = 0; i < ts.length; i += 1) {
+      var t = ts[i], n = 0;
+      for (var u = 0; u < list.length; u += 1) if (list[u].low.indexOf(t) !== -1) n += 1;
+      idf[t] = Math.log(1 + list.length / (1 + n));
+    }
+    return idf;
+  }
+
+  function scoreUnit(u, ts, idf) {
+    var total = 0;
+    for (var i = 0; i < ts.length; i += 1) {
+      var t = ts[i];
+      var inTitle = u.titleLow.indexOf(t) !== -1;
+      var inBody = u.bodyLow.indexOf(t) !== -1;
+      if (!inBody && !inTitle) continue;
+      var w = idf[t] || 1;
+      total += w * ((inTitle ? 3 : 0) + (inBody ? 1 : 0));
+    }
+    return total;
+  }
+
+  function bestPage(doc, ts, idf) {
+    var best = null, bestScore = -1;
+    for (var p = 0; p < (doc.p || []).length; p += 1) {
+      var text = String(doc.p[p] || '');
+      var low = text.toLowerCase();
+      var sc = 0, distinct = 0;
+      for (var i = 0; i < ts.length; i += 1) {
+        if (low.indexOf(ts[i]) !== -1) { sc += (idf[ts[i]] || 1); distinct += 1; }
+      }
+      if (p === 0 && (doc.p || []).length > 2) sc *= 0.6;
+      if (distinct > 0 && sc > bestScore) { bestScore = sc; best = text; }
+    }
+    return best;
   }
 
   function contextFor(q) {
     var ts = terms(q);
     if (!ts.length) return [];
-    var out = [];
-    var scored = cards.map(function (c) {
-      return { c: c, n: score(c.q, ts) * 2 + score((c.a || []).join(' '), ts) };
-    }).filter(function (x) { return x.n > 0; })
-      .sort(function (a, b) { return b.n - a.n; })
-      .slice(0, 3);
-    scored.forEach(function (x) { out.push({ q: x.c.q, a: x.c.a }); });
+    var list = units();
+    var idf = buildIdf(ts);
 
-    var pscored = [];
-    for (var d = 0; d < pages.length && pscored.length < 40; d += 1) {
-      var doc = pages[d];
-      for (var p = 0; p < doc.p.length; p += 1) {
-        var text = doc.p[p] || '';
-        var n = score(text, ts);
-        if (n > 0) pscored.push({ n: n, text: text, title: doc.t, subject: doc.s });
-      }
+    var cardHits = [], docHits = [];
+    for (var i = 0; i < list.length; i += 1) {
+      var u = list[i];
+      var sc = scoreUnit(u, ts, idf);
+      if (sc <= 0) continue;
+      (u.kind === 'card' ? cardHits : docHits).push({ sc: sc, u: u });
     }
-    pscored.sort(function (a, b) { return b.n - a.n; });
-    pscored.slice(0, 2).forEach(function (hit) {
-      var at = Math.max(0, hit.text.toLowerCase().indexOf(ts[0]) - 200);
-      out.push({ q: hit.subject + ': ' + hit.title, a: [hit.text.slice(at, at + 900)] });
-    });
+    cardHits.sort(function (a, b) { return b.sc - a.sc; });
+    docHits.sort(function (a, b) { return b.sc - a.sc; });
+
+    var best = Math.max(cardHits.length ? cardHits[0].sc : 0, docHits.length ? docHits[0].sc : 0);
+    if (best <= 0) return [];
+    var floor = best * 0.5;
+
+    var out = [];
+    for (var c = 0; c < cardHits.length && out.length < 3; c += 1) {
+      if (cardHits[c].sc < floor) break;
+      var card = cardHits[c].u.ref;
+      out.push({ q: card.q, a: card.a });
+    }
+    var picked = 0;
+    for (var d = 0; d < docHits.length && picked < 2; d += 1) {
+      if (docHits[d].sc < floor) break;
+      var doc = docHits[d].u.ref;
+      var page = bestPage(doc, ts, idf);
+      if (!page) continue;
+      out.push({ q: (doc.s || '') + ': ' + (doc.t || ''), a: [excerpt(page, ts, idf)] });
+      picked += 1;
+    }
     return out;
   }
+
+  function excerpt(text, ts, idf) {
+    var low = String(text).toLowerCase();
+    var at = -1, bestW = -1;
+    for (var i = 0; i < ts.length; i += 1) {
+      var found = low.indexOf(ts[i]);
+      if (found === -1) continue;
+      var w = (idf && idf[ts[i]]) || 1;
+      if (w > bestW) { bestW = w; at = found; }
+    }
+    if (at === -1) at = 0;
+    var from = Math.max(at - 250, 350);
+    return String(text).slice(from, from + 1700);
+  }
+
+  /* AR-LEXICON END */
 
   /* ---------- talking to the Worker ---------- */
 
