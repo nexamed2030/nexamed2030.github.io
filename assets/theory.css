@@ -159,6 +159,23 @@
   vertical-align: middle;
 }
 .lec-file:hover { border-color: var(--gold); }
+/* the original recording, where the row plays from our own copy */
+.lec-yt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  margin-left: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.lec-yt:hover { border-color: var(--gold); color: var(--gold); }
 
 /* the lecture's one-line summary: under the title, above its file, so a row
    says what the file covers before anyone opens it */
