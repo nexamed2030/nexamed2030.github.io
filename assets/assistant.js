@@ -38,8 +38,8 @@
     'water in the belly': ['ascites'],
     'water in the tummy': ['ascites'],
     fluid: ['ascites'],
-    big: ['enlarged'],
-    large: ['enlarged'],
+    big: ['enlarged', 'splenomegaly', 'hepatomegaly', 'huge'],
+    large: ['enlarged', 'splenomegaly', 'hepatomegaly'],
     huge: ['huge', 'massive'],
     'big spleen': ['splenomegaly', 'splenic'],
     'large spleen': ['splenomegaly'],
@@ -139,13 +139,22 @@
     '\u0636\u0631\u0628\u0627\u0646': ['pulsation', 'pulse', 'thrill']
   };
 
+  /* words a student asks about as a symptom. When one is in the query, the
+     answer field carries more weight: a symptom is answered in the answer, not
+     in the title of the question. */
+  var SYMPTOM = {};
+  ('pain tender hurts ache fever vomiting vomit haematemesis melaena bleeding haemorrhage bruising '
+    + 'ecchymosis petechiae purpura jaundice yellow swelling distension mass lump enlarged huge '
+    + 'discharge itch scratch dull thrill fluid ascites').split(' ')
+    .forEach(function (w) { SYMPTOM[w] = 1; });
+
   /* only function words: every other word in the file is a real search term */
   var STOP = {};
   ('a an and are as at be been but by can could did do does for from had has have how i if in into is it its me my no not of on or our should so than that the their them then there these they this to was we were what when where which who why will with would you your').split(' ')
     .forEach(function (w) { STOP[w] = 1; });
 
   /* field name and how much a hit there counts */
-  var FIELDS = [['q', 3], ['topic', 2.4], ['a', 1]];
+  var FIELDS = [['q', 4.4], ['topic', 2.4], ['a', 1]];
 
   var form = document.getElementById('asForm');
   var input = document.getElementById('asInput');
@@ -246,45 +255,54 @@
     var idQuery = /^m\d{1,2}$/.test(qs.join(''));
     var hits = [];
 
-    /* the words each query word may stand for, including phrase mappings */
-    var wanted = [];
-    for (var w0 = 0; w0 < qs.length; w0 += 1) wanted = wanted.concat(expansions(qs[w0]));
+    /* one group per idea the student typed; a card that answers two of the
+       student's words beats a card that answers one of them twice */
+    var groupsOf = [];
+    for (var w0 = 0; w0 < qs.length; w0 += 1) groupsOf.push(expansions(qs[w0]));
     var phraseExtra = phraseTerms(phrase);
     for (var p0 = 0; p0 < phraseExtra.length; p0 += 1) {
-      wanted.push({ t: phraseExtra[p0], weight: 1, via: 'phrase' });
+      groupsOf.push([{ t: phraseExtra[p0], weight: 1, via: 'phrase' }]);
     }
 
     cards.forEach(function (item) {
       var score = 0;
       var matched = [];
+      var groups = 0;   /* how many of the student's ideas this card answers */
 
       if (idQuery && normalise(item.c.id) === qs.join('')) score += 60;
 
-      for (var q = 0; q < wanted.length; q += 1) {
-        var qt = wanted[q].t;
-        var scale = wanted[q].weight;
-        var best = 0;
-        for (var f = 0; f < FIELDS.length; f += 1) {
-          var weight = FIELDS[f][1] * scale;
-          var toks = item.f[FIELDS[f][0]];
-          for (var i = 0; i < toks.length; i += 1) {
-            if (toks[i] === qt) {
-              if (weight * idf(qt) > best) best = weight * idf(qt);
-              break;
-            }
-            if (alike(toks[i], qt) && weight * idf(qt) * 0.72 > best) {
-              best = weight * idf(qt) * 0.72;
+      for (var g = 0; g < groupsOf.length; g += 1) {
+        var groupHit = 0;
+        for (var q = 0; q < groupsOf[g].length; q += 1) {
+          var want = groupsOf[g][q];
+          var qt = want.t;
+          var scale = want.weight;
+          var symptom = SYMPTOM[qt] || SYMPTOM[want.via] ? 1 : 0;
+          for (var f = 0; f < FIELDS.length; f += 1) {
+            var fieldWeight = FIELDS[f][1];
+            if (symptom && FIELDS[f][0] === 'a') fieldWeight *= 1.9;
+            var weight = fieldWeight * scale;
+            var toks = item.f[FIELDS[f][0]];
+            for (var i = 0; i < toks.length; i += 1) {
+              if (toks[i] === qt) {
+                if (weight * idf(qt) > groupHit) groupHit = weight * idf(qt);
+                break;
+              }
+              if (alike(toks[i], qt) && weight * idf(qt) * 0.72 > groupHit) {
+                groupHit = weight * idf(qt) * 0.72;
+              }
             }
           }
+          if (groupHit > 0) {
+            var label = want.via ? want.via + '\u2192' + qt : qt;
+            if (matched.indexOf(label) === -1) matched.push(label);
+          }
         }
-        if (best > 0) {
-          score += best;
-          var label = wanted[q].via ? wanted[q].via + '\u2192' + qt : qt;
-          if (matched.indexOf(label) === -1) matched.push(label);
-        }
+        if (groupHit > 0) { score += groupHit; groups += 1; }
       }
 
       if (!score) return;
+      if (groups > 1) score *= 1 + 0.35 * (groups - 1);
       if (qs.length > 1 && phrase.length > 6 && item.hay.indexOf(phrase) !== -1) {
         score += 6 * qs.length;   /* the exact wording of the question */
       }
