@@ -247,7 +247,7 @@ function attachInk(page) {
 /* The laser writes a trail that stays while he drags and fades away a few
    seconds after he lifts his finger. It lives on its own canvas over the page,
    is never stored and never goes into the exported PDF. */
-var LASER_HOLD = 5000;    /* full strength this long after the finger lifts */
+var LASER_HOLD = 2000;    /* full strength this long after the finger lifts */
 var LASER_FADE = 1400;    /* then this long to disappear */
 
 function laserPaint() {
