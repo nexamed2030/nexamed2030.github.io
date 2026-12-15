@@ -520,8 +520,6 @@
 
   /* rows we cannot point at a file, and why, in the page's own voice */
   var LECTURE_NOTE = {
-    "jW7O92lf-No": "File not on the site yet",
-    "nH-5a0XRNS0": "File not on the site yet",
     "5PraXRNvCJ8": "No file built for this lecture yet",
     "GRlfphFQfnA": "No file built for this lecture yet",
     "4lzg_gdqYtg": "No file built for this lecture yet",
@@ -545,6 +543,9 @@
     "j-hBrjCqaaM": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
     "PFdUm8rnE-E": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
     "o_cZo1WyAeA": "/assets/materials/histology/pdf/NEXAMED-Histology-Special-types-of-epithelium.pdf",
+    /* the polarity lecture is the file behind both Nada rows, Epithelium 3 and Epithelium 4 */
+    "jW7O92lf-No": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
+    "nH-5a0XRNS0": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
     /* chapter 11 protein, split into its four lecture topics */
     "Zt6NNhCnScw": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
     "dC1lF_hvFUA": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
