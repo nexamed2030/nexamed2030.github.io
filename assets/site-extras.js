@@ -621,7 +621,9 @@
     "3zI6yT66Xhc": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-34-Transport-through-the-cell-membrane.pdf",
     "X6_BrqAEpSk": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-34-Transport-through-the-cell-membrane.pdf",
     "QXWewImw6P8": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-35-Resting-membrane-potential-and-body-fluid-exchange.pdf",
-    "xZfmho8T_iE": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-35-Resting-membrane-potential-and-body-fluid-exchange.pdf"
+    "xZfmho8T_iE": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-35-Resting-membrane-potential-and-body-fluid-exchange.pdf",
+    "VlDx1JK30ik": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-36-Homeostasis.pdf",
+    "FIQcox6540w": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-36-Homeostasis.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
