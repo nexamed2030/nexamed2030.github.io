@@ -2846,3 +2846,13 @@ a.mat-row:hover, a.mat-row:focus-visible { border-color: var(--gold-line); backg
 .review-options .option.wrong:hover { border-color: var(--state-bad-line); background: var(--state-bad-bg); }
 .review-options .option:not(.correct):not(.wrong):hover { border-color: var(--line); background: rgb(var(--wash) / 0.025); }
 .option-tag--mine { color: var(--red); }
+
+/* Counts have to read at a glance. Orbitron's 9 and 7 are near-indistinguishable at the sizes
+   the quiz uses (97 read as a 9 with a bar), so the quiz counts use the body face with tabular
+   figures instead. Applies to the Foundation quiz pages and the CNS questions page alike. */
+.quiz-stat strong,
+.q-count {
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
