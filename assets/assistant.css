@@ -1,0 +1,194 @@
+/* ==========================================================================
+   NEXAMED — Ask the file
+   The search panel on /materials/assistant. Word matching over one indexed
+   document; every result is the card itself, never a paragraph we wrote.
+   ========================================================================== */
+
+.as-panel {
+  margin-top: clamp(16px, 2.4vw, 24px);
+  padding: clamp(18px, 2.6vw, 28px);
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-xl);
+  background: var(--surface-hero);
+  box-shadow: var(--shadow-panel);
+}
+
+.as-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.as-field { display: flex; gap: 10px; align-items: stretch; }
+
+.as-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 15px 17px;
+  color: var(--ink);
+  background: var(--surface-input);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.as-input::placeholder { color: var(--ink-faint); }
+.as-input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.as-go {
+  flex: 0 0 auto;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 0 22px;
+  color: #17240f;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.as-go:hover { filter: brightness(1.06); }
+
+.as-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.as-examples-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-right: 2px;
+}
+
+.as-chip {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 7px 13px;
+  color: var(--ink-soft);
+  background: rgb(var(--wash) / 0.05);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.as-chip:hover, .as-chip:focus-visible { color: var(--ink); border-color: var(--gold-line); }
+
+.as-status {
+  margin: 18px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.as-results { margin-top: 16px; display: grid; gap: 14px; }
+
+.as-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-inset);
+  padding: clamp(16px, 2.2vw, 22px);
+}
+
+.as-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.as-id {
+  font-family: var(--font-display, inherit);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  color: var(--gold);
+  border: 1px solid var(--gold-line);
+  border-radius: 8px;
+}
+
+.as-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+}
+
+.as-tag--today { color: var(--gold); border-color: var(--gold-line); }
+
+.as-page { font-size: 0.78rem; color: var(--ink-faint); margin-left: auto; }
+
+.as-q {
+  margin: 0 0 12px;
+  font-size: clamp(1.02rem, 2.1vw, 1.16rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.as-a {
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.as-a li { margin: 0 0 6px; }
+.as-a li:last-child { margin-bottom: 0; }
+
+.as-note {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  border-left: 2px solid var(--gold-line-soft);
+  padding-left: 10px;
+}
+
+.as-open {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-line-soft);
+  padding-bottom: 2px;
+}
+.as-open:hover, .as-open:focus-visible { border-bottom-color: var(--gold); }
+
+.as-empty {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+  .quiz-hero .eyebrow { letter-spacing: 0.07em; font-size: 0.66rem; }
+  .as-field { flex-direction: column; }
+  .as-go { padding: 14px 18px; }
+  .as-input { font-size: 16px; }   /* keeps iOS from zooming the field */
+  .as-page { margin-left: 0; width: 100%; }
+}

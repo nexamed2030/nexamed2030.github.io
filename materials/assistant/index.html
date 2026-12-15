@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXAMED | Ask the file</title>
+<meta name="description" content="Ask a question in your own words and find the matching card in the Day 1 Tropical Medicine OSCE file, with its answer and the page it came from.">
+<meta name="theme-color" content="#06131d">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEXAMED">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/assistant.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/logo-mark.png" alt="" width="40" height="40">
+      <span class="brand-text"><strong>NEXAMED</strong><span>Home of Peace</span></span>
+    </a>
+    <nav class="header-nav" aria-label="Primary"><a class="nav-link" href="/#years">Years</a><a class="nav-link" href="/modules/foundation">Foundation</a><a class="nav-link" href="/theory/">Theory</a><a class="nav-link" href="/mind-maps/files/">Mind maps</a><a class="nav-link" href="/materials/">Materials</a><a class="header-cta" href="/foundation-quiz"><span class="cta-full">Foundation questions</span><span class="cta-mini">Questions</span> <span aria-hidden="true">&rarr;</span></a></nav>
+  </div>
+</header>
+<main>
+<div class="quiz-wrap">
+<div class="quiz-topline"><a href="/materials/">&larr; All materials</a><span>Tropical Medicine &middot; Day 1</span></div>
+<section class="quiz-hero">
+  <p class="eyebrow">NEXAMED / ASK THE FILE</p>
+  <h1>Ask the <span class="gold">file</span></h1>
+  <p>Type what you remember of the question, or a term from the answer. It finds the card in the Day 1 Tropical OSCE file and shows you that card: the question as it was asked, the answer, and the page it came from, so you can open the file at that page and check it yourself.</p>
+</section>
+
+<section class="as-panel" aria-label="Search the Day 1 OSCE file">
+  <form id="asForm" role="search" autocomplete="off">
+    <label class="as-label" for="asInput">What are you looking for?</label>
+    <div class="as-field">
+      <input class="as-input" id="asInput" name="q" type="search" inputmode="search" enterkeyhint="search" placeholder="shifting dullness, spleen, SAAG, M29&hellip;" aria-describedby="asStatus">
+      <button class="as-go" type="submit">Search</button>
+    </div>
+  </form>
+  <div class="as-examples" id="asExamples">
+    <span class="as-examples-label">Try</span>
+    <button type="button" class="as-chip" data-q="shifting dullness">shifting dullness</button>
+    <button type="button" class="as-chip" data-q="how do I palpate the spleen">how do I palpate the spleen</button>
+    <button type="button" class="as-chip" data-q="SAAG">SAAG</button>
+    <button type="button" class="as-chip" data-q="umbilical hernia">umbilical hernia</button>
+    <button type="button" class="as-chip" data-q="petechiae">petechiae</button>
+  </div>
+  <p class="as-status" id="asStatus" role="status" aria-live="polite">Loading the cards&hellip;</p>
+  <div class="as-results" id="asResults" aria-live="polite"></div>
+</section>
+
+<p class="mat-note">One file, searched as it is: the Day 1 Tropical OSCE file. It matches words, not meaning, so it will not understand a question phrased in a way the file never uses. It never writes an answer of its own and never adds anything the file does not say; every result is the card itself, with its page, so you can open the file and check it.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Nexamed, Home of Peace"></a>
+    <div class="footer-links"><a href="/">Home</a><a href="/year-1/">First year</a><a href="/modules/foundation">Foundation</a><a href="/foundation-quiz">Question bank</a><a href="/theory/">Theory</a><a href="/credits">Image credits</a></div>
+    <span class="footer-note">Team NEXAMED &middot; Alexandria</span>
+  </div>
+</footer>
+<script src="/assets/assistant.js" defer></script>
+</body>
+</html>

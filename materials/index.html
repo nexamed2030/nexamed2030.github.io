@@ -18,6 +18,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/theme.js"></script>
+<style>
+  /* the assistant band: the first thing on the page, above the shelves */
+  .as-band { display: grid; gap: 6px; margin: 18px 0 4px; padding: clamp(16px,2.4vw,24px) clamp(18px,2.6vw,26px);
+    border: 1px solid var(--gold-line); border-radius: var(--radius-lg);
+    background: var(--surface-highlight); text-decoration: none; }
+  .as-band:hover, .as-band:focus-visible { border-color: var(--gold); }
+  .as-band-kicker { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .as-band strong { font-size: clamp(1.05rem,2.4vw,1.3rem); color: var(--ink); letter-spacing: -.01em; }
+  .as-band span.as-band-text { font-size: .9rem; line-height: 1.55; color: var(--muted); max-width: 62ch; }
+  .as-band .as-band-go { margin-top: 6px; font-size: .86rem; font-weight: 800; color: var(--gold); }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -30,7 +41,7 @@
   </div>
 </header>
 <main>
-<div class="quiz-wrap"><div class="quiz-topline"><a href="/foundation-quiz">&larr; Question bank</a><span>Foundation</span></div><section class="quiz-hero"><p class="eyebrow">NEXAMED / MATERIALS</p><h1>Course materials</h1><p>Notes, readings and recordings handed out with the modules, kept together by subject.</p></section><section class="videos"><div class="vsub-grid"><a class="vsub-card" href="/materials/tropical-medicine/"><strong>Tropical Medicine</strong><span class="vsub-count">1 paper &middot; OSCE recalls</span><span class="vsub-docs">Year 03</span></a></div></section></div></main>
+<div class="quiz-wrap"><div class="quiz-topline"><a href="/foundation-quiz">&larr; Question bank</a><span>Foundation</span></div><section class="quiz-hero"><p class="eyebrow">NEXAMED / MATERIALS</p><h1>Course materials</h1><p>Notes, readings and recordings handed out with the modules, kept together by subject.</p></section><a class="as-band" href="/materials/assistant/"><span class="as-band-kicker">Ask the file</span><strong>Ask a question, get the card</strong><span class="as-band-text">Type a sign, a symptom or a term and it finds the matching card in the Day 1 Tropical OSCE file: the question, the answer, and the page it came from.</span><span class="as-band-go">Open the search <span aria-hidden="true">&rarr;</span></span></a><section class="videos"><div class="vsub-grid"><a class="vsub-card" href="/materials/tropical-medicine/"><strong>Tropical Medicine</strong><span class="vsub-count">1 paper &middot; OSCE recalls</span><span class="vsub-docs">Year 03</span></a></div></section></div></main>
 <footer class="site-footer">
   <div class="wrap">
     <a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Nexamed, Home of Peace"></a>
