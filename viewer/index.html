@@ -15,6 +15,7 @@
 </head>
 <body>
 <div class="vw-bar" role="toolbar" aria-label="Reading tools">
+  <a class="vw-btn vw-btn--link" id="vwBack" href="/materials/" aria-label="Back">&#8592; Back</a>
   <span class="vw-title" id="vwTitle">Lecture</span>
   <button class="vw-btn" id="vw-pen" type="button" aria-pressed="true" aria-label="Pen">&#9998; Pen</button>
   <button class="vw-btn" id="vw-highlighter" type="button" aria-pressed="false" aria-label="Highlighter">&#9645; Highlight</button>
@@ -32,7 +33,8 @@
 <p class="vw-hint">Draw with a finger or a mouse. The pen, highlighter and eraser save themselves on this device as you go, and come back when you open the same file again. The laser leaves no mark.</p>
 <div class="vw-stage" id="vwStage"></div>
 <div class="vw-laser" id="vwLaser" aria-hidden="true"></div>
-<script type="module" src="/assets/viewer.js"></script>
-<script src="/assets/back.js" defer></script>
+<script>window.addEventListener("error",function(e){var s=document.getElementById("vwStatus");if(s)s.textContent="Error: "+(e.message||e.type)+" @ "+(e.filename||"")+":"+(e.lineno||0);});</script>
+<script src="/assets/pdfjs/pdf.min.js" defer></script>
+<script src="/assets/viewer.js" defer></script>
 </body>
 </html>

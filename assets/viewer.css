@@ -13,7 +13,8 @@
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  padding: 10px clamp(10px, 2vw, 18px);
+  padding: 10px clamp(10px, 2vw, 18px) 10px clamp(10px, 2vw, 18px);
+  padding-right: 58px; /* the site's theme toggle sits in this corner */
   background: var(--surface-menu, #06131d);
   border-bottom: 1px solid var(--gold-line-soft, rgba(229, 188, 94, 0.22));
 }
@@ -34,8 +35,8 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-width: 44px;
-  height: 44px;
+  min-width: 42px;
+  height: 42px;
   padding: 0 12px;
   font: inherit;
   font-size: 0.82rem;
@@ -119,7 +120,8 @@
 }
 
 .vw-hint {
-  padding: 10px clamp(10px, 2vw, 18px);
+  padding: 10px clamp(10px, 2vw, 18px) 10px clamp(10px, 2vw, 18px);
+  padding-right: 58px; /* the site's theme toggle sits in this corner */
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--ink-faint, rgba(226, 248, 248, 0.52));

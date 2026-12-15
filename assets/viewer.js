@@ -12,9 +12,9 @@
    Strokes are stored in page-relative coordinates (0 to 1), so they sit in the
    same place whatever the screen size or zoom.
    ========================================================================== */
-import * as pdfjsLib from '/assets/pdfjs/pdf.min.mjs';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/pdfjs/pdf.worker.min.mjs';
+/* the UMD build: no module MIME rules to trip over on any host */
+var pdfjsLib = window.pdfjsLib;
+if (pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/pdfjs/pdf.worker.min.js';
 
 var params = new URLSearchParams(window.location.search);
 var FILE = params.get('f') || '';
@@ -220,6 +220,7 @@ async function renderPage(doc, num) {
   pages.push(entry);
   attachInk(entry);
 
+  if (dbReady) { await dbReady; }
   var saved = await dbGet(pageKey(num));
   if (saved && saved.length) { entry.strokes = saved; redraw(entry); }
   return entry;
@@ -319,9 +320,15 @@ function init() {
     });
   });
 
-  openDb().then(function (d) { db = d; }).catch(function () { db = null; }).then(function () {
-    return pdfjsLib.getDocument(FILE).promise;
-  }).then(async function (doc) {
+  dbReady = openDb().then(function (d) { db = d; return d; }).catch(function () { db = null; return null; });
+
+  /* the pages must not wait for storage: start reading the PDF now, and let
+     the saved strokes join each page as soon as the database is open */
+  var loadTask = pdfjsLib.getDocument(FILE).promise;
+  setTimeout(function () {
+    if (!pages.length) statusEl.textContent = 'Still opening. A large file can take a few seconds on a phone.';
+  }, 8000);
+  loadTask.then(async function (doc) {
     statusEl.textContent = doc.numPages + (doc.numPages === 1 ? ' page' : ' pages');
     for (var n = 1; n <= doc.numPages; n += 1) {
       await renderPage(doc, n);
