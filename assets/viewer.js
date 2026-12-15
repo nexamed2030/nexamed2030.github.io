@@ -55,9 +55,13 @@ var tool = 'pen';
 var colour = '#111111';
 var penWidth = 2.4;
 var highlighterWidth = 16;
-var pages = [];          /* { num, page, viewport, ink, ctx, strokes } */
+var pages = [];          /* { num, page, viewport, ink, ctx, laser, lctx, strokes } */
+var laserStrokes = [];   /* laser trails: {page, points, endedAt} - never stored */
 var db = null;
 var drawing = null;
+var laserDrawing = null;
+var livePointers = new Set();
+var twoFinger = null;
 
 /* ---------- storage ---------- */
 
@@ -167,8 +171,25 @@ function savePage(page) {
 function attachInk(page) {
   var ink = page.ink;
   ink.addEventListener('pointerdown', function (ev) {
-    if (tool === 'laser') { moveLaser(ev); return; }
+    if (tool === 'move') return;             /* the page scrolls, no mark */
+    if (livePointers.size >= 1) {            /* a second finger: give up the stroke and scroll */
+      twoFinger = { y: ev.clientY };
+      if (drawing && drawing.page === page && !drawing.erase && drawing.stroke) {
+        page.strokes.pop();
+        redraw(page);
+      }
+      if (laserDrawing) { laserDrawing = null; }
+      drawing = null;
+      return;
+    }
+    livePointers.add(ev.pointerId);
     ev.preventDefault();
+    if (tool === 'laser') {
+      laserDrawing = { page: page, points: [pointFrom(page, ev)], endedAt: 0 };
+      laserStrokes.push(laserDrawing);
+      laserPaint();
+      return;
+    }
     retireHint();
     ink.setPointerCapture(ev.pointerId);
     var pt = pointFrom(page, ev);
@@ -178,7 +199,23 @@ function attachInk(page) {
     redraw(page);
   });
   ink.addEventListener('pointermove', function (ev) {
-    if (tool === 'laser') { moveLaser(ev); return; }
+    if (twoFinger) {                          /* two fingers on the page: scroll it, draw nothing */
+      var dy = twoFinger.y - ev.clientY;
+      twoFinger.y = ev.clientY;
+      window.scrollBy(0, dy);
+      return;
+    }
+    if (tool === 'move') return;
+    if (tool === 'laser') {
+      if (!laserDrawing || laserDrawing.page !== page) return;
+      ev.preventDefault();
+      var lp = pointFrom(page, ev);
+      var llast = laserDrawing.points[laserDrawing.points.length - 1];
+      if (Math.abs(llast[0] - lp[0]) + Math.abs(llast[1] - lp[1]) < 0.001) return;
+      laserDrawing.points.push(lp);
+      laserPaint();
+      return;
+    }
     if (!drawing || drawing.page !== page) return;
     ev.preventDefault();
     var pt = pointFrom(page, ev);
@@ -190,6 +227,14 @@ function attachInk(page) {
     redraw(page);
   });
   function end(ev) {
+    livePointers.delete(ev.pointerId);
+    if (livePointers.size < 2) twoFinger = null;
+    if (laserDrawing && laserDrawing.page === page && !laserDrawing.endedAt) {
+      laserDrawing.endedAt = Date.now();
+      laserDrawing = null;
+      laserPaint();
+      return;
+    }
     if (!drawing || drawing.page !== page) return;
     if (!drawing.erase) savePage(page);
     drawing = null;
@@ -199,12 +244,55 @@ function attachInk(page) {
   ink.addEventListener('pointerleave', end);
 }
 
-function moveLaser(ev) {
-  laserEl.style.left = ev.clientX + 'px';
-  laserEl.style.top = ev.clientY + 'px';
-  laserEl.classList.add('is-on');
-  clearTimeout(moveLaser.t);
-  moveLaser.t = setTimeout(function () { laserEl.classList.remove('is-on'); }, 900);
+/* The laser writes a trail that stays while he drags and fades away a few
+   seconds after he lifts his finger. It lives on its own canvas over the page,
+   is never stored and never goes into the exported PDF. */
+var LASER_HOLD = 5000;    /* full strength this long after the finger lifts */
+var LASER_FADE = 1400;    /* then this long to disappear */
+
+function laserPaint() {
+  var now = Date.now();
+  for (var i = laserStrokes.length - 1; i >= 0; i -= 1) {
+    var s = laserStrokes[i];
+    if (s.endedAt && now - s.endedAt > LASER_HOLD + LASER_FADE) laserStrokes.splice(i, 1);
+  }
+  for (var p = 0; p < pages.length; p += 1) {
+    var pg = pages[p];
+    if (!pg.lctx) continue;
+    pg.lctx.clearRect(0, 0, pg.laser.width, pg.laser.height);
+    var mine = laserStrokes.filter(function (s) { return s.page === pg; });
+    if (!mine.length) continue;
+    pg.lctx.save();
+    for (var k = 0; k < mine.length; k += 1) {
+      var st = mine[k];
+      var alpha = 1;
+      if (st.endedAt) {
+        var age = now - st.endedAt;
+        if (age > LASER_HOLD) alpha = Math.max(0, 1 - (age - LASER_HOLD) / LASER_FADE);
+      }
+      if (alpha <= 0 || st.points.length < 1) continue;
+      pg.lctx.globalAlpha = alpha;
+      pg.lctx.strokeStyle = '#ff2f4f';
+      pg.lctx.lineWidth = 7;
+      pg.lctx.lineCap = 'round';
+      pg.lctx.lineJoin = 'round';
+      pg.lctx.shadowColor = 'rgba(255,47,79,0.85)';
+      pg.lctx.shadowBlur = 12;
+      pg.lctx.beginPath();
+      var w = pg.laser.width, h = pg.laser.height;
+      pg.lctx.moveTo(st.points[0][0] * w, st.points[0][1] * h);
+      for (var j = 1; j < st.points.length; j += 1) pg.lctx.lineTo(st.points[j][0] * w, st.points[j][1] * h);
+      if (st.points.length === 1) pg.lctx.lineTo(st.points[0][0] * w + 0.5, st.points[0][1] * h + 0.5);
+      pg.lctx.stroke();
+    }
+    pg.lctx.restore();
+  }
+  if (laserStrokes.length) {
+    if (!laserPaint.raf) laserPaint.raf = requestAnimationFrame(function () {
+      laserPaint.raf = null;
+      laserPaint();
+    });
+  }
 }
 
 /* ---------- pages ---------- */
@@ -231,6 +319,12 @@ async function renderPage(doc, num) {
   ctx.scale(dpr, dpr);
   wrap.appendChild(canvas);
 
+  var laser = document.createElement('canvas');
+  laser.className = 'vw-laser-ink';
+  laser.width = canvas.width;
+  laser.height = canvas.height;
+  wrap.appendChild(laser);
+
   var ink = document.createElement('canvas');
   ink.className = 'vw-ink';
   ink.width = canvas.width;
@@ -241,7 +335,8 @@ async function renderPage(doc, num) {
 
   await page.render({ canvasContext: ctx, viewport: viewport }).promise;
 
-  var entry = { num: num, page: page, ink: ink, ctx: ink.getContext('2d'), strokes: [] };
+  var entry = { num: num, page: page, ink: ink, ctx: ink.getContext('2d'), strokes: [],
+                laser: laser, lctx: laser.getContext('2d') };
   pages.push(entry);
   attachInk(entry);
 
@@ -316,12 +411,15 @@ function hexToRgb(hex) {
 
 function setTool(t) {
   tool = t;
-  ['pen', 'highlighter', 'eraser', 'laser'].forEach(function (name) {
+  ['move', 'pen', 'highlighter', 'eraser', 'laser'].forEach(function (name) {
     var b = document.getElementById('vw-' + name);
     if (b) b.setAttribute('aria-pressed', String(name === t));
   });
+  /* move: the page scrolls under the finger and nothing is drawn. Any drawing
+     tool: one finger draws. Two fingers always scroll, whichever tool is up. */
+  if (stage) stage.classList.toggle('is-move', t === 'move');
   document.querySelectorAll('.vw-ink').forEach(function (c) {
-    c.style.cursor = t === 'laser' ? 'none' : 'crosshair';
+    c.style.cursor = t === 'laser' ? 'none' : (t === 'move' ? 'grab' : 'crosshair');
   });
 }
 
@@ -334,6 +432,7 @@ function init() {
   plainLink.href = FILE;
   notesLink.addEventListener('click', function (e) { e.preventDefault(); exportAnnotated(); });
 
+  document.getElementById('vw-move').addEventListener('click', function () { setTool('move'); });
   document.getElementById('vw-pen').addEventListener('click', function () { setTool('pen'); });
   document.getElementById('vw-highlighter').addEventListener('click', function () { setTool('highlighter'); });
   document.getElementById('vw-eraser').addEventListener('click', function () { setTool('eraser'); });
@@ -366,6 +465,37 @@ function init() {
     toast('This file could not be opened. Try Download PDF instead.', 8000);
     if (window.console) console.error(err);
   });
+
+  /* two fingers on the page scroll it, whichever tool is picked: the touch
+     layer sees every finger, so the stroke in progress is dropped first */
+  function cancelStroke() {
+    if (drawing && drawing.stroke) {
+      var pg = drawing.page;
+      pg.strokes.pop();
+      redraw(pg);
+    }
+    drawing = null;
+    if (laserDrawing) { laserDrawing = null; laserPaint(); }
+  }
+  function avgY(e) {
+    var y = 0;
+    for (var i = 0; i < e.touches.length; i += 1) y += e.touches[i].clientY;
+    return y / e.touches.length;
+  }
+  stage.addEventListener('touchstart', function (e) {
+    if (e.touches.length >= 2) { cancelStroke(); twoFinger = { y: avgY(e) }; }
+  }, { passive: true });
+  stage.addEventListener('touchmove', function (e) {
+    if (!twoFinger || e.touches.length < 2) return;
+    var y = avgY(e);
+    window.scrollBy(0, twoFinger.y - y);
+    twoFinger.y = y;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  stage.addEventListener('touchend', function (e) {
+    if (e.touches.length < 2) twoFinger = null;
+  });
+  stage.addEventListener('touchcancel', function () { twoFinger = null; });
 
   window.addEventListener('resize', function () {
     clearTimeout(window.__vwResize);

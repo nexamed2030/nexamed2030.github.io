@@ -637,7 +637,13 @@
     "-n679CsPd-s": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-17-Vesicular-transport.pdf",
     "6f2xCso-1lg": "/assets/materials/histology/pdf/NEXAMED-Histology-Endosomes-and-lysosomes.pdf",
     "l0mmHpWj4q0": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-20-Mitochondria-and-peroxisomes.pdf",
-    "ykpEWvd1kLc": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-21-Cytoskeleton-and-centrosome.pdf"
+    "ykpEWvd1kLc": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-21-Cytoskeleton-and-centrosome.pdf",
+    "d8ScyX2MGt0": "/assets/materials/histology/pdf/NEXAMED-Histology-The-cell-cycle.pdf",
+    "vP2Kr_Bgrlk": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-division.pdf",
+    "k--w25BI4lw": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-division.pdf",
+    "0brvgDu6ekY": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-division.pdf",
+    "Jy_fsR1PtD8": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf",
+    "TCf6O_24t0w": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */

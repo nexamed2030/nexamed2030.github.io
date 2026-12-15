@@ -97,6 +97,19 @@
   cursor: crosshair;
 }
 
+/* the laser trail sits above the ink and never takes a touch */
+.vw-page canvas.vw-laser-ink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* with Move picked the page scrolls under the finger and nothing is drawn */
+.vw-stage.is-move .vw-page canvas.vw-ink {
+  touch-action: auto;
+  cursor: grab;
+}
+
 .vw-laser {
   position: fixed;
   width: 16px;
