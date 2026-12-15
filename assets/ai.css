@@ -1,0 +1,164 @@
+/* ==========================================================================
+   NEXAMED — NEXAMED AI panel
+   The ask box at the top of /materials/assistant: a question, a photo of a
+   slide, or a PDF. Answers are the model's, grounded in the material; when
+   the daily allowance is spent the card search below takes over.
+   ========================================================================== */
+
+.ai-panel {
+  margin-top: clamp(16px, 2.4vw, 24px);
+  padding: clamp(18px, 2.6vw, 28px);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-xl);
+  background: var(--surface-hero);
+  box-shadow: var(--shadow-panel);
+}
+
+.ai-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.ai-field { display: flex; gap: 10px; align-items: flex-end; }
+
+.ai-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  padding: 14px 17px;
+  min-height: 52px;
+  max-height: 180px;
+  resize: vertical;
+  color: var(--ink);
+  background: var(--surface-input);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ai-input::placeholder { color: var(--ink-faint); }
+.ai-input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.ai-go {
+  flex: 0 0 auto;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 15px 22px;
+  color: #17240f;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.ai-go:hover { filter: brightness(1.06); }
+.ai-go[disabled] { opacity: 0.55; cursor: progress; }
+
+.ai-send-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.ai-file-btn {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 15px;
+  color: var(--ink-soft);
+  background: rgb(var(--wash) / 0.05);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ai-file-btn:hover, .ai-file-btn:focus-visible { color: var(--ink); border-color: var(--gold-line); }
+.ai-file-btn[disabled] { opacity: 0.5; cursor: default; }
+
+.ai-hint { font-size: 0.78rem; color: var(--ink-faint); }
+
+.ai-status {
+  margin: 16px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+.ai-status--resting { color: var(--ink-soft); }
+
+.ai-thread { margin-top: 16px; display: grid; gap: 16px; }
+
+.ai-turn {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-inset);
+  padding: clamp(15px, 2.1vw, 20px);
+}
+
+.ai-q {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  border-left: 2px solid var(--gold-line-soft);
+  padding-left: 10px;
+}
+
+.ai-a { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; }
+.ai-a p { margin: 0 0 10px; }
+.ai-a p:last-child { margin-bottom: 0; }
+.ai-a strong { color: var(--ink); font-weight: 700; }
+.ai-a ul, .ai-a ol { margin: 0 0 10px; padding-left: 1.15em; }
+.ai-a li { margin: 0 0 5px; }
+.ai-a code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgb(var(--wash) / 0.08);
+}
+.ai-a h4 {
+  margin: 14px 0 8px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.ai-a h4:first-child { margin-top: 0; }
+
+.ai-table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.ai-a table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.ai-a th, .ai-a td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.ai-a th { color: var(--ink); background: rgb(var(--wash) / 0.06); font-weight: 700; }
+
+.ai-cost {
+  margin: 12px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.ai-search-head {
+  margin: clamp(26px, 3.4vw, 38px) 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@media (max-width: 620px) {
+  .ai-field { flex-direction: column; align-items: stretch; }
+  .ai-go { padding: 14px 18px; }
+  .ai-input { font-size: 16px; }   /* keeps iOS from zooming the field */
+}

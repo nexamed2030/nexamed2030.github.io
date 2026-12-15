@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXAMED | Ask the file</title>
-<meta name="description" content="Ask a question in your own words and find the matching card in the Day 1 Tropical Medicine OSCE file, with its answer and the page it came from.">
+<title>NEXAMED AI | Ask the material</title>
+<meta name="description" content="Ask NEXAMED AI a question, or send a photo of a slide or a PDF, and get an answer from the material with the cards and pages one search away.">
 <meta name="theme-color" content="#06131d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/assistant.css">
+<link rel="stylesheet" href="/assets/ai.css">
 <script src="/assets/theme.js"></script>
 </head>
 <body>
@@ -32,12 +33,33 @@
 </header>
 <main>
 <div class="quiz-wrap">
-<div class="quiz-topline"><a href="/materials/">&larr; All materials</a><span>Tropical Medicine &middot; Day 1</span></div>
+<div class="quiz-topline"><a href="/materials/">&larr; All materials</a><span>NEXAMED AI</span></div>
 <section class="quiz-hero">
-  <p class="eyebrow">NEXAMED / ASK THE FILE</p>
-  <h1>Ask the <span class="gold">file</span></h1>
-  <p>Type what you remember of the question, or a term from the answer. It finds the card in the Day 1 Tropical OSCE file and shows you that card: the question as it was asked, the answer, and the page it came from, so you can open the file at that page and check it yourself.</p>
+  <p class="eyebrow">NEXAMED / NEXAMED AI</p>
+  <h1>Ask <span class="gold">NEXAMED AI</span></h1>
+  <p>A question in your own words, or a photo of a slide, or a PDF. The answer comes back here, and the Day 1 cards stay one search below it.</p>
 </section>
+
+<section class="ai-panel" aria-label="Ask NEXAMED AI">
+  <form id="aiForm" autocomplete="off">
+    <label class="ai-label" for="aiInput">Your question</label>
+    <div class="ai-field">
+      <textarea class="ai-input" id="aiInput" name="q" rows="1" enterkeyhint="send" placeholder="Why is the umbilicus everted in ascites?" aria-describedby="aiStatus"></textarea>
+      <button class="ai-go" id="aiGo" type="submit">Ask</button>
+    </div>
+    <div class="ai-send-row">
+      <label class="ai-file-btn" for="aiPhoto">Photo of a slide</label>
+      <input id="aiPhoto" type="file" accept="image/*" capture="environment" hidden>
+      <label class="ai-file-btn" for="aiPdf">Send a PDF</label>
+      <input id="aiPdf" type="file" accept="application/pdf,.pdf" hidden>
+      <span class="ai-hint">Photos up to 12 MB, PDFs up to 8 MB. Arabic and English both work.</span>
+    </div>
+  </form>
+  <p class="ai-status" id="aiStatus" role="status" aria-live="polite">Ask anything from the material, or send a photo of a slide or a PDF.</p>
+  <div class="ai-thread" id="aiThread" aria-live="polite"></div>
+</section>
+
+<h2 class="ai-search-head">Search the Day 1 cards</h2>
 
 <section class="as-panel" aria-label="Search the Day 1 OSCE file">
   <form id="asForm" role="search" autocomplete="off">
@@ -59,7 +81,7 @@
   <div class="as-results" id="asResults" aria-live="polite"></div>
 </section>
 
-<p class="mat-note">One file, searched as it is: the Day 1 Tropical OSCE file. It matches words, not meaning, so it will not understand a question phrased in a way the file never uses. It never writes an answer of its own and never adds anything the file does not say; every result is the card itself, with its page, so you can open the file and check it.</p>
+<p class="mat-note">NEXAMED AI answers from the material on this site, and it says so when something is not covered there yet. It runs on a small free daily allowance on the site's own account: nothing to pay and no card behind it, but the allowance is shared, so when it runs out the assistant rests until it resets and the card search below keeps working on its own. The search matches words in the Day 1 Tropical OSCE file and shows you the card itself, with its page.</p>
 </div>
 </main>
 <footer class="site-footer">
@@ -69,6 +91,7 @@
     <span class="footer-note">Team NEXAMED &middot; Alexandria</span>
   </div>
 </footer>
+<script src="/assets/ai.js" defer></script>
 <script src="/assets/assistant.js" defer></script>
 <script src="/assets/back.js" defer></script>
 <script src="/assets/bot.js" defer></script>
