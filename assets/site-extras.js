@@ -601,6 +601,7 @@
     /* anatomy 08 and embryology 07, the two files that arrived last */
     "wm15RyYwLrU": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lecture-08-Layers-of-the-body.pdf",
     "fy3RVxoA6QM": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Bones.pdf",
+    "XcgLBLFrlO4": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Joints.pdf",
     "Wl5lQoFvUhQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-07-Cleavage.pdf"
   };
 
