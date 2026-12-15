@@ -512,10 +512,11 @@
     "67J9zv_taWU": "Why one layer of crowded cells looks layered, and the two places it lines: the male genital tract and the respiratory system.",
     "5zQGVKyrLYI": "Glands and the six criteria the book sorts them by, with the example given for every class.",
     "j-hBrjCqaaM": "Glandular epithelium criterion by criterion: number of cells, ducts, mode of secretion, nature of the secretion, shape of the secretory portion, branching.",
-    "PFdUm8rnE-E": "Glandular epithelium: how the surface epithelium becomes a gland, and how the book classifies what it secretes.",
+    "6UdvjV1i7Lk": "The four basic tissues and the features of epithelium first, then the covering kinds one by one: simple squamous, cuboidal and columnar, the stratified kinds with their sites, pseudostratified ciliated and non-ciliated, and transitional at the bladder.",
+    "PFdUm8rnE-E": "The glandular kind criterion by criterion, from the number of cells and the duct system to the mode and nature of secretion, the shape of the secretory portion and the branching, then the special types and the functions of epithelium.",
     "o_cZo1WyAeA": "Neuroepithelium, germinal epithelium and myoepithelial cells, then the functions of epithelium. The file stops at printed 158; the surfaces of the cell are in the Epithelial polarity lecture.",
-    "jW7O92lf-No": "Cell polarity: the apical, basal and lateral surfaces and the modification each one carries.",
-    "nH-5a0XRNS0": "Polarity carried further, surface by surface, with what sits on each one.",
+    "jW7O92lf-No": "Cell polarity: the apical surface and what sits on it, microvilli, stereocilia, cilia and flagella, then the basal specializations and the basement membrane.",
+    "nH-5a0XRNS0": "The lateral surface and the junctions between cells: the tight junction, the adhering junction, the desmosome and the gap junction, then the hemidesmosome that anchors the cell to the basement membrane.",
     "K-kgNLdWJ9A": "The three surfaces of the cell and what sits on each: microvilli and cilia on the apical surface, the basal surface, then the basement membrane and how the cell anchors to it. The lateral surface is left to the next lecture.",
     "1gqMiXc-CK8": "The nucleus from its envelope and pores through chromatin, the nucleosome and the two forms of chromatin, to karyotyping, the Barr body and the nucleolus.",
     "34YSpU2zd44": "Covers the introduction to histology and the cell membrane, and also transport and vesicular transport. The file is the closest single match, not the whole lecture.",
@@ -529,6 +530,9 @@
 
   /* rows we cannot point at a file, and why, in the page's own voice */
   var LECTURE_NOTE = {
+    /* Nada's fourth epithelium lecture is the lateral surface and the junctions;
+       the polarity file stops at the basal surface, so this row has no file yet */
+    "nH-5a0XRNS0": "No file yet: the lateral surface and the junctions between cells",
     "5PraXRNvCJ8": "No file built for this lecture yet",
     "GRlfphFQfnA": "No file built for this lecture yet",
     "4lzg_gdqYtg": "No file built for this lecture yet",
@@ -552,11 +556,14 @@
     "67J9zv_taWU": "/assets/materials/histology/pdf/NEXAMED-Histology-Pseudostratified-columnar-epithelium.pdf",
     "5zQGVKyrLYI": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
     "j-hBrjCqaaM": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
-    "PFdUm8rnE-E": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
     "o_cZo1WyAeA": "/assets/materials/histology/pdf/NEXAMED-Histology-Special-types-of-epithelium.pdf",
-    /* the polarity lecture is the file behind both Nada rows, Epithelium 3 and Epithelium 4 */
+    /* 6UdvjV1i7Lk: Nada takes the three covering sections in one sitting, simple then
+       stratified then pseudostratified, so the row carries the three files in that order */
+    "6UdvjV1i7Lk": ["/assets/materials/histology/pdf/NEXAMED-Histology-Simple-epithelium.pdf", "/assets/materials/histology/pdf/NEXAMED-Histology-Stratified-epithelium.pdf", "/assets/materials/histology/pdf/NEXAMED-Histology-Pseudostratified-columnar-epithelium.pdf"],
+    /* PFdUm8rnE-E: the glandular kind first, then the special types and the functions */
+    "PFdUm8rnE-E": ["/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf", "/assets/materials/histology/pdf/NEXAMED-Histology-Special-types-of-epithelium.pdf"],
+    /* the polarity lecture is the file behind Nada's Epithelium 3, the apical and basal surfaces */
     "jW7O92lf-No": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
-    "nH-5a0XRNS0": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
     /* Sami's own Epithelial Polarity row, and his The Nucleus lecture */
     "K-kgNLdWJ9A": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
     "1gqMiXc-CK8": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-05-The-nucleus.pdf",
@@ -662,7 +669,6 @@
     "tF63h4WHK3c": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-05-The-nucleus.pdf",
     "itRE-8ssB7M": "/assets/materials/histology/pdf/NEXAMED-Histology-The-cell-cycle.pdf",
     "3pdGoH_OhJg": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf",
-    "6UdvjV1i7Lk": "/assets/materials/histology/pdf/NEXAMED-Histology-Simple-epithelium.pdf",
     "9e6eNR6yAyQ": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
     "Bfqx3tngQaY": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
     "gpuIPHJ7FVg": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
