@@ -169,6 +169,11 @@
 
   var CSS = [
     '.ai-thread{display:grid;gap:12px;overflow-y:auto;padding:4px 2px 8px;scroll-behavior:smooth}',
+    '.ai-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px}',
+    '.ai-title{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#d4af37);font-weight:700}',
+    '.ai-refresh{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--gold-line-soft,rgba(212,175,55,.35));border-radius:50%;background:rgba(140,160,180,.10);color:var(--gold,#d4af37);cursor:pointer}',
+    '.ai-refresh:hover{border-color:var(--gold,#d4af37)}',
+    '.ai-refresh svg{width:15px;height:15px;display:block}',
     '.ai-row{display:flex}',
     '.ai-row--me{justify-content:flex-end}',
     '.ai-row--them{justify-content:flex-start}',
@@ -181,9 +186,11 @@
     '.ai-bubble code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;padding:1px 5px;border-radius:5px;background:rgba(140,160,180,.16)}',
     '.ai-bubble h4{margin:12px 0 6px;font-size:.95rem;color:var(--ink,#eef3f8)}.ai-bubble h4:first-child{margin-top:0}',
     '.ai-bubble-file{display:inline-block;margin-bottom:6px;font-size:.74rem;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--gold-line-soft,rgba(212,175,55,.35));color:var(--gold,#d4af37)}',
-    '.ai-table-wrap{overflow-x:auto;margin:4px 0 10px}',
+    '.ai-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 12px;max-width:100%}',
     '.ai-bubble table{border-collapse:collapse;width:100%;font-size:.86rem}',
-    '.ai-bubble th,.ai-bubble td{border:1px solid var(--line,rgba(255,255,255,.14));padding:7px 9px;text-align:left;vertical-align:top}',
+    '.ai-bubble th,.ai-bubble td{border:1px solid var(--line,rgba(255,255,255,.14));padding:7px 9px;text-align:start;vertical-align:top;word-break:break-word}',
+    '.ai-bubble[dir="rtl"] table{direction:rtl}',
+    '.ai-bubble[dir="ltr"] table{direction:ltr}',
     '.ai-bubble th{color:var(--ink,#eef3f8);background:rgba(140,160,180,.10);font-weight:700}',
     '.ai-typing{display:inline-flex;gap:4px;align-items:center;height:1.2em}',
     '.ai-typing i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4;animation:ai-blink 1.1s infinite ease-in-out}',
@@ -210,10 +217,12 @@
     '.nx-ai-panel[hidden]{display:none}',
     '.nx-ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px}',
     '.nx-ai-title{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#d4af37);font-weight:700}',
+    '.nx-ai-actions{display:inline-flex;align-items:center;gap:6px}',
     '.nx-ai-close{font:inherit;font-size:1.2rem;line-height:1;padding:4px 8px;color:inherit;background:none;border:0;cursor:pointer;opacity:.7}',
     '.nx-ai-close:hover{opacity:1}',
     '.nx-ai-body{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}',
     '.nx-ai-body .ai-thread{flex:1 1 auto;min-height:0}',
+    '.nx-ai-body .ai-head-row{display:none}',
     '.nx-ai-grip{display:none}',
     '@media (min-width:1280px){body.nx-ai-open{padding-right:404px}}',
     '@media (max-width:760px){',
@@ -234,6 +243,13 @@
 
   function buildChat(host) {
     host.innerHTML = '';
+    var head = document.createElement('div');
+    head.className = 'ai-head-row';
+    head.innerHTML = '<span class="ai-title">NEXAMED AI</span>' +
+      '<button class="ai-refresh" type="button" aria-label="Start a new conversation" title="New conversation">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></button>';
+
     var threadEl = document.createElement('div');
     threadEl.className = 'ai-thread';
     threadEl.setAttribute('role', 'log');
@@ -262,6 +278,7 @@
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
 
+    host.appendChild(head);
     host.appendChild(threadEl);
     host.appendChild(form);
     host.appendChild(status);
@@ -276,6 +293,8 @@
       plus: form.querySelector('.ai-plus'),
       input: form.querySelector('.ai-input'),
       send: form.querySelector('.ai-send'),
+      head: head,
+      refresh: head.querySelector('.ai-refresh'),
       photoInput: form.querySelectorAll('input[type=file]')[0],
       pdfInput: form.querySelectorAll('input[type=file]')[1]
     };
@@ -536,8 +555,25 @@
 
   /* ---------- wiring the built chat ---------- */
 
+  function newConversation() {
+    if (busy) return;
+    thread = [];
+    saveThread();
+    attached = null;
+    showAttached();
+    if (ui) {
+      ui.input.value = '';
+      ui.input.style.height = 'auto';
+      paint();
+      setStatus('New conversation.');
+      try { ui.input.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
   function wire() {
     var i = ui.input;
+
+    if (ui.refresh) ui.refresh.addEventListener('click', function (e) { e.preventDefault(); newConversation(); });
 
     ui.form.addEventListener('submit', function (e) { e.preventDefault(); send(); });
 
@@ -889,13 +925,19 @@
     panel.innerHTML =
       '<div class="nx-ai-grip" aria-hidden="true"></div>' +
       '<div class="nx-ai-head"><span class="nx-ai-title">NEXAMED AI</span>' +
-      '<button class="nx-ai-close" type="button" aria-label="Close">\u00d7</button></div>' +
+      '<span class="nx-ai-actions">' +
+      '<button class="ai-refresh" type="button" aria-label="Start a new conversation" title="New conversation">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+      '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></button>' +
+      '<button class="nx-ai-close" type="button" aria-label="Close">\u00d7</button></span></div>' +
       '<div class="nx-ai-body"></div>';
     document.body.appendChild(panel);
     panelBody = panel.querySelector('.nx-ai-body');
     buildChat(panelBody);
 
     panel.querySelector('.nx-ai-close').addEventListener('click', closePanel);
+    var panelRefresh = panel.querySelector('.nx-ai-head .ai-refresh');
+    if (panelRefresh) panelRefresh.addEventListener('click', function (e) { e.preventDefault(); newConversation(); });
 
     /* swipe the sheet down to dismiss, on a phone */
     var startY = null;
