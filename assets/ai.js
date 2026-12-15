@@ -256,14 +256,8 @@
       if (o && o.ok && o.answer) {
         box.answer.textContent = '';
         box.answer.appendChild(md(o.answer));
-        if (o.cost && typeof o.cost.neurons === 'number') {
-          var cost = document.createElement('p');
-          cost.className = 'ai-cost';
-          cost.textContent = 'This answer used ' + o.cost.neurons + ' neurons of the free daily allowance.';
-          box.box.appendChild(cost);
-        }
         history = messages.concat([{ role: 'assistant', content: o.answer }]);
-        setStatus('');
+        noteAllowance(o);
       } else {
         box.box.parentNode.removeChild(box.box);
         handle(o || {}, q);
@@ -305,6 +299,18 @@
       return;
     }
     setStatus('The assistant could not answer that one. Try again, or use the card search below.');
+  }
+
+  /* the allowance, said once and quietly, and only when it is nearly gone */
+  function noteAllowance(o) {
+    var cap = o && o.cap, today = o && o.today;
+    if (!cap || !today) { setStatus(''); return; }
+    var left = cap - today;
+    if (left <= Math.max(3, Math.round(cap * 0.1))) {
+      setStatus('The assistant is close to its daily limit and may rest until it resets.');
+    } else {
+      setStatus('');
+    }
   }
 
   /* the allowance is spent: hand the question to the search that always works */
@@ -390,16 +396,13 @@
         if (o && o.ok && o.answer) {
           box.answer.textContent = '';
           box.answer.appendChild(md(o.answer));
-          var notes = [];
-          if (o.truncated) notes.push('Read the first ' + o.read + ' of ' + o.chars + ' characters of the file.');
-          if (o.cost && typeof o.cost.neurons === 'number') notes.push(o.cost.neurons + ' neurons of the free daily allowance.');
-          if (notes.length) {
+          if (o.truncated) {
             var note = document.createElement('p');
             note.className = 'ai-cost';
-            note.textContent = notes.join(' \u00b7 ');
+            note.textContent = 'This file is long, so this covers the first part of it.';
             box.box.appendChild(note);
           }
-          setStatus('');
+          noteAllowance(o);
         } else {
           box.box.parentNode.removeChild(box.box);
           handle(o || {}, '');
