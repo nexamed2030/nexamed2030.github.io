@@ -258,7 +258,7 @@
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
     byId('questionCounter').textContent = `${state.index + 1} / ${state.list.length}`;
-    byId('questionNum').textContent = String(state.index + 1);
+    byId('questionNum').textContent = String(q.source || '');
     byId('questionMeta').textContent = `${String(q.id).toUpperCase()} · ${String(q.source || '').toUpperCase()}`;
     byId('questionText').textContent = q.stem;
     byId('questionFlag').hidden = !isFlagged(q);
