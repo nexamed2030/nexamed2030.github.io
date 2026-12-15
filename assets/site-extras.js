@@ -558,6 +558,8 @@
     "GRlfphFQfnA": "The junctions, part 1: the occluding tight junction and the anchoring junctions, as the book names them.",
     "4lzg_gdqYtg": "The gap junction and the hemidesmosome; the file carries both, with the desmosome between them.",
     "mKCyq9JF09g": "Her animated walk through all five junctions; the file is the same ground in the book's own words.",
+  /* what the vertebral column file covers */
+    "gDjv8ypZDhg": "The vertebral column and the sacrum and coccyx, with the book's own figures; the file is that section, cut out of the bones chapter.",
   };
 
   /* rows we cannot point at a file, and why, in the page's own voice */
@@ -725,6 +727,8 @@
     "GRlfphFQfnA": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
     "4lzg_gdqYtg": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
     "mKCyq9JF09g": "/assets/materials/histology/pdf/NEXAMED-Histology-Intercellular-junctions.pdf",
+  /* the vertebral column, cut out of the bones chapter at the section boundary */
+    "gDjv8ypZDhg": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Vertebral-column.pdf",
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
