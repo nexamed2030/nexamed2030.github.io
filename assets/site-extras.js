@@ -608,7 +608,8 @@
     "eQKEHlgd2fc": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-division.pdf",
     "fVbhaRuXEbM": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf",
     "Wl5lQoFvUhQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-07-Cleavage.pdf",
-    "-ZqOoCBLgJQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Fertilization.pdf"
+    "-ZqOoCBLgJQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Fertilization.pdf",
+    "cOAA5hEUiIc": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-26-Implantation.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
