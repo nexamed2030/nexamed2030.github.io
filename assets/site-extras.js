@@ -614,7 +614,12 @@
     "Dhgu4sH-umI": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-30-Folding.pdf",
     "FqVQ7mTXby4": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-31-Yolk-sac-and-allantois.pdf",
     "Ejk_hd57M0A": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-32-Amnion-amniotic-fluid-and-umbilical-cord.pdf",
-    "Sa-uOf-n6JY": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-33-The-placenta.pdf"
+    "Sa-uOf-n6JY": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-33-The-placenta.pdf",
+    "Vh2DDjipaU0": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-34-Transport-through-the-cell-membrane.pdf",
+    "CNaXJUfzCMU": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-34-Transport-through-the-cell-membrane.pdf",
+    "X4geL2EaGvg": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-34-Transport-through-the-cell-membrane.pdf",
+    "3zI6yT66Xhc": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-34-Transport-through-the-cell-membrane.pdf",
+    "X6_BrqAEpSk": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-34-Transport-through-the-cell-membrane.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
