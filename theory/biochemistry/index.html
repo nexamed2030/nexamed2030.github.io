@@ -105,36 +105,41 @@
   var open = null;
   function close(holder) {
     if (!holder) return;
+    var lb = document.querySelector('.lec-lb');
+    if (lb) lb.parentNode.removeChild(lb);
     var v = holder.querySelector('video');
     if (v) { try { v.pause(); } catch (e) {} }
     holder.innerHTML = '';
     holder.hidden = true;
-    holder.classList.remove('is-lb');
     document.body.classList.remove('lb-open');
     var b = holder.parentElement.querySelector('.lec');
     if (b) b.setAttribute('aria-expanded', 'false');
     if (open === holder) open = null;
   }
   /* on a laptop the row's column is too narrow to watch a lecture in, so our own
-     videos open in a wide overlay over the page; on a phone the row is full width
-     already and stays inline */
+     videos are lifted into an overlay on <body>; on a phone the row is full width
+     already and the video stays inline where it is */
   function widen(holder) {
-    if (!window.matchMedia || !window.matchMedia('(min-width: 900px)').matches) return;
-    holder.classList.add('is-lb');
-    document.body.classList.add('lb-open');
+    if (!window.matchMedia || !window.matchMedia('(min-width: 900px)').matches) return null;
+    var v = holder.querySelector('video');
+    if (!v) return null;
+    var ov = document.createElement('div');
+    ov.className = 'lec-lb';
     var x = document.createElement('button');
     x.type = 'button';
     x.className = 'lec-lb-close';
     x.setAttribute('aria-label', 'Close the lecture');
     x.innerHTML = '&times;';
     x.addEventListener('click', function () { close(holder); });
-    holder.appendChild(x);
-    holder.addEventListener('click', function (ev) {
-      if (ev.target === holder) close(holder);
-    });
+    ov.appendChild(v);
+    ov.appendChild(x);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) close(holder); });
+    document.body.appendChild(ov);
+    document.body.classList.add('lb-open');
+    return ov;
   }
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && open && open.classList.contains('is-lb')) close(open);
+    if (ev.key === 'Escape' && open && document.querySelector('.lec-lb')) close(open);
   });
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('.lec') : null;

@@ -179,7 +179,7 @@
 
 /* a lecture we host, opened wide over the page on a laptop */
 body.lb-open { overflow: hidden; }
-.lec-player.is-lb {
+.lec-lb {
   position: fixed;
   inset: 0;
   z-index: 9000;
@@ -191,7 +191,7 @@ body.lb-open { overflow: hidden; }
   background: rgba(4, 18, 24, 0.94);
   backdrop-filter: blur(3px);
 }
-.lec-player.is-lb video {
+.lec-lb video {
   width: min(1180px, 94vw);
   max-height: 86vh;
   border-radius: 14px;
