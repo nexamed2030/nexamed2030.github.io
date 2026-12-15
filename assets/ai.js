@@ -16,9 +16,9 @@
   var API = 'https://nexamed-ai.nexamed.workers.dev';
   var CARD_INDEX = '/assets/materials/tropical-medicine/osce-day-1-index.json';
   var LECTURE_INDEX = '/assets/materials/search-index.json';
-  var MAX_PDF = 8 * 1024 * 1024;
-  var MAX_PHOTO = 12 * 1024 * 1024;
-  var MAX_URI = 3400000;
+  var MAX_PDF = 30 * 1024 * 1024;
+  var MAX_PHOTO = 30 * 1024 * 1024;
+  var MAX_URI = 4000000;
   var MAX_PHOTO_SIDE = 1400;
   var HISTORY_TURNS = 6;
 
@@ -242,7 +242,7 @@
       return;
     }
     if (file.size > MAX_PHOTO) {
-      setStatus('That photo is ' + mb(file.size) + '. The limit is 12 MB, so take a smaller photo.');
+      setStatus('That photo is ' + mb(file.size) + '. The limit is 30 MB, so take a smaller photo.');
       return;
     }
     setStatus('Preparing the photo\u2026');
@@ -281,7 +281,7 @@
       return;
     }
     if (file.size > MAX_PDF) {
-      setStatus('That PDF is ' + mb(file.size) + '. The limit is 8 MB, so send a smaller file or a photo of the pages you need.');
+      setStatus('That PDF is ' + mb(file.size) + '. The limit is 30 MB, so send a smaller file, or a photo of the pages you need.');
       return;
     }
     attached = { kind: 'pdf', name: file.name || 'file.pdf', file: file };
@@ -366,7 +366,7 @@
       return;
     }
     if (reason === 'busy') { setStatus('The assistant is busy right now. Try again in a moment.'); return; }
-    if (reason === 'pdf-too-big') { setStatus('That PDF is ' + mb(o.bytes) + '. The limit is 8 MB, so send a smaller file or a photo of the pages you need.'); return; }
+    if (reason === 'pdf-too-big') { setStatus('That PDF is ' + mb(o.bytes) + '. The limit is 30 MB, so send a smaller file, or a photo of the pages you need.'); return; }
     if (reason === 'image-too-big') { setStatus('That photo is still too large after resizing. Try a smaller one, or send the slide as a PDF.'); return; }
     if (reason === 'unsupported-image') { setStatus('That image type (' + (o.found || 'unknown') + ') is not supported. Send a JPEG, PNG or WebP photo.'); return; }
     if (reason === 'unsupported') { setStatus('That file is not a photo or a PDF. Send a JPEG, PNG or WebP photo, or a PDF.'); return; }
