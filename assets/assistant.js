@@ -535,9 +535,6 @@
     });
   }
 
-  var start = /[?&]q=([^&]*)/.exec(window.location.search);
-  if (start) input.value = decodeURIComponent(start[1].replace(/\+/g, ' '));
-
   statusEl.textContent = 'Loading the cards\u2026';
 
   fetch(INDEX_URL, { credentials: 'same-origin' })
