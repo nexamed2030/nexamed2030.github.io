@@ -595,6 +595,10 @@
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
   var READING_SUMMARY = {
+    /* CHO 1: the paper reading, summarised from Chapter 1 like the rest */
+    "agha-read-1.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf",
+    /* CHO 3 is the recorded lecture, and its ground runs across two of the files, in reading order */
+    "agha-cho3-lecture.m4a": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf"],
     "agha-read-2.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf",
     "agha-read-4.m4a": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf",
     "agha-read-5.m4a": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf",
@@ -767,15 +771,15 @@
     for (var j = 0; j < readings.length; j += 1) {
       var src = readings[j].getAttribute("src") || "";
       var name = src.split("?")[0].split("/").pop();
-      var file = READING_SUMMARY[name];
+      var files = linksOf(READING_SUMMARY[name]);
       var row = readings[j].parentElement;
       if (!row) continue;
-      if (!file) {
+      if (!files.length) {
         if (!saysNone(row)) row.appendChild(noSummary("lec-note"));
         continue;
       }
       if (row.querySelector(".lec-file")) continue;
-      row.appendChild(summaryLink(file));
+      row.appendChild(files.length > 1 ? summarySet(files) : summaryLink(files[0]));
     }
   }
 
