@@ -557,7 +557,8 @@
     "ox4tN81UJ2A": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
     "XZxpxZIwZu0": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-02-Properties-and-peptides.pdf",
     "3aPESKT47_8": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
-    "IEvToNuvoME": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-03-Structure.pdf",
+    /* IEvToNuvoME: Dr Salama's part 3 is classification and collagen, not structure */
+    "IEvToNuvoME": "/assets/materials/biochem/pdf/NEXAMED-Salama-Protein-Part-3-Classification-and-Collagen.pdf",
     "UNf1Bm-brfs": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-04-Denaturation-classification-collagen.pdf",
     /* chapter 12 enzymes, lecture 01 and lecture 02 */
     "1r4Oirp4ASU": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-01-Definition-specificity-mechanism.pdf",
@@ -572,10 +573,11 @@
     "aDCGkBDea1w": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-05-Transcription.pdf",
     /* QfuMpNp2Mm0: a lecture that spans 2 of our files, in reading order */
     "QfuMpNp2Mm0": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf"],
-    /* s0-EU427jUQ: a lecture that spans 3 of our files, in reading order */
-    "s0-EU427jUQ": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-03-Disaccharides.pdf", "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf"],
-    /* VvVlLDLIqp4: a lecture that spans 1 of our files, in reading order */
-    "VvVlLDLIqp4": ["/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-04-Polysaccharides.pdf"],
+    /* s0-EU427jUQ: Dr Salama's part 2, trimmed to what he teaches: from anomers
+       on, then disaccharides, then the homo polysaccharides */
+    "s0-EU427jUQ": "/assets/materials/biochem/pdf/NEXAMED-Salama-Carbohydrate-Part-2-Monosaccharides-and-Polysaccharides.pdf",
+    /* VvVlLDLIqp4: Dr Salama's part 3, the heteropolysaccharides only */
+    "VvVlLDLIqp4": "/assets/materials/biochem/pdf/NEXAMED-Salama-Carbohydrate-Part-3-Heteropolysaccharides.pdf",
     /* OcPO2pI0vyM: a lecture that spans 1 of our files, in reading order */
     "OcPO2pI0vyM": ["/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf"],
     /* 3ik0Hz11fvQ: a lecture that spans 2 of our files, in reading order */
@@ -586,8 +588,9 @@
     "4iJqTuABWtk": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-03-DNA-replication.pdf"],
     /* 1YtZZsCfh5w: a lecture that spans 2 of our files, in reading order */
     "1YtZZsCfh5w": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-05-Transcription.pdf", "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-06-Protein-biosynthesis.pdf"],
-    /* vUa7irfzpic: a lecture that spans 2 of our files, in reading order */
-    "vUa7irfzpic": ["/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-07-Regulation-of-gene-expression.pdf", "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-08-Gene-mutations.pdf"],
+    /* vUa7irfzpic: Dr Salama's part 4, without the post-transcriptional,
+       post-translational and grades-of-missense material he does not teach */
+    "vUa7irfzpic": "/assets/materials/biochem/pdf/NEXAMED-Salama-DNA-Part-4-Regulation-and-Mutations.pdf",
     /* chapter 13 cell signaling: Dr Mohamed Salama's one lecture */
     "dqTnbY4WITI": "/assets/materials/biochem/pdf/NEXAMED-Molecular-Biology-Lecture-09-Cell-signaling.pdf",
     "ObNJdMSJeog": "/assets/materials/biochem/pdf/NEXAMED-Enzymes-Lecture-02-Factors-affecting-the-rate.pdf"
