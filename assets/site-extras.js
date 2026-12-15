@@ -648,7 +648,13 @@
     "OcPO2pI0vyM": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Chemistry-Part-1.pdf",
     "3ik0Hz11fvQ": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Chemistry-Part-2.pdf",
     "18oYsCJRcDQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-28-Third-week-development.pdf",
-    "o4pz3G5nVbk": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-29-Derivatives-of-3rd-8th-week.pdf"
+    "o4pz3G5nVbk": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-29-Derivatives-of-3rd-8th-week.pdf",
+    "6UdvjV1i7Lk": "/assets/materials/histology/pdf/NEXAMED-Histology-Simple-epithelium.pdf",
+    "9e6eNR6yAyQ": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
+    "Bfqx3tngQaY": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
+    "gpuIPHJ7FVg": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
+    "_WtLe9xmEiw": "/assets/materials/histology/pdf/NEXAMED-Histology-The-skin.pdf",
+    "JV993XOTA2I": "/assets/materials/histology/pdf/NEXAMED-Histology-The-skin.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
