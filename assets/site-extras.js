@@ -629,7 +629,9 @@
     "wfkT8-yCaYc": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-38-The-sympathetic-nervous-system.pdf",
     "-BY20ZSp4NU": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-38-The-sympathetic-nervous-system.pdf",
     "BKtIMq0jLZg": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-39-The-parasympathetic-nervous-system.pdf",
-    "Ln0OAGq1-Mw": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-39-The-parasympathetic-nervous-system.pdf"
+    "Ln0OAGq1-Mw": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-39-The-parasympathetic-nervous-system.pdf",
+    "W2IYCpeUu5A": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-40-Chemical-transmission-in-the-autonomic-nervous-system.pdf",
+    "clkpe_UqYhA": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-40-Chemical-transmission-in-the-autonomic-nervous-system.pdf"
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
