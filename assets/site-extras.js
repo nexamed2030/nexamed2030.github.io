@@ -527,8 +527,31 @@
     "NDQEn7cT53I": "Covers the cytoskeleton, the centrosome and the cytoplasmic inclusions. The file is the closest single match, not the whole lecture.",
     "tF63h4WHK3c": "The nucleus, one chapter and one file.",
     "itRE-8ssB7M": "The cell cycle and cell division, two chapters in one lecture. The file is the cell cycle.",
-    "3pdGoH_OhJg": "Cell proliferation and differentiation, one chapter and one file."
-
+    "3pdGoH_OhJg": "Cell proliferation and differentiation, one chapter and one file.",
+  /* what the file behind each of those rows covers */
+    "UlwRZ8X9tWw": "His opening session on anatomical position, the planes and the terms of position; the file is that chapter.",
+    "P8ttHjoglBU": "The skin and the fascia as layers of the body; the file is the layers chapter.",
+    "YGoFNl7M67o": "A revision session on fascia and bones; the file is the bones chapter, not the revision.",
+    "7tkctnpzO2Y": "The terms of movement; they sit in the position, planes and terms file, beside the terms of position.",
+    "ohCy-_ljwcA": "Bones taken as exam questions; the file is the bones chapter.",
+    "R7OWfgIH7oY": "Joints taken as exam questions; the file is the joints chapter.",
+    "T7eNGzQ08QM": "The lymphatic system, one chapter and one file.",
+    "cLOZ6e6PDmI": "The endoplasmic reticulum, rough and smooth, with the ribosomes on it; the file is the chapter on the ribosomes, the ER and the Golgi.",
+    "GnZUKyPOf3k": "The Golgi apparatus; the same chapter file, which carries the ribosomes, the ER and the Golgi.",
+    "AyuOSOyQzHs": "The mitochondrion; the file is the mitochondria and peroxisomes chapter.",
+    "lO5lgPCKFNI": "The membrane's lipids and proteins; the file is the cell membrane chapter, which he takes over two lectures.",
+    "VFF4mGBFLbI": "The membrane's carbohydrates; the same cell membrane chapter.",
+    "pDdc50ROeVw": "Vesicular transport, one chapter and one file.",
+    "oD0q2Scir-M": "The ribosomes; the file carries the ribosomes, the ER and the Golgi.",
+    "-Ejq674xbSA": "The endoplasmic reticulum; the same chapter file.",
+    "NwqNIuSI5kg": "The cytoskeleton, part 1; the file is the cytoskeleton and centrosome chapter.",
+    "r3rb9eT6iuY": "The centrosome and the cytoplasmic inclusions; two chapters, two files.",
+    "5RshA2OVkig": "The nucleus, one chapter and one file.",
+    "SJTKxLf8ovg": "Cell polarity; the file is the polarity lecture, the apical and basal surfaces.",
+    "393RMkC0zOI": "Vesicular transport; the file is the histology transport chapter.",
+    "dQS7g3M8wV4": "The introduction to the autonomic nervous system; the file is the nervous system chapter that it opens.",
+    "bvbMMwxydC0": "The sympathetic and the parasympathetic divisions, a chapter each, two files.",
+    "CfIe6MF8A2U": "Autonomic control and tone; the file is the chemical transmission chapter.",
   };
 
   /* rows we cannot point at a file, and why, in the page's own voice */
@@ -668,7 +691,32 @@
     "Bfqx3tngQaY": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
     "gpuIPHJ7FVg": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
     "_WtLe9xmEiw": "/assets/materials/histology/pdf/NEXAMED-Histology-The-skin.pdf",
-    "JV993XOTA2I": "/assets/materials/histology/pdf/NEXAMED-Histology-The-skin.pdf"
+    "JV993XOTA2I": "/assets/materials/histology/pdf/NEXAMED-Histology-The-skin.pdf",
+  /* rows wired tonight from the audit: each points at the chapter that covers it, and the
+     row line says when the file covers only part of the lecture */
+    "UlwRZ8X9tWw": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lecture-07-Anatomical-position-planes-and-terms.pdf",
+    "P8ttHjoglBU": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lecture-08-Layers-of-the-body.pdf",
+    "YGoFNl7M67o": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Bones.pdf",
+    "7tkctnpzO2Y": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lecture-07-Anatomical-position-planes-and-terms.pdf",
+    "ohCy-_ljwcA": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Bones.pdf",
+    "R7OWfgIH7oY": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Joints.pdf",
+    "T7eNGzQ08QM": "/assets/materials/anatomy/pdf/NEXAMED-Anatomy-Lymphatic.pdf",
+    "cLOZ6e6PDmI": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-18-Ribosomes-endoplasmic-reticulum-and-Golgi.pdf",
+    "GnZUKyPOf3k": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-18-Ribosomes-endoplasmic-reticulum-and-Golgi.pdf",
+    "AyuOSOyQzHs": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-20-Mitochondria-and-peroxisomes.pdf",
+    "lO5lgPCKFNI": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-14-The-cell-membrane.pdf",
+    "VFF4mGBFLbI": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-14-The-cell-membrane.pdf",
+    "pDdc50ROeVw": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-17-Vesicular-transport.pdf",
+    "oD0q2Scir-M": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-18-Ribosomes-endoplasmic-reticulum-and-Golgi.pdf",
+    "-Ejq674xbSA": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-18-Ribosomes-endoplasmic-reticulum-and-Golgi.pdf",
+    "NwqNIuSI5kg": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-21-Cytoskeleton-and-centrosome.pdf",
+    "r3rb9eT6iuY": ["/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-21-Cytoskeleton-and-centrosome.pdf", "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-22-Cytoplasmic-inclusions.pdf"],
+    "5RshA2OVkig": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-05-The-nucleus.pdf",
+    "SJTKxLf8ovg": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-06-Epithelial-polarity.pdf",
+    "393RMkC0zOI": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-17-Vesicular-transport.pdf",
+    "dQS7g3M8wV4": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-37-The-nervous-system.pdf",
+    "bvbMMwxydC0": ["/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-38-The-sympathetic-nervous-system.pdf", "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-39-The-parasympathetic-nervous-system.pdf"],
+    "CfIe6MF8A2U": "/assets/materials/physiology/pdf/NEXAMED-Physiology-Lecture-40-Chemical-transmission-in-the-autonomic-nervous-system.pdf",
   };
 
   /* the same, for Dr El-Agha's readings, which are audio rows with no video id */
