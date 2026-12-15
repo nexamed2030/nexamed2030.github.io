@@ -32,7 +32,9 @@
   var menuEl = document.getElementById('aiMenu');
   var attachRow = document.getElementById('aiAttachRow');
   var sendBtn = document.getElementById('aiGo');
-  if (!form || !input) return;
+  /* A cached older page can still be open with this newer script. If the chat
+     markup is not there, leave the page alone rather than dying half-wired. */
+  if (!form || !input || !threadEl || !plusBtn || !menuEl || !sendBtn) return;
 
   var cards = [];
   var pages = [];
@@ -161,8 +163,8 @@
 
   function lock(on) {
     busy = on;
-    sendBtn.disabled = on;
-    plusBtn.disabled = on;
+    if (sendBtn) sendBtn.disabled = on;
+    if (plusBtn) plusBtn.disabled = on;
   }
 
   /* ---------- the thread ---------- */
