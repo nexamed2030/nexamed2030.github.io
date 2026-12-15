@@ -502,6 +502,32 @@
   /* One link per lecture row, to the summary file that covers that lecture and
      no other. Keyed by the row's video id, so a rebuilt chapter page keeps its
      links, and a lecture with no file simply has no entry and no link. */
+  /* the one-line summary that sits under a lecture's title, keyed by the row's
+     own video id: two doctors have lectures with similar names, so the id is the
+     only safe key */
+  var LECTURE_LINE = {
+    "-_nCzaXhUKo": "Opens with the four basic tissues, the general features of epithelium and how it is classified, then simple squamous, cuboidal and columnar and the places each one lines.",
+    "_hcnkrs9lDg": "The simple epithelium itself: squamous, cuboidal and columnar, the sites of each, and the general features that come before them.",
+    "-XENuno86TU": "The layered epithelium and its four kinds, squamous keratinized and non-keratinized, cuboidal, columnar and transitional, with the sites of each.",
+    "67J9zv_taWU": "Why one layer of crowded cells looks layered, and the two places it lines: the male genital tract and the respiratory system.",
+    "5zQGVKyrLYI": "Glands and the six criteria the book sorts them by, with the example given for every class.",
+    "j-hBrjCqaaM": "Glandular epithelium criterion by criterion: number of cells, ducts, mode of secretion, nature of the secretion, shape of the secretory portion, branching.",
+    "PFdUm8rnE-E": "Glandular epithelium: how the surface epithelium becomes a gland, and how the book classifies what it secretes.",
+    "o_cZo1WyAeA": "Neuroepithelium, germinal epithelium and myoepithelial cells, then the functions of epithelium. The file stops at printed 158; the surfaces of the cell are in the Epithelial polarity lecture.",
+    "jW7O92lf-No": "Cell polarity: the apical, basal and lateral surfaces and the modification each one carries.",
+    "nH-5a0XRNS0": "Polarity carried further, surface by surface, with what sits on each one.",
+  };
+
+  /* rows we cannot point at a file, and why, in the page's own voice */
+  var LECTURE_NOTE = {
+    "jW7O92lf-No": "File not on the site yet",
+    "nH-5a0XRNS0": "File not on the site yet",
+    "5PraXRNvCJ8": "No file built for this lecture yet",
+    "GRlfphFQfnA": "No file built for this lecture yet",
+    "4lzg_gdqYtg": "No file built for this lecture yet",
+    "mKCyq9JF09g": "No file built for this lecture yet",
+  };
+
   var LECTURE_SUMMARY = {
     "Lb-Of1GQwbA": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-01-Introduction.pdf",
     "x3QNUR_xZb8": "/assets/materials/biochem/pdf/NEXAMED-Carbohydrate-Lecture-02-Monosaccharides.pdf",
@@ -510,6 +536,15 @@
     "NkxfEgESwzI": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-01-Simple-Lipids.pdf",
     "iHTGUIulICg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-02-Complex-Lipids.pdf",
     "Y86TR9pvgPg": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Lecture-03-Derived-Lipids.pdf",
+    /* epithelium: the section files, one per section of the book */
+    "-_nCzaXhUKo": "/assets/materials/histology/pdf/NEXAMED-Histology-Simple-epithelium.pdf",
+    "_hcnkrs9lDg": "/assets/materials/histology/pdf/NEXAMED-Histology-Simple-epithelium.pdf",
+    "-XENuno86TU": "/assets/materials/histology/pdf/NEXAMED-Histology-Stratified-epithelium.pdf",
+    "67J9zv_taWU": "/assets/materials/histology/pdf/NEXAMED-Histology-Pseudostratified-columnar-epithelium.pdf",
+    "5zQGVKyrLYI": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
+    "j-hBrjCqaaM": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
+    "PFdUm8rnE-E": "/assets/materials/histology/pdf/NEXAMED-Histology-Glandular-epithelium.pdf",
+    "o_cZo1WyAeA": "/assets/materials/histology/pdf/NEXAMED-Histology-Special-types-of-epithelium.pdf",
     /* chapter 11 protein, split into its four lecture topics */
     "Zt6NNhCnScw": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
     "dC1lF_hvFUA": "/assets/materials/biochem/pdf/NEXAMED-Protein-Lecture-01-Amino-acids.pdf",
@@ -639,10 +674,27 @@
     for (var i = 0; i < rows.length; i += 1) {
       var li = rows[i].parentElement;
       if (!li) continue;
-      var files = linksOf(LECTURE_SUMMARY[rows[i].getAttribute("data-vid")]);
+      var vid = rows[i].getAttribute("data-vid");
+      var text = LECTURE_LINE[vid];
+      if (text && !li.querySelector(".lec-line")) {
+        var line = document.createElement("span");
+        line.className = "lec-line";
+        line.appendChild(document.createTextNode(text));
+        li.insertBefore(line, rows[i].nextSibling);
+      }
+      var files = linksOf(LECTURE_SUMMARY[vid]);
       if (!files.length) {
         if (!saysNone(li) && !li.querySelector(".lec-file")) {
-          li.appendChild(sumLine(noSummary("lec-note")));
+          var why = LECTURE_NOTE[vid];
+          if (why) {
+            var note = document.createElement("span");
+            note.className = "lec-note";
+            note.setAttribute("data-nosummary", "1");
+            note.appendChild(document.createTextNode(why));
+            li.appendChild(sumLine(note));
+          } else {
+            li.appendChild(sumLine(noSummary("lec-note")));
+          }
         }
         continue;
       }

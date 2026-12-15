@@ -159,6 +159,17 @@
 }
 .lec-file:hover { border-color: var(--gold); }
 
+/* the lecture's one-line summary: under the title, above its file, so a row
+   says what the file covers before anyone opens it */
+.lec-line {
+  display: block;
+  max-width: 64ch;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
 /* the summary line: always its own line under the title, one control or three */
 .lec-sum-line {
   display: flex;
