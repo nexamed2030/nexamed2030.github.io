@@ -518,6 +518,13 @@
     "nH-5a0XRNS0": "Polarity carried further, surface by surface, with what sits on each one.",
     "K-kgNLdWJ9A": "The three surfaces of the cell and what sits on each: microvilli and cilia on the apical surface, the basal surface, then the basement membrane and how the cell anchors to it. The lateral surface is left to the next lecture.",
     "1gqMiXc-CK8": "The nucleus from its envelope and pores through chromatin, the nucleosome and the two forms of chromatin, to karyotyping, the Barr body and the nucleolus.",
+    "34YSpU2zd44": "Covers the introduction to histology and the cell membrane, and also transport and vesicular transport. The file is the closest single match, not the whole lecture.",
+    "Cf-HakjUZrE": "Covers the organelles across several chapters. The file is the closest single match, not the whole lecture.",
+    "NDQEn7cT53I": "Covers the cytoskeleton, the centrosome and the cytoplasmic inclusions. The file is the closest single match, not the whole lecture.",
+    "tF63h4WHK3c": "The nucleus, one chapter and one file.",
+    "itRE-8ssB7M": "The cell cycle and cell division, two chapters in one lecture. The file is the cell cycle.",
+    "3pdGoH_OhJg": "Cell proliferation and differentiation, one chapter and one file."
+
   };
 
   /* rows we cannot point at a file, and why, in the page's own voice */
@@ -649,6 +656,12 @@
     "3ik0Hz11fvQ": "/assets/materials/biochem/pdf/NEXAMED-Lipid-Chemistry-Part-2.pdf",
     "18oYsCJRcDQ": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-28-Third-week-development.pdf",
     "o4pz3G5nVbk": "/assets/materials/embryology/pdf/NEXAMED-Embryology-Lecture-29-Derivatives-of-3rd-8th-week.pdf",
+    "34YSpU2zd44": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-14-The-cell-membrane.pdf",
+    "Cf-HakjUZrE": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-18-Ribosomes-endoplasmic-reticulum-and-Golgi.pdf",
+    "NDQEn7cT53I": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-21-Cytoskeleton-and-centrosome.pdf",
+    "tF63h4WHK3c": "/assets/materials/histology/pdf/NEXAMED-Histology-Lecture-05-The-nucleus.pdf",
+    "itRE-8ssB7M": "/assets/materials/histology/pdf/NEXAMED-Histology-The-cell-cycle.pdf",
+    "3pdGoH_OhJg": "/assets/materials/histology/pdf/NEXAMED-Histology-Cell-proliferation-and-differentiation.pdf",
     "6UdvjV1i7Lk": "/assets/materials/histology/pdf/NEXAMED-Histology-Simple-epithelium.pdf",
     "9e6eNR6yAyQ": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
     "Bfqx3tngQaY": "/assets/materials/histology/pdf/NEXAMED-Histology-Connective-tissue.pdf",
