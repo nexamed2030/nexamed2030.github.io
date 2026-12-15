@@ -680,108 +680,6 @@
   }
 
   function startSummaries() {
-    /* a file can cover more than one lecture, and a page lists every lecture it
-       covers. Each file is offered once per page: the first row that carries it
-       links to it, and a later row says which lecture already offers it */
-    var offered = {};
-
-    function rowLabel(li) {
-      var n = li.querySelector(".lec-name") || li.querySelector(".read-name") || li.querySelector(".video-name");
-      var text = n ? n.textContent.replace(/\s+/g, " ").trim() : "";
-      var parts = text.split("\u00b7").map(function (x) { return x.trim(); }).filter(Boolean);
-      if (parts.length > 1) return parts[0] + " \u00b7 " + parts[parts.length - 1];
-      return parts[0] || text;
-    }
-
-    function xrefNode(text, cls) {
-      var ref = document.createElement("span");
-      ref.className = cls;
-      ref.setAttribute("data-xref", "1");
-      ref.appendChild(document.createTextNode(text));
-      return ref;
-    }
-
-    function xrefLine(name) {
-      var line = document.createElement("span");
-      line.className = "lec-sum-line";
-      line.appendChild(xrefNode("Summary: same file as " + name + " above", "lec-xref"));
-      return line;
-    }
-
-    function dropLink(li, href) {
-      var a = li.querySelector('a[href="' + href + '"]');
-      if (!a) return;
-      var holder = a.parentElement;
-      if (holder && holder.className === "lec-sum-line" && holder.children.length === 1) {
-        holder.parentNode.removeChild(holder);
-      } else {
-        a.parentNode.removeChild(a);
-      }
-    }
-
-    /* one file: link it the first time it appears on the page, point at the
-       lecture that carries it every time after */
-    function oneFile(li, href) {
-      var existing = li.querySelector('a[href="' + href + '"]');
-      if (offered[href]) {
-        dropLink(li, href);
-        if (!li.querySelector('[data-xref="1"]')) li.appendChild(xrefLine(offered[href]));
-        return;
-      }
-      offered[href] = rowLabel(li);
-      if (existing) {
-        // the row already carries the file under another name: give it the one
-        // wording used everywhere instead of a second link to the same PDF
-        existing.setAttribute("data-summary", "1");
-        existing.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
-        existing.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
-        if (!existing.parentElement || existing.parentElement.className !== "lec-sum-line") {
-          var line = document.createElement("span");
-          line.className = "lec-sum-line";
-          existing.parentNode.insertBefore(line, existing);
-          line.appendChild(existing);
-        }
-        return;
-      }
-      if (li.querySelector(".lec-file")) return;
-      var player = li.querySelector(".lec-player");
-      li.insertBefore(summaryLink(href), player || null);
-    }
-
-    /* a lecture that runs across several files: the parts in reading order,
-       linking the ones this page has not offered yet and naming the lecture
-       that already offers the rest */
-    function manyFiles(li, files) {
-      if (li.querySelector('[data-set="1"]') || li.querySelector('[data-xref="1"]')) return;
-      var wrap = document.createElement("span");
-      wrap.className = "lec-sum-line";
-      wrap.setAttribute("data-set", "1");
-      var lead = document.createElement("span");
-      lead.className = "lec-file-lead";
-      lead.appendChild(document.createTextNode("Summary"));
-      wrap.appendChild(lead);
-      for (var i = 0; i < files.length; i += 1) {
-        var href = files[i];
-        if (offered[href]) {
-          wrap.appendChild(xrefNode((i + 1) + ": same as " + offered[href], "lec-xref lec-xref--part"));
-          continue;
-        }
-        offered[href] = rowLabel(li);
-        var a = document.createElement("a");
-        a.className = "lec-file lec-file--part";
-        a.href = href;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.setAttribute("data-summary", "1");
-        a.setAttribute("aria-label",
-          "Open part " + (i + 1) + " of " + files.length + " of this lecture's summary, in a new tab");
-        a.appendChild(document.createTextNode(String(i + 1)));
-        wrap.appendChild(a);
-      }
-      var holder = li.querySelector(".lec-player");
-      li.insertBefore(wrap, holder || null);
-    }
-
     var rows = document.querySelectorAll(".lec[data-vid]");
     for (var i = 0; i < rows.length; i += 1) {
       var li = rows[i].parentElement;
@@ -810,8 +708,31 @@
         }
         continue;
       }
-      if (files.length === 1) oneFile(li, files[0]);
-      else manyFiles(li, files);
+      if (files.length === 1) {
+        var href = files[0];
+        var existing = li.querySelector('a[href="' + href + '"]');
+        if (existing) {
+          // the row already carries the file under another name: give it the one
+          // wording used everywhere instead of a second link to the same PDF
+          existing.setAttribute("data-summary", "1");
+          existing.setAttribute("aria-label", "Open this lecture's summary as a PDF, in a new tab");
+          existing.innerHTML = 'Summary <span aria-hidden="true">&#8599;</span>';
+          if (!existing.parentElement || existing.parentElement.className !== "lec-sum-line") {
+            var line = document.createElement("span");
+            line.className = "lec-sum-line";
+            existing.parentNode.insertBefore(line, existing);
+            line.appendChild(existing);
+          }
+          continue;
+        }
+        if (li.querySelector(".lec-file")) continue;
+        var player = li.querySelector(".lec-player");
+        li.insertBefore(summaryLink(href), player || null);
+        continue;
+      }
+      if (li.querySelector(".lec-file-set")) continue;
+      var holder = li.querySelector(".lec-player");
+      li.insertBefore(summarySet(files), holder || null);
     }
 
     // the same rows on the all-videos pages, which use their own classes
@@ -824,33 +745,24 @@
         if (!saysNone(vli)) vli.appendChild(noSummary("video-note"));
         continue;
       }
-      if (vli.querySelector('a[data-summary="1"]') || vli.querySelector('[data-xref="1"]')) continue;
-      var vname = rowLabel(vli);
+      if (vli.querySelector('a[data-summary="1"]')) continue;
       var ext = vli.querySelector(".video-ext");
       for (var k = 0; k < vfiles.length; k += 1) {
-        var vhref = vfiles[k];
-        if (offered[vhref]) {
-          vli.appendChild(xrefNode(
-            (vfiles.length > 1 ? "Summary " + (k + 1) + ": same as " : "Summary: same file as ") +
-            offered[vhref] + " above", "video-xref"));
-          continue;
-        }
-        offered[vhref] = vname;
-        var va = document.createElement("a");
-        va.className = "video-ext";
-        va.setAttribute("data-summary", "1");
-        va.href = vhref;
-        va.target = "_blank";
-        va.rel = "noopener noreferrer";
-        va.setAttribute("aria-label",
+        var a = document.createElement("a");
+        a.className = "video-ext";
+        a.setAttribute("data-summary", "1");
+        a.href = vfiles[k];
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.setAttribute("aria-label",
           "Open part " + (k + 1) + " of this lecture's summary as a PDF, in a new tab");
-        va.innerHTML = (vfiles.length > 1 ? "Summary " + (k + 1) : "Summary") +
-                       ' <span aria-hidden="true">&#8599;</span>';
+        a.innerHTML = (vfiles.length > 1 ? "Summary " + (k + 1) : "Summary") +
+                      ' <span aria-hidden="true">&#8599;</span>';
         if (ext) {
-          vli.insertBefore(va, ext.nextSibling);
-          ext = va;
+          vli.insertBefore(a, ext.nextSibling);
+          ext = a;
         } else {
-          vli.appendChild(va);
+          vli.appendChild(a);
         }
       }
     }
@@ -858,17 +770,16 @@
     var readings = document.querySelectorAll(".lec-list audio");
     for (var j = 0; j < readings.length; j += 1) {
       var src = readings[j].getAttribute("src") || "";
-      var rname = src.split("?")[0].split("/").pop();
-      var rfiles = linksOf(READING_SUMMARY[rname]);
+      var name = src.split("?")[0].split("/").pop();
+      var files = linksOf(READING_SUMMARY[name]);
       var row = readings[j].parentElement;
       if (!row) continue;
-      if (!rfiles.length) {
+      if (!files.length) {
         if (!saysNone(row)) row.appendChild(noSummary("lec-note"));
         continue;
       }
       if (row.querySelector(".lec-file")) continue;
-      if (rfiles.length === 1) oneFile(row, rfiles[0]);
-      else manyFiles(row, rfiles);
+      row.appendChild(files.length > 1 ? summarySet(files) : summaryLink(files[0]));
     }
   }
 
