@@ -517,10 +517,11 @@
     var messages = thread.slice(-HISTORY_TURNS).concat([{ role: 'user', content: text }]);
     var fresh = contextFor(text) || [];
     if (fresh.length) lastCtx = fresh;
+    var reuse = fresh.length ? fresh : (String(text || '').trim().split(/\s+/).length <= 6 ? lastCtx : []);
     fetch(API + '/chat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: messages, cards: fresh.length ? fresh : lastCtx })
+      body: JSON.stringify({ messages: messages, cards: reuse })
     }).then(function (r) { return r.json(); }).then(done).catch(fail);
   }
 
