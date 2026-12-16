@@ -42,6 +42,11 @@
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li{padding-right:1.05em}',
     '.nx-sheet[dir="ltr"] .nx-sheet-body ul>li{padding-left:1.05em}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li::before{content:"\\2022";position:absolute;right:0;top:0;color:#0b1a22}',
+    /* a bullet or paragraph that is English inside an Arabic page keeps its own
+       direction, so its brackets and its colon stay on the side the text reads */
+    '.nx-sheet[dir="rtl"] .nx-ltr-block{direction:ltr!important;text-align:left;unicode-bidi:plaintext}',
+    '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li.nx-ltr-block{padding-right:0;padding-left:1.05em}',
+    '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li.nx-ltr-block::before{right:auto;left:0}',
     '.nx-sheet[dir="ltr"] .nx-sheet-body ul>li::before{content:"\\2022";position:absolute;left:0;top:0;color:#0b1a22}',
     '.nx-sheet-body ol{counter-reset:nxli}',
     '.nx-sheet-body ol>li{counter-increment:nxli}',
@@ -423,6 +428,19 @@
         var emptyList = (last.tagName === 'UL' || last.tagName === 'OL') && !last.children.length;
         if (isHeading || emptyList) {
           sheets[k + 1].body.insertBefore(last, sheets[k + 1].body.firstChild);
+        }
+      }
+    }
+
+    /* an English bullet inside an Arabic page is laid out right to left and its
+       brackets end up on the wrong side of the phrase they belong to */
+    if (opts.dir === 'rtl') {
+      for (var k6 = 0; k6 < sheets.length; k6 += 1) {
+        var blocks = sheets[k6].body.querySelectorAll('p,li,h4,td,th');
+        for (var b6 = 0; b6 < blocks.length; b6 += 1) {
+          var bt = blocks[b6].textContent || '';
+          if (!bt.replace(/\s/g, '')) continue;
+          if (dirFor(bt) === 'ltr') blocks[b6].classList.add('nx-ltr-block');
         }
       }
     }
