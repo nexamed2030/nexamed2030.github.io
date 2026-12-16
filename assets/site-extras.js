@@ -950,6 +950,12 @@
       if (note && note.parentNode === footer) footer.insertBefore(slot, note);
       else footer.appendChild(slot);
     }
+    if (!document.querySelector('script[src="/assets/offline-media.js"]')) {
+      var om = document.createElement("script");
+      om.src = "/assets/offline-media.js";
+      om.defer = true;
+      document.head.appendChild(om);
+    }
     if (!document.querySelector('script[src="/assets/update.js"]')) {
       var up = document.createElement("script");
       up.src = "/assets/update.js";

@@ -176,6 +176,19 @@
       if (a && a.getAttribute("src")) targets.push([players[k], a.getAttribute("src")]);
     }
 
+    // any row anywhere that plays a file we host: the theory pages, the mind
+    // maps, and the one lecture that is our own video. YouTube rows have no
+    // audio element and no data-video pointing at /assets, so they get nothing.
+    var rows = document.querySelectorAll(".lec-list li");
+    for (var m = 0; m < rows.length; m += 1) {
+      var a2 = rows[m].querySelector("audio");
+      var src2 = a2 ? (a2.getAttribute("src") || "") : "";
+      if (src2.indexOf("/assets/materials/") >= 0) { targets.push([rows[m], src2]); continue; }
+      var own = rows[m].querySelector(".lec[data-video]");
+      var vs = own ? (own.getAttribute("data-video") || "") : "";
+      if (vs.indexOf("/assets/materials/") >= 0) targets.push([rows[m], vs]);
+    }
+
     var seen = {};
     var first = null;
     targets.forEach(function (pair) {
