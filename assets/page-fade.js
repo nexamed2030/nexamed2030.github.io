@@ -38,6 +38,6 @@
     if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
     event.preventDefault();
     root.classList.add('nx-leaving');
-    setTimeout(function () { location.href = link.href; }, 160);
+    setTimeout(function () { location.href = link.href; }, 105);
   }, true);
 })();
