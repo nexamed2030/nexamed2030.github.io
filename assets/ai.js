@@ -190,6 +190,10 @@
     '.ai-row--me{justify-content:flex-end}',
     '.ai-row--them{justify-content:flex-start}',
     '.ai-bubble{max-width:86%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.6;color:var(--ink-soft,#cfd8e3);word-wrap:break-word}',
+    /* a figure from the student's own material, shown under the answer it belongs to */
+    '.ai-fig{margin:12px 0 0;border:1px solid rgba(0,0,0,.08);border-radius:12px;overflow:hidden;background:#fff;max-width:420px}',
+    '.ai-fig img{display:block;width:100%;height:auto}',
+    '.ai-fig figcaption{font-size:11.5px;line-height:1.45;color:#4b5563;padding:7px 9px;background:#fafafa;direction:ltr;text-align:left;border-top:1px solid rgba(0,0,0,.06)}',
     '.ai-bubble--me{background:rgba(140,160,180,.14);border:1px solid var(--line,rgba(255,255,255,.14));border-bottom-right-radius:6px;color:var(--ink,#eef3f8)}',
     '.ai-bubble--them{background:var(--surface-input,#0a2129);border:1px solid var(--line,rgba(255,255,255,.14));border-bottom-left-radius:6px}',
     '.ai-bubble p{margin:0 0 8px}.ai-bubble p:last-child{margin-bottom:0}',
@@ -512,6 +516,7 @@
       if (o && o.ok && o.answer) {
         bubble.textContent = '';
         bubble.appendChild(md(o.answer));
+        if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
         var docBtn = addDocAction(bubble);
         scrollDown();
         if (docBtn && wantsFile) {
@@ -561,6 +566,36 @@
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ messages: messages, cards: reuse, topics: topicIndex() })
     }).then(function (r) { return r.json(); }).then(done).catch(fail);
+  }
+
+
+  /* a figure belongs under the card it illustrates, not in a heap at the end: it goes
+     after the last block of the section whose heading is that card's question */
+  function placeFigures(bubble, figs) {
+    var kids = [].slice.call(bubble.children);
+    var heads = kids.filter(function (el) { return /^H[1-6]$/.test(el.tagName); });
+    for (var f = 0; f < figs.length && f < 2; f += 1) {
+      var fig = document.createElement('figure');
+      fig.className = 'ai-fig';
+      var img = document.createElement('img');
+      img.src = figs[f].file;
+      img.alt = '';
+      img.loading = 'lazy';
+      fig.appendChild(img);
+      var cap = document.createElement('figcaption');
+      cap.textContent = figs[f].q || '';
+      fig.appendChild(cap);
+      var want = String(figs[f].q || '').slice(0, 30).toLowerCase();
+      var anchor = null;
+      for (var h = 0; h < heads.length; h += 1) {
+        if (String(heads[h].textContent || '').slice(0, 30).toLowerCase() === want) { anchor = heads[h]; break; }
+      }
+      if (!anchor) { bubble.appendChild(fig); continue; }
+      var next = anchor.nextElementSibling;
+      var last = anchor;
+      while (next && !/^H[1-6]$/.test(next.tagName)) { last = next; next = next.nextElementSibling; }
+      last.parentNode.insertBefore(fig, last.nextSibling);
+    }
   }
 
   function handle(o, q) {
@@ -935,7 +970,7 @@
       /* the exam frequency, the TODAY flag and the note on where a figure came from
          travel with the card: they are what tells a student how hard to study it and
          what stops them quoting a built number as if it were stated */
-      out.push({ q: card.q, a: card.a, mult: card.mult, today: card.today, note: card.note });
+      out.push({ q: card.q, a: card.a, mult: card.mult, today: card.today, note: card.note, fig: card.fig });
     }
     var picked = 0;
     for (var d = 0; d < docHits.length && picked < 3; d += 1) {
@@ -1126,7 +1161,7 @@
   function ensureDocBuilder() {
     if (docScript) return docScript;
     if (window.NXDoc) { docScript = Promise.resolve(window.NXDoc); return docScript; }
-    docScript = loadScript('/assets/ai-doc.js?v=16').then(function () { return window.NXDoc; });
+    docScript = loadScript('/assets/ai-doc.js?v=17').then(function () { return window.NXDoc; });
     return docScript;
   }
 

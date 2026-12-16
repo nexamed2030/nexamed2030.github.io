@@ -123,7 +123,7 @@
     var head = t.split(/[،,؟?؛;]|\s-\s/)[0].trim();
     if (head && head.split(' ').length >= 2) t = head;
     var polite = /^(?:لو سمحت|من فضلك|يا مستر|يا دكتور|يا دكتر|please|can you|could you|would you)\s+/i;
-    var ask = /^(?:اعملي|اعمل|اعمللي|اعملى|اشرحلي|اشرح|اشرحى|وضحلي|وضح|فسرلي|فسر|لخصلي|لخص|اكتبلي|اكتب|قولي|قوم|هات|عايز أعرف|عايز اعرف|عايز|محتاج|محتاجة|ممكن تعمل|ممكن|إيه هو|ايه هو|إيه هي|ايه هي|إيه|ايه|ما هو|ما هي|يعني إيه|يعني ايه|كل حاجة عن|كل حاجه عن|explain|tell me about|what is|what are|summarize|summary of|give me|write|make|create|a file about|a pdf about)\s+/i;
+    var ask = /^(?:اعملي|اعمل|اعمللي|اعملى|اشرحلي|اشرح|اشرحى|وضحلي|وضح|فسرلي|فسر|لخصلي|لخص|اكتبلي|اكتب|قولي|قوم|هات|عايز أعرف|عايز اعرف|عايز|محتاج|محتاجة|ممكن تعمل|ممكن|إيه هو|ايه هو|إيه هي|ايه هي|إيه|ايه|ما هو|ما هي|يعني إيه|يعني ايه|كل حاجة عن|كل حاجه عن|explain|tell me about|what is|what are|how do you|how does|how do|why does|why do|where does|where do|when does|what does|what do|summarize|summary of|give me|write|make|create|a file about|a pdf about)\s+/i;
     var filler = /\s+(?:بالتفصيل الممل|بالتفصيل|بالتفصيل|كاملاً|كامل|شامل|in detail|please)\s*$/i;
     for (var i = 0; i < 8; i += 1) { var b = t; t = t.replace(polite, '').replace(ask, '').trim(); if (t === b) break; }
     for (var j = 0; j < 4; j += 1) { var b2 = t; t = t.replace(filler, '').trim(); if (t === b2) break; }
@@ -158,17 +158,67 @@
     return latinSubject(root);
   }
 
+
+  /* A card's question is not a title: "How do you know the flanks are full, and how do
+     you tell ascites from obesity?" has to become "Ascites versus obesity", not its
+     first eight words. These shapes cover the questions his material asks. */
+  function cap1(t) {
+    var x = String(t || '').replace(/^[\s\-–—]+|[\s\-–—?.]+$/g, '').trim();
+    for (var i = 0; i < 4; i += 1) {
+      var b = x;
+      x = x.replace(/\s+(?:come from|comes from|arise from|develop|develops|mean|means|happen|happens|normally|usually|exactly|from)$/i, '').trim();
+      if (x === b) break;
+    }
+    x = x.replace(/^(?:the|a|an)\s+/i, '').trim();
+    return x ? x.charAt(0).toUpperCase() + x.slice(1) : '';
+  }
+  function subjectPhrase(q) {
+    var s = String(q || '').replace(/[*_`>#]/g, ' ').replace(/\s+/g, ' ').trim();
+    var m;
+    if ((m = s.match(/tell (?:the difference between )?(.+?) (?:from|and) (.+?)(?:[,?؟؛]| by | alone | and |$)/i))) {
+      return cap1(m[1]) + ' versus ' + cap1(m[2]);
+    }
+    if ((m = s.match(/differentiate between (.+?) and (.+?)(?:[,?؟؛]|$)/i))) {
+      return cap1(m[1]) + ' versus ' + cap1(m[2]);
+    }
+    if ((m = s.match(/differentiate (.+?) from (.+?)(?:[,?؟؛]|$)/i))) {
+      return cap1(m[1]) + ' versus ' + cap1(m[2]);
+    }
+    if ((m = s.match(/^(?:what|which) (?:is|are) (?:the )?(.+?)(?:[,?؟؛]|$)/i))) {
+      return cap1(m[1]);
+    }
+    if ((m = s.match(/^(?:where|why|when|how) (?:is|are|does|do|did) (?:the )?(.+?)(?:[,?؟؛]|$)/i))) {
+      return cap1(m[1]);
+    }
+    if ((m = s.match(/(?:signs|features) of (.+?)(?:[,?؟؛]|$)/i))) {
+      return 'Signs of ' + cap1(m[1]);
+    }
+    if ((m = s.match(/(?:causes|types|criteria|methods|steps) of (.+?)(?:[,?؟؛]|$)/i))) {
+      return cap1(m[0].replace(/[,?؟؛].*$/, ''));
+    }
+    return '';
+  }
+
   function titleFor(question, root, dir) {
     var q = String(question || '');
     var qLatin = (q.match(/[A-Za-z]/g) || []).length;
     var qArabic = (q.match(/[\u0600-\u06FF]/g) || []).length;
     /* he asked in English: the question already names the subject */
     if (qLatin > qArabic) {
+      var phrase = tidyTitle(subjectPhrase(q));
+      if (phrase && phrase.length <= 60) return phrase;
       var qt = tidyTitle(subjectOf(q));
       if (qt) return qt;
     }
     /* he asked in Arabic and the page came out in English: name it from the answer */
     if (dir === 'ltr') {
+      /* the first heading is the question the card answers, so the subject comes out
+         of it in words that stand on their own */
+      var h0 = root && root.querySelector ? root.querySelector('h1,h2,h3,h4,h5,h6') : null;
+      if (h0) {
+        var ph0 = tidyTitle(subjectPhrase(h0.textContent));
+        if (ph0 && ph0.length <= 60) return ph0;
+      }
       /* the term the answer itself puts first is the subject: the first bold term,
          then the first heading, then the one the opening line names */
       var fromAnswer = tidyTitle(subjectFromAnswer(root));
