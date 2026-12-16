@@ -528,7 +528,7 @@
         var docBtn = wantsFile ? addDocAction(bubble) : null;
         scrollDown();
         if (docBtn && wantsFile) {
-          setStatus('بنجهز الملف\u2026');
+          setStatus(/[\u0600-\u06FF]/.test(String(text || '')) ? 'الملف جاهز تحت الإجابة، اضغط PDF.' : 'The file is ready under the answer: press PDF.');
           makeDoc(bubble, docBtn, true);
         }
         thread.push({ role: 'user', content: text || '(a file)' });
@@ -581,9 +581,20 @@
     for (var d = 0; d < pages.length; d += 1) pool.push(String(pages[d].t || '') + ' ' + String(pages[d].s || '') + ' ' + (pages[d].p || []).join(' '));
     if (EXPLAIN && EXPLAIN.length) for (var e = 0; e < EXPLAIN.length; e += 1) pool.push(EXPLAIN[e].norm || '');
     var low = arNorm(pool.join(' ').toLowerCase());
-    var hit = 0;
-    for (var i = 0; i < ts.length; i += 1) if (low.indexOf(ts[i]) !== -1) hit += 1;
-    return hit > 0;
+    /* a word that is everywhere ("page", "you", "what") is not what makes a question a
+       question about the material: the term has to be a distinctive one */
+    var unitsCount = pool.length || 1;
+    var rareHit = 0;
+    for (var i = 0; i < ts.length; i += 1) {
+      var t = ts[i];
+      if (low.indexOf(t) === -1) continue;
+      var df = 0;
+      for (var u = 0; u < pool.length && df < unitsCount * 0.15 + 2; u += 1) {
+        if (arNorm(String(pool[u]).toLowerCase()).indexOf(t) !== -1) df += 1;
+      }
+      if (df <= unitsCount * 0.15 + 1) rareHit += 1;
+    }
+    return rareHit > 0;
   }
 
   function contextForAny(q) {
