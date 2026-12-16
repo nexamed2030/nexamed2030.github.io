@@ -1059,7 +1059,7 @@
   function ensureDocLibs() {
     if (docLibs) return docLibs;
     docLibs = new Promise(function (resolve, reject) {
-      var files = ['/assets/vendor/html2canvas.min.js', '/assets/vendor/jspdf.umd.min.js', '/assets/ai-doc.js?v=5'];
+      var files = ['/assets/vendor/html2canvas.min.js', '/assets/vendor/jspdf.umd.min.js', '/assets/ai-doc.js?v=6'];
       var i = 0;
       (function step() {
         if (i >= files.length) { resolve(window.NXDoc); return; }
@@ -1091,13 +1091,14 @@
     ensureDocLibs().then(function (NX) {
       var title = docTitleFor(bubble);
       var dir = NX.isArabic(bubble.innerText) ? 'rtl' : 'ltr';
-      var built = NX.build(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' });
-      return NX.save(built.sheets, 'NEXAMED-' + NX.slug(title) + '.pdf', function (n, t) {
-        label.textContent = n + '/' + t;
-      }).then(function () {
-        NX.drop(built);
-        label.textContent = base;
-        btn.disabled = false;
+      return NX.build(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' }).then(function (built) {
+        return NX.save(built.sheets, 'NEXAMED-' + NX.slug(title) + '.pdf', function (n, t) {
+          label.textContent = n + '/' + t;
+        }).then(function () {
+          NX.drop(built);
+          label.textContent = base;
+          btn.disabled = false;
+        });
       });
     }).catch(function () {
       label.textContent = base;

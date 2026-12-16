@@ -227,6 +227,54 @@
       }
     }
 
+    /* a web font that swaps in after the first measure makes the text taller, and
+       the block that was measured to fit then spills past the page edge. Move
+       whatever now spills over to the top of the next page, keeping the order. */
+    var grew = 0;
+    function moveTrailing(srcBody, destBody) {
+      var last = srcBody.lastElementChild;
+      if (!last) return false;
+      var isList = last.tagName === 'UL' || last.tagName === 'OL';
+      if (isList && last.children.length > 1) {
+        var li = last.lastElementChild;
+        last.removeChild(li);
+        var destList = destBody.firstElementChild;
+        if (!destList || destList.tagName !== last.tagName) {
+          destList = document.createElement(last.tagName);
+          destBody.insertBefore(destList, destBody.firstChild);
+        }
+        destList.insertBefore(li, destList.firstChild);
+        return true;
+      }
+      if (isList && last.children.length === 1) {
+        var only = last.children[0];
+        srcBody.removeChild(last);
+        var wrap = document.createElement(last.tagName);
+        wrap.appendChild(only);
+        destBody.insertBefore(wrap, destBody.firstChild);
+        return true;
+      }
+      if (srcBody.children.length < 2) return false;
+      srcBody.removeChild(last);
+      destBody.insertBefore(last, destBody.firstChild);
+      return true;
+    }
+
+    for (var k2 = 0; k2 < sheets.length; k2 += 1) {
+      var guard = 0;
+      while (overflow(sheets[k2]) && guard < 60) {
+        guard += 1;
+        var dest = sheets[k2 + 1];
+        if (!dest) {
+          if (grew >= 4) break;
+          grew += 1;
+          newSheet();
+          dest = sheets[sheets.length - 1];
+        }
+        if (!moveTrailing(sheets[k2].body, dest.body)) break;
+      }
+    }
+
     /* a heading or an empty list alone at the foot of a page moves over */
     for (var k = 0; k < sheets.length - 1; k += 1) {
       var last = sheets[k].body.lastElementChild;
@@ -240,7 +288,9 @@
 
     var total = sheets.length;
     for (var j = 0; j < sheets.length; j += 1) {
-      sheets[j].foot.querySelector('i').textContent = (j + 1) + ' / ' + total;
+      var fi = sheets[j].foot.querySelector('i');
+      fi.setAttribute('dir', 'ltr');
+      fi.textContent = (j + 1) + ' / ' + total;
     }
     return { stage: stage, sheets: sheets };
   }
@@ -269,8 +319,20 @@
     return next();
   }
 
+  function fontsReady() {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        return document.fonts.ready.then(function () { return true; }, function () { return true; });
+      }
+    } catch (e) {}
+    return Promise.resolve(true);
+  }
+
   window.NXDoc = {
-    build: function (contentRoot, opts) { return buildSheets(contentRoot, opts || {}); },
+    build: function (contentRoot, opts) {
+      /* measure only once the webfonts are in place, or the page breaks land wrong */
+      return fontsReady().then(function () { return buildSheets(contentRoot, opts || {}); });
+    },
     save: save,
     drop: function (built) { if (built && built.stage && built.stage.parentNode) built.stage.parentNode.removeChild(built.stage); },
     isArabic: isArabic,
