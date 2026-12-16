@@ -84,6 +84,10 @@
     /* the bullet is a real character at the head of the line, so it is not drawn twice */
     '.nx-meta-item::before{content:none!important}',
     '.nx-meta-note{direction:ltr;unicode-bidi:isolate}',
+    /* the source line reads right to left like the label it starts with: bullet at the
+       right margin, the Arabic label, then the source name held as one Latin run */
+    '.nx-sheet-body p.nx-src{direction:rtl!important;text-align:right!important;unicode-bidi:isolate;' +
+      'margin:12px 0 7px;padding:0}',
     '.nx-sheet-body table{border-collapse:collapse;width:100%;font-size:13px;margin:2px 0 12px}',
     '.nx-sheet-body th,.nx-sheet-body td{border:1px solid #ded4bd;padding:6px 8px;text-align:start;vertical-align:top}',
     '.nx-sheet-body th{background:#f6f1e4;font-weight:800;color:#0b1a22}',
@@ -420,6 +424,27 @@
   var SRC_LINE = /^[\s\u2022\u00b7\-\u2013]*\s*(?:المصدر|المصادر|المرجع|Sources?)\s*[:\uFF1A]/i;
   function isSourceLine(t) { return SRC_LINE.test(String(t || '')); }
 
+  /* One line, read the way its own label is read: the bullet at the right margin, the
+     Arabic label, then the source name as a single Latin run inside it. Laid out as an
+     English line the bullet lands at the end of the sentence and the name comes first. */
+  function sourceLine(text) {
+    var t = String(text || '').replace(/^[\s\u2022\u00b7\-\u2013]+/, '').trim();
+    var m = /^([^:\uFF1A]{1,20})[:\uFF1A]\s*([\s\S]*)$/.exec(t);
+    var label = m ? m[1].trim() : '';
+    var body = m ? m[2].trim() : t;
+    if (!body) return null;
+    var p = document.createElement('p');
+    p.className = 'nx-src';
+    p.setAttribute('dir', 'rtl');
+    p.appendChild(document.createTextNode('\u2022\u00a0' + (label || 'المصدر') + ': '));
+    var run = document.createElement('span');
+    run.className = 'nx-iso';
+    run.setAttribute('dir', 'ltr');
+    run.textContent = body;
+    p.appendChild(run);
+    return p;
+  }
+
   function buildSheets(contentRoot, opts) {
     opts = opts || {};
     var pass = buildPass(contentRoot, opts, 1);
@@ -634,11 +659,9 @@
     /* the source line is the proof of where the answer came from, so it is the last
        thing on the file rather than the first. When the answer carries none, the
        material it was grounded in is named instead of the file going out bare. */
-    var srcNode = srcBlock ? splitMeta(srcBlock.node.cloneNode(true)) : null;
-    if (!srcNode && opts.source) {
-      srcNode = document.createElement('p');
-      srcNode.textContent = '\u2022\u00a0\u0627\u0644\u0645\u0635\u062f\u0631: ' + String(opts.source).trim();
-    }
+    var srcNode = null;
+    if (srcBlock) srcNode = sourceLine(srcBlock.node.textContent);
+    if (!srcNode && opts.source) srcNode = sourceLine('\u0627\u0644\u0645\u0635\u062f\u0631: ' + String(opts.source).trim());
     if (srcNode) {
       page.body.appendChild(srcNode);
       if (overflow(page)) {
