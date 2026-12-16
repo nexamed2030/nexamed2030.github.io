@@ -1271,12 +1271,12 @@
   else start();
 
   /* the material, for grounding the answer */
-  materialReady = fetch(CARD_INDEX, { credentials: 'same-origin' })
+  materialReady = fetch(CARD_INDEX + '?v=2', { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) { if (data && data.cards) cards = data.cards; })
     .catch(function () {})
     .then(function () {
-      return fetch(LECTURE_INDEX, { credentials: 'same-origin' })
+      return fetch(LECTURE_INDEX + '?v=2', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) { if (data && data.docs) pages = data.docs; })
         .catch(function () {});
