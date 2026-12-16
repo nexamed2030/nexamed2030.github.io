@@ -1081,7 +1081,7 @@
   function ensureDocBuilder() {
     if (docScript) return docScript;
     if (window.NXDoc) { docScript = Promise.resolve(window.NXDoc); return docScript; }
-    docScript = loadScript('/assets/ai-doc.js?v=10').then(function () { return window.NXDoc; });
+    docScript = loadScript('/assets/ai-doc.js?v=11').then(function () { return window.NXDoc; });
     return docScript;
   }
 

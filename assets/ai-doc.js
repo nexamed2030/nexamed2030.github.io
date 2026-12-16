@@ -35,7 +35,7 @@
        native marker on the wrong side of an Arabic line */
     '.nx-sheet-body ul,.nx-sheet-body ol{margin:0 0 10px;padding:0;list-style:none}',
     '.nx-sheet-body li{position:relative;margin:0 0 5px}',
-    '.nx-sheet-body p,.nx-sheet-body li,.nx-sheet-body h4,.nx-sheet-body td,.nx-sheet-body th{unicode-bidi:plaintext}',
+    '.nx-sheet-body p,.nx-sheet-body h4,.nx-sheet-body td,.nx-sheet-body th{unicode-bidi:plaintext}',
     '.nx-iso{unicode-bidi:isolate}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul,.nx-sheet[dir="rtl"] .nx-sheet-body ol,.nx-sheet[dir="rtl"] .nx-sheet-body li{direction:rtl!important;text-align:start}',
     '.nx-sheet[dir="ltr"] .nx-sheet-body ul,.nx-sheet[dir="ltr"] .nx-sheet-body ol,.nx-sheet[dir="ltr"] .nx-sheet-body li{direction:ltr}',
