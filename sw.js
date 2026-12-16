@@ -7,7 +7,7 @@
    Bump CACHE when the fallback rules change; old caches are dropped on activate.
    A new version installs and then WAITS: the page offers the update, and it also
    takes over by itself the next time every tab is closed. */
-var CACHE = "nexamed-shell-v8";
+var CACHE = "nexamed-shell-v9";
 var MEDIA = "nexamed-media-v1";
 var SHELL = ["/", "/offline.html", "/icons/icon-192.png", "/icons/icon-512.png"];
 
@@ -94,4 +94,36 @@ self.addEventListener("fetch", function (event) {
       })
     );
   }
+});
+
+/* ---------- push ---------- */
+self.addEventListener("push", function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (err) { data = { body: event.data ? event.data.text() : "" }; }
+  var title = data.title || "NEXAMED";
+  var body = data.body || "\u0641\u064A\u0647 \u062C\u062F\u064A\u062F \u0639\u0644\u0649 NEXAMED";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: body,
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      dir: "rtl",
+      lang: "ar",
+      tag: "nexamed",
+      data: { url: data.url || "/" }
+    })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i += 1) {
+        if (list[i].url.indexOf(target) >= 0 && list[i].focus) return list[i].focus();
+      }
+      return self.clients.openWindow(target);
+    })
+  );
 });
