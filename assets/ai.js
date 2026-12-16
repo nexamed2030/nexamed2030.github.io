@@ -180,6 +180,8 @@
     '.ai-row{display:flex}',
     '.ai-row--them{flex-wrap:wrap}',
     '.ai-doc-row{width:100%;margin:6px 0 2px}',
+    '.ai-doc-btn--busy{opacity:.65;cursor:progress}',
+    '.ai-doc-btn[disabled]{opacity:.65}',
     '.ai-doc-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.74rem;letter-spacing:.08em;' +
       'text-transform:uppercase;padding:5px 11px;border-radius:999px;cursor:pointer;' +
       'background:rgba(212,175,55,.10);border:1px solid var(--gold-line-soft,rgba(212,175,55,.4));color:var(--gold,#d4af37)}',
@@ -602,9 +604,14 @@
       img.alt = '';
       img.loading = 'lazy';
       fig.appendChild(img);
-      var cap = document.createElement('figcaption');
-      cap.textContent = figs[f].q || '';
-      fig.appendChild(cap);
+      /* a caption that repeats the question tells the student nothing about the
+         picture: no caption rather than the question again */
+      var capText = String(figs[f].cap || '').trim();
+      if (capText && capText !== String(figs[f].q || '').trim()) {
+        var cap = document.createElement('figcaption');
+        cap.textContent = capText;
+        fig.appendChild(cap);
+      }
       var want = String(figs[f].q || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24);
       var anchor = null;
       for (var h = 0; h < heads.length; h += 1) {
@@ -1242,7 +1249,7 @@
   function ensureDocBuilder() {
     if (docScript) return docScript;
     if (window.NXDoc) { docScript = Promise.resolve(window.NXDoc); return docScript; }
-    docScript = loadScript('/assets/ai-doc.js?v=26').then(function () { return window.NXDoc; });
+    docScript = loadScript('/assets/ai-doc.js?v=27').then(function () { return window.NXDoc; });
     return docScript;
   }
 
@@ -1272,7 +1279,8 @@
     var label = btn.querySelector('span');
     var base = label.textContent;
     btn.disabled = true;
-    label.textContent = '\u2026';
+    label.textContent = 'بنجهز الملف\u2026';
+    btn.classList.add('ai-doc-btn--busy');
     ensureDocLibs().then(function (NX) {
       var dir = NX.dirFor(bubble.innerText);
       var title = docTitleFor(bubble, NX, dir);
@@ -1282,12 +1290,14 @@
         }).then(function () {
           NX.drop(built);
           label.textContent = base;
+          btn.classList.remove('ai-doc-btn--busy');
           btn.disabled = false;
           if (auto) setStatus('الملف اتحفظ على جهازك.');
         });
       });
     }).catch(function () {
       label.textContent = base;
+      btn.classList.remove('ai-doc-btn--busy');
       btn.disabled = false;
       var pr = bubble.parentNode && bubble.parentNode.querySelector('.ai-print-btn');
       if (pr) { pr.classList.add('ai-doc-btn--nudge'); pr.focus(); }

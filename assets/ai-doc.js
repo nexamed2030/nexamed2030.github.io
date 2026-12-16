@@ -226,7 +226,7 @@
     /* he asked in English: the question already names the subject */
     if (qLatin > qArabic) {
       var phrase = tidyTitle(subjectPhrase(q));
-      if (phrase && phrase.length <= 60) return phrase;
+      if (phrase && phrase.length <= 60) return headingize(phrase);
       var qt = tidyTitle(subjectOf(q));
       if (qt) return qt;
     }
@@ -255,6 +255,15 @@
     }
     if (!t && root) t = latinSubject(root);
     return t || 'NEXAMED AI';
+  }
+
+  /* "I palpate the spleen" is a sentence, not a heading: a file is titled the way a
+     chapter is, so a first-person verb becomes "How to ..." */
+  function headingize(t) {
+    var x = String(t || '').trim();
+    if (/^i\s+/i.test(x)) x = 'How to ' + x.replace(/^i\s+/i, '');
+    else if (/^(?:do|does|can|should|would)\s+/i.test(x)) x = 'How to ' + x.replace(/^(?:do|does|can|should|would)\s+/i, '');
+    return x.charAt(0).toUpperCase() + x.slice(1);
   }
 
   function slug(t) {
