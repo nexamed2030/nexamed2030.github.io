@@ -45,6 +45,15 @@
     /* a bullet or paragraph that is English inside an Arabic page keeps its own
        direction, so its brackets and its colon stay on the side the text reads */
     '.nx-sheet[dir="rtl"] .nx-ltr-block{direction:ltr!important;text-align:left;unicode-bidi:plaintext}',
+    /* on a page that runs right to left the headings sit at the right margin too; the
+       English inside a heading still reads left to right */
+    '.nx-sheet[dir="rtl"] .nx-sheet-body h1,.nx-sheet[dir="rtl"] .nx-sheet-body h2,' +
+      '.nx-sheet[dir="rtl"] .nx-sheet-body h3,.nx-sheet[dir="rtl"] .nx-sheet-body h4,' +
+      '.nx-sheet[dir="rtl"] .nx-sheet-body h5,.nx-sheet[dir="rtl"] .nx-sheet-body h6' +
+      '{text-align:right!important;margin-right:0}',
+    '.nx-sheet[dir="rtl"] .nx-doc-title{text-align:right}',
+    /* an English term in brackets inside an Arabic line stays in one piece */
+    '.nx-keep{white-space:nowrap}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li.nx-ltr-block{padding-right:0;padding-left:1.05em}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li.nx-ltr-block::before{right:auto;left:0}',
     '.nx-sheet[dir="ltr"] .nx-sheet-body ul>li::before{content:"\\2022";position:absolute;left:0;top:0;color:#0b1a22}',
@@ -680,7 +689,7 @@
           while ((mm = re2.exec(tx))) {
             if (mm.index > last) frag.appendChild(document.createTextNode(tx.slice(last, mm.index)));
             var sp = document.createElement('span');
-            sp.className = 'nx-iso';
+            sp.className = /^[\(\[]\s*[A-Za-z]/.test(mm[0]) && mm[0].length <= 42 ? 'nx-iso nx-keep' : 'nx-iso';
             sp.textContent = mm[0];
             frag.appendChild(sp);
             last = mm.index + mm[0].length;

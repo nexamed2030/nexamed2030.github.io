@@ -1249,7 +1249,7 @@
   function ensureDocBuilder() {
     if (docScript) return docScript;
     if (window.NXDoc) { docScript = Promise.resolve(window.NXDoc); return docScript; }
-    docScript = loadScript('/assets/ai-doc.js?v=27').then(function () { return window.NXDoc; });
+    docScript = loadScript('/assets/ai-doc.js?v=28').then(function () { return window.NXDoc; });
     return docScript;
   }
 
