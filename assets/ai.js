@@ -1398,6 +1398,20 @@
     }
     var need = ts.length >= 4 ? 3 : 2;
     if (!best || bestScore < need) return null;
+    /* the words that make the question are its rare ones: if the best explanation has
+       none of them it is only vaguely related, and no line is better than a wrong one */
+    var cap = Math.max(3, Math.floor(EXPLAIN.length * 0.05));
+    var rare = [];
+    for (var rt = 0; rt < ts.length; rt += 1) {
+      var df = 0;
+      for (var di = 0; di < EXPLAIN.length; di += 1) if (EXPLAIN[di].norm.indexOf(ts[rt]) !== -1) df += 1;
+      if (df > 0 && df <= cap) rare.push(ts[rt]);
+    }
+    if (rare.length) {
+      var hasRare = false;
+      for (var rr = 0; rr < rare.length; rr += 1) if (best.norm.indexOf(rare[rr]) !== -1) { hasRare = true; break; }
+      if (!hasRare) return null;
+    }
     return best;
   }
 
