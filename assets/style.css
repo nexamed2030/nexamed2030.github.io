@@ -2897,3 +2897,13 @@ a.mat-row:hover, a.mat-row:focus-visible { border-color: var(--gold-line); backg
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
+
+/* one fade between pages, shared by every page: 200ms in, 160ms out, no slide.
+   page-fade.js adds these classes, and it stays out of the way for reduced
+   motion and for back and forward navigation. */
+@keyframes nx-page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nx-page-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.nx-fade body { animation: nx-page-in 200ms ease-out both; }
+  html.nx-fade.nx-leaving body { animation: nx-page-out 160ms ease-in both; }
+}
