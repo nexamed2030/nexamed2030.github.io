@@ -837,7 +837,20 @@
     var s = String(q || '').toLowerCase();
     var out = [];
     var latin = s.match(/[a-z][a-z0-9-]{2,}/g) || [];
-    for (var i = 0; i < latin.length; i += 1) out.push(latin[i]);
+    /* an English question's scaffolding is not what it is about: "what", "the", "for"
+       would otherwise count as words the best hit shares, and a card about something
+       else would be recited for a question the material never mentions */
+    var LATIN_STOP = { what: 1, when: 1, where: 1, which: 1, who: 1, why: 1, how: 1, the: 1,
+      and: 1, for: 1, with: 1, from: 1, into: 1, about: 1, does: 1, did: 1, done: 1, are: 1,
+      was: 1, were: 1, you: 1, your: 1, its: 1, that: 1, this: 1, these: 1, those: 1, there: 1,
+      their: 1, then: 1, than: 1, also: 1, can: 1, could: 1, should: 1, would: 1, will: 1,
+      have: 1, has: 1, had: 1, not: 1, but: 1, all: 1, any: 1, some: 1, more: 1, most: 1,
+      much: 1, many: 1, tell: 1, explain: 1, give: 1, show: 1, difference: 1, between: 1,
+      please: 1, know: 1, want: 1, need: 1, get: 1, make: 1 };
+    for (var i = 0; i < latin.length; i += 1) {
+      if (LATIN_STOP[latin[i]]) continue;
+      out.push(latin[i]);
+    }
 
     var arWords = s.match(/[\u0600-\u06FF]+/g) || [];
     var arJoined = arNorm(arWords.join(' '));
