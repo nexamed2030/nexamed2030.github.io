@@ -2392,7 +2392,7 @@ button.video:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px
 .nav-menu .nav-menu-cta { margin-top: 6px; text-align: center; color: var(--gold); border: 1px solid rgba(239, 182, 74, 0.45); background: rgba(239, 182, 74, 0.10); }
 body.nav-open { overflow: hidden; }
 
-@media (max-width: 720px) {
+@media (max-width: 954px) {
   .nav-toggle {
     display: inline-grid;
     place-items: center;
@@ -2410,6 +2410,15 @@ body.nav-open { overflow: hidden; }
   .nav-toggle-bar { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
   .nav-toggle[aria-expanded="true"] { background: rgb(var(--wash) / 0.10); border-color: rgb(var(--wash) / 0.24); }
   .nav-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+}
+
+/* five links plus the questions pill need about 955px. Below that the nav used
+   to spill out of its box and the pill was cut at the right edge, so between
+   the phone layout and a full desktop header the links move into the menu and
+   the pill stays. */
+@media (min-width: 721px) and (max-width: 954px) {
+  .header-nav .nav-link { display: none; }
+  .nav-toggle { display: inline-grid; }
 }
 
 /* ---------- question index: the whole set, one tap away ---------- */
@@ -2838,6 +2847,15 @@ a.mat-row:hover, a.mat-row:focus-visible { border-color: var(--gold-line); backg
    the menu carries the same link, so the pill steps aside */
 @media (max-width: 480px) {
   .header-inner .header-cta { display: none; }
+  /* the row has to fit 390px and narrower. The nav is empty here, since its
+     links and the pill are both hidden, but its two gaps still push the menu
+     button past the right edge: drop it, tighten the gap, and let the wordmark
+     give way rather than clip the button. */
+  .header-inner { gap: 8px; }
+  .header-inner .header-nav { display: none; }
+  .header-inner .brand { flex: 0 1 auto; min-width: 0; }
+  .header-inner .brand-text { min-width: 0; }
+  .header-inner .brand-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 /* the exam's review, after submitting: every question back, with the split on
