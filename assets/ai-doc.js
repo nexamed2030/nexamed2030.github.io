@@ -289,6 +289,13 @@
     }
 
     var blocks = blocksFrom(contentRoot);
+    /* the file is the note, not the conversation: the opening pleasantry in the chat
+       answer does not belong in it. Only dropped when real structure follows it. */
+    var hasHeading = false;
+    for (var b0 = 1; b0 < blocks.length; b0 += 1) {
+      if (blocks[b0].type === 'block' && /^H[1-6]$/.test(blocks[b0].node.tagName)) { hasHeading = true; break; }
+    }
+    if (hasHeading && blocks.length > 1 && blocks[0].type === 'block' && blocks[0].node.tagName === 'P') blocks.shift();
     var openList = null;
 
     function startList(sourceEl) {
@@ -478,11 +485,6 @@
         var la4 = (txt4.match(/[A-Za-z]/g) || []).length;
         if (!ar4 && !la4) continue;
         var own = (ar4 / (ar4 + la4)) >= 0.25 ? 'rtl' : 'ltr';
-        /* the personal opening line belongs to the chat. In a file of the other
-           language the raster step cannot lay that one line out the other way round,
-           so it is left out of the file rather than printed scrambled */
-        var isOpener = el4.tagName === 'P' && el4 === sheets[k4].body.children[1] && own !== (opts.dir === 'rtl' ? 'rtl' : 'ltr');
-        if (isOpener) { el4.parentNode.removeChild(el4); continue; }
         el4.setAttribute('dir', own);
       }
     }
