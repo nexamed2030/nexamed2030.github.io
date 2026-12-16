@@ -483,6 +483,66 @@
     ui.input.focus();
   }
 
+  /* ---------- what the model says about itself ---------- */
+  /* A student who asks for the file sometimes gets an answer that apologises for not
+     being able to send one and tells them to paste the text into Word. The page does
+     give them the file, so that is the conversation, not the answer: it is removed
+     here, before the answer is drawn, and so never reaches the thread, the file or the
+     print sheet. */
+  /* the assistant talking about its own reach, about a file: an apology for not being
+     able to send one, or advice to copy the text into Word. The file talk has to sit
+     next to the limit, so a clinical sentence ("the patient can't ... , send him for a
+     scan") is left alone. */
+  var SELF_TALK = [
+    /(?:مقدرتش|مش\s*(?:قادر|قادرة|هقدر|متاح|بامكاني|بإمكاني|بستطيع|باستطيع)|لا\s*أستطيع|لا\s*يمكنني|غير\s*متاح|معنديش|مفيش\s*عندي|مش\s*متوفر|آسف|اسف|للأسف)[^.!?؟\n]{0,70}(?:ملف|ملفات|فايل|pdf|بي\s*دي\s*اف|word|ورد|تحميل|تنزيل)/i,
+    /(?:copy|paste|نسخ|لصق)[^.!?؟\n]{0,70}(?:word|ورد|ملف|pdf|\bfile\b)/i,
+    /(?:i\s*(?:can't|cannot|can\s*not|am\s*not\s*able|'m\s*not\s*able|don't\s*have|do\s*not\s*have)|unable\s*to|not\s*able\s*to)[^.!?\n]{0,70}(?:file|files|pdf|attachment|download|upload)/i,
+    /(?:send|attach)[^.!?\n]{0,25}(?:file|files|pdf)/i,
+    /\bas\s*an\s*ai\b/i
+  ];
+
+  function isSelfTalk(t) {
+    var s = String(t || '');
+    for (var i = 0; i < SELF_TALK.length; i += 1) if (SELF_TALK[i].test(s)) return true;
+    return false;
+  }
+
+  /* split a line into sentences without a lookbehind, which older Safari cannot parse */
+  function sentencesOf(line) {
+    var out = [], start = 0;
+    for (var i = 0; i < line.length; i += 1) {
+      var ch = line.charAt(i);
+      if (ch !== '.' && ch !== '!' && ch !== '?' && ch !== '\u061F') continue;
+      var next = line.charAt(i + 1);
+      if (next && !/\s/.test(next)) continue;
+      out.push(line.slice(start, i + 1));
+      start = i + 1;
+    }
+    if (start < line.length) out.push(line.slice(start));
+    return out;
+  }
+
+  function cleanAnswer(t) {
+    var blocks = String(t || '').split(/\n{2,}/);
+    var kept = [];
+    for (var i = 0; i < blocks.length; i += 1) {
+      var lines = blocks[i].split('\n');
+      var outLines = [];
+      for (var j = 0; j < lines.length; j += 1) {
+        var line = lines[j];
+        if (!line.trim()) { outLines.push(line); continue; }
+        if (isSelfTalk(line)) continue;
+        var parts = sentencesOf(line), keepParts = [];
+        for (var k = 0; k < parts.length; k += 1) if (!isSelfTalk(parts[k])) keepParts.push(parts[k]);
+        var rebuilt = keepParts.join('');
+        if (rebuilt.trim()) outLines.push(rebuilt);
+      }
+      var block = outLines.join('\n');
+      if (block.trim()) kept.push(block);
+    }
+    return kept.join('\n\n');
+  }
+
   /* ---------- sending ---------- */
 
   function send() {
@@ -519,8 +579,12 @@
       clearInterval(ticker);
       lock(false);
       if (o && o.ok && o.answer) {
+        /* the answer is the note, not the chat: an apology for not being able to send
+           a file is dropped before anything is drawn from it */
+        var answerText = cleanAnswer(o.answer);
+        if (!answerText.trim()) answerText = o.answer;
         bubble.textContent = '';
-        bubble.appendChild(md(o.answer));
+        bubble.appendChild(md(answerText));
         if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
         /* the demo answer is pinned and recorded: nothing is appended under it */
         if (!o.pinned) showPointer(bubble, text);
@@ -532,7 +596,7 @@
           makeDoc(bubble, docBtn, true);
         }
         thread.push({ role: 'user', content: text || '(a file)' });
-        thread.push({ role: 'assistant', content: o.answer });
+        thread.push({ role: 'assistant', content: answerText });
         thread = thread.slice(-STORE_MAX);
         saveThread();
         noteAllowance(o);
@@ -617,6 +681,9 @@
       fresh = fresh || [];
       if (fresh.length) lastCtx = fresh;
       var reuse = fresh.length ? fresh : (String(text || '').trim().split(/\s+/).length <= 6 ? lastCtx : []);
+      /* where this answer was grounded: the file has to name it even when the model
+         leaves its own source line out */
+      bubble.__ctx = reuse;
       return fetch(API + '/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -1284,7 +1351,7 @@
   function ensureDocBuilder() {
     if (docScript) return docScript;
     if (window.NXDoc) { docScript = Promise.resolve(window.NXDoc); return docScript; }
-    docScript = loadScript('/assets/ai-doc.js?v=28').then(function () { return window.NXDoc; });
+    docScript = loadScript('/assets/ai-doc.js?v=29').then(function () { return window.NXDoc; });
     return docScript;
   }
 
@@ -1310,6 +1377,16 @@
     return NX.titleFor(ask, bubble, dir);
   }
 
+  /* the source of the answer: its own line when it has one (the sheet builder keeps
+     that), otherwise the material the answer was retrieved from */
+  function srcFor(bubble) {
+    var ctx = (bubble && bubble.__ctx) || [];
+    for (var i = 0; i < ctx.length; i += 1) {
+      if (ctx[i] && ctx[i].src) return String(ctx[i].src);
+    }
+    return '';
+  }
+
   function makeDoc(bubble, btn, auto) {
     var label = btn.querySelector('span');
     var base = label.textContent;
@@ -1319,7 +1396,7 @@
     ensureDocLibs().then(function (NX) {
       var dir = NX.dirFor(bubble.innerText);
       var title = docTitleFor(bubble, NX, dir);
-      return NX.build(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' }).then(function (built) {
+      return NX.build(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI', source: srcFor(bubble) }).then(function (built) {
         return NX.save(built.sheets, 'NEXAMED-' + NX.slug(title) + '.pdf', function (n, t) {
           label.textContent = n + '/' + t;
         }).then(function () {
@@ -1347,7 +1424,7 @@
     ensureDocBuilder().then(function (NX) {
       var dir = NX.dirFor(bubble.innerText);
       var title = docTitleFor(bubble, NX, dir);
-      return NX.print(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' }).then(function () {
+      return NX.print(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI', source: srcFor(bubble) }).then(function () {
         label.textContent = base;
         setStatus('اختار "حفظ كـ PDF" من شاشة الطباعة لو عايز ملف.');
       });

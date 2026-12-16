@@ -398,6 +398,28 @@
     return el;
   }
 
+  /* The model sometimes writes about itself: an apology, a limit, or advice to copy the
+     text into Word. That is the conversation, not the answer, and a student who
+     downloads the file must never be told inside it that the assistant could not make
+     one. Anything of that kind is dropped before the page is laid out. */
+  var SELF_TALK = [
+    /(?:مقدرتش|مش\s*(?:قادر|قادرة|هقدر|متاح|بامكاني|بإمكاني|بستطيع|باستطيع)|لا\s*أستطيع|لا\s*يمكنني|غير\s*متاح|معنديش|مفيش\s*عندي|مش\s*متوفر|آسف|اسف|للأسف)[^.!?؟\n]{0,70}(?:ملف|ملفات|فايل|pdf|بي\s*دي\s*اف|word|ورد|تحميل|تنزيل)/i,
+    /(?:copy|paste|نسخ|لصق)[^.!?؟\n]{0,70}(?:word|ورد|ملف|pdf|\bfile\b)/i,
+    /(?:i\s*(?:can't|cannot|can\s*not|am\s*not\s*able|'m\s*not\s*able|don't\s*have|do\s*not\s*have)|unable\s*to|not\s*able\s*to)[^.!?\n]{0,70}(?:file|files|pdf|attachment|download|upload)/i,
+    /(?:send|attach)[^.!?\n]{0,25}(?:file|files|pdf)/i,
+    /\bas\s*an\s*ai\b/i
+  ];
+  function isSelfTalk(t) {
+    var s = String(t || '');
+    for (var i = 0; i < SELF_TALK.length; i += 1) if (SELF_TALK[i].test(s)) return true;
+    return false;
+  }
+
+  /* the line that says where the answer came from: the one thing that separates this
+     file from any chatbot's, so it is set on every page that leaves the site */
+  var SRC_LINE = /^[\s\u2022\u00b7\-\u2013]*\s*(?:المصدر|المصادر|المرجع|Sources?)\s*[:\uFF1A]/i;
+  function isSourceLine(t) { return SRC_LINE.test(String(t || '')); }
+
   function buildSheets(contentRoot, opts) {
     opts = opts || {};
     var pass = buildPass(contentRoot, opts, 1);
@@ -500,6 +522,22 @@
       if (blocks[b0].type === 'block' && /^H[1-6]$/.test(blocks[b0].node.tagName)) { hasHeading = true; break; }
     }
     if (hasHeading && blocks.length > 1 && blocks[0].type === 'block' && blocks[0].node.tagName === 'P') blocks.shift();
+
+    /* the file is the note, not the conversation, and it says where it came from: a
+       line about the assistant's own ability is dropped here, and the source line is
+       taken out of the order it arrived in so it can be set last */
+    var srcBlock = null;
+    var kept = [];
+    for (var k0 = 0; k0 < blocks.length; k0 += 1) {
+      var kb = blocks[k0];
+      if (kb.type !== 'table') {
+        var kt = String(kb.node.textContent || '').replace(/\s+/g, ' ').trim();
+        if (isSelfTalk(kt)) continue;
+        if (kb.type === 'block' && isSourceLine(kt)) { if (!srcBlock) srcBlock = kb; continue; }
+      }
+      kept.push(kb);
+    }
+    blocks = kept;
     var openList = null;
 
     function startList(sourceEl) {
@@ -590,6 +628,23 @@
         page.body.removeChild(node);
         newSheet();
         page.body.appendChild(node);
+      }
+    }
+
+    /* the source line is the proof of where the answer came from, so it is the last
+       thing on the file rather than the first. When the answer carries none, the
+       material it was grounded in is named instead of the file going out bare. */
+    var srcNode = srcBlock ? splitMeta(srcBlock.node.cloneNode(true)) : null;
+    if (!srcNode && opts.source) {
+      srcNode = document.createElement('p');
+      srcNode.textContent = '\u2022\u00a0\u0627\u0644\u0645\u0635\u062f\u0631: ' + String(opts.source).trim();
+    }
+    if (srcNode) {
+      page.body.appendChild(srcNode);
+      if (overflow(page)) {
+        page.body.removeChild(srcNode);
+        newSheet();
+        page.body.appendChild(srcNode);
       }
     }
 
