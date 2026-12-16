@@ -65,7 +65,7 @@
       var tag = el.tagName;
       if (tag === 'UL' || tag === 'OL') {
         var items = el.querySelectorAll(':scope > li');
-        for (var j = 0; j < items.length; j += 1) out.push({ type: 'li', list: tag, node: items[j] });
+        for (var j = 0; j < items.length; j += 1) out.push({ type: 'li', list: tag, listEl: el, node: items[j] });
       } else if (el.classList && el.classList.contains('ai-table-wrap')) {
         out.push({ type: 'table', node: el });
       } else if (tag === 'TABLE') {
@@ -98,6 +98,7 @@
 
     var sheets = [];
     var bodyH = 0;
+    var page = null;
 
     function newSheet() {
       var s = document.createElement('section');
@@ -120,14 +121,14 @@
 
       if (!bodyH) bodyH = A4H - head.offsetHeight - foot.offsetHeight - 26;
       body.style.height = bodyH + 'px';
-      var page = { el: s, body: body, head: head, foot: foot };
+      page = { el: s, body: body, head: head, foot: foot };
+      page.head.querySelector('span').textContent = opts.kicker || 'Study note';
       sheets.push(page);
       return page;
     }
 
-    var page = newSheet();
+    newSheet();
 
-    /* title block on page one */
     if (opts.title) {
       var h = document.createElement('h1');
       h.className = 'nx-doc-title';
@@ -136,86 +137,75 @@
       rule.className = 'nx-doc-rule';
       page.body.appendChild(h);
       page.body.appendChild(rule);
-      page.head.querySelector('span').textContent = opts.kicker || 'Study note';
-    } else {
-      page.head.querySelector('span').textContent = opts.kicker || 'Study note';
     }
 
     function overflow(p) { return p.body.scrollHeight > p.body.clientHeight + 1; }
 
-    var blocks = blocksFrom(contentRoot);
-    var curList = null;
+    function tableWrap(headRow) {
+      var wrap = document.createElement('div');
+      wrap.style.margin = '2px 0 12px';
+      var tbl = document.createElement('table');
+      if (headRow) {
+        var th = document.createElement('thead');
+        th.appendChild(headRow.cloneNode(true));
+        tbl.appendChild(th);
+      }
+      var tb = document.createElement('tbody');
+      tbl.appendChild(tb);
+      wrap.appendChild(tbl);
+      return wrap;
+    }
 
-    function pushList(p, listTag) {
-      var l = document.createElement(listTag);
-      p.body.appendChild(l);
-      return l;
+    var blocks = blocksFrom(contentRoot);
+    var openList = null;
+
+    function startList(sourceEl) {
+      openList = document.createElement(sourceEl.tagName);
+      openList.__src = sourceEl;
+      page.body.appendChild(openList);
     }
 
     for (var i = 0; i < blocks.length; i += 1) {
       var b = blocks[i];
 
       if (b.type === 'li') {
-        if (!curList || curList.tagName !== b.list) { curList = pushList(page, b.list); }
+        if (!openList || openList.__src !== b.listEl) startList(b.listEl);
         var li = b.node.cloneNode(true);
-        curList.appendChild(li);
+        openList.appendChild(li);
         if (overflow(page)) {
-          curList.removeChild(li);
-          if (!curList.children.length) curList.parentNode.removeChild(curList);
-          curList = null;
-          page = newSheet();
-          curList = pushList(page, b.list);
-          curList.appendChild(li);
+          openList.removeChild(li);
+          if (!openList.children.length) openList.parentNode.removeChild(openList);
+          newSheet();
+          startList(b.listEl);
+          openList.appendChild(li);
         }
         continue;
       }
 
-      curList = null;
+      openList = null;
 
       if (b.type === 'table') {
         var parts = tableChunks(b.node);
-        if (!parts || !parts.rows) continue;
+        if (!parts || !parts.rows || !parts.rows.length) continue;
         var idx = 0;
         while (idx < parts.rows.length) {
-          var wrap = document.createElement('div');
-          wrap.style.margin = '2px 0 12px';
-          var tbl = document.createElement('table');
-          if (parts.head) {
-            var th = document.createElement('thead');
-            th.appendChild(parts.head.cloneNode(true));
-            tbl.appendChild(th);
-          }
-          var tb = document.createElement('tbody');
-          tbl.appendChild(tb);
-          wrap.appendChild(tbl);
+          var wrap = tableWrap(parts.head);
+          var tb = wrap.querySelector('tbody');
           page.body.appendChild(wrap);
           var added = 0;
           while (idx < parts.rows.length) {
             var tr = parts.rows[idx].cloneNode(true);
             tb.appendChild(tr);
-            if (overflow(page)) {
-              tb.removeChild(tr);
-              if (!added) {
-                /* a single row taller than the page: keep it and move on */
-                tb.appendChild(tr); added += 1; idx += 1;
-                page.body.removeChild(wrap);
-                page.body.appendChild(wrap);
-                break;
-              }
-              break;
-            }
-            added += 1; idx += 1;
+            if (overflow(page)) { tb.removeChild(tr); break; }
+            added += 1;
+            idx += 1;
           }
-          if (!added) break;
-          if (idx < parts.rows.length) {
-            page.body.removeChild(wrap);
-            page = newSheet();
-            page.body.appendChild(wrap);
-            if (overflow(page)) { /* accept */ }
-            page = newSheet();
+          if (!added) {
+            tb.appendChild(parts.rows[idx].cloneNode(true));
+            idx += 1;
           }
+          if (idx < parts.rows.length) newSheet();
         }
-        /* the last chunk stays on the current page */
         continue;
       }
 
@@ -223,18 +213,25 @@
       page.body.appendChild(node);
       if (overflow(page)) {
         page.body.removeChild(node);
-        page = newSheet();
+        newSheet();
         page.body.appendChild(node);
-        if (overflow(page)) {
-          /* block taller than a whole page: keep it rather than lose it */
-        }
       }
     }
 
-    /* footers: page n of N */
+    /* a heading or an empty list alone at the foot of a page moves over */
+    for (var k = 0; k < sheets.length - 1; k += 1) {
+      var last = sheets[k].body.lastElementChild;
+      if (!last) continue;
+      var isHeading = /^H[1-6]$/.test(last.tagName);
+      var emptyList = (last.tagName === 'UL' || last.tagName === 'OL') && !last.children.length;
+      if (isHeading || emptyList) {
+        sheets[k + 1].body.insertBefore(last, sheets[k + 1].body.firstChild);
+      }
+    }
+
     var total = sheets.length;
-    for (var k = 0; k < sheets.length; k += 1) {
-      sheets[k].foot.querySelector('i').textContent = (k + 1) + ' / ' + total;
+    for (var j = 0; j < sheets.length; j += 1) {
+      sheets[j].foot.querySelector('i').textContent = (j + 1) + ' / ' + total;
     }
     return { stage: stage, sheets: sheets };
   }
