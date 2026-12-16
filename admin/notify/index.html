@@ -40,11 +40,15 @@
   <label for="pass">كلمة السر</label>
   <input id="pass" type="password" autocomplete="current-password" placeholder="بتتكتب مرة واحدة على الجهاز ده">
 
-  <label for="title">العنوان</label>
-  <input id="title" type="text" maxlength="60" placeholder="NEXAMED" autocomplete="off">
+  <label>العنوان</label>
+  <div class="fixed-title" id="title">NEXAMED</div>
 
   <label for="body">الرسالة</label>
   <textarea id="body" maxlength="200" placeholder="مثال: ملخصات الأسبوع التالت نزلت على الموقع."></textarea>
+
+  <style>
+    .fixed-title{font:inherit;font-size:1rem;letter-spacing:.14em;color:#d4af37;padding:.7rem .9rem;border:1px solid rgba(212,175,55,.35);border-radius:.7rem;background:rgba(212,175,55,.06)}
+  </style>
 
   <div class="preview">
     <h4 id="pv-title">NEXAMED</h4>
@@ -72,6 +76,7 @@
   var clear = document.getElementById("clear");
   var status = document.getElementById("status");
   var count = document.getElementById("count");
+  var TITLE = "NEXAMED";
   var pvTitle = document.getElementById("pv-title");
   var pvBody = document.getElementById("pv-body");
 
@@ -82,10 +87,9 @@
 
   function say(html) { status.innerHTML = html; }
   function preview() {
-    pvTitle.textContent = title.value.trim() || "NEXAMED";
+    pvTitle.textContent = TITLE;
     pvBody.textContent = body.value || "الرسالة هتظهر هنا زي ما هتوصله.";
   }
-  title.addEventListener("input", preview);
   body.addEventListener("input", preview);
   preview();
 
@@ -117,7 +121,7 @@
       fetch(API + "/push/send", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ pass: p, title: title.value.trim() || "NEXAMED", body: body.value, url: "/", cursor: cursor })
+        body: JSON.stringify({ pass: p, title: TITLE, body: body.value, url: "/", cursor: cursor })
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (!d || !d.ok) {
           send.disabled = false;
