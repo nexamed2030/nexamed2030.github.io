@@ -863,6 +863,20 @@
       }
     }
 
+    /* the same word with a prefix or a suffix is the same word: a question that says
+       الاستسقاء must reach a page that says استسقاء. Only the common affixes are
+       stripped, so the stem stays a word and does not become a fragment. */
+    var extra = [];
+    for (var e = 0; e < out.length; e += 1) {
+      var w = out[e];
+      if (!/[\u0600-\u06FF]/.test(w) || w.length < 4) continue;
+      var st = w.replace(/^(?:وال|بال|كال|فال|لل|ال)/, '').replace(/(?:ها|هم|هما|هن|ات|ون|ين|يه|ية|ه|ي)$/, '');
+      if (st.length >= 3 && st !== w) extra.push(st);
+      var st2 = w.replace(/^[\u0648\u0628\u0644\u0643\u0641]/, '');
+      if (st2.length >= 3 && st2 !== w) extra.push(st2);
+    }
+    for (var x = 0; x < extra.length; x += 1) out.push(extra[x]);
+
     var seen = {}, res = [];
     for (var z = 0; z < out.length; z += 1) {
       if (out[z] && !seen[out[z]]) { seen[out[z]] = 1; res.push(out[z]); }
@@ -890,6 +904,7 @@
       list[u].low = (list[u].title + ' ' + list[u].body).toLowerCase();
       list[u].titleLow = list[u].title.toLowerCase();
       list[u].bodyLow = list[u].body.toLowerCase();
+      list[u].norm = arNorm(list[u].low);
     }
     UNITS = list;
     return UNITS;
@@ -911,7 +926,7 @@
     for (var i = 0; i < ts.length; i += 1) {
       var t = ts[i];
       var inTitle = u.titleLow.indexOf(t) !== -1;
-      var inBody = u.bodyLow.indexOf(t) !== -1;
+      var inBody = u.bodyLow.indexOf(t) !== -1 || (u.norm && u.norm.indexOf(t) !== -1);
       if (!inBody && !inTitle) continue;
       var w = idf[t] || 1;
       total += w * ((inTitle ? 3 : 0) + (inBody ? 1 : 0));
@@ -982,8 +997,11 @@
       }
       /* the word that carries the question is the rarest one it uses: if the best hit
          does not have it, the material does not cover the question */
-      if (rarest && top.low.indexOf(rarest) === -1) return [];
-      if (covered < 2) return [];
+      /* the best hit has to carry the question, not just one of its words: two of them
+         when the question has three or more, one when it is short. One rare word that
+         the page happens to phrase differently is no longer proof the material is silent. */
+      var need = ts.length >= 3 ? 2 : 1;
+      if (covered < need) return [];
     }
     var floor = best * 0.5;
 
@@ -1164,7 +1182,8 @@
 
   /* ---------- a file: any answer as an A4 PDF ---------- */
 
-  var DOC_ON = /[?&]doc=1/.test(location.search);
+  /* every student gets the file: the button belongs to the answer, not to a url */
+  var DOC_ON = true;
   /* he can just ask for the file in the chat */
   var FILE_INTENT = /(ملف|فايل|\bpdf\b|بي\s*دي\s*اف|اطبع|طباعة|\bprint\b|\bdownload\b)/i;
   var docScript = null;
