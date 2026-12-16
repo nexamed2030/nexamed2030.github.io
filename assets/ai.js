@@ -1081,7 +1081,7 @@
   function ensureDocBuilder() {
     if (docScript) return docScript;
     if (window.NXDoc) { docScript = Promise.resolve(window.NXDoc); return docScript; }
-    docScript = loadScript('/assets/ai-doc.js?v=9').then(function () { return window.NXDoc; });
+    docScript = loadScript('/assets/ai-doc.js?v=10').then(function () { return window.NXDoc; });
     return docScript;
   }
 
@@ -1096,7 +1096,7 @@
     return docLibs;
   }
 
-  function docTitleFor(bubble, NX) {
+  function docTitleFor(bubble, NX, dir) {
     var ask = bubble.__ask || '';
     if (!ask) {
       var row = bubble.parentNode;
@@ -1104,7 +1104,7 @@
       var q = prev && prev.querySelector ? prev.querySelector('.ai-bubble--me') : null;
       ask = q ? String(q.innerText || '') : '';
     }
-    return NX.titleFor(ask, bubble);
+    return NX.titleFor(ask, bubble, dir);
   }
 
   function makeDoc(bubble, btn, auto) {
@@ -1113,8 +1113,8 @@
     btn.disabled = true;
     label.textContent = '\u2026';
     ensureDocLibs().then(function (NX) {
-      var title = docTitleFor(bubble, NX);
-      var dir = NX.isArabic(bubble.innerText) ? 'rtl' : 'ltr';
+      var dir = NX.dirFor(bubble.innerText);
+      var title = docTitleFor(bubble, NX, dir);
       return NX.build(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' }).then(function (built) {
         return NX.save(built.sheets, 'NEXAMED-' + NX.slug(title) + '.pdf', function (n, t) {
           label.textContent = n + '/' + t;
@@ -1139,8 +1139,8 @@
     var base = label.textContent;
     label.textContent = '\u2026';
     ensureDocBuilder().then(function (NX) {
-      var title = docTitleFor(bubble, NX);
-      var dir = NX.isArabic(bubble.innerText) ? 'rtl' : 'ltr';
+      var dir = NX.dirFor(bubble.innerText);
+      var title = docTitleFor(bubble, NX, dir);
       return NX.print(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' }).then(function () {
         label.textContent = base;
         setStatus('اختار "حفظ كـ PDF" من شاشة الطباعة لو عايز ملف.');

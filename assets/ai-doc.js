@@ -69,6 +69,40 @@
 
   function isArabic(t) { return /[\u0600-\u06FF]/.test(String(t || '')); }
 
+  /* The sheet is laid out by whichever script carries the page. One Arabic line at
+     the top of an English answer must not turn the whole page right to left. */
+  function dirFor(t) {
+    var s = String(t || '');
+    var ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
+    var la = (s.match(/[A-Za-z]/g) || []).length;
+    return ar > la ? 'rtl' : 'ltr';
+  }
+
+  var LATIN_STOP = /^(?:the|a|an|of|and|or|is|are|was|were|it|its|this|that|these|those|in|on|at|for|to|with|from|by|as|be|been|being|here|there|which|what|when|where|why|how|you|your|we|our|they|their|he|she|his|her|i|not|no|but|so|if|then|than|about|into|over|under|more|most|less|least|can|could|will|would|should|may|might|must|do|does|did|has|have|had|also|only|just|very|see|note|notes|summary|overview|intro|introduction)$/i;
+
+  var SECTION_WORD = /^(?:definition|definitions|pathophysiology|physiology|causes|cause|aetiology|etiology|diagnosis|diagnostic|treatment|management|classification|classifications|presentation|evaluation|assessment|investigations|complications|prognosis|introduction|background|epidemiology|symptoms|signs|clinical|overview|summary|types|stages|grading)$/i;
+
+  /* the subject an English answer names in its opening line: "… about Ascites so you
+     can hold the topic together" gives "Ascites", not the heading after it */
+  function latinSubject(root) {
+    if (!root || !root.innerText) return '';
+    var all = String(root.innerText).replace(/\s+/g, ' ').slice(0, 600);
+    var firstLine = String(root.innerText).split('\n')[0] || all;
+    function pick(text) {
+      var runs = text.match(/[A-Za-z][A-Za-z0-9'\u2019\-]*(?:\s+[A-Za-z][A-Za-z0-9'\u2019\-]*){0,3}/g) || [];
+      for (var i = 0; i < runs.length; i += 1) {
+        var words = runs[i].split(/\s+/).filter(function (w) { return w && !LATIN_STOP.test(w); });
+        if (!words.length) continue;
+        var real = words.filter(function (w) { return !SECTION_WORD.test(w); });
+        if (!real.length) continue;
+        if (real.join(' ').replace(/[^A-Za-z]/g, '').length < 4) continue;
+        return real.slice(0, 4).join(' ');
+      }
+      return '';
+    }
+    return pick(firstLine) || pick(all);
+  }
+
   /* The title of the file is the subject, not the sentence he typed: "اشرحلي الاستسقاء
      بالتفصيل: التعريف والأسباب" becomes "الاستسقاء". Eight words at most. */
   function subjectOf(q) {
@@ -89,12 +123,32 @@
     return t.trim();
   }
 
-  function titleFor(question, root) {
-    var t = subjectOf(question);
+  function tidyTitle(t) {
+    var s = String(t || '').replace(/^(?:the|a|an)\s+/i, '').trim();
+    if (!s) return '';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function titleFor(question, root, dir) {
+    var q = String(question || '');
+    var qLatin = (q.match(/[A-Za-z]/g) || []).length;
+    var qArabic = (q.match(/[\u0600-\u06FF]/g) || []).length;
+    /* he asked in English: the question already names the subject */
+    if (qLatin > qArabic) {
+      var qt = tidyTitle(subjectOf(q));
+      if (qt) return qt;
+    }
+    /* he asked in Arabic and the page came out in English: name it from the answer */
+    if (dir === 'ltr') {
+      var fromAnswer = tidyTitle(latinSubject(root));
+      if (fromAnswer) return fromAnswer;
+    }
+    var t = subjectOf(q);
     if (!t && root && root.querySelector) {
       var h = root.querySelector('h1,h2,h3,h4,h5,h6');
       if (h) t = subjectOf(h.textContent);
     }
+    if (!t && root) t = latinSubject(root);
     return t || 'NEXAMED AI';
   }
 
@@ -409,6 +463,7 @@
       return fontsReady().then(function () { return printSheets(contentRoot, opts || {}); });
     },
     titleFor: titleFor,
+    dirFor: dirFor,
     subjectOf: subjectOf,
     drop: function (built) { if (built && built.stage && built.stage.parentNode) built.stage.parentNode.removeChild(built.stage); },
     isArabic: isArabic,
