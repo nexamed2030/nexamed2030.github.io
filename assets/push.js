@@ -116,7 +116,7 @@
       actions.appendChild(ok);
     } else {
       h.textContent = "خلّي NEXAMED يوصلك";
-      p.textContent = "نبعتلك إشعار لما ينزل جديد أو تبقى قريب تخلص. من غير إيميلات ومن غير رسايل.";
+      p.textContent = "نبعتلك إشعار لما ينزل جديد على NEXAMED. من غير إيميلات ومن غير رسايل.";
       var yes = document.createElement("button");
       yes.className = "nx-push-yes";
       yes.textContent = "فعّل الإشعارات";
