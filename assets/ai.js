@@ -1021,7 +1021,10 @@
         for (var rr = 0; rr < rare.length; rr += 1) {
           if (top.low.indexOf(rare[rr]) !== -1 || (top.norm && top.norm.indexOf(rare[rr]) !== -1)) { hasRare = true; break; }
         }
-        if (!hasRare) return [];
+        /* a hit that has none of the question's rare words still stands if it carries
+           three of its words: an Arabic card cannot contain the English term the lexicon
+           mapped the question onto, and that is not evidence of a bad match */
+        if (!hasRare && covered < 3) return [];
       }
     }
     var floor = best * 0.5;
