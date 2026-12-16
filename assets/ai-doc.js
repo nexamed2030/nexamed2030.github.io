@@ -372,7 +372,10 @@
         sp.className = 'nx-meta-note';
         sp.setAttribute('dir', 'ltr');
         /* a space of its own, or the Arabic and the Latin end up touching */
-        sp.textContent = /^[\s.,;:!?)\]]/.test(run) ? run : '\u00a0' + run;
+        sp.textContent = run;
+        /* the space lives outside the run: inside it, it lands on the wrong side of the
+           Arabic word and the two end up touching */
+        if (!/^[\s.,;:!?)\]]/.test(run)) frag.appendChild(document.createTextNode('\u00a0'));
         frag.appendChild(sp);
         last = mm.index + run.length;
         if (LATIN_RUN.lastIndex <= last) LATIN_RUN.lastIndex = last + 1;
