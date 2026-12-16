@@ -2858,6 +2858,25 @@ a.mat-row:hover, a.mat-row:focus-visible { border-color: var(--gold-line); backg
   .header-inner .brand-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
+/* the wordmark has to stay whole on a phone: it is the first thing on every
+   page. Tighten its type and the mark rather than let it truncate, and on the
+   narrowest phones drop the mark so the seven letters still fit. */
+@media (max-width: 430px) {
+  .header-inner .brand { gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; padding: 3px; }
+  .header-inner .brand-text strong { font-size: 11.5px; letter-spacing: 0.06em; }
+}
+@media (max-width: 380px) {
+  .header-inner .brand-mark { display: none; }
+}
+@media (max-width: 340px) {
+  .header-inner { gap: 4px; }
+  .header-inner .brand-text strong { font-size: 11px; letter-spacing: 0.03em; }
+}
+@media (max-width: 325px) {
+  .header-inner { gap: 2px; }
+}
+
 /* the exam's review, after submitting: every question back, with the split on
    each option. These rows are read, not clicked, so they carry no hover. */
 .review-options { display: grid; gap: 8px; margin: 10px 0 14px; }
