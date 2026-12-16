@@ -3,6 +3,14 @@
 (function () {
   "use strict";
 
+  /* notifications: one card, once, loaded lazily so it never slows a page */
+  try {
+    var nxPush = document.createElement("script");
+    nxPush.src = "/assets/push.js?v=1";
+    nxPush.defer = true;
+    document.head.appendChild(nxPush);
+  } catch (errPush) { /* nothing to do */ }
+
   var DEVICE_KEY = "nexamed.device";
   var BANNER_KEY = "nexamed.banner.seen";
   var ID_RE = /^[A-Za-z0-9-]{8,64}$/;

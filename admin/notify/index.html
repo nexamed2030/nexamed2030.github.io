@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NEXAMED · إرسال إشعار</title>
+<meta name="theme-color" content="#06131d">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  body{background:#06131d;color:#eef3f8;font-family:"Noto Sans Arabic",Manrope,-apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:1.35rem;margin:0 0 4px;font-weight:800}
+  .sub{color:#9fb0c0;font-size:.86rem;margin:0 0 22px}
+  label{display:block;font-size:.8rem;letter-spacing:.04em;color:#9fb0c0;margin:16px 0 6px}
+  input,textarea{width:100%;box-sizing:border-box;background:#0a2129;border:1px solid rgba(255,255,255,.16);
+    border-radius:12px;color:#eef3f8;font:inherit;font-size:.95rem;padding:12px 14px;outline:none}
+  input:focus,textarea:focus{border-color:#d4af37}
+  textarea{min-height:110px;resize:vertical;line-height:1.6}
+  .row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+  button{font:inherit;font-size:.95rem;font-weight:700;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;
+    background:#d4af37;color:#20180a}
+  button[disabled]{opacity:.55;cursor:default}
+  .ghost{background:transparent;color:#cfd8e3;border:1px solid rgba(255,255,255,.2);font-weight:500}
+  .status{margin-top:18px;font-size:.9rem;line-height:1.7;color:#cfd8e3;min-height:22px}
+  .status b{color:#d4af37}
+  .count{font-size:.8rem;color:#9fb0c0;margin-top:8px}
+  .hint{font-size:.78rem;color:#8fa3b8;margin-top:10px;line-height:1.6}
+  .preview{margin-top:22px;background:#0a2129;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+  .preview h4{margin:0 0 4px;font-size:.92rem;font-weight:800}
+  .preview p{margin:0;font-size:.85rem;color:#cfd8e3;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إرسال إشعار</h1>
+  <p class="sub">بيوصل للموبايلات اللي فعّلت الإشعارات، حتى لو الموقع مقفول.</p>
+
+  <label for="pass">كلمة السر</label>
+  <input id="pass" type="password" autocomplete="current-password" placeholder="بتتكتب مرة واحدة على الجهاز ده">
+
+  <label for="title">العنوان</label>
+  <input id="title" type="text" maxlength="60" value="NEXAMED">
+
+  <label for="body">الرسالة</label>
+  <textarea id="body" maxlength="200" placeholder="مثال: ملخصات الأسبوع التالت نزلت على الموقع."></textarea>
+
+  <div class="preview">
+    <h4 id="pv-title">NEXAMED</h4>
+    <p id="pv-body">الرسالة هتظهر هنا زي ما هتوصله.</p>
+  </div>
+
+  <div class="row">
+    <button id="send" type="button">ابعت للكل</button>
+    <button id="clear" class="ghost" type="button">امسح كلمة السر من الجهاز</button>
+  </div>
+
+  <p class="count" id="count"></p>
+  <p class="status" id="status"></p>
+  <p class="hint">الإرسال بيتبعت على دفعات. سيب الصفحة مفتوحة لحد ما يقول خلص.</p>
+</div>
+
+<script>
+(function () {
+  var API = "https://nexamed-ai.nexamed.workers.dev";
+  var PASS_KEY = "nexamed.push.admin";
+  var pass = document.getElementById("pass");
+  var title = document.getElementById("title");
+  var body = document.getElementById("body");
+  var send = document.getElementById("send");
+  var clear = document.getElementById("clear");
+  var status = document.getElementById("status");
+  var count = document.getElementById("count");
+  var pvTitle = document.getElementById("pv-title");
+  var pvBody = document.getElementById("pv-body");
+
+  try {
+    var saved = localStorage.getItem(PASS_KEY);
+    if (saved) pass.value = saved;
+  } catch (e) { /* private mode */ }
+
+  function say(html) { status.innerHTML = html; }
+  function preview() {
+    pvTitle.textContent = title.value || "NEXAMED";
+    pvBody.textContent = body.value || "الرسالة هتظهر هنا زي ما هتوصله.";
+  }
+  title.addEventListener("input", preview);
+  body.addEventListener("input", preview);
+  preview();
+
+  function loadCount() {
+    fetch(API + "/push/count").then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) count.textContent = "المشتركون دلوقتي: " + d.count;
+    }).catch(function () { count.textContent = ""; });
+  }
+  loadCount();
+
+  clear.addEventListener("click", function () {
+    try { localStorage.removeItem(PASS_KEY); } catch (e) { /* nothing */ }
+    pass.value = "";
+    say("اتمسحت كلمة السر من الجهاز.");
+  });
+
+  send.addEventListener("click", function () {
+    var p = pass.value.trim();
+    if (!p) { say("اكتب كلمة السر الأول."); pass.focus(); return; }
+    if (!body.value.trim()) { say("اكتب الرسالة الأول."); body.focus(); return; }
+    try { localStorage.setItem(PASS_KEY, p); } catch (e) { /* private mode */ }
+
+    send.disabled = true;
+    var total = 0, gone = 0, cursor = "", rounds = 0;
+
+    function step() {
+      rounds += 1;
+      if (rounds > 25) { finish(); return; }
+      fetch(API + "/push/send", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ pass: p, title: title.value || "NEXAMED", body: body.value, url: "/", cursor: cursor })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.ok) {
+          send.disabled = false;
+          if (d && d.reason === "auth") say("كلمة السر غلط.");
+          else say("الإرسال مافيش نجح. جرّب تاني.");
+          return;
+        }
+        total += d.sent || 0;
+        gone += d.gone || 0;
+        say("اتبعث لـ <b>" + total + "</b> لحد دلوقتي…");
+        if (d.next) { cursor = d.next; step(); return; }
+        finish();
+      }).catch(function () {
+        send.disabled = false;
+        say("الاتصال قطع. اللي اتبعت خلاص اتبعت، جرّب تاني لو محتاج.");
+      });
+    }
+
+    function finish() {
+      send.disabled = false;
+      say("خلص: اتبعت لـ <b>" + total + "</b> جهاز" + (gone ? " · " + gone + " اشتراك قديم اتمسح" : "") + ".");
+      loadCount();
+    }
+
+    say("جاري الإرسال…");
+    step();
+  });
+})();
+</script>
+</body>
+</html>
