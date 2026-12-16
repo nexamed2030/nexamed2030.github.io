@@ -23,11 +23,16 @@
   /* where "back" lands when the student opened the page directly: the section
      the page belongs to, else the site root */
   function fallback() {
+    /* a page may name its own parent: <meta name="nx-back" content="/year-1/"> */
+    var m = document.querySelector('meta[name="nx-back"]');
+    if (m && m.getAttribute('content')) return m.getAttribute('content');
     var p = location.pathname;
-    if (/^\/(theory|mind-maps|materials|foundation-quiz|modules)\b/.test(p)) {
+    if (/^\/(theory|mind-maps|materials|foundation-quiz)\b/.test(p)) {
       var seg = p.split('/')[1];
       return '/' + seg + '/';
     }
+    /* there is no /modules/ index page, so a module page falls back to the site root
+       rather than to a URL that answers 404 */
     return '/';
   }
 
