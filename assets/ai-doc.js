@@ -353,7 +353,8 @@
         }
       }
     }
-    applyScale(1);
+    /* the accepted pass keeps its own scale: resetting it here would grow the text
+       back and clip the bottom of the sheet */
     return pass;
   }
 
