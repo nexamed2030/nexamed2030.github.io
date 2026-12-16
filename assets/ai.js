@@ -29,6 +29,8 @@
   var STORE_MAX = 40;
 
   var cards = [];
+  var materialDone = false;
+  var materialReady = null;
   var pages = [];
   var thread = [];
   var busy = false;
@@ -478,6 +480,13 @@
     if (busy || !ui) return;
     var text = String(ui.input.value || '').trim();
     if (!text && !attached) { ui.input.focus(); return; }
+    /* the material is fetched after the page mounts: a question asked in the first
+       second would otherwise be answered against nothing and look uncovered */
+    if (!materialDone && materialReady) {
+      setStatus('ثانية واحدة…');
+      materialReady.then(function () { send(); });
+      return;
+    }
     var wantsFile = FILE_INTENT.test(text);
 
     var file = attached;
@@ -1224,7 +1233,7 @@
   else start();
 
   /* the material, for grounding the answer */
-  fetch(CARD_INDEX, { credentials: 'same-origin' })
+  materialReady = fetch(CARD_INDEX, { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) { if (data && data.cards) cards = data.cards; })
     .catch(function () {})
@@ -1233,5 +1242,7 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) { if (data && data.docs) pages = data.docs; })
         .catch(function () {});
-    });
+    })
+    .then(function () { materialDone = true; })
+    .catch(function () { materialDone = true; });
 })();
