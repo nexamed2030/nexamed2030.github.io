@@ -904,8 +904,17 @@
        instead of dragging back a card that only shares a common word */
     var top = cardHits.length && cardHits[0].sc >= (docHits.length ? docHits[0].sc : 0) ? cardHits[0].u : (docHits.length ? docHits[0].u : null);
     if (top && ts.length > 1) {
-      var covered = 0;
-      for (var ct = 0; ct < ts.length; ct += 1) if (top.low.indexOf(ts[ct]) !== -1) covered += 1;
+      var covered = 0, rarest = null, rarestDf = Infinity;
+      for (var ct = 0; ct < ts.length; ct += 1) {
+        var df = 0;
+        for (var uu = 0; uu < list.length; uu += 1) if (list[uu].low.indexOf(ts[ct]) !== -1) df += 1;
+        if (!df) continue;
+        if (top.low.indexOf(ts[ct]) !== -1) covered += 1;
+        if (df < rarestDf) { rarestDf = df; rarest = ts[ct]; }
+      }
+      /* the word that carries the question is the rarest one it uses: if the best hit
+         does not have it, the material does not cover the question */
+      if (rarest && top.low.indexOf(rarest) === -1) return [];
       if (covered < 2) return [];
     }
     var floor = best * 0.5;
