@@ -51,7 +51,12 @@
     '.nx-sheet-body table{border-collapse:collapse;width:100%;font-size:13px;margin:2px 0 12px}',
     '.nx-sheet-body th,.nx-sheet-body td{border:1px solid #ded4bd;padding:6px 8px;text-align:start;vertical-align:top}',
     '.nx-sheet-body th{background:#f6f1e4;font-weight:800;color:#0b1a22}',
-    '.nx-sheet-body code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:#f3efe6;padding:1px 4px;border-radius:4px}'
+    '.nx-sheet-body code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:#f3efe6;padding:1px 4px;border-radius:4px}',
+    /* printing: the sheet alone on an A4 page, everything else of the page hidden */
+    '@media print{body>*:not(.nx-doc-stage){display:none!important}' +
+      '.nx-doc-stage{position:static!important;left:auto!important;top:auto!important;z-index:auto!important;display:block!important}' +
+      '.nx-sheet{break-after:page;page-break-after:always;box-shadow:none}' +
+      '.nx-sheet:last-child{break-after:auto;page-break-after:auto}@page{size:A4;margin:0}}'
   ].join('');
 
   function injectCSS() {
@@ -63,6 +68,35 @@
   }
 
   function isArabic(t) { return /[\u0600-\u06FF]/.test(String(t || '')); }
+
+  /* The title of the file is the subject, not the sentence he typed: "اشرحلي الاستسقاء
+     بالتفصيل: التعريف والأسباب" becomes "الاستسقاء". Eight words at most. */
+  function subjectOf(q) {
+    var t = String(q || '').replace(/[*_`>#]/g, ' ').replace(/\s+/g, ' ').trim();
+    t = t.split('\n')[0].trim();
+    t = t.replace(/^["'\u201c\u201d\u00ab\u00bb]+|["'\u201c\u201d\u00ab\u00bb]+$/g, '').trim();
+    t = t.replace(/[:：].*$/, ' ').trim();
+    var head = t.split(/[،,؟?؛;]|\s-\s/)[0].trim();
+    if (head && head.split(' ').length >= 2) t = head;
+    var polite = /^(?:لو سمحت|من فضلك|يا مستر|يا دكتور|يا دكتر|please|can you|could you|would you)\s+/i;
+    var ask = /^(?:اعملي|اعمل|اعمللي|اعملى|اشرحلي|اشرح|اشرحى|وضحلي|وضح|فسرلي|فسر|لخصلي|لخص|اكتبلي|اكتب|قولي|قوم|هات|عايز أعرف|عايز اعرف|عايز|محتاج|محتاجة|ممكن تعمل|ممكن|إيه هو|ايه هو|إيه هي|ايه هي|إيه|ايه|ما هو|ما هي|يعني إيه|يعني ايه|كل حاجة عن|كل حاجه عن|explain|tell me about|what is|what are|summarize|summary of|give me|write|make|create|a file about|a pdf about)\s+/i;
+    var filler = /\s+(?:بالتفصيل الممل|بالتفصيل|بالتفصيل|كاملاً|كامل|شامل|in detail|please)\s*$/i;
+    for (var i = 0; i < 8; i += 1) { var b = t; t = t.replace(polite, '').replace(ask, '').trim(); if (t === b) break; }
+    for (var j = 0; j < 4; j += 1) { var b2 = t; t = t.replace(filler, '').trim(); if (t === b2) break; }
+    t = t.replace(/\s+(?:و|أو|and|or)\s*$/i, '').replace(/^[\s\-–—]+|[\s\-–—]+$/g, '');
+    var w = t.split(' ').filter(function (x) { return x; });
+    if (w.length > 8) t = w.slice(0, 8).join(' ');
+    return t.trim();
+  }
+
+  function titleFor(question, root) {
+    var t = subjectOf(question);
+    if (!t && root && root.querySelector) {
+      var h = root.querySelector('h1,h2,h3,h4,h5,h6');
+      if (h) t = subjectOf(h.textContent);
+    }
+    return t || 'NEXAMED AI';
+  }
 
   function slug(t) {
     var s = String(t || '').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -350,12 +384,32 @@
     return Promise.resolve(true);
   }
 
+  function printSheets(contentRoot, opts) {
+    var built = buildSheets(contentRoot, opts || {});
+    var cleared = false;
+    function clean() {
+      if (cleared) return;
+      cleared = true;
+      window.removeEventListener('afterprint', clean);
+      if (built.stage && built.stage.parentNode) built.stage.parentNode.removeChild(built.stage);
+    }
+    window.addEventListener('afterprint', clean);
+    setTimeout(function () { window.print(); }, 150);
+    setTimeout(clean, 120000);
+    return Promise.resolve(true);
+  }
+
   window.NXDoc = {
     build: function (contentRoot, opts) {
       /* measure only once the webfonts are in place, or the page breaks land wrong */
       return fontsReady().then(function () { return buildSheets(contentRoot, opts || {}); });
     },
     save: save,
+    print: function (contentRoot, opts) {
+      return fontsReady().then(function () { return printSheets(contentRoot, opts || {}); });
+    },
+    titleFor: titleFor,
+    subjectOf: subjectOf,
     drop: function (built) { if (built && built.stage && built.stage.parentNode) built.stage.parentNode.removeChild(built.stage); },
     isArabic: isArabic,
     slug: slug

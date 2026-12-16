@@ -182,7 +182,8 @@
       'text-transform:uppercase;padding:5px 11px;border-radius:999px;cursor:pointer;' +
       'background:rgba(212,175,55,.10);border:1px solid var(--gold-line-soft,rgba(212,175,55,.4));color:var(--gold,#d4af37)}',
     '.ai-doc-btn:hover{background:rgba(212,175,55,.18)}',
-    '.ai-doc-btn[disabled]{opacity:.6;cursor:default}',
+    '.ai-doc-btn[disabled]{opacity:.6;cursor:default}' +
+    '.ai-doc-btn--nudge{background:rgba(212,175,55,.22);border-color:rgba(212,175,55,.7)}',
     '.ai-doc-btn svg{width:13px;height:13px;display:block}',
     '.ai-row--me{justify-content:flex-end}',
     '.ai-row--them{justify-content:flex-start}',
@@ -477,6 +478,7 @@
     if (busy || !ui) return;
     var text = String(ui.input.value || '').trim();
     if (!text && !attached) { ui.input.focus(); return; }
+    var wantsFile = FILE_INTENT.test(text);
 
     var file = attached;
     attached = null;
@@ -488,6 +490,7 @@
 
     addMine(text, file);
     var bubble = addTheirs(null);
+    bubble.__ask = text;
     var t0 = Date.now();
     var ticker = setInterval(function () {
       var s = Math.round((Date.now() - t0) / 1000);
@@ -500,8 +503,12 @@
       if (o && o.ok && o.answer) {
         bubble.textContent = '';
         bubble.appendChild(md(o.answer));
-        addDocAction(bubble);
+        var docBtn = addDocAction(bubble);
         scrollDown();
+        if (docBtn && wantsFile) {
+          setStatus('بنجهز الملف\u2026');
+          makeDoc(bubble, docBtn, true);
+        }
         thread.push({ role: 'user', content: text || '(a file)' });
         thread.push({ role: 'assistant', content: o.answer });
         thread = thread.slice(-STORE_MAX);
@@ -1054,42 +1061,59 @@
   /* ---------- a file: any answer as an A4 PDF ---------- */
 
   var DOC_ON = /[?&]doc=1/.test(location.search);
+  /* he can just ask for the file in the chat */
+  var FILE_INTENT = /(ملف|فايل|\bpdf\b|بي\s*دي\s*اف|اطبع|طباعة|\bprint\b|\bdownload\b)/i;
+  var docScript = null;
   var docLibs = null;
 
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = src;
+      sc.async = false;
+      sc.onload = function () { resolve(true); };
+      sc.onerror = function () { reject(new Error('load ' + src)); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  /* our own sheet builder: enough for printing, no heavy library */
+  function ensureDocBuilder() {
+    if (docScript) return docScript;
+    if (window.NXDoc) { docScript = Promise.resolve(window.NXDoc); return docScript; }
+    docScript = loadScript('/assets/ai-doc.js?v=9').then(function () { return window.NXDoc; });
+    return docScript;
+  }
+
+  /* the picture-and-PDF libraries, only when a PDF is asked for */
   function ensureDocLibs() {
     if (docLibs) return docLibs;
-    docLibs = new Promise(function (resolve, reject) {
-      var files = ['/assets/vendor/html2canvas.min.js', '/assets/vendor/jspdf.umd.min.js', '/assets/ai-doc.js?v=8'];
-      var i = 0;
-      (function step() {
-        if (i >= files.length) { resolve(window.NXDoc); return; }
-        var sc = document.createElement('script');
-        sc.src = files[i];
-        sc.async = false;
-        sc.onload = function () { i += 1; step(); };
-        sc.onerror = function () { reject(new Error('load')); };
-        document.head.appendChild(sc);
-      })();
+    docLibs = ensureDocBuilder().then(function () {
+      return loadScript('/assets/vendor/html2canvas.min.js')
+        .then(function () { return loadScript('/assets/vendor/jspdf.umd.min.js'); })
+        .then(function () { return window.NXDoc; });
     });
     return docLibs;
   }
 
-  function docTitleFor(bubble) {
-    var row = bubble.parentNode;
-    var prev = row && row.previousElementSibling;
-    var q = prev && prev.querySelector ? prev.querySelector('.ai-bubble--me') : null;
-    var t = q ? String(q.innerText || '').trim() : '';
-    t = t.split('\n')[0].trim().slice(0, 90);
-    return t || 'NEXAMED AI';
+  function docTitleFor(bubble, NX) {
+    var ask = bubble.__ask || '';
+    if (!ask) {
+      var row = bubble.parentNode;
+      var prev = row && row.previousElementSibling;
+      var q = prev && prev.querySelector ? prev.querySelector('.ai-bubble--me') : null;
+      ask = q ? String(q.innerText || '') : '';
+    }
+    return NX.titleFor(ask, bubble);
   }
 
-  function makeDoc(bubble, btn) {
+  function makeDoc(bubble, btn, auto) {
     var label = btn.querySelector('span');
     var base = label.textContent;
     btn.disabled = true;
     label.textContent = '\u2026';
     ensureDocLibs().then(function (NX) {
-      var title = docTitleFor(bubble);
+      var title = docTitleFor(bubble, NX);
       var dir = NX.isArabic(bubble.innerText) ? 'rtl' : 'ltr';
       return NX.build(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' }).then(function (built) {
         return NX.save(built.sheets, 'NEXAMED-' + NX.slug(title) + '.pdf', function (n, t) {
@@ -1098,12 +1122,32 @@
           NX.drop(built);
           label.textContent = base;
           btn.disabled = false;
+          if (auto) setStatus('الملف اتحفظ على جهازك.');
         });
       });
     }).catch(function () {
       label.textContent = base;
       btn.disabled = false;
-      setStatus('That file did not build on this browser. Try again.');
+      var pr = bubble.parentNode && bubble.parentNode.querySelector('.ai-print-btn');
+      if (pr) { pr.classList.add('ai-doc-btn--nudge'); pr.focus(); }
+      setStatus('That file did not build on this browser. Use the print button next to it.');
+    });
+  }
+
+  function printDoc(bubble, btn) {
+    var label = btn.querySelector('span');
+    var base = label.textContent;
+    label.textContent = '\u2026';
+    ensureDocBuilder().then(function (NX) {
+      var title = docTitleFor(bubble, NX);
+      var dir = NX.isArabic(bubble.innerText) ? 'rtl' : 'ltr';
+      return NX.print(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' }).then(function () {
+        label.textContent = base;
+        setStatus('اختار "حفظ كـ PDF" من شاشة الطباعة لو عايز ملف.');
+      });
+    }).catch(function () {
+      label.textContent = base;
+      setStatus('The print sheet did not open on this browser.');
     });
   }
 
@@ -1120,8 +1164,18 @@
       '<path d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" ' +
       'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span>';
     btn.addEventListener('click', function () { makeDoc(bubble, btn); });
+    var pr = document.createElement('button');
+    pr.type = 'button';
+    pr.className = 'ai-doc-btn ai-print-btn';
+    pr.setAttribute('aria-label', 'Print this answer');
+    pr.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M7 8V4h10v4M7 18H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v6H7z" ' +
+      'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>\u0637\u0628\u0627\u0639\u0629</span>';
+    pr.addEventListener('click', function () { printDoc(bubble, pr); });
     row.appendChild(btn);
+    row.appendChild(pr);
     bubble.parentNode.appendChild(row);
+    return btn;
   }
 
   /* ---------- start ---------- */
