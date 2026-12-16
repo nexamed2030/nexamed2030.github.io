@@ -61,13 +61,18 @@
        margin, the Arabic label, then its text on the same run, wrapping under the
        label with no second bullet. An English note is one isolated left-to-right run
        inside that block, so it is not reordered by the Arabic around it. */
-    '.nx-meta-item{position:relative;direction:rtl!important;text-align:right;padding:0 1.05em 0 0!important;margin:0 0 7px}',
+    /* A provenance note is one entry in one direction. An English note stands alone
+       with its bullet at the right margin; an Arabic line keeps its own direction with
+       the bullet as its first character, which in a right-to-left line is the right
+       margin. No Arabic label and English sentence share a line. */
+    '.nx-meta-en{display:flex;flex-direction:row-reverse;align-items:baseline;gap:7px;direction:ltr;' +
+      'text-align:right;padding:0!important;margin:0 0 7px}',
+    '.nx-meta-en .nx-meta-b{flex:0 0 auto;color:#0b1a22}',
+    '.nx-meta-en .nx-meta-t{flex:1 1 auto;text-align:right;unicode-bidi:plaintext}',
+    '.nx-meta-item{position:relative;direction:rtl!important;text-align:right;padding:0 0 0 0!important;margin:0 0 7px}',
     /* the bullet is a real character at the head of the line, so it is not drawn twice */
     '.nx-meta-item::before{content:none!important}',
     '.nx-meta-note{direction:ltr;unicode-bidi:isolate}',
-    /* a note too long to sit beside its label takes the line under it, starting at the
-       block's right margin and wrapping under the label */
-    '.nx-meta-note--block{display:block;text-align:right;padding-right:1.05em;unicode-bidi:plaintext}',
     '.nx-sheet-body table{border-collapse:collapse;width:100%;font-size:13px;margin:2px 0 12px}',
     '.nx-sheet-body th,.nx-sheet-body td{border:1px solid #ded4bd;padding:6px 8px;text-align:start;vertical-align:top}',
     '.nx-sheet-body th{background:#f6f1e4;font-weight:800;color:#0b1a22}',
@@ -315,20 +320,39 @@
       '.ai-fig figcaption{font-size:' + px(11.5) + ';padding:' + px(7) + ' ' + px(9) + '}';
   }
 
-  /* The provenance lines under an answer are Arabic labels carrying English notes.
-     Left to the page's own direction the bullet lands on the wrong side and the note
-     is reordered by the Arabic around it, so each line is set as one right-to-left
-     block and every Latin run inside it is isolated. */
-  var META_HINT = /(?:ملاحظة|معلّ?م|اتسأل|إسأل|اسأل|الامتحانات)|^[\s\u2022]*Sources?:/;
-  /* one run to the next Arabic letter: splitting an English sentence into pieces
-     lets the right-to-left line shuffle the pieces */
+  /* The provenance lines under an answer arrive as Arabic labels carrying English
+     notes. Mixed in one line they are reordered by the page's bidi, so each entry is
+     set as one thing: the note alone as an English paragraph with its bullet at the
+     right margin, or an Arabic line kept in one direction with its Latin pieces held
+     as single runs. A label with nothing after it is dropped, never printed. */
+  var META_HINT = /(?:ملاحظة|ملحوظة|معلّ?م|اتسأل|إسأل|اسأل|الامتحانات)|^[\s\u2022]*Sources?:/;
   var LATIN_RUN = /[^\u0600-\u06FF]*[A-Za-z0-9][^\u0600-\u06FF]*/g;
 
   function splitMeta(el) {
     if (!el) return el;
     if (el.querySelector('ul,ol,table,figure')) return el;
-    var t = el.textContent || '';
-    if (!isArabic(t) || !META_HINT.test(t)) return el;
+    var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!t) { if (el.parentNode) el.parentNode.removeChild(el); return null; }
+    if (!META_HINT.test(t)) return el;
+    var body = t.replace(/^[\s\u2022\-\u2013]+/, '').replace(/[\s\u2022]+$/, '').trim();
+    if (!body) { if (el.parentNode) el.parentNode.removeChild(el); return null; }
+
+    var m = /^(?:ملاحظة|ملحوظة)\s*[:\uFF1A]\s*([\s\S]+)$/.exec(body);
+    if (m && !isArabic(m[1])) {
+      el.className = 'nx-meta-en';
+      el.removeAttribute('dir');
+      el.textContent = '';
+      var b = document.createElement('span');
+      b.className = 'nx-meta-b';
+      b.textContent = '\u2022';
+      var x = document.createElement('span');
+      x.className = 'nx-meta-t';
+      x.textContent = m[1].trim();
+      el.appendChild(b);
+      el.appendChild(x);
+      return el;
+    }
+
     el.classList.add('nx-meta-item');
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
     var nodes = [];
@@ -339,17 +363,18 @@
       if (!text || !/[A-Za-z]/.test(text)) continue;
       LATIN_RUN.lastIndex = 0;
       var frag = document.createDocumentFragment();
-      var last = 0, m;
-      while ((m = LATIN_RUN.exec(text))) {
-        var run = m[0].replace(/\s+$/, '').replace(/^\s+/, ' ');
+      var last = 0, mm;
+      while ((mm = LATIN_RUN.exec(text))) {
+        var run = mm[0].replace(/\s+$/, '');
         if (!run) break;
-        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        if (mm.index > last) frag.appendChild(document.createTextNode(text.slice(last, mm.index)));
         var sp = document.createElement('span');
-        sp.className = run.length > 100 ? 'nx-meta-note nx-meta-note--block' : 'nx-meta-note';
+        sp.className = 'nx-meta-note';
         sp.setAttribute('dir', 'ltr');
-        sp.textContent = run;
+        /* a space of its own, or the Arabic and the Latin end up touching */
+        sp.textContent = /^[\s.,;:!?)\]]/.test(run) ? run : '\u00a0' + run;
         frag.appendChild(sp);
-        last = m.index + run.length;
+        last = mm.index + run.length;
         if (LATIN_RUN.lastIndex <= last) LATIN_RUN.lastIndex = last + 1;
       }
       if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
@@ -474,6 +499,7 @@
       if (b.type === 'li') {
         if (!openList || openList.__src !== b.listEl) startList(b.listEl);
         var li = splitMeta(b.node.cloneNode(true));
+        if (!li) continue;
         openList.appendChild(li);
         if (overflow(page)) {
           openList.removeChild(li);
@@ -543,6 +569,7 @@
       }
 
       var node = splitMeta(b.node.cloneNode(true));
+      if (!node) continue;
       page.body.appendChild(node);
       if (overflow(page)) {
         page.body.removeChild(node);
