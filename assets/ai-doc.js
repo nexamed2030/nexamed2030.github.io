@@ -353,8 +353,9 @@
         }
       }
     }
-    /* the accepted pass keeps its own scale: resetting it here would grow the text
-       back and clip the bottom of the sheet */
+    /* the sheets carry the scale they were measured at: the last trial's styles must
+       not be left on a pass laid out at another size, or the page is clipped or half empty */
+    applyScale(pass.scale || 1);
     return pass;
   }
 
@@ -684,7 +685,7 @@
       fi.setAttribute('dir', 'ltr');
       fi.textContent = (j + 1) + ' / ' + total;
     }
-    return { stage: stage, sheets: sheets, bodyH: bodyH };
+    return { stage: stage, sheets: sheets, bodyH: bodyH, scale: (scale || 1) };
   }
 
   function save(sheets, filename, onProgress) {
