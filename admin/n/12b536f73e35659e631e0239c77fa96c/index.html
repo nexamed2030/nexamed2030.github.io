@@ -44,8 +44,15 @@
   <textarea id="body" maxlength="200" placeholder="مثال: ملخصات الأسبوع التالت نزلت على الموقع."></textarea>
 
   <style>
+    .opt{color:#8fa3b8;font-weight:400}
+    .own-pass{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+    .own-pass h3{margin:0 0 6px;font-size:.95rem}
+    .ghost{background:none;border:1px solid rgba(212,175,55,.5);color:#e8c65a;padding:.6rem .9rem;border-radius:.7rem;font:inherit;font-size:.9rem}
     .fixed-title{font:inherit;font-size:1rem;letter-spacing:.14em;color:#d4af37;padding:.7rem .9rem;border:1px solid rgba(212,175,55,.35);border-radius:.7rem;background:rgba(212,175,55,.06)}
   </style>
+
+  <label for="pass">كلمة السر <span class="opt">(لو حطيت واحدة)</span></label>
+  <input id="pass" type="password" autocomplete="off" placeholder="اتركها فاضية لو مفيش كلمة سر">
 
   <div class="preview">
     <h4 id="pv-title">NEXAMED</h4>
@@ -59,12 +66,47 @@
   <p class="count" id="count"></p>
   <p class="status" id="status"></p>
   <p class="hint">الإرسال بيتبعت على دفعات. سيب الصفحة مفتوحة لحد ما يقول خلص.</p>
+  <div class="own-pass">
+    <h3>كلمة السر بتاعتك</h3>
+    <p class="hint">اللينك السري هو الحماية الحقيقية. لو عايز قفل زيادة، حدد كلمة سر هنا، وتقدر تغيّرها في أي وقت. لو سبتها فاضية، اللينك لوحده كفاية للإرسال.</p>
+    <label for="newpass">كلمة سر جديدة</label>
+    <input id="newpass" type="password" autocomplete="new-password" placeholder="اكتب كلمة السر الجديدة">
+    <button id="savepass" type="button" class="ghost">احفظ كلمة السر</button>
+    <p id="passstate" class="count"></p>
+  </div>
 </div>
 
 <script>
 (function () {
   var API = "https://nexamed-ai.nexamed.workers.dev";
-  var PASS = "12b536f73e35659e631e0239c77fa96c";
+  var SECRET = "12b536f73e35659e631e0239c77fa96c";
+  var pass = document.getElementById("pass");
+  var newpass = document.getElementById("newpass");
+  var savepass = document.getElementById("savepass");
+  var passstate = document.getElementById("passstate");
+
+  function showPassState(set) {
+    passstate.textContent = set ? "كلمة السر متحددة، ومطلوبة مع كل إرسال." : "مفيش كلمة سر متحددة، واللينك لوحده كافي.";
+  }
+  fetch(API + "/push/state").then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.ok) showPassState(!!d.pass);
+  }).catch(function () {});
+
+  savepass.addEventListener("click", function () {
+    var v = String(newpass.value || "").trim();
+    savepass.disabled = true;
+    fetch(API + "/push/pass", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ secret: SECRET, pass: v })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      savepass.disabled = false;
+      if (!d || !d.ok) { say("مافيش حفظ. جرّب تاني."); return; }
+      newpass.value = "";
+      showPassState(!!d.set);
+      say(d.set ? "اتحفظت كلمة السر، وهتحتاجها مع كل إرسال." : "اتشالت كلمة السر، واللينك لوحده كافي دلوقتي.");
+    }).catch(function () { savepass.disabled = false; say("الاتصال قطع. جرّب تاني."); });
+  });
   var title = document.getElementById("title");
   var body = document.getElementById("body");
   var send = document.getElementById("send");
@@ -92,7 +134,7 @@
 
 
   send.addEventListener("click", function () {
-    var p = PASS;
+    var p = String(pass.value || "").trim();
     if (!body.value.trim()) { say("اكتب الرسالة الأول."); body.focus(); return; }
 
     send.disabled = true;
@@ -104,10 +146,11 @@
       fetch(API + "/push/send", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ pass: p, title: TITLE, body: body.value, url: "/", cursor: cursor })
+        body: JSON.stringify({ secret: SECRET, pass: p, title: TITLE, body: body.value, url: "/", cursor: cursor })
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (!d || !d.ok) {
           send.disabled = false;
+          if (d && d.reason === "auth") { say("كلمة السر مش مظبوطة."); if (pass) pass.focus(); return; }
           say("الإرسال مافيش نجح. جرّب تاني.");
           return;
         }
