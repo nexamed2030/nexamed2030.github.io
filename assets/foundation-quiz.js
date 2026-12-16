@@ -419,6 +419,18 @@
   });
   byId('backToSetup').addEventListener('click', () => { byId('resultsView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); });
   byId('retryExam').addEventListener('click', () => { setMode('exam'); byId('startExam').click(); });
+  /* a link from the assistant opens that question where it sits in the bank, rather
+     than a copy of it: one question, in the same practice view */
+  (function deepLink() {
+    const m = /[?&]q=([^&]+)/.exec(location.search);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    const q = (window.FOUNDATION_QUESTIONS || []).find((x) => x.id === id);
+    if (!q) return;
+    state.mode = 'practice'; state.list = [q]; state.index = 0; state.answers = {}; state.reviewed = false;
+    buildIndex(); openQuestionView(); renderQuestion();
+  })();
+
   const optOut = byId('cohortOptOut');
   if (optOut && cohort()) {
     optOut.checked = cohort().optedOut();

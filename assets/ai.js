@@ -180,6 +180,9 @@
     '.ai-row{display:flex}',
     '.ai-row--them{flex-wrap:wrap}',
     '.ai-doc-row{width:100%;margin:6px 0 2px}',
+    '.ai-testline{margin:8px 2px 2px;font-size:.86rem;color:#3f4d57}',
+    '.ai-testline a{color:#7c5310;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(124,83,16,.35)}',
+    '.ai-testline em{font-style:normal;opacity:.7}',
     '.ai-doc-btn--busy{opacity:.65;cursor:progress}',
     '.ai-doc-btn[disabled]{opacity:.65}',
     '.ai-doc-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.74rem;letter-spacing:.08em;' +
@@ -519,6 +522,8 @@
         bubble.textContent = '';
         bubble.appendChild(md(o.answer));
         if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
+        /* the demo answer is pinned and recorded: nothing is appended under it */
+        if (!o.pinned) showPointer(bubble, text);
         var docBtn = addDocAction(bubble);
         scrollDown();
         if (docBtn && wantsFile) {
@@ -1362,6 +1367,59 @@
   else start();
 
   /* the material, for grounding the answer */
+  /* his 455 explanations, loaded last and in the background: a first answer never waits
+     on them, and they are only ever used to point at a question, never as an answer */
+  var EXPLAIN = null;
+  var EXPLAIN_URL = '/assets/materials/foundation-explanations-index.json?v=1';
+  function loadExplanations() {
+    if (EXPLAIN !== null) return;
+    EXPLAIN = [];
+    fetch(EXPLAIN_URL, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+      var items = (d && d.items) || [];
+      for (var i = 0; i < items.length; i += 1) {
+        items[i].norm = arNorm(String(items[i].l || '') + ' ' + String(items[i].x || '')).toLowerCase();
+      }
+      EXPLAIN = items;
+    }).catch(function () { EXPLAIN = []; });
+  }
+
+  /* a pointer is only worth showing when the explanation really covers what was asked:
+     most of the question's words, and the one it is about among them */
+  function questionPointer(asked) {
+    if (!EXPLAIN || !EXPLAIN.length) return null;
+    var ts = terms(asked);
+    if (ts.length < 2) return null;
+    var best = null, bestScore = 0;
+    for (var i = 0; i < EXPLAIN.length; i += 1) {
+      var it = EXPLAIN[i];
+      var sc = 0;
+      for (var t = 0; t < ts.length; t += 1) if (it.norm.indexOf(ts[t]) !== -1) sc += 1;
+      if (sc > bestScore) { bestScore = sc; best = it; }
+    }
+    var need = ts.length >= 4 ? 3 : 2;
+    if (!best || bestScore < need) return null;
+    return best;
+  }
+
+  function showPointer(bubble, asked) {
+    if (!bubble || !EXPLAIN) return;
+    var hit = questionPointer(asked);
+    if (!hit) return;
+    if (bubble.parentNode.querySelector('.ai-testline')) return;
+    var ar = /[\u0600-\u06FF]/.test(String(asked || ''));
+    var row = document.createElement('div');
+    row.className = 'ai-testline';
+    var lead = document.createElement('span');
+    lead.textContent = ar ? 'السؤال اللي بيختبر ده: ' : 'The question that tests this: ';
+    var a = document.createElement('a');
+    a.href = '/foundation-quiz/all/?q=' + encodeURIComponent(hit.id);
+    a.textContent = hit.l || (ar ? 'سؤال في البنك' : 'a question in the bank');
+    var meta = document.createElement('em');
+    meta.textContent = hit.src ? ' \u00b7 ' + hit.src : '';
+    row.appendChild(lead); row.appendChild(a); row.appendChild(meta);
+    bubble.parentNode.insertBefore(row, bubble.nextSibling);
+  }
+
   materialReady = fetch(CARD_INDEX + '?v=2', { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) { if (data && data.cards) cards = data.cards; })
@@ -1372,6 +1430,6 @@
         .then(function (data) { if (data && data.docs) pages = data.docs; })
         .catch(function () {});
     })
-    .then(function () { materialDone = true; })
-    .catch(function () { materialDone = true; });
+    .then(function () { materialDone = true; setTimeout(loadExplanations, 800); })
+    .catch(function () { materialDone = true; setTimeout(loadExplanations, 800); });
 })();
