@@ -920,13 +920,13 @@
     var floor = best * 0.5;
 
     var out = [];
-    for (var c = 0; c < cardHits.length && out.length < 3; c += 1) {
+    for (var c = 0; c < cardHits.length && out.length < 6; c += 1) {
       if (cardHits[c].sc < floor) break;
       var card = cardHits[c].u.ref;
       out.push({ q: card.q, a: card.a });
     }
     var picked = 0;
-    for (var d = 0; d < docHits.length && picked < 2; d += 1) {
+    for (var d = 0; d < docHits.length && picked < 3; d += 1) {
       if (docHits[d].sc < floor) break;
       var doc = docHits[d].u.ref;
       var page = bestPage(doc, ts, idf);
