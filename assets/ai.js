@@ -1006,6 +1006,23 @@
          the page happens to phrase differently is no longer proof the material is silent. */
       var need = 2;
       if (covered < need) return [];
+      /* a question carries a word that is rare in the whole index, and that word is what
+         it is about: if the best hit has none of those rare words, the material is not
+         about this question, however many common words it shares. This is what stops a
+         card being recited for a drug the material has never heard of. */
+      var rare = [], rareCap = Math.max(3, Math.floor(list.length * 0.08));
+      for (var rt = 0; rt < ts.length; rt += 1) {
+        var rdf = 0;
+        for (var ru = 0; ru < list.length; ru += 1) if (list[ru].low.indexOf(ts[rt]) !== -1 || (list[ru].norm && list[ru].norm.indexOf(ts[rt]) !== -1)) rdf += 1;
+        if (rdf > 0 && rdf <= rareCap) rare.push(ts[rt]);
+      }
+      if (rare.length) {
+        var hasRare = false;
+        for (var rr = 0; rr < rare.length; rr += 1) {
+          if (top.low.indexOf(rare[rr]) !== -1 || (top.norm && top.norm.indexOf(rare[rr]) !== -1)) { hasRare = true; break; }
+        }
+        if (!hasRare) return [];
+      }
     }
     var floor = best * 0.5;
 
