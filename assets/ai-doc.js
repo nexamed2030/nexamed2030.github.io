@@ -65,10 +65,12 @@
        with its bullet at the right margin; an Arabic line keeps its own direction with
        the bullet as its first character, which in a right-to-left line is the right
        margin. No Arabic label and English sentence share a line. */
-    '.nx-meta-en{display:flex;flex-direction:row-reverse;align-items:baseline;gap:7px;direction:ltr;' +
-      'text-align:right;padding:0!important;margin:0 0 7px}',
-    '.nx-meta-en .nx-meta-b{flex:0 0 auto;color:#0b1a22}',
-    '.nx-meta-en .nx-meta-t{flex:1 1 auto;text-align:right;unicode-bidi:plaintext}',
+    /* an English note reads the way the rest of an English page reads: left margin,
+       bullet on the left, wrapped lines hanging under the text. Only the Arabic lines
+       run the other way, because that is how Arabic is read. */
+    '.nx-meta-en{display:block;direction:ltr;text-align:left;padding:0 0 0 1.05em!important;' +
+      'text-indent:-1.05em;margin:0 0 7px;unicode-bidi:plaintext}',
+    '.nx-meta-en::before{content:none!important}',
     '.nx-meta-item{position:relative;direction:rtl!important;text-align:right;padding:0 0 0 0!important;margin:0 0 7px}',
     /* the bullet is a real character at the head of the line, so it is not drawn twice */
     '.nx-meta-item::before{content:none!important}',
@@ -341,15 +343,7 @@
     if (m && !isArabic(m[1])) {
       el.className = 'nx-meta-en';
       el.removeAttribute('dir');
-      el.textContent = '';
-      var b = document.createElement('span');
-      b.className = 'nx-meta-b';
-      b.textContent = '\u2022';
-      var x = document.createElement('span');
-      x.className = 'nx-meta-t';
-      x.textContent = m[1].trim();
-      el.appendChild(b);
-      el.appendChild(x);
+      el.textContent = '\u2022\u00a0' + m[1].trim();
       return el;
     }
 
