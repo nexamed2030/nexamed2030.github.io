@@ -932,7 +932,10 @@
     for (var c = 0; c < cardHits.length && out.length < 6; c += 1) {
       if (cardHits[c].sc < floor) break;
       var card = cardHits[c].u.ref;
-      out.push({ q: card.q, a: card.a });
+      /* the exam frequency, the TODAY flag and the note on where a figure came from
+         travel with the card: they are what tells a student how hard to study it and
+         what stops them quoting a built number as if it were stated */
+      out.push({ q: card.q, a: card.a, mult: card.mult, today: card.today, note: card.note });
     }
     var picked = 0;
     for (var d = 0; d < docHits.length && picked < 3; d += 1) {
