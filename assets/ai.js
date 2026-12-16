@@ -558,13 +558,33 @@
     }
 
     var messages = thread.slice(-HISTORY_TURNS).concat([{ role: 'user', content: text }]);
-    var fresh = contextFor(text) || [];
-    if (fresh.length) lastCtx = fresh;
-    var reuse = fresh.length ? fresh : (String(text || '').trim().split(/\s+/).length <= 6 ? lastCtx : []);
-    fetch(API + '/chat', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: messages, cards: reuse, topics: topicIndex() })
+    /* his cards and books are Arabic. A question asked in English is translated once,
+       for retrieval only, and matched against that index; the answer is written in the
+       language the student used. No second index, and the doubt label keeps its meaning:
+       it fires only when the Arabic retrieval really is empty. */
+    function contextForAny(q) {
+      var direct = contextFor(q) || [];
+      if (direct.length || /[\u0600-\u06FF]/.test(q)) return Promise.resolve(direct);
+      return fetch(API + '/translate', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text: q })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        var ar = (d && d.ar) || '';
+        if (!ar) return [];
+        return contextFor(ar) || [];
+      }).catch(function () { return []; });
+    }
+
+    contextForAny(text).then(function (fresh) {
+      fresh = fresh || [];
+      if (fresh.length) lastCtx = fresh;
+      var reuse = fresh.length ? fresh : (String(text || '').trim().split(/\s+/).length <= 6 ? lastCtx : []);
+      return fetch(API + '/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages: messages, cards: reuse, topics: topicIndex() })
+      });
     }).then(function (r) { return r.json(); }).then(done).catch(fail);
   }
 
