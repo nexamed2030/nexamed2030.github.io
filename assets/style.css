@@ -2907,3 +2907,21 @@ a.mat-row:hover, a.mat-row:focus-visible { border-color: var(--gold-line); backg
   html.nx-fade body { animation: nx-page-in 200ms ease-out both; }
   html.nx-fade.nx-leaving body { animation: nx-page-out 160ms ease-in both; }
 }
+
+/* the splash: the mark and the wordmark on the site's own paper colour, on the
+   first page a reader opens in a session and never again. It sits over the page
+   for 640ms while the page loads underneath, never takes a tap, and hides
+   itself through the animation whether or not a script ever runs. */
+@keyframes nx-splash { 0%, 55% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-6px); visibility: hidden; } }
+html.nx-splash::before,
+html.nx-splash::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  animation: nx-splash 640ms ease-in both;
+}
+html.nx-splash::before { z-index: 9000; background: var(--bg); }
+html.nx-splash::after {
+  z-index: 9001; content: "NEXAMED";
+  display: grid; place-items: center; padding-top: 104px;
+  font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: 0.2em; color: var(--ink);
+  background: url(/assets/logo-mark.png) no-repeat center calc(50% - 44px) / 76px 76px;
+}
