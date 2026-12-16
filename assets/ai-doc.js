@@ -57,10 +57,17 @@
     '.nx-sheet-body strong{font-weight:800;color:#0b1a22}',
     /* a footnote that carries an Arabic label and an English note: each half keeps a
        line of its own rather than the pair wrapping into two ragged ones */
-    '.nx-meta-item{padding-left:0!important;padding-right:0!important}',
+    /* a provenance footnote is one block that reads right to left: bullet at the right
+       margin, the Arabic label, then its text on the same run, wrapping under the
+       label with no second bullet. An English note is one isolated left-to-right run
+       inside that block, so it is not reordered by the Arabic around it. */
+    '.nx-meta-item{position:relative;direction:rtl!important;text-align:right;padding:0 1.05em 0 0!important;margin:0 0 7px}',
+    /* the bullet is a real character at the head of the line, so it is not drawn twice */
     '.nx-meta-item::before{content:none!important}',
-    '.nx-meta-label{display:block;white-space:nowrap;margin-bottom:2px}',
-    '.nx-meta-note{display:block;direction:ltr;text-align:left;unicode-bidi:plaintext;white-space:normal;padding-inline-start:1.05em}',
+    '.nx-meta-note{direction:ltr;unicode-bidi:isolate}',
+    /* a note too long to sit beside its label takes the line under it, starting at the
+       block's right margin and wrapping under the label */
+    '.nx-meta-note--block{display:block;text-align:right;padding-right:1.05em;unicode-bidi:plaintext}',
     '.nx-sheet-body table{border-collapse:collapse;width:100%;font-size:13px;margin:2px 0 12px}',
     '.nx-sheet-body th,.nx-sheet-body td{border:1px solid #ded4bd;padding:6px 8px;text-align:start;vertical-align:top}',
     '.nx-sheet-body th{background:#f6f1e4;font-weight:800;color:#0b1a22}',
@@ -308,28 +315,46 @@
       '.ai-fig figcaption{font-size:' + px(11.5) + ';padding:' + px(7) + ' ' + px(9) + '}';
   }
 
-  /* "ملاحظة: <english note>" on one line wraps into two ragged halves on an Arabic
-     page. The label keeps its own line and the note takes the line under it. */
+  /* The provenance lines under an answer are Arabic labels carrying English notes.
+     Left to the page's own direction the bullet lands on the wrong side and the note
+     is reordered by the Arabic around it, so each line is set as one right-to-left
+     block and every Latin run inside it is isolated. */
+  var META_HINT = /(?:ملاحظة|معلّ?م|اتسأل|إسأل|اسأل|الامتحانات)|^[\s\u2022]*Sources?:/;
+  /* one run to the next Arabic letter: splitting an English sentence into pieces
+     lets the right-to-left line shuffle the pieces */
+  var LATIN_RUN = /[^\u0600-\u06FF]*[A-Za-z0-9][^\u0600-\u06FF]*/g;
+
   function splitMeta(el) {
     if (!el) return el;
-    /* a nested list or a table inside is not a footnote: leave those alone */
     if (el.querySelector('ul,ol,table,figure')) return el;
     var t = el.textContent || '';
-    var m = /^[\s\u2022\-\u2013]*([\u0600-\u06FF][\u0600-\u06FF\s\u064B-\u065F\u060C]{1,30}?)\s*[:\uFF1A]\s*(.+)$/.exec(t);
-    if (!m) return el;
-    var rest = m[2];
-    if (isArabic(rest) || dirFor(rest) !== 'ltr') return el;
+    if (!isArabic(t) || !META_HINT.test(t)) return el;
     el.classList.add('nx-meta-item');
-    var lbl = document.createElement('span');
-    lbl.className = 'nx-meta-label';
-    lbl.textContent = '\u2022 ' + m[1] + ':';
-    var note = document.createElement('span');
-    note.className = 'nx-meta-note';
-    note.setAttribute('dir', 'ltr');
-    note.textContent = rest;
-    el.textContent = '';
-    el.appendChild(lbl);
-    el.appendChild(note);
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (var i2 = 0; i2 < nodes.length; i2 += 1) {
+      var node = nodes[i2];
+      var text = node.nodeValue;
+      if (!text || !/[A-Za-z]/.test(text)) continue;
+      LATIN_RUN.lastIndex = 0;
+      var frag = document.createDocumentFragment();
+      var last = 0, m;
+      while ((m = LATIN_RUN.exec(text))) {
+        var run = m[0].replace(/\s+$/, '').replace(/^\s+/, ' ');
+        if (!run) break;
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var sp = document.createElement('span');
+        sp.className = run.length > 100 ? 'nx-meta-note nx-meta-note--block' : 'nx-meta-note';
+        sp.setAttribute('dir', 'ltr');
+        sp.textContent = run;
+        frag.appendChild(sp);
+        last = m.index + run.length;
+        if (LATIN_RUN.lastIndex <= last) LATIN_RUN.lastIndex = last + 1;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    }
     return el;
   }
 
