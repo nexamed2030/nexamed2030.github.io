@@ -304,7 +304,7 @@
       '.nx-sheet-body ul,.nx-sheet-body ol{margin-bottom:' + px(10) + '}' +
       '.nx-sheet-body table{font-size:' + px(13) + '}' +
       '.nx-sheet-body th,.nx-sheet-body td{padding:' + px(6) + ' ' + px(8) + '}' +
-      '.ai-fig{max-width:' + px(420) + '}' +
+      '.ai-fig{max-width:' + px(386) + '}' +
       '.ai-fig figcaption{font-size:' + px(11.5) + ';padding:' + px(7) + ' ' + px(9) + '}';
   }
 
@@ -345,7 +345,7 @@
         ? Math.round(lb.lastElementChild.getBoundingClientRect().bottom - lb.getBoundingClientRect().top)
         : 0;
       if (used < pass.bodyH * 0.55) {
-        var scales = [0.94, 0.88, 0.82];
+        var scales = [0.94, 0.88, 0.82, 0.76];
         for (var si = 0; si < scales.length; si += 1) {
           var trial = buildPass(contentRoot, opts, scales[si]);
           if (trial.sheets.length < pass.sheets.length) { pass = trial; break; }
