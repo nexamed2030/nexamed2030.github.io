@@ -201,6 +201,13 @@
             idx += 1;
           }
           if (!added) {
+            /* nothing fits: move the table to a fresh page, unless the page is already empty
+               (then the row itself is taller than a page and we keep it rather than lose it) */
+            if (page.body.children.length > 1) {
+              page.body.removeChild(wrap);
+              newSheet();
+              continue;
+            }
             tb.appendChild(parts.rows[idx].cloneNode(true));
             idx += 1;
           }
