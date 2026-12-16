@@ -1000,7 +1000,7 @@
       /* the best hit has to carry the question, not just one of its words: two of them
          when the question has three or more, one when it is short. One rare word that
          the page happens to phrase differently is no longer proof the material is silent. */
-      var need = ts.length >= 3 ? 2 : 1;
+      var need = 2;
       if (covered < need) return [];
     }
     var floor = best * 0.5;
