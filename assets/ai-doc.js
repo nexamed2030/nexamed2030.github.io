@@ -473,7 +473,9 @@
 
     /* a block keeps its own direction (set below); wrapping runs inside it fights the
        browser's own bidi, so the runs are left alone */
-    if (opts.isolateRuns === true) isolateRuns(opts.dir === 'rtl' ? 'rtl' : 'ltr');
+    /* in an Arabic line a Latin term, a bracketed group and a comparison are isolated
+       so they are never mirrored: ")1.1 g/dL <(" must print as "(< 1.1 g/dL)" */
+    if (opts.dir === 'rtl') isolateRuns('rtl');
     /* the raster step lays a line out by the element's own direction, so give every
        block the direction of the language it is written in */
     for (var k4 = 0; k4 < sheets.length; k4 += 1) {
