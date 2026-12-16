@@ -982,6 +982,10 @@
 
     var best = Math.max(cardHits.length ? cardHits[0].sc : 0, docHits.length ? docHits[0].sc : 0);
     if (best <= 0) return [];
+    /* a hit that only shares one common word is not an answer to the question, and
+       reciting it reads as the assistant guessing. Below this it says it is unsure. */
+    var MIN_SCORE = 3.2;
+    if (best < MIN_SCORE) return [];
     /* one shared word is not an answer: the best hit must carry at least two of the
        question's words, so an uncovered question falls through to "not in the summary"
        instead of dragging back a card that only shares a common word */
@@ -1020,7 +1024,8 @@
       var doc = docHits[d].u.ref;
       var page = bestPage(doc, ts, idf);
       if (!page) continue;
-      out.push({ q: (doc.s || '') + ': ' + (doc.t || ''), a: [excerpt(page, ts, idf)] });
+      out.push({ q: (doc.s || '') + ': ' + (doc.t || ''), a: [excerpt(page, ts, idf)],
+                 src: [doc.s, doc.t].filter(Boolean).join(' \u2014 ') });
       picked += 1;
     }
     return out;
