@@ -37,9 +37,6 @@
   <h1>إرسال إشعار</h1>
   <p class="sub">بيوصل للموبايلات اللي فعّلت الإشعارات، حتى لو الموقع مقفول.</p>
 
-  <label for="pass">كلمة السر</label>
-  <input id="pass" type="password" autocomplete="current-password" placeholder="بتتكتب مرة واحدة على الجهاز ده">
-
   <label>العنوان</label>
   <div class="fixed-title" id="title">NEXAMED</div>
 
@@ -57,7 +54,6 @@
 
   <div class="row">
     <button id="send" type="button">ابعت للكل</button>
-    <button id="clear" class="ghost" type="button">امسح كلمة السر من الجهاز</button>
   </div>
 
   <p class="count" id="count"></p>
@@ -68,22 +64,16 @@
 <script>
 (function () {
   var API = "https://nexamed-ai.nexamed.workers.dev";
-  var PASS_KEY = "nexamed.push.admin";
-  var pass = document.getElementById("pass");
+  var PASS = "12b536f73e35659e631e0239c77fa96c";
   var title = document.getElementById("title");
   var body = document.getElementById("body");
   var send = document.getElementById("send");
-  var clear = document.getElementById("clear");
   var status = document.getElementById("status");
   var count = document.getElementById("count");
   var TITLE = "NEXAMED";
   var pvTitle = document.getElementById("pv-title");
   var pvBody = document.getElementById("pv-body");
 
-  try {
-    var saved = localStorage.getItem(PASS_KEY);
-    if (saved) pass.value = saved;
-  } catch (e) { /* private mode */ }
 
   function say(html) { status.innerHTML = html; }
   function preview() {
@@ -100,17 +90,10 @@
   }
   loadCount();
 
-  clear.addEventListener("click", function () {
-    try { localStorage.removeItem(PASS_KEY); } catch (e) { /* nothing */ }
-    pass.value = "";
-    say("اتمسحت كلمة السر من الجهاز.");
-  });
 
   send.addEventListener("click", function () {
-    var p = pass.value.trim();
-    if (!p) { say("اكتب كلمة السر الأول."); pass.focus(); return; }
+    var p = PASS;
     if (!body.value.trim()) { say("اكتب الرسالة الأول."); body.focus(); return; }
-    try { localStorage.setItem(PASS_KEY, p); } catch (e) { /* private mode */ }
 
     send.disabled = true;
     var total = 0, gone = 0, cursor = "", rounds = 0;
@@ -125,8 +108,7 @@
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (!d || !d.ok) {
           send.disabled = false;
-          if (d && d.reason === "auth") say("كلمة السر غلط.");
-          else say("الإرسال مافيش نجح. جرّب تاني.");
+          say("الإرسال مافيش نجح. جرّب تاني.");
           return;
         }
         total += d.sent || 0;

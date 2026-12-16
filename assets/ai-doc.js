@@ -35,6 +35,8 @@
        native marker on the wrong side of an Arabic line */
     '.nx-sheet-body ul,.nx-sheet-body ol{margin:0 0 10px;padding:0;list-style:none}',
     '.nx-sheet-body li{position:relative;margin:0 0 5px}',
+    '.nx-sheet-body p,.nx-sheet-body li,.nx-sheet-body h4,.nx-sheet-body td,.nx-sheet-body th{unicode-bidi:plaintext}',
+    '.nx-iso{unicode-bidi:isolate}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul,.nx-sheet[dir="rtl"] .nx-sheet-body ol,.nx-sheet[dir="rtl"] .nx-sheet-body li{direction:rtl!important;text-align:start}',
     '.nx-sheet[dir="ltr"] .nx-sheet-body ul,.nx-sheet[dir="ltr"] .nx-sheet-body ol,.nx-sheet[dir="ltr"] .nx-sheet-body li{direction:ltr}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li{padding-right:1.05em}',
@@ -75,7 +77,10 @@
     var s = String(t || '');
     var ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
     var la = (s.match(/[A-Za-z]/g) || []).length;
-    return ar > la ? 'rtl' : 'ltr';
+    if (!ar && !la) return 'ltr';
+    /* a page written in Arabic about medicine is full of English terms: a quarter of
+       the letters being Arabic is enough to make it an Arabic page */
+    return ar / (ar + la) >= 0.25 ? 'rtl' : 'ltr';
   }
 
   var LATIN_STOP = /^(?:the|a|an|of|and|or|is|are|was|were|it|its|this|that|these|those|in|on|at|for|to|with|from|by|as|be|been|being|here|there|which|what|when|where|why|how|you|your|we|our|they|their|he|she|his|her|i|not|no|but|so|if|then|than|about|into|over|under|more|most|less|least|can|could|will|would|should|may|might|must|do|does|did|has|have|had|also|only|just|very|see|note|notes|summary|overview|intro|introduction)$/i;
@@ -117,6 +122,7 @@
     var filler = /\s+(?:بالتفصيل الممل|بالتفصيل|بالتفصيل|كاملاً|كامل|شامل|in detail|please)\s*$/i;
     for (var i = 0; i < 8; i += 1) { var b = t; t = t.replace(polite, '').replace(ask, '').trim(); if (t === b) break; }
     for (var j = 0; j < 4; j += 1) { var b2 = t; t = t.replace(filler, '').trim(); if (t === b2) break; }
+    t = t.replace(/\s*(?:بالعربي|بالعربى|باللغة العربية|in arabic)\s*/gi, ' ').replace(/\s*(?:من فضلك|لو سمحت|please)\s*/gi, ' ').replace(/\s+/g, ' ');
     t = t.replace(/\s+(?:و|أو|and|or)\s*$/i, '').replace(/^[\s\-–—]+|[\s\-–—]+$/g, '');
     var w = t.split(' ').filter(function (x) { return x; });
     if (w.length > 8) t = w.slice(0, 8).join(' ');
@@ -127,6 +133,24 @@
     var s = String(t || '').replace(/^(?:the|a|an)\s+/i, '').trim();
     if (!s) return '';
     return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function subjectFromAnswer(root) {
+    if (!root || !root.querySelector) return '';
+    function clean(t) {
+      return String(t || '').replace(/[:：.،]+\s*$/, '').replace(/\s+/g, ' ').trim();
+    }
+    function ok(t) {
+      var words = t.split(' ').filter(function (w) { return w && !LATIN_STOP.test(w) && !SECTION_WORD.test(w); });
+      if (!words.length) return '';
+      if (words.join(' ').replace(/[^A-Za-z]/g, '').length < 4) return '';
+      return words.slice(0, 4).join(' ');
+    }
+    var strong = root.querySelector('strong, b');
+    if (strong) { var st = ok(clean(strong.textContent)); if (st) return st; }
+    var h = root.querySelector('h1,h2,h3,h4,h5,h6');
+    if (h) { var ht = ok(clean(h.textContent)); if (ht) return ht; }
+    return latinSubject(root);
   }
 
   function titleFor(question, root, dir) {
@@ -140,13 +164,19 @@
     }
     /* he asked in Arabic and the page came out in English: name it from the answer */
     if (dir === 'ltr') {
-      var fromAnswer = tidyTitle(latinSubject(root));
+      /* the term the answer itself puts first is the subject: the first bold term,
+         then the first heading, then the one the opening line names */
+      var fromAnswer = tidyTitle(subjectFromAnswer(root));
       if (fromAnswer) return fromAnswer;
     }
     var t = subjectOf(q);
     if (!t && root && root.querySelector) {
       var h = root.querySelector('h1,h2,h3,h4,h5,h6');
       if (h) t = subjectOf(h.textContent);
+    }
+    if (!t && root && root.innerText) {
+      var arHead = (String(root.innerText).match(/^[^\n]*[\u0600-\u06FF][^\n]*/) || [''])[0];
+      if (arHead) t = subjectOf(arHead);
     }
     if (!t && root) t = latinSubject(root);
     return t || 'NEXAMED AI';
@@ -394,6 +424,67 @@
     for (var round = 0; round < 3; round += 1) {
       orphans();
       spillOver();
+    }
+
+    /* one Arabic sentence in an English page, or one English term in an Arabic
+       sentence, must read as itself and not be reordered by the line around it */
+    var RTL_RUN = /[\u0600-\u06FF][\u0600-\u06FF\u064B-\u065F\s،؛؟\u060C]*/g;
+    var LTR_RUN = /[A-Za-z0-9][A-Za-z0-9A-Za-z0-9'\u2019.\-%\/+()<>\u2264\u2265=:,\s]*/g;
+    function isolateRuns(sheetDir) {
+      var re = sheetDir === 'rtl' ? LTR_RUN : RTL_RUN;
+      var runDir = sheetDir === 'rtl' ? 'ltr' : 'rtl';
+      for (var k3 = 0; k3 < sheets.length; k3 += 1) {
+        var body = sheets[k3].body;
+        var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null, false);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (var n = 0; n < nodes.length; n += 1) {
+          var node = nodes[n];
+          var text = node.nodeValue;
+          if (!text || !text.replace(/\s/g, '')) continue;
+          re.lastIndex = 0;
+          if (!re.test(text)) continue;
+          re.lastIndex = 0;
+          var frag = document.createDocumentFragment();
+          var last = 0, m;
+          while ((m = re.exec(text))) {
+            var run = m[0];
+            if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+            var span = document.createElement('span');
+            span.className = 'nx-iso';
+            span.setAttribute('dir', runDir);
+            span.textContent = run;
+            frag.appendChild(span);
+            last = m.index + run.length;
+            if (re.lastIndex === m.index) re.lastIndex += 1;
+          }
+          if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+          if (node.parentNode) node.parentNode.replaceChild(frag, node);
+        }
+      }
+    }
+
+    /* a block keeps its own direction (set below); wrapping runs inside it fights the
+       browser's own bidi, so the runs are left alone */
+    if (opts.isolateRuns === true) isolateRuns(opts.dir === 'rtl' ? 'rtl' : 'ltr');
+    /* the raster step lays a line out by the element's own direction, so give every
+       block the direction of the language it is written in */
+    for (var k4 = 0; k4 < sheets.length; k4 += 1) {
+      var blocks4 = sheets[k4].body.querySelectorAll('p,h4,td,th');
+      for (var q4 = 0; q4 < blocks4.length; q4 += 1) {
+        var el4 = blocks4[q4];
+        var txt4 = String(el4.textContent || '');
+        var ar4 = (txt4.match(/[\u0600-\u06FF]/g) || []).length;
+        var la4 = (txt4.match(/[A-Za-z]/g) || []).length;
+        if (!ar4 && !la4) continue;
+        var own = (ar4 / (ar4 + la4)) >= 0.25 ? 'rtl' : 'ltr';
+        /* the personal opening line belongs to the chat. In a file of the other
+           language the raster step cannot lay that one line out the other way round,
+           so it is left out of the file rather than printed scrambled */
+        var isOpener = el4.tagName === 'P' && el4 === sheets[k4].body.children[1] && own !== (opts.dir === 'rtl' ? 'rtl' : 'ltr');
+        if (isOpener) { el4.parentNode.removeChild(el4); continue; }
+        el4.setAttribute('dir', own);
+      }
     }
 
     var total = sheets.length;
