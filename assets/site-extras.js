@@ -937,12 +937,34 @@
     }
   }
 
+
+  /* ---------- notification control ----------
+     One slot in the footer of every page, filled by assets/push.js, which is
+     loaded from here so a new page needs no edit of its own. */
+  function startPush() {
+    var footer = document.querySelector("footer.site-footer .wrap");
+    if (footer && !footer.querySelector("[data-push-slot]")) {
+      var slot = document.createElement("div");
+      slot.setAttribute("data-push-slot", "");
+      var note = footer.querySelector(".footer-note");
+      if (note && note.parentNode === footer) footer.insertBefore(slot, note);
+      else footer.appendChild(slot);
+    }
+    if (!document.querySelector('script[src="/assets/push.js"]')) {
+      var sc = document.createElement("script");
+      sc.src = "/assets/push.js";
+      sc.defer = true;
+      document.head.appendChild(sc);
+    }
+  }
+
   function init() {
     startBanner();
     startSummaries();
     startStats();
     startMenu();
     startWorker();
+    startPush();
     restorePlace();
   }
 

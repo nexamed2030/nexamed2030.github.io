@@ -1,30 +1,35 @@
 /* NEXAMED notifications.
-   One card, once, in the student's own language, only after they have spent a
-   little time on the site. The browser prompt never appears on its own. */
+   One permanent control, never a dialog out of nowhere: the browser prompt only
+   runs inside the student's own tap on it. Five states, and the wording is the
+   product: not-asked/turned-off, on, blocked at browser level, iPhone in Safari
+   that is not on the Home Screen yet, and unsupported where the control is
+   hidden entirely rather than shown dead. */
 (function () {
   "use strict";
 
   var API = "https://nexamed-ai.nexamed.workers.dev";
-  var ASKED = "nexamed.push.asked";     /* "yes" | "no" */
-  var SEEN = "nexamed.push.visits";     /* session counter */
-  var asked = null;
-  try { asked = localStorage.getItem(ASKED); } catch (e) { asked = null; }
-
-  function supported() {
-    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-  }
+  var SLOT = "[data-push-slot]";
 
   function isStandalone() {
     return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
       window.navigator.standalone === true;
   }
-
   function isIOS() {
     var ua = navigator.userAgent || "";
     return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   }
-
-  function remember(v) { try { localStorage.setItem(ASKED, v); } catch (e) { /* private mode */ } }
+  function isInApp() {
+    return /FBAN|FBAV|Instagram|Telegram|Line\/|Twitter/i.test(navigator.userAgent || "");
+  }
+  /* PushManager and Notification exist in a normal tab; on iOS Safari in a tab
+     they are missing until the site runs from the Home Screen, which is why the
+     iPhone state is decided before any of that is checked. */
+  function hasApi() {
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+  function permission() {
+    try { return Notification.permission; } catch (e) { return "denied"; }
+  }
 
   function keyBytes(base64) {
     var b64 = String(base64).replace(/-/g, "+").replace(/_/g, "/");
@@ -32,6 +37,12 @@
     var out = new Uint8Array(raw.length);
     for (var i = 0; i < raw.length; i += 1) out[i] = raw.charCodeAt(i);
     return out;
+  }
+
+  function currentSub() {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription();
+    });
   }
 
   function subscribe() {
@@ -52,21 +63,40 @@
     });
   }
 
+  function unsubscribe() {
+    return currentSub().then(function (sub) {
+      if (!sub) return null;
+      var endpoint = sub.endpoint;
+      return sub.unsubscribe().then(function () {
+        return fetch(API + "/push/unsubscribe", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ endpoint: endpoint })
+        }).catch(function () { /* the phone is off the list either way */ });
+      });
+    });
+  }
+
   var CSS = [
-    ".nx-push{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:520px;margin:0 auto;" +
-      "background:#0a2129;color:#eef3f8;border:1px solid rgba(212,175,55,.45);border-radius:16px;" +
-      "box-shadow:0 18px 48px rgba(0,0,0,.45);padding:16px 16px 14px;font-family:'Noto Sans Arabic',Manrope,sans-serif;" +
-      "direction:rtl;text-align:right}",
-    ".nx-push h3{margin:0 0 6px;font-size:1rem;font-weight:800;color:#fff}",
-    ".nx-push p{margin:0 0 12px;font-size:.88rem;line-height:1.6;color:#cfd8e3}",
-    ".nx-push-actions{display:flex;gap:8px;flex-wrap:wrap}",
-    ".nx-push button{font:inherit;font-size:.86rem;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid transparent}",
-    ".nx-push-yes{background:#d4af37;color:#20180a;font-weight:700}",
-    ".nx-push-no{background:transparent;color:#cfd8e3;border-color:rgba(255,255,255,.22)}",
-    ".nx-push-close{position:absolute;top:8px;left:10px;background:none;border:0;color:#9fb0c0;font-size:1.1rem;cursor:pointer}",
-    ".nx-push-toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:2147483000;max-width:520px;margin:0 auto;" +
-      "background:#12313b;color:#eef3f8;border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:11px 14px;" +
-      "font-family:'Noto Sans Arabic',Manrope,sans-serif;direction:rtl;text-align:right;font-size:.86rem}"
+    ".nx-push-slot{margin:14px 0 4px;font-family:'Noto Sans Arabic',Manrope,sans-serif;direction:rtl;text-align:right}",
+    ".nx-push-ctl{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;border-radius:999px;" +
+      "border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.12)}",
+    ".nx-push-ic{display:inline-flex;width:16px;height:16px;color:#d4af37}",
+    ".nx-push-ic svg{width:16px;height:16px;display:block}",
+    ".nx-push-state{font-size:.82rem;color:var(--ink,#dfe8ef)}",
+    ".nx-push-state.is-on{color:var(--ink,#dfe8ef);font-weight:700}",
+    ".nx-push-ctl.is-on .nx-push-ic{color:#1f8a63}",
+    ".nx-push-btn{font:inherit;font-size:.8rem;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;" +
+      "border:1px solid rgba(212,175,55,.5);background:#d4af37;color:#20180a}",
+    ".nx-push-btn.is-quiet{background:transparent;color:var(--ink,#dfe8ef);border-color:rgba(212,175,55,.55)}",
+    ".nx-push-sheet{position:fixed;inset:0;z-index:2147483000;background:rgba(4,14,20,.72);display:flex;" +
+      "align-items:flex-end;justify-content:center;padding:14px}",
+    ".nx-push-sheet-in{width:100%;max-width:520px;background:#0a2129;color:#eef3f8;border:1px solid rgba(212,175,55,.45);" +
+      "border-radius:16px;padding:18px;font-family:'Noto Sans Arabic',Manrope,sans-serif;direction:rtl;text-align:right}",
+    ".nx-push-sheet-in h3{margin:0 0 8px;font-size:1rem;font-weight:800;color:#fff}",
+    ".nx-push-sheet-in ol{margin:0 0 14px;padding-inline-start:18px;font-size:.88rem;line-height:1.75;color:#cfd8e3}",
+    ".nx-push-sheet-in button{font:inherit;font-size:.86rem;padding:9px 16px;border-radius:999px;cursor:pointer;" +
+      "border:1px solid rgba(212,175,55,.5);background:#d4af37;color:#20180a;font-weight:700}"
   ].join("");
 
   function style() {
@@ -77,116 +107,136 @@
     document.head.appendChild(st);
   }
 
-  function toast(text) {
+  function sheet(title, steps) {
     style();
-    var t = document.createElement("div");
-    t.className = "nx-push-toast";
-    t.textContent = text;
-    document.body.appendChild(t);
-    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 4200);
+    var old = document.querySelector(".nx-push-sheet");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = document.createElement("div");
+    wrap.className = "nx-push-sheet";
+    var box = document.createElement("div");
+    box.className = "nx-push-sheet-in";
+    box.setAttribute("role", "dialog");
+    var h = document.createElement("h3");
+    h.textContent = title;
+    var ol = document.createElement("ol");
+    steps.forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      ol.appendChild(li);
+    });
+    var close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "تمام";
+    close.addEventListener("click", function () {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    });
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) close.click(); });
+    box.appendChild(h);
+    box.appendChild(ol);
+    box.appendChild(close);
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
   }
 
-  function card() {
-    if (document.querySelector(".nx-push")) return;
-    style();
-    var iosHint = isIOS() && !isStandalone();
-    var box = document.createElement("div");
-    box.className = "nx-push";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-live", "polite");
+  var STEPS_IOS = [
+    "اضغط زر المشاركة في سفاري (المربع اللي فيه سهم لفوق).",
+    "اختار «إضافة إلى الشاشة الرئيسية».",
+    "افتح NEXAMED من الأيقونة اللي على الشاشة، وبعدها الإشعارات هتشتغل."
+  ];
+  var STEPS_BLOCKED = [
+    "على الآيفون: الإعدادات ← الإشعارات ← NEXAMED ← اسمح بالإشعارات.",
+    "على أندرويد كروم: اضغط القفل جنب العنوان ← الإشعارات ← اسمح.",
+    "بعد كده ارجع للصفحة دي، والحالة هتتغير لوحدها."
+  ];
 
-    var close = document.createElement("button");
-    close.className = "nx-push-close";
-    close.setAttribute("aria-label", "إغلاق");
-    close.textContent = "×";
-    close.addEventListener("click", function () { remember("no"); done(); });
+  var state = "off";
+  var busy = false;
 
-    var h = document.createElement("h3");
-    var p = document.createElement("p");
-    var actions = document.createElement("div");
-    actions.className = "nx-push-actions";
+  function label() {
+    if (state === "on") return { text: "الإشعارات: شغالة", btn: "إيقاف", on: true };
+    if (state === "blocked") return { text: "الإشعارات: مقفولة من المتصفح", btn: "إزاي تفتحها" };
+    if (state === "ios") return { text: "الإشعارات على الآيفون: ضيفه للشاشة الرئيسية", btn: "إزاي" };
+    return { text: "الإشعارات: مقفولة", btn: "فعّلها" };
+  }
 
-    if (iosHint) {
-      h.textContent = "الإشعارات على الآيفون";
-      p.textContent = "عشان الإشعارات توصلك على الآيفون، لازم NEXAMED يبقى على الشاشة الرئيسية: اضغط زر المشاركة، اختار «إضافة إلى الشاشة الرئيسية»، وبعدها افتحه من الأيقونة.";
-      var ok = document.createElement("button");
-      ok.className = "nx-push-yes";
-      ok.textContent = "تمام";
-      ok.addEventListener("click", function () { remember("no"); done(); });
-      actions.appendChild(ok);
-    } else {
-      h.textContent = "خلّي NEXAMED يوصلك";
-      p.textContent = "نبعتلك إشعار لما ينزل جديد على NEXAMED. من غير إيميلات ومن غير رسايل.";
-      var yes = document.createElement("button");
-      yes.className = "nx-push-yes";
-      yes.textContent = "فعّل الإشعارات";
-      var no = document.createElement("button");
-      no.className = "nx-push-no";
-      no.textContent = "مش دلوقتي";
-      no.addEventListener("click", function () { remember("no"); done(); });
-      yes.addEventListener("click", function () {
-        yes.disabled = true;
-        yes.textContent = "…";
-        Notification.requestPermission().then(function (state) {
-          if (state === "granted") {
-            return subscribe().then(function () {
-              remember("yes");
-              done();
-              toast("تمام، هنبعتلك أول ما ينزل جديد.");
-            });
-          }
-          remember("no");
-          done();
-        }).catch(function () {
-          yes.disabled = false;
-          yes.textContent = "فعّل الإشعارات";
-        });
-      });
-      actions.appendChild(yes);
-      actions.appendChild(no);
+  function paint() {
+    var slots = document.querySelectorAll(SLOT);
+    for (var i = 0; i < slots.length; i += 1) {
+      var slot = slots[i];
+      slot.innerHTML = "";
+      if (state === "unsupported") { slot.hidden = true; continue; }
+      slot.hidden = false;
+      var ctl = document.createElement("div");
+      ctl.className = "nx-push-ctl" + (state === "on" ? " is-on" : "");
+      var ic = document.createElement("span");
+      ic.className = "nx-push-ic";
+      ic.setAttribute("aria-hidden", "true");
+      ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+      var st = document.createElement("span");
+      st.className = "nx-push-state" + (state === "on" ? " is-on" : "");
+      st.setAttribute("aria-live", "polite");
+      st.textContent = label().text;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "nx-push-btn" + (state === "on" ? " is-quiet" : "");
+      btn.textContent = label().btn;
+      btn.addEventListener("click", act);
+      ctl.appendChild(ic);
+      ctl.appendChild(st);
+      ctl.appendChild(btn);
+      slot.appendChild(ctl);
     }
+  }
 
-    box.appendChild(close);
-    box.appendChild(h);
-    box.appendChild(p);
-    box.appendChild(actions);
-    document.body.appendChild(box);
+  function act() {
+    if (busy) return;
+    if (state === "ios") { sheet("الإشعارات على الآيفون", STEPS_IOS); return; }
+    if (state === "blocked") { sheet("إزاي تفتح الإشعارات", STEPS_BLOCKED); return; }
+    if (state === "on") {
+      busy = true;
+      unsubscribe().then(function () { state = "off"; }).catch(function () { state = "off"; })
+        .then(function () { busy = false; paint(); });
+      return;
+    }
+    /* off: the prompt runs inside this tap and nowhere else */
+    busy = true;
+    var ask;
+    try { ask = Notification.requestPermission(); } catch (e) { ask = Promise.resolve("default"); }
+    Promise.resolve(ask).then(function (result) {
+      if (result === "granted") {
+        return subscribe().then(function () { state = "on"; }).catch(function () { state = "off"; });
+      }
+      if (result === "denied") { state = "blocked"; return; }
+      /* "default" is not a no: Chrome 155 can resolve default on the first ask.
+         Write nothing, stay off, and let a later change be picked up. */
+      state = permission() === "denied" ? "blocked" : "off";
+    }).then(function () { busy = false; paint(); });
+  }
 
-    function done() { if (box.parentNode) box.parentNode.removeChild(box); }
+  function evaluate() {
+    if (isInApp()) { state = "unsupported"; paint(); return; }
+    if (isIOS() && !isStandalone()) { state = "ios"; paint(); return; }
+    if (!hasApi()) { state = "unsupported"; paint(); return; }
+    var p = permission();
+    if (p === "denied") { state = "blocked"; paint(); return; }
+    if (p === "granted") {
+      /* on means permission granted AND a live subscription */
+      currentSub().then(function (sub) {
+        if (sub) { state = "on"; paint(); return null; }
+        return subscribe().then(function () { state = "on"; }).catch(function () { state = "off"; });
+      }).catch(function () { state = "off"; }).then(paint);
+      return;
+    }
+    state = "off";
+    paint();
   }
 
   function start() {
-    if (!supported()) return;
-    /* already decided on this device: stay quiet for good */
-    if (asked) {
-      if (asked === "yes" && Notification.permission === "granted") {
-        /* a cleared subscription should not mean silence */
-        subscribe().catch(function () { /* nothing to do quietly */ });
-      }
-      return;
-    }
-    if (Notification.permission === "denied") { remember("no"); return; }
-    if (Notification.permission === "granted") {
-      remember("yes");
-      subscribe().catch(function () { /* nothing to do quietly */ });
-      return;
-    }
-
-    var visits = 0;
-    try {
-      visits = parseInt(sessionStorage.getItem(SEEN) || "0", 10) + 1;
-      sessionStorage.setItem(SEEN, String(visits));
-    } catch (e) { visits = 1; }
-
-    /* a little time on the site, or a second page: not on the first screen */
-    var shown = false;
-    function show() {
-      if (shown || asked) return;
-      shown = true;
-      card();
-    }
-    if (visits >= 2) setTimeout(show, 4000);
-    else setTimeout(show, 45000);
+    style();
+    evaluate();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") evaluate();
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
