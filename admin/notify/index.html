@@ -41,7 +41,7 @@
   <input id="pass" type="password" autocomplete="current-password" placeholder="بتتكتب مرة واحدة على الجهاز ده">
 
   <label for="title">العنوان</label>
-  <input id="title" type="text" maxlength="60" value="NEXAMED">
+  <input id="title" type="text" maxlength="60" placeholder="NEXAMED" autocomplete="off">
 
   <label for="body">الرسالة</label>
   <textarea id="body" maxlength="200" placeholder="مثال: ملخصات الأسبوع التالت نزلت على الموقع."></textarea>
@@ -82,7 +82,7 @@
 
   function say(html) { status.innerHTML = html; }
   function preview() {
-    pvTitle.textContent = title.value || "NEXAMED";
+    pvTitle.textContent = title.value.trim() || "NEXAMED";
     pvBody.textContent = body.value || "الرسالة هتظهر هنا زي ما هتوصله.";
   }
   title.addEventListener("input", preview);
@@ -117,7 +117,7 @@
       fetch(API + "/push/send", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ pass: p, title: title.value || "NEXAMED", body: body.value, url: "/", cursor: cursor })
+        body: JSON.stringify({ pass: p, title: title.value.trim() || "NEXAMED", body: body.value, url: "/", cursor: cursor })
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (!d || !d.ok) {
           send.disabled = false;
