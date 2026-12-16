@@ -550,7 +550,7 @@
     fetch(API + '/chat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: messages, cards: reuse })
+      body: JSON.stringify({ messages: messages, cards: reuse, topics: topicIndex() })
     }).then(function (r) { return r.json(); }).then(done).catch(fail);
   }
 
@@ -866,6 +866,21 @@
     return best;
   }
 
+  /* what the summaries cover, for the answer that says a question is not in them */
+  var TOPICS = null;
+  function topicIndex() {
+    if (TOPICS) return TOPICS;
+    var seen = {}, out = [];
+    for (var d = 0; d < pages.length; d += 1) {
+      var t = String(pages[d].s || pages[d].t || '').replace(/\s+/g, ' ').trim();
+      if (!t || seen[t]) continue;
+      seen[t] = 1;
+      out.push(t.slice(0, 90));
+    }
+    TOPICS = out.sort();
+    return TOPICS;
+  }
+
   function contextFor(q) {
     var ts = terms(q);
     if (!ts.length) return [];
@@ -884,6 +899,15 @@
 
     var best = Math.max(cardHits.length ? cardHits[0].sc : 0, docHits.length ? docHits[0].sc : 0);
     if (best <= 0) return [];
+    /* one shared word is not an answer: the best hit must carry at least two of the
+       question's words, so an uncovered question falls through to "not in the summary"
+       instead of dragging back a card that only shares a common word */
+    var top = cardHits.length && cardHits[0].sc >= (docHits.length ? docHits[0].sc : 0) ? cardHits[0].u : (docHits.length ? docHits[0].u : null);
+    if (top && ts.length > 1) {
+      var covered = 0;
+      for (var ct = 0; ct < ts.length; ct += 1) if (top.low.indexOf(ts[ct]) !== -1) covered += 1;
+      if (covered < 2) return [];
+    }
     var floor = best * 0.5;
 
     var out = [];
