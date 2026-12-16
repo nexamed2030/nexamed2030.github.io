@@ -984,7 +984,7 @@
     if (best <= 0) return [];
     /* a hit that only shares one common word is not an answer to the question, and
        reciting it reads as the assistant guessing. Below this it says it is unsure. */
-    var MIN_SCORE = 3.2;
+    var MIN_SCORE = 4.6;
     if (best < MIN_SCORE) return [];
     /* one shared word is not an answer: the best hit must carry at least two of the
        question's words, so an uncovered question falls through to "not in the summary"
