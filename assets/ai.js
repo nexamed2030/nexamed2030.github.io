@@ -524,7 +524,8 @@
         if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
         /* the demo answer is pinned and recorded: nothing is appended under it */
         if (!o.pinned) showPointer(bubble, text);
-        var docBtn = addDocAction(bubble);
+        /* the file is there when the student asks for one, not on every answer */
+        var docBtn = wantsFile ? addDocAction(bubble) : null;
         scrollDown();
         if (docBtn && wantsFile) {
           setStatus('بنجهز الملف\u2026');
@@ -569,7 +570,23 @@
        for retrieval only, and matched against that index; the answer is written in the
        language the student used. No second index, and the doubt label keeps its meaning:
        it fires only when the Arabic retrieval really is empty. */
-    function contextForAny(q) {
+    /* Is this a question about the material at all? A greeting, "what does this page do",
+     "who are you" carry no word that appears anywhere in his cards, his books or his
+     explanations, and those must never be answered with the doubt about the source. */
+  function isBookQuestion(q) {
+    var ts = terms(q);
+    if (!ts.length) return false;
+    var pool = [];
+    for (var c = 0; c < cards.length; c += 1) pool.push(String(cards[c].q || '') + ' ' + (cards[c].a || []).join(' '));
+    for (var d = 0; d < pages.length; d += 1) pool.push(String(pages[d].t || '') + ' ' + String(pages[d].s || '') + ' ' + (pages[d].p || []).join(' '));
+    if (EXPLAIN && EXPLAIN.length) for (var e = 0; e < EXPLAIN.length; e += 1) pool.push(EXPLAIN[e].norm || '');
+    var low = arNorm(pool.join(' ').toLowerCase());
+    var hit = 0;
+    for (var i = 0; i < ts.length; i += 1) if (low.indexOf(ts[i]) !== -1) hit += 1;
+    return hit > 0;
+  }
+
+  function contextForAny(q) {
       var direct = contextFor(q) || [];
       if (direct.length || /[\u0600-\u06FF]/.test(q)) return Promise.resolve(direct);
       return fetch(API + '/translate', {
@@ -590,7 +607,7 @@
       return fetch(API + '/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: messages, cards: reuse, topics: topicIndex() })
+        body: JSON.stringify({ messages: messages, cards: reuse, topics: topicIndex(), plain: !isBookQuestion(text) })
       });
     }).then(function (r) { return r.json(); }).then(done).catch(fail);
   }
@@ -1434,16 +1451,21 @@
     bubble.parentNode.insertBefore(row, bubble.nextSibling);
   }
 
+  /* the cards are small and carry the answer: the first question waits for those, and
+     the lecture pages load behind the conversation instead of holding it up */
   materialReady = fetch(CARD_INDEX + '?v=2', { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) { if (data && data.cards) cards = data.cards; })
     .catch(function () {})
-    .then(function () {
-      return fetch(LECTURE_INDEX + '?v=2', { credentials: 'same-origin' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) { if (data && data.docs) pages = data.docs; })
-        .catch(function () {});
-    })
-    .then(function () { materialDone = true; setTimeout(loadExplanations, 800); })
-    .catch(function () { materialDone = true; setTimeout(loadExplanations, 800); });
+    .then(function () { materialDone = true; })
+    .catch(function () { materialDone = true; });
+
+  function loadPages() {
+    fetch(LECTURE_INDEX + '?v=2', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data && data.docs) pages = data.docs; })
+      .catch(function () {})
+      .then(function () { setTimeout(loadExplanations, 600); });
+  }
+  setTimeout(loadPages, 400);
 })();
