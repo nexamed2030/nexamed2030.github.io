@@ -585,11 +585,15 @@
       var cap = document.createElement('figcaption');
       cap.textContent = figs[f].q || '';
       fig.appendChild(cap);
-      var want = String(figs[f].q || '').slice(0, 30).toLowerCase();
+      var want = String(figs[f].q || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24);
       var anchor = null;
       for (var h = 0; h < heads.length; h += 1) {
-        if (String(heads[h].textContent || '').slice(0, 30).toLowerCase() === want) { anchor = heads[h]; break; }
+        var have = String(heads[h].textContent || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF ]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (want && have.indexOf(want) !== -1) { anchor = heads[h]; break; }
       }
+      /* the answer explains in its own words and its headings need not repeat the card's
+         question: then the figure goes under the first section, where the topic starts */
+      if (!anchor) anchor = heads[0] || null;
       if (!anchor) { bubble.appendChild(fig); continue; }
       var next = anchor.nextElementSibling;
       var last = anchor;
