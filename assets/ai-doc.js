@@ -122,7 +122,7 @@
     var filler = /\s+(?:بالتفصيل الممل|بالتفصيل|بالتفصيل|كاملاً|كامل|شامل|in detail|please)\s*$/i;
     for (var i = 0; i < 8; i += 1) { var b = t; t = t.replace(polite, '').replace(ask, '').trim(); if (t === b) break; }
     for (var j = 0; j < 4; j += 1) { var b2 = t; t = t.replace(filler, '').trim(); if (t === b2) break; }
-    t = t.replace(/\s*(?:بالعربي|بالعربى|باللغة العربية|in arabic)\s*/gi, ' ').replace(/\s*(?:من فضلك|لو سمحت|please)\s*/gi, ' ').replace(/\s+/g, ' ');
+    t = t.replace(/\s*(?:بالمصري|بالعربي المصري|بالعربي|بالعربى|باللغة العربية|in arabic)\s*/gi, ' ').replace(/\s*(?:من فضلك|لو سمحت|please)\s*/gi, ' ').replace(/\s*(?:يعني إيه|يعني ايه)\s*/gi, ' ').replace(/\s+/g, ' ');
     t = t.replace(/\s+(?:و|أو|and|or)\s*$/i, '').replace(/^[\s\-–—]+|[\s\-–—]+$/g, '');
     var w = t.split(' ').filter(function (x) { return x; });
     if (w.length > 8) t = w.slice(0, 8).join(' ');
