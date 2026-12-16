@@ -398,7 +398,8 @@
     if (!cards.length) return;
     var q = String(query || '').trim();
     if (!q) {
-      statusEl.textContent = 'Type a word or a phrase. ' + total + ' cards from the ' + docName + ' file are indexed.';
+      /* this line belongs to the card search only, not to the assistant's coverage */
+      statusEl.textContent = 'Card search: ' + total + ' cards from ' + docName + '. Type a word or a phrase.';
       resultsEl.textContent = '';
       return;
     }
