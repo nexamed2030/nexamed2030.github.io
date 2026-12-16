@@ -55,6 +55,12 @@
     '.nx-sheet[dir="rtl"] .nx-sheet-body ol>li::before{content:counter(nxli) ".";position:absolute;right:0;top:0;color:#0b1a22}',
     '.nx-sheet[dir="ltr"] .nx-sheet-body ol>li::before{content:counter(nxli) ".";position:absolute;left:0;top:0;color:#0b1a22}',
     '.nx-sheet-body strong{font-weight:800;color:#0b1a22}',
+    /* a footnote that carries an Arabic label and an English note: each half keeps a
+       line of its own rather than the pair wrapping into two ragged ones */
+    '.nx-meta-item{padding-left:0!important;padding-right:0!important}',
+    '.nx-meta-item::before{content:none!important}',
+    '.nx-meta-label{display:block;white-space:nowrap;margin-bottom:2px}',
+    '.nx-meta-note{display:block;direction:ltr;text-align:left;unicode-bidi:plaintext;white-space:normal;padding-inline-start:1.05em}',
     '.nx-sheet-body table{border-collapse:collapse;width:100%;font-size:13px;margin:2px 0 12px}',
     '.nx-sheet-body th,.nx-sheet-body td{border:1px solid #ded4bd;padding:6px 8px;text-align:start;vertical-align:top}',
     '.nx-sheet-body th{background:#f6f1e4;font-weight:800;color:#0b1a22}',
@@ -276,8 +282,84 @@
     return { head: head, rows: rows };
   }
 
+  /* A short answer belongs on one page. When the last page of a two page file is
+     mostly empty, the same content is laid out again a little tighter until it fits,
+     instead of handing the reader a sheet with two lines on it. */
+  function applyScale(scale) {
+    var st = document.getElementById('nx-scale-style');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'nx-scale-style';
+      document.head.appendChild(st);
+    }
+    if (!(scale < 0.999)) { st.textContent = ''; return; }
+    function px(v) { return (Math.round(v * scale * 100) / 100) + 'px'; }
+    st.textContent =
+      '.nx-sheet{font-size:' + px(15) + '}' +
+      '.nx-doc-title{font-size:' + px(26) + '}' +
+      '.nx-doc-rule{margin-bottom:' + px(18) + '}' +
+      '.nx-sheet-body h4{font-size:' + px(16) + ';margin:' + px(16) + ' 0 ' + px(7) + '}' +
+      '.nx-sheet-body p{margin-bottom:' + px(9) + '}' +
+      '.nx-sheet-body li{margin-bottom:' + px(5) + '}' +
+      '.nx-sheet-body ul,.nx-sheet-body ol{margin-bottom:' + px(10) + '}' +
+      '.nx-sheet-body table{font-size:' + px(13) + '}' +
+      '.nx-sheet-body th,.nx-sheet-body td{padding:' + px(6) + ' ' + px(8) + '}' +
+      '.ai-fig{max-width:' + px(420) + '}' +
+      '.ai-fig figcaption{font-size:' + px(11.5) + ';padding:' + px(7) + ' ' + px(9) + '}';
+  }
+
+  /* "ملاحظة: <english note>" on one line wraps into two ragged halves on an Arabic
+     page. The label keeps its own line and the note takes the line under it. */
+  function splitMeta(el) {
+    if (!el) return el;
+    /* a nested list or a table inside is not a footnote: leave those alone */
+    if (el.querySelector('ul,ol,table,figure')) return el;
+    var t = el.textContent || '';
+    var m = /^[\s\u2022\-\u2013]*([\u0600-\u06FF][\u0600-\u06FF\s\u064B-\u065F\u060C]{1,30}?)\s*[:\uFF1A]\s*(.+)$/.exec(t);
+    if (!m) return el;
+    var rest = m[2];
+    if (isArabic(rest) || dirFor(rest) !== 'ltr') return el;
+    el.classList.add('nx-meta-item');
+    var lbl = document.createElement('span');
+    lbl.className = 'nx-meta-label';
+    lbl.textContent = '\u2022 ' + m[1] + ':';
+    var note = document.createElement('span');
+    note.className = 'nx-meta-note';
+    note.setAttribute('dir', 'ltr');
+    note.textContent = rest;
+    el.textContent = '';
+    el.appendChild(lbl);
+    el.appendChild(note);
+    return el;
+  }
+
   function buildSheets(contentRoot, opts) {
+    opts = opts || {};
+    var pass = buildPass(contentRoot, opts, 1);
+    if (pass.sheets.length === 2) {
+      /* how much of the second sheet is actually used: the body clips its overflow,
+         so its scrollHeight always reads as a full page and the last child's foot
+         is the honest measure */
+      var lb = pass.sheets[1].body;
+      var used = lb.lastElementChild
+        ? Math.round(lb.lastElementChild.getBoundingClientRect().bottom - lb.getBoundingClientRect().top)
+        : 0;
+      if (used < pass.bodyH * 0.55) {
+        var scales = [0.94, 0.88, 0.82];
+        for (var si = 0; si < scales.length; si += 1) {
+          var trial = buildPass(contentRoot, opts, scales[si]);
+          if (trial.sheets.length < pass.sheets.length) { pass = trial; break; }
+          if (trial.stage && trial.stage.parentNode) trial.stage.parentNode.removeChild(trial.stage);
+        }
+      }
+    }
+    applyScale(1);
+    return pass;
+  }
+
+  function buildPass(contentRoot, opts, scale) {
     injectCSS();
+    applyScale(scale || 1);
     opts = opts || {};
     var stage = document.createElement('div');
     stage.className = 'nx-doc-stage';
@@ -364,7 +446,7 @@
 
       if (b.type === 'li') {
         if (!openList || openList.__src !== b.listEl) startList(b.listEl);
-        var li = b.node.cloneNode(true);
+        var li = splitMeta(b.node.cloneNode(true));
         openList.appendChild(li);
         if (overflow(page)) {
           openList.removeChild(li);
@@ -381,7 +463,22 @@
       if (b.type === 'table') {
         var parts = tableChunks(b.node);
         if (!parts || !parts.rows || !parts.rows.length) continue;
+        /* a table reads as one thing: it moves whole to the next page rather than be
+           broken across two, and a break never leaves one row alone on a page */
+        var whole = tableWrap(parts.head);
+        var wholeBody = whole.querySelector('tbody');
+        for (var wi = 0; wi < parts.rows.length; wi += 1) wholeBody.appendChild(parts.rows[wi].cloneNode(true));
+        page.body.appendChild(whole);
+        if (!overflow(page)) continue;
+        page.body.removeChild(whole);
+        if (page.body.children.length > 1) {
+          newSheet();
+          page.body.appendChild(whole);
+          if (!overflow(page)) continue;
+          page.body.removeChild(whole);
+        }
         var idx = 0;
+        var chunks = [];
         while (idx < parts.rows.length) {
           var wrap = tableWrap(parts.head);
           var tb = wrap.querySelector('tbody');
@@ -405,12 +502,20 @@
             tb.appendChild(parts.rows[idx].cloneNode(true));
             idx += 1;
           }
+          chunks.push(tb);
           if (idx < parts.rows.length) newSheet();
+        }
+        if (chunks.length > 1) {
+          var lastTb = chunks[chunks.length - 1];
+          var prevTb = chunks[chunks.length - 2];
+          if (lastTb.children.length === 1 && prevTb.children.length > 2) {
+            lastTb.insertBefore(prevTb.lastElementChild, lastTb.firstChild);
+          }
         }
         continue;
       }
 
-      var node = b.node.cloneNode(true);
+      var node = splitMeta(b.node.cloneNode(true));
       page.body.appendChild(node);
       if (overflow(page)) {
         page.body.removeChild(node);
@@ -578,7 +683,7 @@
       fi.setAttribute('dir', 'ltr');
       fi.textContent = (j + 1) + ' / ' + total;
     }
-    return { stage: stage, sheets: sheets };
+    return { stage: stage, sheets: sheets, bodyH: bodyH };
   }
 
   function save(sheets, filename, onProgress) {
