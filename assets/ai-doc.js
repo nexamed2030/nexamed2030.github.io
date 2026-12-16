@@ -36,7 +36,7 @@
     '.nx-sheet-body ul,.nx-sheet-body ol{margin:0 0 10px;padding:0;list-style:none}',
     '.nx-sheet-body li{position:relative;margin:0 0 5px}',
     '.nx-sheet-body p,.nx-sheet-body h4,.nx-sheet-body td,.nx-sheet-body th{unicode-bidi:plaintext}',
-    '.nx-iso{unicode-bidi:isolate}',
+    '.nx-iso{unicode-bidi:isolate;direction:ltr}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul,.nx-sheet[dir="rtl"] .nx-sheet-body ol,.nx-sheet[dir="rtl"] .nx-sheet-body li{direction:rtl!important;text-align:start}',
     '.nx-sheet[dir="ltr"] .nx-sheet-body ul,.nx-sheet[dir="ltr"] .nx-sheet-body ol,.nx-sheet[dir="ltr"] .nx-sheet-body li{direction:ltr}',
     '.nx-sheet[dir="rtl"] .nx-sheet-body ul>li{padding-right:1.05em}',
@@ -427,6 +427,37 @@
       }
     }
 
+    /* The image step mirrors brackets and comparison signs inside an Arabic line, so
+       the signs are written plainly and a bracketed group is marked left to right. */
+    if (opts.dir === 'rtl') {
+      for (var k5 = 0; k5 < sheets.length; k5 += 1) {
+        var w5 = document.createTreeWalker(sheets[k5].body, NodeFilter.SHOW_TEXT, null, false);
+        var n5 = [];
+        while (w5.nextNode()) n5.push(w5.currentNode);
+        for (var i5 = 0; i5 < n5.length; i5 += 1) {
+          var tx = n5[i5].nodeValue;
+          if (!tx) continue;
+          var nx = tx.replace(/\u2265/g, '>=').replace(/\u2264/g, '<=');
+          if (nx !== tx) { n5[i5].nodeValue = nx; tx = nx; }
+          /* the raster step mirrors a bracket group inside an Arabic line, and < and >
+             are mirrored characters that flip in right-to-left text; both are safe
+             only inside a run isolated left to right. Marks alone do not survive it. */
+          if (!/\([^()]{1,120}\)|[<>]=?\s*[\d]/.test(tx)) continue;
+          var frag = document.createDocumentFragment(), last = 0, mm, re2 = /\([^()]{1,120}\)|[<>]=?\s*[\d][\d.,]*\s*[A-Za-z\/%0-9]*/g;
+          while ((mm = re2.exec(tx))) {
+            if (mm.index > last) frag.appendChild(document.createTextNode(tx.slice(last, mm.index)));
+            var sp = document.createElement('span');
+            sp.className = 'nx-iso';
+            sp.textContent = mm[0];
+            frag.appendChild(sp);
+            last = mm.index + mm[0].length;
+          }
+          if (last < tx.length) frag.appendChild(document.createTextNode(tx.slice(last)));
+          if (n5[i5].parentNode) n5[i5].parentNode.replaceChild(frag, n5[i5]);
+        }
+      }
+    }
+
     /* each pass can push a little into the next page, so settle them together */
     for (var round = 0; round < 3; round += 1) {
       orphans();
@@ -473,24 +504,6 @@
 
     /* a block keeps its own direction (set below); wrapping runs inside it fights the
        browser's own bidi, so the runs are left alone */
-    /* in an Arabic line a Latin term, a bracketed group and a comparison are isolated
-       so they are never mirrored: ")1.1 g/dL <(" must print as "(< 1.1 g/dL)" */
-    if (opts.dir === 'rtl') isolateRuns('rtl');
-    /* the raster step lays a line out by the element's own direction, so give every
-       block the direction of the language it is written in */
-    for (var k4 = 0; k4 < sheets.length; k4 += 1) {
-      var blocks4 = sheets[k4].body.querySelectorAll('p,h4,td,th');
-      for (var q4 = 0; q4 < blocks4.length; q4 += 1) {
-        var el4 = blocks4[q4];
-        var txt4 = String(el4.textContent || '');
-        var ar4 = (txt4.match(/[\u0600-\u06FF]/g) || []).length;
-        var la4 = (txt4.match(/[A-Za-z]/g) || []).length;
-        if (!ar4 && !la4) continue;
-        var own = (ar4 / (ar4 + la4)) >= 0.25 ? 'rtl' : 'ltr';
-        el4.setAttribute('dir', own);
-      }
-    }
-
     var total = sheets.length;
     for (var j = 0; j < sheets.length; j += 1) {
       var fi = sheets[j].foot.querySelector('i');
