@@ -572,7 +572,8 @@
     var t0 = Date.now();
     var ticker = setInterval(function () {
       var s = Math.round((Date.now() - t0) / 1000);
-      if (s > 3 && !ui.status.textContent) setStatus('Thinking\u2026 ' + s + 's');
+      /* he should see that it is working from the first second, not after three */
+      if (s >= 1 && !ui.status.textContent) setStatus('Thinking\u2026 ' + s + 's');
     }, 1000);
 
     function done(o) {
@@ -582,6 +583,13 @@
         /* the answer is the note, not the chat: an apology for not being able to send
            a file is dropped before anything is drawn from it */
         var answerText = cleanAnswer(o.answer);
+        /* a general question is answered straight: the line about not being sure of the
+           source belongs to a question about the curriculum, and it is not shown when
+           the message was not one */
+        if (!isBookQuestion(text)) {
+          answerText = answerText.replace(/^(?:This is an answer, but I am not certain of the source[:.]?|\u062f\u064a \u0625\u062c\u0627\u0628\u0629\u060c \u0628\u0633 (?:\u0623\u0646\u0627 )?\u0645\u0634 \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0645\u0635\u062f\u0631[:.]?)\s*/i, '');
+          if (!answerText.trim()) answerText = cleanAnswer(o.answer);
+        }
         if (!answerText.trim()) answerText = o.answer;
         bubble.textContent = '';
         bubble.appendChild(md(answerText));
@@ -660,7 +668,11 @@
       }
       if (df <= unitsCount * 0.15 + 1) rareHit += 1;
     }
-    return rareHit > 0;
+    /* one word that happens to sit somewhere in the corpus does not make a general
+       question a question about the material: "عدد سكان الأرض" is not a curriculum
+       question because "الأرضية" appears in a card about the abdomen. A real question
+       about the material carries more than one of its words. */
+    return rareHit >= 2;
   }
 
   function contextForAny(q) {
@@ -680,7 +692,9 @@
     contextForAny(text).then(function (fresh) {
       fresh = fresh || [];
       if (fresh.length) lastCtx = fresh;
-      var reuse = fresh.length ? fresh : (String(text || '').trim().split(/\s+/).length <= 6 ? lastCtx : []);
+      /* the material from the previous question is reused only for a short follow-up
+         that is about the material; a short general question must not inherit it */
+      var reuse = fresh.length ? fresh : (String(text || '').trim().split(/\s+/).length <= 6 && isBookQuestion(text) ? lastCtx : []);
       /* where this answer was grounded: the file has to name it even when the model
          leaves its own source line out */
       bubble.__ctx = reuse;
