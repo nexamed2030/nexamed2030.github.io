@@ -176,6 +176,14 @@
     '.ai-refresh:hover{border-color:var(--gold,#d4af37)}',
     '.ai-refresh svg{width:15px;height:15px;display:block}',
     '.ai-row{display:flex}',
+    '.ai-row--them{flex-wrap:wrap}',
+    '.ai-doc-row{width:100%;margin:6px 0 2px}',
+    '.ai-doc-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.74rem;letter-spacing:.08em;' +
+      'text-transform:uppercase;padding:5px 11px;border-radius:999px;cursor:pointer;' +
+      'background:rgba(212,175,55,.10);border:1px solid var(--gold-line-soft,rgba(212,175,55,.4));color:var(--gold,#d4af37)}',
+    '.ai-doc-btn:hover{background:rgba(212,175,55,.18)}',
+    '.ai-doc-btn[disabled]{opacity:.6;cursor:default}',
+    '.ai-doc-btn svg{width:13px;height:13px;display:block}',
     '.ai-row--me{justify-content:flex-end}',
     '.ai-row--them{justify-content:flex-start}',
     '.ai-bubble{max-width:86%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.6;color:var(--ink-soft,#cfd8e3);word-wrap:break-word}',
@@ -384,6 +392,7 @@
     else bubble.innerHTML = '<span class="ai-typing"><i></i><i></i><i></i></span>';
     row.appendChild(bubble);
     ui.threadEl.appendChild(row);
+    if (text) addDocAction(bubble);
     scrollDown();
     return bubble;
   }
@@ -491,6 +500,7 @@
       if (o && o.ok && o.answer) {
         bubble.textContent = '';
         bubble.appendChild(md(o.answer));
+        addDocAction(bubble);
         scrollDown();
         thread.push({ role: 'user', content: text || '(a file)' });
         thread.push({ role: 'assistant', content: o.answer });
@@ -1039,6 +1049,78 @@
       if (panelOpen) closePanel();
       else openPanel();
     }, true);
+  }
+
+  /* ---------- a file: any answer as an A4 PDF ---------- */
+
+  var DOC_ON = /[?&]doc=1/.test(location.search);
+  var docLibs = null;
+
+  function ensureDocLibs() {
+    if (docLibs) return docLibs;
+    docLibs = new Promise(function (resolve, reject) {
+      var files = ['/assets/vendor/html2canvas.min.js', '/assets/vendor/jspdf.umd.min.js', '/assets/ai-doc.js?v=1'];
+      var i = 0;
+      (function step() {
+        if (i >= files.length) { resolve(window.NXDoc); return; }
+        var sc = document.createElement('script');
+        sc.src = files[i];
+        sc.async = false;
+        sc.onload = function () { i += 1; step(); };
+        sc.onerror = function () { reject(new Error('load')); };
+        document.head.appendChild(sc);
+      })();
+    });
+    return docLibs;
+  }
+
+  function docTitleFor(bubble) {
+    var row = bubble.parentNode;
+    var prev = row && row.previousElementSibling;
+    var q = prev && prev.querySelector ? prev.querySelector('.ai-bubble--me') : null;
+    var t = q ? String(q.innerText || '').trim() : '';
+    t = t.split('\n')[0].trim().slice(0, 90);
+    return t || 'NEXAMED AI';
+  }
+
+  function makeDoc(bubble, btn) {
+    var label = btn.querySelector('span');
+    var base = label.textContent;
+    btn.disabled = true;
+    label.textContent = '\u2026';
+    ensureDocLibs().then(function (NX) {
+      var title = docTitleFor(bubble);
+      var dir = NX.isArabic(bubble.innerText) ? 'rtl' : 'ltr';
+      var built = NX.build(bubble, { title: title, dir: dir, kicker: 'NEXAMED AI' });
+      return NX.save(built.sheets, 'NEXAMED-' + NX.slug(title) + '.pdf', function (n, t) {
+        label.textContent = n + '/' + t;
+      }).then(function () {
+        NX.drop(built);
+        label.textContent = base;
+        btn.disabled = false;
+      });
+    }).catch(function () {
+      label.textContent = base;
+      btn.disabled = false;
+      setStatus('That file did not build on this browser. Try again.');
+    });
+  }
+
+  function addDocAction(bubble) {
+    if (!DOC_ON || !bubble || !bubble.parentNode) return;
+    if (bubble.parentNode.querySelector('.ai-doc-row')) return;
+    var row = document.createElement('div');
+    row.className = 'ai-doc-row';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ai-doc-btn';
+    btn.setAttribute('aria-label', 'Save this answer as a PDF');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" ' +
+      'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span>';
+    btn.addEventListener('click', function () { makeDoc(bubble, btn); });
+    row.appendChild(btn);
+    bubble.parentNode.appendChild(row);
   }
 
   /* ---------- start ---------- */
