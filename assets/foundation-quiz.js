@@ -34,8 +34,12 @@
     byId('accuracyCount').textContent = entries.length ? `${Math.round(correct / entries.length * 100)}%` : '—';
   };
   const subjectOf = (q) => (q.explanation && q.explanation.subject) || q.subject;
+  /* the pages set QUIZ_SUBJECT in lowercase and the data is tagged "Histology",
+     so the match has to ignore case: a strict compare emptied the pool */
+  const sameSubject = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
   const scope = typeof window.QUIZ_SUBJECT === 'string' && window.QUIZ_SUBJECT ? window.QUIZ_SUBJECT : null;
-  const pool = scope ? questions.filter((q) => subjectOf(q) === scope) : questions;
+  const pool = scope ? questions.filter((q) => sameSubject(subjectOf(q), scope)) : questions;
+  const scopeLabel = scope ? (pool.length ? subjectOf(pool[0]) : scope) : null;
   const subjects = [...new Set(pool.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const sources = [...new Set(pool.map((q) => q.source).filter(Boolean))];
   const paperLabel = (s) => String(s).replace(/^End Foundation /, 'End ').replace(/^Final Foundation /, 'Final ');
@@ -49,11 +53,11 @@
   byId('totalCount').textContent = String(pool.length);
   if (scope) {
     ['practiceSubject', 'examSubject'].forEach((id) => { const el = byId(id); if (el && el.parentElement) el.parentElement.hidden = true; });
-    document.querySelectorAll('[data-subject-name]').forEach((el) => { el.textContent = scope; });
-    if (document.title.indexOf(scope) === -1) document.title = document.title.replace('Foundation Questions', scope + ' questions');
+    document.querySelectorAll('[data-subject-name]').forEach((el) => { el.textContent = scopeLabel; });
+    if (document.title.indexOf(scopeLabel) === -1) document.title = document.title.replace('Foundation Questions', scopeLabel + ' questions');
   }
 
-  const filtered = (subject, source) => pool.filter((q) => (scope || subject === 'all' || subjectOf(q) === subject) && (source === 'all' || q.source === source));
+  const filtered = (subject, source) => pool.filter((q) => (scope || subject === 'all' || sameSubject(subjectOf(q), subject)) && (source === 'all' || q.source === source));
   const fisherYates = (items) => { const out = [...items]; for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
   const correctText = (q) => q.options.find((o) => o.label === q.correctLabel)?.text ?? 'Correct answer not available';
   const selectedText = (q, label) => q.options.find((o) => String(o.label).toLowerCase() === String(label).toLowerCase())?.text ?? 'No answer selected';
