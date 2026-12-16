@@ -573,7 +573,9 @@
     /* Is this a question about the material at all? A greeting, "what does this page do",
      "who are you" carry no word that appears anywhere in his cards, his books or his
      explanations, and those must never be answered with the doubt about the source. */
+  var META_ASK = /(this page|the page|this site|the site|who are you|what can you|your name|how do you work|what do you do|بتعمل ايه|بتعمل إيه|الصفحة|الموقع ده|انت مين|إنت مين|اسمك ايه|اسمك إيه|بتشتغل ازاي)/i;
   function isBookQuestion(q) {
+    if (META_ASK.test(String(q || ''))) return false;
     var ts = terms(q);
     if (!ts.length) return false;
     var pool = [];
