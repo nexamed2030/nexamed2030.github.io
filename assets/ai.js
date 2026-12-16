@@ -1059,7 +1059,7 @@
   function ensureDocLibs() {
     if (docLibs) return docLibs;
     docLibs = new Promise(function (resolve, reject) {
-      var files = ['/assets/vendor/html2canvas.min.js', '/assets/vendor/jspdf.umd.min.js', '/assets/ai-doc.js?v=7'];
+      var files = ['/assets/vendor/html2canvas.min.js', '/assets/vendor/jspdf.umd.min.js', '/assets/ai-doc.js?v=8'];
       var i = 0;
       (function step() {
         if (i >= files.length) { resolve(window.NXDoc); return; }

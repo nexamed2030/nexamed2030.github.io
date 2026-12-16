@@ -272,30 +272,40 @@
       return true;
     }
 
-    for (var k2 = 0; k2 < sheets.length; k2 += 1) {
-      var guard = 0;
-      while (overflow(sheets[k2]) && guard < 60) {
-        guard += 1;
-        var dest = sheets[k2 + 1];
-        if (!dest) {
-          if (grew >= 4) break;
-          grew += 1;
-          newSheet();
-          dest = sheets[sheets.length - 1];
+    function spillOver() {
+      for (var k2 = 0; k2 < sheets.length; k2 += 1) {
+        var guard = 0;
+        while (overflow(sheets[k2]) && guard < 60) {
+          guard += 1;
+          var dest = sheets[k2 + 1];
+          if (!dest) {
+            if (grew >= 4) break;
+            grew += 1;
+            newSheet();
+            dest = sheets[sheets.length - 1];
+          }
+          if (!moveTrailing(sheets[k2].body, dest.body)) break;
         }
-        if (!moveTrailing(sheets[k2].body, dest.body)) break;
       }
     }
 
     /* a heading or an empty list alone at the foot of a page moves over */
-    for (var k = 0; k < sheets.length - 1; k += 1) {
-      var last = sheets[k].body.lastElementChild;
-      if (!last) continue;
-      var isHeading = /^H[1-6]$/.test(last.tagName);
-      var emptyList = (last.tagName === 'UL' || last.tagName === 'OL') && !last.children.length;
-      if (isHeading || emptyList) {
-        sheets[k + 1].body.insertBefore(last, sheets[k + 1].body.firstChild);
+    function orphans() {
+      for (var k = 0; k < sheets.length - 1; k += 1) {
+        var last = sheets[k].body.lastElementChild;
+        if (!last) continue;
+        var isHeading = /^H[1-6]$/.test(last.tagName);
+        var emptyList = (last.tagName === 'UL' || last.tagName === 'OL') && !last.children.length;
+        if (isHeading || emptyList) {
+          sheets[k + 1].body.insertBefore(last, sheets[k + 1].body.firstChild);
+        }
       }
+    }
+
+    /* each pass can push a little into the next page, so settle them together */
+    for (var round = 0; round < 3; round += 1) {
+      orphans();
+      spillOver();
     }
 
     var total = sheets.length;
