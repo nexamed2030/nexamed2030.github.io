@@ -344,8 +344,8 @@
       var used = lb.lastElementChild
         ? Math.round(lb.lastElementChild.getBoundingClientRect().bottom - lb.getBoundingClientRect().top)
         : 0;
-      if (used < pass.bodyH * 0.55) {
-        var scales = [0.94, 0.88, 0.82, 0.76];
+      if (used < pass.bodyH * 0.9) {
+        var scales = [0.94, 0.88, 0.82, 0.76, 0.72];
         for (var si = 0; si < scales.length; si += 1) {
           var trial = buildPass(contentRoot, opts, scales[si]);
           if (trial.sheets.length < pass.sheets.length) { pass = trial; break; }
