@@ -31,6 +31,7 @@
     '.nxp .nxp-val{flex:none;font-size:.78rem;color:#5d6f79;font-variant-numeric:tabular-nums}' +
     '.nxp .nxp-bar{flex:none;width:64px;height:6px;border-radius:3px;background:rgba(212,175,55,.18);overflow:hidden}' +
     '.nxp .nxp-bar i{display:block;height:100%;background:#d4af37}' +
+    '.nxp .nxp-name[href]{color:#7c5310;text-decoration:underline;text-underline-offset:2px}' +
     '.nxp .nxp-note{margin:10px 0 0;font-size:.74rem;color:#5d6f79}' +
     '.nxp .nxp-label{margin:14px 0 6px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#efb64a}' +
     '@media (max-width:420px){.nxp{padding:14px 12px 12px}.nxp .nxp-bar{width:44px}}';
@@ -97,9 +98,58 @@
     return Math.round((when - new Date()) / 86400000);
   }
 
+  function lastExam() {
+    var key = (typeof window.QUIZ_STORAGE_KEY === 'string' && window.QUIZ_STORAGE_KEY) || 'nexamed.foundation.quiz.progress.v1';
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return null;
+      var st = JSON.parse(raw);
+      var ex = st && st.exams && st.exams[0];
+      return ex && ex.wrong ? ex : null;
+    } catch (e) { return null; }
+  }
+
+  function examBlock(host, data, exam) {
+    host.appendChild(el('p', 'nxp-label', 'This exam'));
+    var line = el('span', 'nxp-exam');
+    line.innerHTML = '<b>' + exam.score + '%</b> \u00b7 ' + exam.correct + ' of ' + exam.total + ' correct' +
+      (exam.wrong && exam.wrong.length ? ' \u00b7 ' + exam.wrong.length + ' to look at' : '');
+    host.appendChild(line);
+    if (!exam.wrong || !exam.wrong.length) return;
+    var groups = {};
+    exam.wrong.forEach(function (qid) {
+      var t = data.topic && data.topic[qid];
+      var name = t ? t[0] : (data.key[qid] ? data.key[qid][1] : '');
+      if (!name) return;
+      if (!groups[name]) groups[name] = { n: 0, url: t ? t[2] : null };
+      groups[name].n += 1;
+    });
+    var names = Object.keys(groups).sort(function (a, b) { return groups[b].n - groups[a].n; }).slice(0, 6);
+    if (!names.length) return;
+    host.appendChild(el('p', 'nxp-label', 'Where you lost the marks'));
+    var box = el('div', 'nxp-list');
+    names.forEach(function (name) {
+      var row = el('div', 'nxp-row');
+      if (groups[name].url) {
+        var a = el('a', 'nxp-name');
+        a.href = groups[name].url;
+        a.textContent = name;
+        row.appendChild(a);
+      } else {
+        row.appendChild(el('span', 'nxp-name', name));
+      }
+      row.appendChild(el('span', 'nxp-val', groups[name].n + (groups[name].n === 1 ? ' question' : ' questions')));
+      box.appendChild(row);
+    });
+    host.appendChild(box);
+    host.appendChild(el('p', 'nxp-note', 'A topic with a link opens the chapter that covers it. Where a question could not be placed, the topic is named without a link.'));
+  }
+
   function draw(host, data, timetable) {
     host.innerHTML = '';
     host.appendChild(el('h3', null, 'Your progress'));
+    var exam = lastExam();
+    if (exam) examBlock(host, data, exam);
     var total = data.answers.length;
     if (!total) {
       host.appendChild(el('p', 'nxp-sub', 'Nothing yet. Answer a few questions and this fills in from your own answers, on this device.'));
@@ -230,11 +280,12 @@
     Promise.all([
       getJSON(base + '/progress?device=' + encodeURIComponent(id)),
       getJSON('/assets/data/answer-key.json'),
-      getJSON('/assets/data/exam-timetable.json')
+      getJSON('/assets/data/exam-timetable.json'),
+      getJSON('/assets/data/topic-map.json')
     ]).then(function (out) {
       var p = out[0], key = out[1], tt = out[2];
       if (!p || !p.ok || !key) return;
-      last = { answers: p.answers || [], seen: p.seen || [], key: key };
+      last = { answers: p.answers || [], seen: p.seen || [], key: key, topic: out[3] || {} };
       var c = tt && tt.cohorts && tt.cohorts[cohort];
       last.nextExam = (c && c.exams || []).filter(function (e) { return daysUntil(e) >= -1; })
         .sort(function (a, b) { return daysUntil(a) - daysUntil(b); })[0] || null;
