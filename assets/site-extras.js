@@ -312,23 +312,87 @@
     });
   }
 
-  /* small-screen menu: the header nav is desktop only, so below 720px the same
-     links live behind one button. Built from the nav that is already in the page,
-     so there is one source of truth for what the nav holds. */
+  /* the sections bar: one button at the top left of the pill that opens a
+     directory of every section on the site, at every width. The list is written
+     here rather than copied from the nav, so a section that is not in the
+     desktop nav is still one tap away. */
+  var SECTIONS = [
+    ["Years", [["First Year", "/year-1/"], ["Second Year", "/year-2/"], ["Third Year", "/year-3/"]]],
+    ["Foundation", [["Module", "/modules/foundation/"], ["Practical", "/modules/foundation/practical/"],
+      ["Theory", "/theory/"], ["Mind maps", "/mind-maps/files/"], ["Lectures", "/foundation-quiz/videos/"],
+      ["Questions", "/foundation-quiz/"]]],
+    ["Theory by subject", [["Anatomy", "/theory/anatomy/"], ["Biochemistry", "/theory/biochemistry/"],
+      ["Embryology", "/theory/embryology/"], ["Histology", "/theory/histology/"],
+      ["Physiology", "/theory/physiology/"], ["Revision", "/theory/theory-revision.html"],
+      ["Therapy", "/theory/theory-therapy.html"]]],
+    ["Mind maps", [["Anatomy", "/mind-maps/anatomy/"], ["Biochemistry", "/mind-maps/biochemistry/"],
+      ["Embryology", "/mind-maps/embryology/"], ["Histology", "/mind-maps/histology/"],
+      ["Physiology", "/mind-maps/physiology/"], ["All files", "/mind-maps/files/"]]],
+    ["Question banks", [["All Foundation \u00b7 455", "/foundation-quiz/all/"],
+      ["Anatomy \u00b7 45", "/foundation-quiz/anatomy/"], ["Biochemistry \u00b7 165", "/foundation-quiz/biochemistry/"],
+      ["Embryology \u00b7 52", "/foundation-quiz/embryology/"], ["Histology \u00b7 127", "/foundation-quiz/histology/"],
+      ["Physiology \u00b7 66", "/foundation-quiz/physiology/"], ["Concept 2 \u00b7 132", "/concept-2-quiz/"],
+      ["CNS \u00b7 97", "/cns-quiz/"]]],
+    ["Practical", [["Blood", "/practical/blood/"], ["CNS", "/practical/cns/"],
+      ["Concept 1", "/practical/concept-1/"], ["Wafedeen", "/practical/wafedeen/"],
+      ["Histology practical", "/theory/histology/practical/"], ["Physiology practical", "/theory/physiology/practical/"]]],
+    ["Materials", [["Course materials", "/materials/"], ["Tropical medicine", "/materials/tropical-medicine/"],
+      ["NEXAMED AI", "/materials/assistant/"]]],
+    ["Modules", [["Blood", "/modules/blood/"], ["CNS", "/modules/cns/"], ["Communication", "/modules/communication/"],
+      ["Community", "/modules/community/"], ["Concept 1", "/modules/concept-1/"], ["Concept 2", "/modules/concept-2/"],
+      ["CVS", "/modules/cvs/"], ["Foundation", "/modules/foundation/"], ["GIT", "/modules/git/"],
+      ["ID1", "/modules/id1/"], ["ID2", "/modules/id2/"], ["MSK", "/modules/msk/"],
+      ["Orientation", "/modules/orientation/"], ["Professionalism", "/modules/professionalism/"],
+      ["Skill Lab", "/modules/skill-lab/"], ["Tropical", "/modules/tropical/"]]],
+    ["More", [["Credits", "/credits/"], ["Reader", "/viewer/"]]]
+  ];
+
   function startMenu() {
     var header = document.querySelector(".site-header");
     var inner = header && header.querySelector(".header-inner");
-    var nav = header && header.querySelector(".header-nav");
-    if (!header || !inner || !nav) return;
+    if (!header || !inner) return;
     if (inner.querySelector(".nav-toggle")) return;
 
-    var anchors = nav.querySelectorAll("a");
-    if (!anchors.length) return;
-
     var panel = document.createElement("div");
-    panel.className = "nav-menu";
+    panel.className = "nav-menu nav-menu--sections";
     panel.id = "site-menu";
     panel.hidden = true;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Every section");
+
+    var head = document.createElement("p");
+    head.className = "nav-menu-title";
+    head.textContent = "Every section";
+    panel.appendChild(head);
+
+    var groups = document.createElement("div");
+    groups.className = "nav-menu-groups";
+    for (var g = 0; g < SECTIONS.length; g += 1) {
+      var box = document.createElement("section");
+      box.className = "nav-menu-group";
+      var h = document.createElement("h2");
+      h.textContent = SECTIONS[g][0];
+      box.appendChild(h);
+      var links = SECTIONS[g][1];
+      for (var i = 0; i < links.length; i += 1) {
+        var a = document.createElement("a");
+        a.href = links[i][1];
+        a.textContent = links[i][0];
+        a.addEventListener("click", close);
+        box.appendChild(a);
+      }
+      groups.appendChild(box);
+    }
+    panel.appendChild(groups);
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "nav-toggle";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "site-menu");
+    button.setAttribute("aria-label", "Every section");
+    button.title = "Every section";
+    button.innerHTML = '<span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>';
 
     function close() {
       if (panel.hidden) return;
@@ -343,29 +407,6 @@
       document.body.classList.add("nav-open");
     }
 
-    var button = document.createElement("button");
-    button.type = "button";
-    button.className = "nav-toggle";
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-controls", "site-menu");
-    button.setAttribute("aria-label", "Menu");
-    button.innerHTML = '<span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>';
-
-    for (var i = 0; i < anchors.length; i += 1) {
-      var a = anchors[i];
-      var item = document.createElement("a");
-      item.href = a.getAttribute("href");
-      if (a.classList.contains("header-cta")) {
-        var full = a.querySelector(".cta-full");
-        item.className = "nav-menu-cta";
-        item.textContent = (full ? full.textContent : a.textContent).trim() + " \u2192";
-      } else {
-        item.textContent = a.textContent.replace(/\u2190/g, "").trim();
-      }
-      item.addEventListener("click", close);
-      panel.appendChild(item);
-    }
-
     button.addEventListener("click", function (e) {
       e.stopPropagation();
       if (panel.hidden) open(); else close();
@@ -378,11 +419,8 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !panel.hidden) { close(); button.focus(); }
     });
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 720) close();
-    });
 
-    inner.appendChild(button);
+    inner.insertBefore(button, inner.firstChild);
     header.appendChild(panel);
   }
 
