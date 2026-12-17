@@ -194,7 +194,7 @@
     '.ai-doc-btn svg{width:13px;height:13px;display:block}',
     '.ai-row--me{justify-content:flex-end}',
     '.ai-row--them{justify-content:flex-start}',
-    '.ai-bubble{max-width:86%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.6;color:var(--ink-soft,#cfd8e3);word-wrap:break-word}',
+    '.ai-bubble{width:fit-content;min-width:0;flex:0 0 auto;max-width:86%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.6;color:var(--ink-soft,#cfd8e3);word-wrap:break-word}',
     /* a figure from the student's own material, shown under the answer it belongs to */
     '.ai-fig{margin:12px 0 0;border:1px solid rgba(0,0,0,.08);border-radius:12px;overflow:hidden;background:#fff;max-width:420px}',
     '.ai-fig img{display:block;width:100%;height:auto}',
@@ -287,6 +287,7 @@
       '<div class="ai-attach-row" hidden></div>' +
       '<div class="ai-menu" hidden role="menu" aria-label="Attach a file">' +
         '<button type="button" data-kind="photo" role="menuitem">Photo of a slide</button>' +
+        '<button type="button" data-kind="gallery" role="menuitem">Photo from the gallery</button>' +
         '<button type="button" data-kind="pdf" role="menuitem">A PDF</button>' +
       '</div>' +
       '<div class="ai-box">' +
@@ -295,6 +296,7 @@
         '<button class="ai-send" type="submit" aria-label="Send">\u2192</button>' +
       '</div>' +
       '<input type="file" accept="image/*" capture="environment" hidden>' +
+      '<input type="file" accept="image/*" hidden>' +
       '<input type="file" accept="application/pdf,.pdf" hidden>';
 
     var status = document.createElement('p');
@@ -329,7 +331,8 @@
       head: head,
       refresh: head.querySelector('.ai-refresh'),
       photoInput: form.querySelectorAll('input[type=file]')[0],
-      pdfInput: form.querySelectorAll('input[type=file]')[1]
+      galleryInput: form.querySelectorAll('input[type=file]')[1],
+      pdfInput: form.querySelectorAll('input[type=file]')[2]
     };
     wire();
     paint();
@@ -819,7 +822,9 @@
       var b = e.target.closest ? e.target.closest('[data-kind]') : null;
       if (!b) return;
       ui.menu.hidden = true;
-      if (b.getAttribute('data-kind') === 'photo') ui.photoInput.click();
+      var kind = b.getAttribute('data-kind');
+      if (kind === 'photo') ui.photoInput.click();
+      else if (kind === 'gallery') ui.galleryInput.click();
       else ui.pdfInput.click();
     });
 
@@ -830,6 +835,12 @@
     ui.photoInput.addEventListener('change', function () {
       var f = ui.photoInput.files && ui.photoInput.files[0];
       ui.photoInput.value = '';
+      if (f) takeImage(f);
+    });
+
+    ui.galleryInput.addEventListener('change', function () {
+      var f = ui.galleryInput.files && ui.galleryInput.files[0];
+      ui.galleryInput.value = '';
       if (f) takeImage(f);
     });
 
