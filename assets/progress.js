@@ -190,9 +190,9 @@
     host.innerHTML = '';
     if (host.getAttribute('data-shape') === 'ring') {
       var box = ring(data);
-      if (!box) { host.hidden = true; return; }
+      if (!box) { host.style.display = 'none'; return; }
       host.appendChild(box);
-      host.hidden = false;
+      host.style.display = '';
       return;
     }
     host.appendChild(el('h3', null, 'Your progress'));
@@ -322,6 +322,7 @@
       else host = null;
     }
     host.hidden = true;
+    host.style.display = 'none';
     var base = endpoint();
     if (!base) return;
     css();
@@ -340,7 +341,8 @@
         .sort(function (a, b) { return daysUntil(a) - daysUntil(b); })[0] || null;
       if (!host) return;
       draw(host, last, tt);
-      host.hidden = false;
+      if (host.getAttribute('data-shape') === 'ring') host.style.display = '';
+      else host.hidden = false;
     }).catch(function () { /* no store, no panel: the page is fine without it */ });
   }
 
