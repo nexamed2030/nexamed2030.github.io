@@ -556,6 +556,8 @@
 
   /* ---------- sending ---------- */
 
+  var planPending = false;
+
   function send() {
     if (busy || !ui) return;
     var text = String(ui.input.value || '').trim();
@@ -667,7 +669,16 @@
       return;
     }
 
-    var messages = thread.slice(-HISTORY_TURNS).concat([{ role: 'user', content: text }]);
+    /* a study plan is built from what this student just told us, in their own order,
+       not from a template: the instruction rides with their own message */
+    var forModel = text;
+    if (planPending) {
+      var hist = (window.NX_PROGRESS && window.NX_PROGRESS.summary && window.NX_PROGRESS.summary()) || '';
+      forModel = text + '\n\n[' + (hist ? '\u062A\u0627\u0631\u064A\u062E\u064A \u0627\u0644\u0644\u064A \u0639\u0646\u062F\u064A: ' + hist + '. ' : '') +
+        '\u0627\u0639\u0645\u0644 \u0644\u064A\u0627 \u062C\u062F\u0648\u0644 \u0645\u0630\u0627\u0643\u0631\u0629 \u0634\u062E\u0635\u064A \u0645\u0646 \u0627\u0644\u0644\u064A \u0628\u0639\u062A\u0647 \u0623\u0646\u0627\u060C \u0639\u0644\u0649 \u062A\u0631\u062A\u064A\u0628 \u0645\u062D\u0627\u0636\u0631\u0627\u062A\u064A\u060C \u0628\u0623\u064A\u0627\u0645 \u0645\u062D\u062F\u062F\u0629\u060C \u0648\u0645\u062E\u062A\u0635\u0631. \u0645\u062A\u0632\u0648\u062F\u0634 \u0623\u064A \u062D\u0627\u062C\u0629 \u0645\u0643\u0646\u062A\u0634 \u0637\u0627\u0644\u0628\u0647\u0627.]';
+      planPending = false;
+    }
+    var messages = thread.slice(-HISTORY_TURNS).concat([{ role: 'user', content: forModel }]);
     /* his cards and books are Arabic. A question asked in English is translated once,
        for retrieval only, and matched against that index; the answer is written in the
        language the student used. No second index, and the doubt label keeps its meaning:
@@ -847,10 +858,9 @@
         var kind = b.getAttribute('data-ex');
         if (kind === 'photo') { (ui.galleryInput || ui.photoInput).click(); return; }
         if (kind === 'plan') {
-          var sum = (window.NX_PROGRESS && window.NX_PROGRESS.summary && window.NX_PROGRESS.summary()) || '';
-          ui.input.value = 'اعملي خطة مذاكرة من تاريخي أنا' + (sum ? ' (' + sum + ')' : '') +
-            '، ورتبها على ترتيب المحاضرات عندي في الموقع، وقولي أبدأ بإيه النهاردة.';
-          send();
+          planPending = true;
+          addTheirs('\u062A\u0645\u0627\u0645\u060C \u0623\u0646\u0627 \u0645\u0639\u0627\u0643. \u0627\u0628\u0639\u062A\u0644\u064A \u062A\u0627\u0631\u064A\u062E \u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A\u0643\u060C \u0648\u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u062E\u0644\u0635\u062A\u0647 \u0648\u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u0644\u0633\u0647\u060C \u0648\u0623\u0646\u0627 \u0623\u0639\u0645\u0644\u0643 \u062C\u062F\u0648\u0644\u0643 \u0627\u0646\u062A.');
+          ui.input.focus();
           return;
         }
         ui.input.value = b.getAttribute('data-fill') || '';
