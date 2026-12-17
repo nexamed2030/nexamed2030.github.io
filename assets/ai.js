@@ -583,17 +583,20 @@
       clearInterval(ticker);
       lock(false);
       if (o && o.ok && o.answer) {
-        /* the answer is the note, not the chat: an apology for not being able to send
-           a file is dropped before anything is drawn from it */
-        var answerText = cleanAnswer(o.answer);
-        /* a general question is answered straight: the line about not being sure of the
-           source belongs to a question about the curriculum, and it is not shown when
-           the message was not one */
-        if (!isBookQuestion(text)) {
-          answerText = answerText.replace(/^(?:This is an answer, but I am not certain of the source[:.]?|\u062f\u064a \u0625\u062c\u0627\u0628\u0629\u060c \u0628\u0633 (?:\u0623\u0646\u0627 )?\u0645\u0634 \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0645\u0635\u062f\u0631[:.]?)\s*/i, '');
-          if (!answerText.trim()) answerText = cleanAnswer(o.answer);
-        }
-        if (!answerText.trim()) answerText = o.answer;
+        /* nothing between the answer arriving and the answer being drawn may throw:
+           one fault here used to remove the bubble and read as a dropped connection */
+        var answerText = String(o.answer);
+        try {
+          answerText = cleanAnswer(o.answer);
+          /* a general question is answered straight: the line about not being sure of the
+             source belongs to a question about the curriculum, and it is not shown when
+             the message was not one */
+          if (!isBookQuestion(text)) {
+            answerText = answerText.replace(/^(?:This is an answer, but I am not certain of the source[:.]?|\u062f\u064a \u0625\u062c\u0627\u0628\u0629\u060c \u0628\u0633 (?:\u0623\u0646\u0627 )?\u0645\u0634 \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0645\u0635\u062f\u0631[:.]?)\s*/i, '');
+            if (!answerText.trim()) answerText = cleanAnswer(o.answer);
+          }
+          if (!answerText.trim()) answerText = o.answer;
+        } catch (e0) { answerText = String(o.answer); }
         bubble.textContent = '';
         /* drawing the answer must never throw the answer away: a photo answer that the
            renderer trips over used to leave "the connection dropped" and nothing else */
@@ -642,7 +645,14 @@
       }
       var url = API + '/doc' + (text ? '?q=' + encodeURIComponent(text) : '');
       fetch(url, { method: 'POST', headers: { 'content-type': type }, body: body })
-        .then(function (r) { return r.json(); }).then(done).catch(fail);
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var o = null;
+          try { o = JSON.parse(t); } catch (e) { o = null; }
+          if (!o) { throw new Error('bad-json'); }
+          return o;
+        })
+        .then(done).catch(fail);
       return;
     }
 
