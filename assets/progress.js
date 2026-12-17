@@ -66,6 +66,9 @@
     return id;
   }
 
+  /* the nudge lives on the assistant worker, which holds the push keys */
+  var PUSH_BASE = 'https://nexamed-ai.nexamed.workers.dev';
+
   function endpoint() {
     var base = typeof window.COHORT_ENDPOINT === 'string' && window.COHORT_ENDPOINT
       ? window.COHORT_ENDPOINT
@@ -127,7 +130,7 @@
         var total = counts[subject] || 0;
         var done = Object.keys(seen[subject]).length;
         if (!total || done / total < 0.8 || done >= total) return;
-        fetch(base + '/push/nudge', {
+        fetch(PUSH_BASE + '/push/nudge', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ device: id, done: done, total: total, subject: subject, url: '/theory/' + subject + '/' })
