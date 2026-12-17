@@ -227,6 +227,12 @@
     '.ai-input::placeholder{color:var(--ink-faint,#8fa3b8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.ai-send{flex:0 0 auto;width:36px;height:36px;font-size:1rem;font-weight:800;color:#17240f;background:linear-gradient(180deg,var(--gold-hi,#e8c65a),var(--gold-lo,#b8901f));border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:50%;cursor:pointer}',
     '.ai-send[disabled],.ai-plus[disabled]{opacity:.55;cursor:progress}',
+    '.ai-examples{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}' +
+    '.ai-examples[hidden]{display:none}' +
+    '.ai-examples .ai-ex{font:inherit;font-size:.82rem;padding:8px 12px;border-radius:999px;cursor:pointer;' +
+    'border:1px solid var(--gold-line-soft,rgba(212,175,55,.4));background:rgba(212,175,55,.08);color:var(--ink-soft,#3f4d57)}' +
+    '.ai-examples .ai-ex:hover{border-color:var(--gold,#d4af37)}' +
+    '.ai-intro{margin:0 0 10px;font-size:.88rem;line-height:1.55;color:var(--ink-soft,#3f4d57)}' +
     '.ai-menu{position:absolute;bottom:calc(100% - 2px);left:0;z-index:5;display:grid;gap:2px;padding:6px;min-width:180px;border:1px solid var(--gold-line,rgba(212,175,55,.45));border-radius:14px;background:var(--surface-menu,#06131d);box-shadow:0 18px 40px rgba(0,0,0,.35)}',
     '.ai-menu[hidden]{display:none}',
     '.ai-menu button{font:inherit;font-size:.9rem;text-align:left;padding:9px 11px;border:0;border-radius:10px;color:var(--ink-soft,#cfd8e3);background:none;cursor:pointer}',
@@ -290,6 +296,7 @@
         '<button type="button" data-kind="gallery" role="menuitem">Photo from the gallery</button>' +
         '<button type="button" data-kind="pdf" role="menuitem">A PDF</button>' +
       '</div>' +
+      '<div class="ai-examples" hidden></div>' +
       '<div class="ai-box">' +
         '<button type="button" class="ai-plus" aria-label="Attach a photo or a PDF" aria-haspopup="menu">+</button>' +
         '<textarea class="ai-input" rows="1" enterkeyhint="send" aria-label="Your message"></textarea>' +
@@ -317,6 +324,7 @@
       attachRow: form.querySelector('.ai-attach-row'),
       menu: form.querySelector('.ai-menu'),
       plus: form.querySelector('.ai-plus'),
+      examples: form.querySelector('.ai-examples'),
       input: form.querySelector('.ai-input'),
       /* a phone composer has no room for both languages: one short line, never clipped */
       _ph: (function (el) {
@@ -832,6 +840,24 @@
       i.style.height = Math.min(i.scrollHeight, 140) + 'px';
     });
 
+    if (ui.examples) {
+      ui.examples.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-ex]') : null;
+        if (!b) return;
+        var kind = b.getAttribute('data-ex');
+        if (kind === 'photo') { (ui.galleryInput || ui.photoInput).click(); return; }
+        if (kind === 'plan') {
+          var sum = (window.NX_PROGRESS && window.NX_PROGRESS.summary && window.NX_PROGRESS.summary()) || '';
+          ui.input.value = 'اعملي خطة مذاكرة من تاريخي أنا' + (sum ? ' (' + sum + ')' : '') +
+            '، ورتبها على ترتيب المحاضرات عندي في الموقع، وقولي أبدأ بإيه النهاردة.';
+          send();
+          return;
+        }
+        ui.input.value = b.getAttribute('data-fill') || '';
+        ui.input.focus();
+      });
+    }
+
     ui.plus.addEventListener('click', function (e) {
       e.preventDefault();
       ui.menu.hidden = !ui.menu.hidden;
@@ -1245,6 +1271,29 @@
     if (!host) return;
     injectCSS();
     buildChat(host);
+    /* a new student should see what this thing is for without having to guess */
+    if (ui.examples && !ui.examples.childNodes.length) {
+      var intro = document.createElement('p');
+      intro.className = 'ai-intro';
+      intro.textContent = '\u0627\u0633\u0623\u0644 \u0623\u064A \u062D\u0627\u062C\u0629 \u0639\u0646 \u0645\u0646\u0647\u062C\u0643\u060C \u0623\u0648 \u0627\u0631\u0641\u0639 \u0635\u0648\u0631\u0629 \u0633\u0644\u0627\u064A\u062F\u060C \u0623\u0648 \u062E\u0644\u064A\u0646\u064A \u0623\u0639\u0645\u0644\u0643 \u062E\u0637\u0629 \u0645\u0646 \u062A\u0627\u0631\u064A\u062E\u0643.';
+      ui.examples.appendChild(intro);
+      [
+        ['ask', '\u0627\u0634\u0631\u062D\u0644\u064A \u062D\u0627\u062C\u0629 \u0645\u0646 \u0627\u0644\u0645\u0646\u0647\u062C', '\u0627\u0634\u0631\u062D\u0644\u064A \u0645\u0646 \u0627\u0644\u0645\u0646\u0647\u062C: '],
+        ['solve', '\u062D\u0644 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u062F\u064A', '\u062D\u0644 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u062F\u064A: '],
+        ['photo', '\u0627\u0634\u0631\u062D \u0635\u0648\u0631\u0629', ''],
+        ['plan', '\u0627\u0639\u0645\u0644\u064A \u062E\u0637\u0629 \u0645\u0630\u0627\u0643\u0631\u0629', '']
+      ].forEach(function (item) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ai-ex';
+        b.setAttribute('data-ex', item[0]);
+        if (item[2]) b.setAttribute('data-fill', item[2]);
+        b.textContent = item[1];
+        ui.examples.appendChild(b);
+      });
+      ui.examples.hidden = false;
+    }
+
     var params = new URLSearchParams(location.search);
     var prefill = params.get('q') || params.get('ask') || '';
     if (prefill) {

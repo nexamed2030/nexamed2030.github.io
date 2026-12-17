@@ -181,6 +181,36 @@
     host.appendChild(el('p', 'nxp-note', 'This is yours alone: it comes from what this device has answered and opened, and nothing is shared with anyone else.'));
   }
 
+  var last = null;
+
+  /* a compact account of this student's own numbers, for the assistant to build a plan from */
+  window.NX_PROGRESS = {
+    summary: function () {
+      if (!last) return '';
+      var d = last, out = [];
+      var subj = {}, paper = {}, seen = {};
+      d.answers.forEach(function (a) {
+        var k = d.key[a.qid];
+        if (!k) return;
+        var right = String(a.label).toUpperCase() === String(k[0]).toUpperCase();
+        if (!subj[k[1]]) subj[k[1]] = { n: 0, r: 0 };
+        subj[k[1]].n += 1; if (right) subj[k[1]].r += 1;
+        if (!paper[k[2]]) paper[k[2]] = { n: 0, r: 0 };
+        paper[k[2]].n += 1; if (right) paper[k[2]].r += 1;
+      });
+      (d.seen || []).forEach(function (x) { seen[x.subject || 'other'] = (seen[x.subject || 'other'] || 0) + 1; });
+      Object.keys(subj).forEach(function (n) {
+        out.push(n + ': ' + Math.round((subj[n].r / subj[n].n) * 100) + '% of ' + subj[n].n + ' answers');
+      });
+      Object.keys(paper).forEach(function (n) {
+        out.push('paper ' + n + ': ' + Math.round((paper[n].r / paper[n].n) * 100) + '% of ' + paper[n].n);
+      });
+      Object.keys(seen).forEach(function (n) { out.push('opened in ' + n + ': ' + seen[n] + ' pages'); });
+      if (d.nextExam) out.push('next exam: ' + (d.nextExam.subject || '') + ' on ' + d.nextExam.date + ' ' + (d.nextExam.time || ''));
+      return out.join('; ');
+    }
+  };
+
   function mount() {
     var host = document.getElementById('nxProgress');
     if (!host) {
@@ -190,7 +220,7 @@
       var theory = document.querySelector('.theory-index .wrap');
       if (summary && summary.parentNode) summary.parentNode.insertBefore(host, summary.nextSibling);
       else if (theory) theory.insertBefore(host, theory.firstChild);
-      else return;
+      else host = null;
     }
     host.hidden = true;
     var base = endpoint();
@@ -204,7 +234,12 @@
     ]).then(function (out) {
       var p = out[0], key = out[1], tt = out[2];
       if (!p || !p.ok || !key) return;
-      draw(host, { answers: p.answers || [], seen: p.seen || [], key: key }, tt);
+      last = { answers: p.answers || [], seen: p.seen || [], key: key };
+      var c = tt && tt.cohorts && tt.cohorts[cohort];
+      last.nextExam = (c && c.exams || []).filter(function (e) { return daysUntil(e) >= -1; })
+        .sort(function (a, b) { return daysUntil(a) - daysUntil(b); })[0] || null;
+      if (!host) return;
+      draw(host, last, tt);
       host.hidden = false;
     }).catch(function () { /* no store, no panel: the page is fine without it */ });
   }
