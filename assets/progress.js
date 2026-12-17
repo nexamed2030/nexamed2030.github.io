@@ -1,0 +1,209 @@
+/* ==========================================================================
+   NEXAMED — a student's own progress
+   Reads the answers this device has already sent to the cohort store and the
+   lecture and doctor pages it has opened, and draws them back for that student
+   only. Nothing here is shared, ranked or compared with anyone else.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__nxProgress) return;
+  window.__nxProgress = 1;
+
+  var ID_KEY = 'nexamed-cohort-id';
+  var script = document.currentScript || (function () {
+    var all = document.getElementsByTagName('script');
+    for (var i = all.length - 1; i >= 0; i -= 1) if (/progress\.js/.test(all[i].src)) return all[i];
+    return null;
+  })();
+  var cohort = (script && script.getAttribute('data-cohort')) || 'year-1';
+
+  var CSS =
+    '.nxp{margin:18px 0 0;padding:16px 16px 14px;border:1px solid rgba(212,175,55,.38);border-radius:14px;background:#fffdf7}' +
+    '.nxp[hidden]{display:none}' +
+    '.nxp h3{margin:0 0 2px;font-size:1.02rem}' +
+    '.nxp .nxp-sub{margin:0 0 12px;font-size:.78rem;color:#5d6f79}' +
+    '.nxp .nxp-exam{display:block;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fffaf0;border:1px solid rgba(212,175,55,.28);font-size:.84rem}' +
+    '.nxp .nxp-exam b{color:#7c5310}' +
+    '.nxp .nxp-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-top:1px solid rgba(212,175,55,.18)}' +
+    '.nxp .nxp-row:first-of-type{border-top:0}' +
+    '.nxp .nxp-list{margin:0;border:1px solid rgba(212,175,55,.30);border-radius:12px;background:#fffaf0;overflow:hidden}' +
+    '.nxp .nxp-name{flex:1 1 auto;min-width:0;font-size:.86rem}' +
+    '.nxp .nxp-val{flex:none;font-size:.78rem;color:#5d6f79;font-variant-numeric:tabular-nums}' +
+    '.nxp .nxp-bar{flex:none;width:64px;height:6px;border-radius:3px;background:rgba(212,175,55,.18);overflow:hidden}' +
+    '.nxp .nxp-bar i{display:block;height:100%;background:#d4af37}' +
+    '.nxp .nxp-note{margin:10px 0 0;font-size:.74rem;color:#5d6f79}' +
+    '.nxp .nxp-label{margin:14px 0 6px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#efb64a}' +
+    '@media (max-width:420px){.nxp{padding:14px 12px 12px}.nxp .nxp-bar{width:44px}}';
+
+  function css() {
+    if (document.getElementById('nxp-style')) return;
+    var s = document.createElement('style');
+    s.id = 'nxp-style';
+    s.appendChild(document.createTextNode(CSS));
+    document.head.appendChild(s);
+  }
+
+  function deviceId() {
+    var id = null;
+    try { id = window.localStorage.getItem(ID_KEY); } catch (e) { id = null; }
+    if (typeof id === 'string' && /^[a-z0-9]{8,40}$/.test(id)) return id;
+    var bytes = [], alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    try {
+      var buf = new Uint8Array(16);
+      (window.crypto || window.msCrypto).getRandomValues(buf);
+      for (var i = 0; i < buf.length; i += 1) bytes.push(alphabet[buf[i] % alphabet.length]);
+    } catch (e) {
+      for (var j = 0; j < 16; j += 1) bytes.push(alphabet[Math.floor(Math.random() * alphabet.length)]);
+    }
+    id = bytes.join('');
+    try { window.localStorage.setItem(ID_KEY, id); } catch (e) { /* still usable for this visit */ }
+    return id;
+  }
+
+  function endpoint() {
+    return typeof window.COHORT_ENDPOINT === 'string' ? window.COHORT_ENDPOINT.replace(/\/+$/, '') : '';
+  }
+
+  function getJSON(url) {
+    return fetch(url, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function bar(pct) {
+    var b = el('span', 'nxp-bar');
+    var i = el('i');
+    i.style.width = Math.max(0, Math.min(100, Math.round(pct))) + '%';
+    b.appendChild(i);
+    return b;
+  }
+
+  function fmtDate(d) {
+    try {
+      return new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    } catch (e) { return d; }
+  }
+
+  function daysUntil(exam) {
+    var when = new Date(String(exam.date) + 'T' + String(exam.time || '09:00') + ':00');
+    return Math.round((when - new Date()) / 86400000);
+  }
+
+  function draw(host, data, timetable) {
+    host.innerHTML = '';
+    host.appendChild(el('h3', null, 'Your progress'));
+    var total = data.answers.length;
+    if (!total) {
+      host.appendChild(el('p', 'nxp-sub', 'Nothing yet. Answer a few questions and this fills in from your own answers, on this device.'));
+    } else {
+      host.appendChild(el('p', 'nxp-sub', total + ' answers from this device, ' + data.seen.length + ' lecture and doctor pages opened.'));
+    }
+
+    /* the next exam from the cohort timetable, and what is left of it */
+    var c = timetable && timetable.cohorts && timetable.cohorts[cohort];
+    var exams = (c && c.exams) || [];
+    var next = exams.filter(function (e) { return daysUntil(e) >= -1; }).sort(function (a, b) { return daysUntil(a) - daysUntil(b); })[0];
+    if (next) {
+      var d = daysUntil(next);
+      var line = el('span', 'nxp-exam');
+      var when = d <= 0 ? 'today or tomorrow' : 'in ' + d + (d === 1 ? ' day' : ' days');
+      line.innerHTML = '<b>' + (next.subject || 'Exam') + '</b> · ' + fmtDate(next.date) + ' ' + (next.time || '') + ' · ' + when;
+      host.appendChild(line);
+    }
+
+    if (!total) return;
+
+    /* how this device is doing, subject by subject */
+    var bySubject = {}, byPaper = {};
+    data.answers.forEach(function (a) {
+      var k = data.key[a.qid];
+      if (!k) return;
+      var right = String(a.label).toUpperCase() === String(k[0]).toUpperCase();
+      [bySubject[k[1]], byPaper[k[2]]].forEach(function (bucket, idx) {
+        if (!bucket) return;
+        bucket.n += 1;
+        if (right) bucket.r += 1;
+      });
+    });
+    function rows(obj, label) {
+      var list = Object.keys(obj).map(function (name) {
+        var b = obj[name];
+        return { name: name, n: b.n, pct: b.n ? (b.r / b.n) * 100 : 0 };
+      }).sort(function (a, b) { return a.pct - b.pct; });
+      if (!list.length) return;
+      host.appendChild(el('p', 'nxp-label', label));
+      var box = el('div', 'nxp-list');
+      list.slice(0, 6).forEach(function (r) {
+        var row = el('div', 'nxp-row');
+        row.appendChild(el('span', 'nxp-name', r.name));
+        row.appendChild(el('span', 'nxp-val', Math.round(r.pct) + '% of ' + r.n));
+        row.appendChild(bar(r.pct));
+        box.appendChild(row);
+      });
+      host.appendChild(box);
+    }
+    var subj = {}, paper = {};
+    data.answers.forEach(function (a) {
+      var k = data.key[a.qid];
+      if (!k) return;
+      var right = String(a.label).toUpperCase() === String(k[0]).toUpperCase();
+      if (!subj[k[1]]) subj[k[1]] = { n: 0, r: 0 };
+      subj[k[1]].n += 1; if (right) subj[k[1]].r += 1;
+      if (!paper[k[2]]) paper[k[2]] = { n: 0, r: 0 };
+      paper[k[2]].n += 1; if (right) paper[k[2]].r += 1;
+    });
+    rows(subj, 'Weakest subject first');
+    rows(paper, 'By paper');
+
+    if (data.seen.length) {
+      host.appendChild(el('p', 'nxp-label', 'Opened so far'));
+      var box2 = el('div', 'nxp-list');
+      var seenSubj = {};
+      data.seen.forEach(function (s) { seenSubj[s.subject || 'other'] = (seenSubj[s.subject || 'other'] || 0) + 1; });
+      Object.keys(seenSubj).sort().forEach(function (name) {
+        var row = el('div', 'nxp-row');
+        row.appendChild(el('span', 'nxp-name', name));
+        row.appendChild(el('span', 'nxp-val', seenSubj[name] + ' pages'));
+        box2.appendChild(row);
+      });
+      host.appendChild(box2);
+    }
+    host.appendChild(el('p', 'nxp-note', 'This is yours alone: it comes from what this device has answered and opened, and nothing is shared with anyone else.'));
+  }
+
+  function mount() {
+    var host = document.getElementById('nxProgress');
+    if (!host) {
+      host = el('div', 'nxp');
+      host.id = 'nxProgress';
+      var summary = document.getElementById('examSummary');
+      var theory = document.querySelector('.theory-index .wrap');
+      if (summary && summary.parentNode) summary.parentNode.insertBefore(host, summary.nextSibling);
+      else if (theory) theory.insertBefore(host, theory.firstChild);
+      else return;
+    }
+    host.hidden = true;
+    var base = endpoint();
+    if (!base) return;
+    css();
+    var id = deviceId();
+    Promise.all([
+      getJSON(base + '/progress?device=' + encodeURIComponent(id)),
+      getJSON('/assets/data/answer-key.json'),
+      getJSON('/assets/data/exam-timetable.json')
+    ]).then(function (out) {
+      var p = out[0], key = out[1], tt = out[2];
+      if (!p || !p.ok || !key) return;
+      draw(host, { answers: p.answers || [], seen: p.seen || [], key: key }, tt);
+      host.hidden = false;
+    }).catch(function () { /* no store, no panel: the page is fine without it */ });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+}());

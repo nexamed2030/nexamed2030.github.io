@@ -1,0 +1,22 @@
+{
+ "_howTo": "Edit this file to add each cohort's exams. Every exam needs: subject, date (YYYY-MM-DD), time (HH:MM, 24h, Cairo). Optional: durationMinutes, covers (subject pages the exam covers), note. Leave exams empty and the site shows nothing. Do not rename the cohort keys.",
+ "updated": "2026-12-17",
+ "timezone": "Africa/Cairo",
+ "cohorts": {
+  "year-1": {
+   "label": "First year",
+   "page": "/year-1/",
+   "exams": []
+  },
+  "year-2": {
+   "label": "Second year",
+   "page": "/year-2/",
+   "exams": []
+  },
+  "year-3": {
+   "label": "Third year",
+   "page": "/year-3/",
+   "exams": []
+  }
+ }
+}
