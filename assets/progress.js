@@ -170,8 +170,10 @@
       data.seen.forEach(function (s) { seenSubj[s.subject || 'other'] = (seenSubj[s.subject || 'other'] || 0) + 1; });
       Object.keys(seenSubj).sort().forEach(function (name) {
         var row = el('div', 'nxp-row');
-        row.appendChild(el('span', 'nxp-name', name));
-        row.appendChild(el('span', 'nxp-val', seenSubj[name] + ' pages'));
+        var label = String(name).charAt(0).toUpperCase() + String(name).slice(1);
+        var n = seenSubj[name];
+        row.appendChild(el('span', 'nxp-name', label));
+        row.appendChild(el('span', 'nxp-val', n + (n === 1 ? ' page' : ' pages')));
         box2.appendChild(row);
       });
       host.appendChild(box2);
