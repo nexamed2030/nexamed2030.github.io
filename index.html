@@ -56,19 +56,20 @@
 .nx-pocket{fill:#c2c7c2}
 .nx-arm{stroke:#bdc2bd}
 .nx-arm--lean{stroke:#b6bbb6}
-.nx-hand{fill:#f2d3b3}
+.nx-hand{fill:#f6dabd}
+.nx-nose{fill:none;stroke:#e0b492;stroke-width:2.4;stroke-linecap:round}
+.nx-cheek{fill:#e8a48b;opacity:.5}
 .nx-finger{fill:none;stroke:#dcbb9c;stroke-width:1.6;stroke-linecap:round}
-.nx-neck,.nx-ear{fill:#c9ab92}
-.nx-face{fill:#c0a088}
-.nx-headimg{filter:drop-shadow(0 2px 2px rgba(4,22,30,.18))}
-.nx-hairline{filter:blur(.55px)}
+.nx-neck{fill:#e6c19d}
+.nx-ear{fill:#f2d3b3}
+.nx-face{fill:#f6dabd}
 .nx-hair{fill:#12303c}
-.nx-hair--sweep{fill:#0d2530}
-.nx-brow{fill:none;stroke:#12303c;stroke-width:2.6;stroke-linecap:round}
-.nx-glass{fill:rgba(255,253,247,.32);stroke:#04161e;stroke-width:2.6}
-.nx-bridge,.nx-temple{stroke:#04161e;stroke-width:2.4;fill:none;stroke-linecap:round}
-.nx-eye{fill:#04161e}
-.nx-smile{fill:#7d3030}
+.nx-hair--sweep{fill:none;stroke:#1d4553;stroke-width:3.2;stroke-linecap:round;opacity:.85}
+.nx-brow{fill:none;stroke:#12303c;stroke-width:2.7;stroke-linecap:round}
+.nx-glass{fill:rgba(255,253,247,.55);stroke:#0d2733;stroke-width:3}
+.nx-bridge,.nx-temple{stroke:#0d2733;stroke-width:2.8;fill:none;stroke-linecap:round}
+.nx-eye{fill:#12262e}
+.nx-smile{fill:none;stroke:#a8553f;stroke-width:2.9;stroke-linecap:round}
 .nx-teeth{fill:#fffdf7}
 .nx-leg--a,.nx-leg--b{transform-box:fill-box;transform-origin:50% 0}
 .nx-swing{transform-box:view-box;transform-origin:57px 114px}
@@ -139,13 +140,25 @@
     <path class="nx-finger" d="M140 158 q6 2 6 9"/>
     <path class="nx-finger" d="M134 158 q6 2 6 9"/>
     <path class="nx-neck" d="M69 80 L89 80 L89 92 Q79 98 69 92 Z"/>
-    <g class="nx-head"><g class="nx-hairline">
-      <circle class="nx-face" cx="79" cy="58" r="27"/>
-      <image class="nx-headimg" x="52" y="25" width="50" height="63.3" href="assets/img/head-ahmed.png" preserveAspectRatio="xMidYMid meet"/>
-      <path class="nx-hair" d="M52 53 Q52 28 79 28 Q106 28 106 50 Q101 53 96 52 Q90 50 84 51 Q76 53 70 51 Q62 49 56 51 Q54 52 52 53 Z"/>
-      <path class="nx-hair nx-hair--sweep" d="M79 28 Q92 22 100 30 Q104 36 102 42 Q95 32 84 32 Z"/>
+    <g class="nx-head">
+      <circle class="nx-ear" cx="51.5" cy="62" r="6.2"/>
+      <circle class="nx-ear" cx="106.5" cy="62" r="6.2"/>
+      <path class="nx-face" d="M79 30.5c15.4 0 26 10.8 26 25.2 0 16.4-11.6 29.3-26 29.3S53 72.1 53 55.7c0-14.4 10.6-25.2 26-25.2z"/>
+      <path class="nx-hair" d="M52.6 57.5C52.6 39.5 63.2 29.6 79 29.6s26.4 9.9 26.4 27.9c-1.2-7.9-4.2-13.3-8-14.9-4.8-2-9 0.8-13.4 0-3-0.5-7-0.5-10 0-4.4 0.8-8.6-2-13.4 0-3.8 1.6-6.8 7-8 14.9z"/>
+      <path class="nx-hair nx-hair--sweep" d="M60.5 43.4c3-8.4 10.4-13 19-13"/>
+      <circle class="nx-glass" cx="68.4" cy="60" r="9.4"/>
+      <circle class="nx-glass" cx="89.6" cy="60" r="9.4"/>
+      <path class="nx-bridge" d="M77.6 58.6h2.8"/>
+      <path class="nx-temple" d="M59.2 57.6 52.8 56M98.8 57.6 105.2 56"/>
+      <circle class="nx-eye" cx="68.4" cy="60.4" r="3.2"/>
+      <circle class="nx-eye" cx="89.6" cy="60.4" r="3.2"/>
+      <path class="nx-brow" d="M62.4 47.2c3.4-1.8 7.6-2 11.2-0.4"/>
+      <path class="nx-brow" d="M84.4 46.8c3.6-1.6 7.8-1.4 11.2 0.4"/>
+      <path class="nx-nose" d="M79 64.5v4"/>
+      <path class="nx-smile" d="M71.8 72.4c2.3 3.1 4.8 4.6 7.2 4.6s4.9-1.5 7.2-4.6"/>
+      <circle class="nx-cheek" cx="60.5" cy="69" r="3.6"/>
+      <circle class="nx-cheek" cx="97.5" cy="69" r="3.6"/>
     </g></g>
-  </g></g>
 </svg>
 </figure><div class="orb" aria-hidden="true">
         <span class="orb-glow"></span>
