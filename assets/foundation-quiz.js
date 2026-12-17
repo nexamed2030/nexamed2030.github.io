@@ -24,6 +24,7 @@
   if (!store.answered || typeof store.answered !== 'object') store.answered = {};
   if (!Array.isArray(store.exams)) store.exams = [];
   if (!store.strikes || typeof store.strikes !== 'object' || Array.isArray(store.strikes)) store.strikes = {};
+  if (!store.bookmarks || typeof store.bookmarks !== 'object' || Array.isArray(store.bookmarks)) store.bookmarks = {};
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) { /* app still works if storage is unavailable */ } updateStats(); };
@@ -57,7 +58,19 @@
     if (document.title.indexOf(scopeLabel) === -1) document.title = document.title.replace('Foundation Questions', scopeLabel + ' questions');
   }
 
-  const filtered = (subject, source) => pool.filter((q) => (scope || subject === 'all' || sameSubject(subjectOf(q), subject)) && (source === 'all' || q.source === source));
+  const STATUS_KEY = 'nexamed.quiz.status';
+  let status = 'all';
+  try { const kept = localStorage.getItem(STATUS_KEY); if (kept === 'unused' || kept === 'incorrect' || kept === 'bookmarked') status = kept; } catch (_) { /* default all */ }
+  const statusMatch = (q, which) => {
+    const entry = store.answered[q.id];
+    if (which === 'unused') return !entry;
+    if (which === 'incorrect') return !!(entry && !entry.correct);
+    if (which === 'bookmarked') return !!store.bookmarks[q.id];
+    return true;
+  };
+  const selection = (subject, source) => pool.filter((q) => (scope || subject === 'all' || sameSubject(subjectOf(q), subject)) && (source === 'all' || q.source === source));
+  const filtered = (subject, source) => selection(subject, source).filter((q) => statusMatch(q, status));
+  const statusCount = (subject, source, which) => selection(subject, source).filter((q) => statusMatch(q, which)).length;
   const fisherYates = (items) => { const out = [...items]; for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
   const correctText = (q) => q.options.find((o) => o.label === q.correctLabel)?.text ?? 'Correct answer not available';
   const selectedText = (q, label) => q.options.find((o) => String(o.label).toLowerCase() === String(label).toLowerCase())?.text ?? 'No answer selected';
@@ -75,12 +88,58 @@
   const updateAvailability = () => {
     const p = filtered(byId('practiceSubject').value, byId('practiceSource').value).length;
     const e = filtered(byId('examSubject').value, byId('examSource').value).length;
-    byId('practiceCount').textContent = `${p} question${p === 1 ? '' : 's'} in this selection. Questions are shuffled for practice.`;
+    paintStatusCounts();
+    const statusPhrase = status === 'all' ? '' : status === 'unused' ? ' you have not tried yet' : status === 'incorrect' ? ' you got wrong' : ' you bookmarked';
+    byId('practiceCount').textContent = `${p} question${p === 1 ? '' : 's'}${statusPhrase} in this selection. Questions are shuffled for practice.`;
     byId('startPractice').disabled = p === 0;
     const lengthValue = byId('examLength').value;
     const wanted = lengthValue === 'all' ? e : Math.min(Number(lengthValue), e);
     byId('examCount').textContent = `${e} matching question${e === 1 ? '' : 's'}; this exam will use ${wanted}. Explanations stay hidden until you finish.`;
     byId('startExam').disabled = e === 0;
+  };
+  const STATUS_LABELS = [['all', 'All'], ['unused', 'Unused'], ['incorrect', 'Incorrect'], ['bookmarked', 'Bookmarked']];
+  const statusTabs = [];
+  document.querySelectorAll('.mode-pane .filters').forEach((row) => {
+    const field = document.createElement('div');
+    field.className = 'field field--status';
+    const label = document.createElement('span');
+    label.className = 'field-label';
+    label.textContent = 'Show';
+    const group = document.createElement('div');
+    group.className = 'status-tabs';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Question status');
+    STATUS_LABELS.forEach(([key, text]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'status-tab';
+      button.dataset.status = key;
+      button.setAttribute('aria-pressed', String(key === status));
+      button.append(document.createTextNode(text + ' '));
+      const count = document.createElement('b');
+      count.className = 'status-count';
+      count.textContent = '0';
+      button.appendChild(count);
+      button.addEventListener('click', () => {
+        status = key;
+        try { localStorage.setItem(STATUS_KEY, key); } catch (_) { /* stays for this visit */ }
+        statusTabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.status === status)));
+        updateAvailability();
+      });
+      statusTabs.push(button);
+      group.appendChild(button);
+    });
+    field.append(label, group);
+    row.appendChild(field);
+  });
+  const paintStatusCounts = () => {
+    const subject = byId('practiceSubject').value;
+    const source = byId('practiceSource').value;
+    statusTabs.forEach((t) => {
+      const n = statusCount(subject, source, t.dataset.status);
+      const badge = t.querySelector('.status-count');
+      if (badge) badge.textContent = String(n);
+    });
   };
   ['practiceSubject','practiceSource','examSubject','examSource','examLength'].forEach((id) => byId(id).addEventListener('change', updateAvailability));
   updateAvailability(); updateStats();
@@ -282,6 +341,33 @@
   };
 
   const renderQuestion = () => {
+  // ---- bookmark: one tap, kept with the rest of the progress, and the
+  // Bookmarked filter at the start of a set reads it ----
+  const bookmarkButton = document.createElement('button');
+  bookmarkButton.type = 'button';
+  bookmarkButton.className = 'q-bookmark';
+  bookmarkButton.id = 'questionBookmark';
+  bookmarkButton.setAttribute('aria-pressed', 'false');
+  bookmarkButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.2L6 20z"/></svg><span class="q-bookmark-text">Bookmark</span>';
+  const questionHead = document.querySelector('#questionView .q-card-head');
+  if (questionHead) questionHead.appendChild(bookmarkButton);
+  const paintBookmark = (q) => {
+    const on = !!(q && store.bookmarks[q.id]);
+    bookmarkButton.setAttribute('aria-pressed', String(on));
+    const text = bookmarkButton.querySelector('.q-bookmark-text');
+    if (text) text.textContent = on ? 'Bookmarked' : 'Bookmark';
+    bookmarkButton.title = on ? 'Remove bookmark' : 'Bookmark this question';
+  };
+  bookmarkButton.addEventListener('click', () => {
+    const q = state.list[state.index];
+    if (!q) return;
+    if (store.bookmarks[q.id]) delete store.bookmarks[q.id];
+    else store.bookmarks[q.id] = new Date().toISOString();
+    save();
+    paintBookmark(q);
+    if (typeof paintStatusCounts === 'function') paintStatusCounts();
+  });
+
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
     byId('questionCounter').textContent = `${state.index + 1} / ${state.list.length}`;
@@ -292,6 +378,7 @@
     byId('questionText').textContent = q.stem;
     paintQuestionFigure(q);
     byId('questionFlag').hidden = !isFlagged(q);
+    paintBookmark(q);
     if (cardPanel) cardPanel.classList.toggle('is-flagged', isFlagged(q));
     byId('progressFill').style.width = `${((state.index + 1) / state.list.length) * 100}%`;
     byId('previousQuestion').disabled = state.index === 0;

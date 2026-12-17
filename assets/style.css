@@ -3123,3 +3123,51 @@ html.nx-splash { --nx-t: 0.64s; }
 @media (max-width: 380px) {
   .site-header .brand-text span { display: none; }
 }
+
+/* ---------- question status: All / Unused / Incorrect / Bookmarked ---------- */
+
+.field--status { grid-column: 1 / -1; }
+.field-label { display: block; margin-bottom: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.status-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.status-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--wash) / 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.status-tab .status-count { font-family: var(--mono); font-size: 0.74rem; font-weight: 700; color: var(--dim); }
+.status-tab:hover { border-color: rgb(var(--wash) / 0.28); }
+.status-tab[aria-pressed="true"] { border-color: rgba(239, 182, 74, 0.55); background: rgba(239, 182, 74, 0.12); color: var(--ink); }
+.status-tab[aria-pressed="true"] .status-count { color: var(--gold); }
+.status-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.q-bookmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 1px solid rgb(var(--wash) / 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.q-bookmark svg { width: 15px; height: 15px; }
+.q-bookmark:hover { border-color: rgb(var(--wash) / 0.3); color: var(--ink); }
+.q-bookmark[aria-pressed="true"] { border-color: rgba(239, 182, 74, 0.55); background: rgba(239, 182, 74, 0.14); color: var(--gold); }
+.q-bookmark[aria-pressed="true"] svg { fill: currentColor; }
+.q-bookmark:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
