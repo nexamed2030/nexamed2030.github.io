@@ -1,9 +1,10 @@
 /* NEXAMED notifications.
    One permanent control, never a dialog out of nowhere: the browser prompt only
-   runs inside the student's own tap on it. Five states, and the wording is the
+   runs inside the student's own tap on it. Six states, and the wording is the
    product: not-asked/turned-off, on, blocked at browser level, iPhone in Safari
-   that is not on the Home Screen yet, and unsupported where the control is
-   hidden entirely rather than shown dead. */
+   that is not on the Home Screen yet, in-app where the control stays and says to
+   open the page in a browser, and unsupported where the control is hidden
+   entirely rather than shown dead. */
 (function () {
 
   /* the id the site already keeps for this browser, so a notification can be aimed
@@ -26,6 +27,20 @@
     return id;
   }
   "use strict";
+
+  /* The student's own "off". Pressing إيقاف leaves the browser permission granted,
+     so without this the next page load would quietly subscribe again and the
+     control would flip back to شغالة. Set by إيقاف, cleared by فعّلها. */
+  var OFF_KEY = "nexamed.push.off";
+  function isOff() {
+    try { return window.localStorage.getItem(OFF_KEY) === "1"; } catch (e) { return false; }
+  }
+  function setOff(on) {
+    try {
+      if (on) window.localStorage.setItem(OFF_KEY, "1");
+      else window.localStorage.removeItem(OFF_KEY);
+    } catch (e) { /* this visit only */ }
+  }
 
   var API = "https://nexamed-ai.nexamed.workers.dev";
   var SLOT = "[data-push-slot]";
@@ -169,10 +184,16 @@
     "بعد كده ارجع للصفحة دي، والحالة هتتغير لوحدها."
   ];
 
+  /* An in-app browser (Telegram, Instagram, Facebook, Line) cannot hold a push
+     subscription, but hiding the control left those students with nothing at all.
+     The control stays and says what to do instead. */
+  var IN_APP_LINE = "افتح الصفحة في المتصفح عشان تفعّل الإشعارات";
+
   var state = "off";
   var busy = false;
 
   function label() {
+    if (state === "inapp") return { text: IN_APP_LINE, btn: null };
     if (state === "on") return { text: "الإشعارات: شغالة", btn: "إيقاف", on: true };
     if (state === "blocked") return { text: "الإشعارات: مقفولة من المتصفح", btn: "إزاي تفتحها" };
     if (state === "ios") return { text: "الإشعارات على الآيفون: ضيفه للشاشة الرئيسية", btn: "إزاي" };
@@ -196,14 +217,16 @@
       st.className = "nx-push-state" + (state === "on" ? " is-on" : "");
       st.setAttribute("aria-live", "polite");
       st.textContent = label().text;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "nx-push-btn" + (state === "on" ? " is-quiet" : "");
-      btn.textContent = label().btn;
-      btn.addEventListener("click", act);
       ctl.appendChild(ic);
       ctl.appendChild(st);
-      ctl.appendChild(btn);
+      if (label().btn) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nx-push-btn" + (state === "on" ? " is-quiet" : "");
+        btn.textContent = label().btn;
+        btn.addEventListener("click", act);
+        ctl.appendChild(btn);
+      }
       slot.appendChild(ctl);
     }
   }
@@ -214,6 +237,7 @@
     if (state === "blocked") { sheet("إزاي تفتح الإشعارات", STEPS_BLOCKED); return; }
     if (state === "on") {
       busy = true;
+      setOff(true);
       unsubscribe().then(function () { state = "off"; }).catch(function () { state = "off"; })
         .then(function () { busy = false; paint(); });
       return;
@@ -224,7 +248,7 @@
     try { ask = Notification.requestPermission(); } catch (e) { ask = Promise.resolve("default"); }
     Promise.resolve(ask).then(function (result) {
       if (result === "granted") {
-        return subscribe().then(function () { state = "on"; }).catch(function () { state = "off"; });
+        return subscribe().then(function () { setOff(false); state = "on"; }).catch(function () { state = "off"; });
       }
       if (result === "denied") { state = "blocked"; return; }
       /* "default" is not a no: Chrome 155 can resolve default on the first ask.
@@ -234,12 +258,21 @@
   }
 
   function evaluate() {
-    if (isInApp()) { state = "unsupported"; paint(); return; }
+    if (isInApp()) { state = "inapp"; paint(); return; }
     if (isIOS() && !isStandalone()) { state = "ios"; paint(); return; }
     if (!hasApi()) { state = "unsupported"; paint(); return; }
     var p = permission();
     if (p === "denied") { state = "blocked"; paint(); return; }
     if (p === "granted") {
+      /* the student pressed إيقاف: stay off, and drop a subscription left behind */
+      if (isOff()) {
+        currentSub().then(function (sub) {
+          if (sub) return unsubscribe();
+          return null;
+        }).catch(function () { /* nothing to drop */ })
+          .then(function () { state = "off"; paint(); });
+        return;
+      }
       /* on means permission granted AND a live subscription */
       currentSub().then(function (sub) {
         if (sub) { state = "on"; paint(); return null; }

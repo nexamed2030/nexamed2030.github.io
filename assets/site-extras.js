@@ -6,7 +6,7 @@
   /* notifications: one card, once, loaded lazily so it never slows a page */
   try {
     var nxPush = document.createElement("script");
-    nxPush.src = "/assets/push.js?v=2";
+    nxPush.src = "/assets/push.js?v=3";
     nxPush.defer = true;
     document.head.appendChild(nxPush);
   } catch (errPush) { /* nothing to do */ }
@@ -968,7 +968,7 @@
     }
     if (!document.querySelector('script[src^="/assets/push.js"]')) {
       var sc = document.createElement("script");
-      sc.src = "/assets/push.js?v=2";
+      sc.src = "/assets/push.js?v=3";
       sc.defer = true;
       document.head.appendChild(sc);
     }
