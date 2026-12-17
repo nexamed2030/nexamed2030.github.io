@@ -103,6 +103,39 @@
     return Math.round((when - new Date()) / 86400000);
   }
 
+
+  /* nearly covered: most of a subject's lectures opened, so the nudge is earned and
+     never becomes noise. The worker sends it at most once a day per device. */
+  function nudgeIfClose(base, id, data) {
+    try {
+      var counts = window.NX_SUBJECT_PAGES;
+      if (!counts) {
+        fetch('/assets/data/subject-pages.json').then(function (r) { return r.json(); }).then(function (c) {
+          window.NX_SUBJECT_PAGES = c;
+          nudgeIfClose(base, id, data);
+        }).catch(function () { /* no counts, no nudge */ });
+        return;
+      }
+      var seen = {};
+      (data.seen || []).forEach(function (x) {
+        var m = /^lecture:([a-z-]+):/.exec(String(x.k || ''));
+        if (!m) return;
+        seen[m[1]] = seen[m[1]] || {};
+        seen[m[1]][x.k] = 1;
+      });
+      Object.keys(seen).forEach(function (subject) {
+        var total = counts[subject] || 0;
+        var done = Object.keys(seen[subject]).length;
+        if (!total || done / total < 0.8 || done >= total) return;
+        fetch(base + '/push/nudge', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ device: id, done: done, total: total, subject: subject, url: '/theory/' + subject + '/' })
+        }).catch(function () { /* quiet */ });
+      });
+    } catch (e) { /* quiet */ }
+  }
+
   function lastExam() {
     var key = (typeof window.QUIZ_STORAGE_KEY === 'string' && window.QUIZ_STORAGE_KEY) || 'nexamed.foundation.quiz.progress.v1';
     try {
@@ -340,6 +373,7 @@
       var c = tt && tt.cohorts && tt.cohorts[cohort];
       last.nextExam = (c && c.exams || []).filter(function (e) { return daysUntil(e) >= -1; })
         .sort(function (a, b) { return daysUntil(a) - daysUntil(b); })[0] || null;
+      nudgeIfClose(base, id, last);
       if (!host) return;
       draw(host, last, tt);
       host.hidden = false;

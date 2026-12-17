@@ -5,6 +5,26 @@
    that is not on the Home Screen yet, and unsupported where the control is
    hidden entirely rather than shown dead. */
 (function () {
+
+  /* the id the site already keeps for this browser, so a notification can be aimed
+     at one student instead of every student */
+  function deviceId() {
+    var KEY = "nexamed.device";
+    var RE = /^[A-Za-z0-9-]{8,64}$/;
+    var id = null;
+    try { id = window.localStorage.getItem(KEY); } catch (e) { id = null; }
+    if (typeof id === "string" && RE.test(id)) return id;
+    try {
+      id = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : null;
+    } catch (e) { id = null; }
+    if (!id) {
+      var out = "", alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
+      for (var i = 0; i < 24; i += 1) out += alphabet[Math.floor(Math.random() * alphabet.length)];
+      id = out;
+    }
+    try { window.localStorage.setItem(KEY, id); } catch (e) { /* this visit only */ }
+    return id;
+  }
   "use strict";
 
   var API = "https://nexamed-ai.nexamed.workers.dev";
@@ -57,7 +77,7 @@
         return fetch(API + "/push/subscribe", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ subscription: sub.toJSON() })
+          body: JSON.stringify({ device: deviceId(), subscription: sub.toJSON() })
         }).then(function () { return sub; });
       });
     });
