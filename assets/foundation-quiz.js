@@ -52,6 +52,9 @@
   [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, 'All subjects'));
   [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, 'All past papers', paperLabel));
   byId('totalCount').textContent = String(pool.length);
+  // keep the bank's own size with the progress, so a page that is not this one
+  // can show "done of total" without loading the questions
+  if (store.total !== pool.length) { store.total = pool.length; save(); }
   if (scope) {
     ['practiceSubject', 'examSubject'].forEach((id) => { const el = byId(id); if (el && el.parentElement) el.parentElement.hidden = true; });
     document.querySelectorAll('[data-subject-name]').forEach((el) => { el.textContent = scopeLabel; });

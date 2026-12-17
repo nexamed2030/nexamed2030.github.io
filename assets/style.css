@@ -3171,3 +3171,22 @@ html.nx-splash { --nx-t: 0.64s; }
 .q-bookmark[aria-pressed="true"] { border-color: rgba(239, 182, 74, 0.55); background: rgba(239, 182, 74, 0.14); color: var(--gold); }
 .q-bookmark[aria-pressed="true"] svg { fill: currentColor; }
 .q-bookmark:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---------- per-module question progress: the same numbers, as a table ---------- */
+
+.progress-table { margin: 16px 0 0; max-width: 420px; }
+.progress-table-rows { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.progress-cell { display: flex; align-items: baseline; gap: 7px; }
+.progress-key { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.progress-cell b { font-family: var(--mono); font-size: 0.95rem; color: var(--ink); }
+.progress-cell b.is-right { color: #2f7d52; }
+.progress-cell b.is-wrong { color: #a8452f; }
+.progress-bar { display: block; position: relative; height: 5px; margin-top: 9px; border-radius: 999px; background: rgb(var(--wash) / 0.14); overflow: hidden; }
+.progress-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); transition: width 0.4s ease; }
+
+.card-progress { display: block; margin-top: 10px; }
+.card-progress-text { display: block; font-size: 0.76rem; color: var(--dim); }
+.card-progress-text b { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); }
+.card-progress-split { color: var(--dim); }
+.card-progress-bar { display: block; height: 4px; margin-top: 7px; border-radius: 999px; background: rgb(var(--wash) / 0.14); overflow: hidden; }
+.card-progress-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); }
