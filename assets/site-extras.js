@@ -966,9 +966,9 @@
       up.defer = true;
       document.head.appendChild(up);
     }
-    if (!document.querySelector('script[src="/assets/push.js"]')) {
+    if (!document.querySelector('script[src^="/assets/push.js"]')) {
       var sc = document.createElement("script");
-      sc.src = "/assets/push.js";
+      sc.src = "/assets/push.js?v=2";
       sc.defer = true;
       document.head.appendChild(sc);
     }

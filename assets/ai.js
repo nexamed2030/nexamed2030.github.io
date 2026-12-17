@@ -19,6 +19,21 @@
   var API = 'https://nexamed-ai.nexamed.workers.dev';
   var CARD_INDEX = '/assets/materials/tropical-medicine/osce-day-1-index.json';
   var LECTURE_INDEX = '/assets/materials/search-index.json';
+
+  /* one fetch per JSON file per page: the assistant page loads two scripts that
+     both want the same indexes, and a shared promise means the second one waits
+     on the first instead of asking the network again */
+  function sharedJSON(url) {
+    var bag = window.__nxJSON = window.__nxJSON || {};
+    var key = url.split('?')[0];
+    if (!bag[key]) {
+      bag[key] = fetch(url, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return bag[key];
+  }
+
   var MAX_PDF = 30 * 1024 * 1024;
   var MAX_PHOTO = 30 * 1024 * 1024;
   var MAX_URI = 4000000;
@@ -316,6 +331,24 @@
     host.appendChild(form);
     host.appendChild(status);
 
+    /* the chat model is large and takes many seconds to load after it has been
+       idle. Warming it the moment the student touches the composer means that load
+       happens while he types instead of after he presses send. Once per page load,
+       silent if it fails, and it goes through the translate route because that one
+       does not spend his daily allowance. */
+    var warmed = false;
+    var warmModel = function () {
+      if (warmed) return;
+      warmed = true;
+      try {
+        fetch(API + '/translate', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ text: 'spleen' })
+        }).catch(function () { /* warming is optional */ });
+      } catch (err) { /* warming is optional */ }
+    };
+
     ui = {
       host: host,
       threadEl: threadEl,
@@ -342,6 +375,8 @@
       galleryInput: form.querySelectorAll('input[type=file]')[1],
       pdfInput: form.querySelectorAll('input[type=file]')[2]
     };
+    ui.input.addEventListener('focus', warmModel);
+    ui.input.addEventListener('input', warmModel);
     wire();
     paint();
     return ui;
@@ -1646,16 +1681,14 @@
 
   /* the cards are small and carry the answer: the first question waits for those, and
      the lecture pages load behind the conversation instead of holding it up */
-  materialReady = fetch(CARD_INDEX + '?v=2', { credentials: 'same-origin' })
-    .then(function (r) { return r.ok ? r.json() : null; })
+  materialReady = sharedJSON(CARD_INDEX)
     .then(function (data) { if (data && data.cards) cards = data.cards; })
     .catch(function () {})
     .then(function () { materialDone = true; })
     .catch(function () { materialDone = true; });
 
   function loadPages() {
-    fetch(LECTURE_INDEX + '?v=2', { credentials: 'same-origin' })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    sharedJSON(LECTURE_INDEX)
       .then(function (data) { if (data && data.docs) pages = data.docs; })
       .catch(function () {})
       .then(function () { setTimeout(loadExplanations, 600); });

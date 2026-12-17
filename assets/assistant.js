@@ -538,17 +538,27 @@
 
   statusEl.textContent = 'Loading the cards\u2026';
 
-  fetch(INDEX_URL, { credentials: 'same-origin' })
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
+
+  /* one fetch per JSON file per page: the assistant page loads two scripts that
+     both want the same indexes, and a shared promise means the second one waits
+     on the first instead of asking the network again */
+  function sharedJSON(url) {
+    var bag = window.__nxJSON = window.__nxJSON || {};
+    var key = url.split('?')[0];
+    if (!bag[key]) {
+      bag[key] = fetch(url, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return bag[key];
+  }
+
+  sharedJSON(INDEX_URL)
     .then(function (data) {
       buildIndex(data);
       cards.forEach(function (item) { item.file = data.file; });
       run(input.value);
-      return fetch(LECTURE_URL, { credentials: 'same-origin' })
-        .then(function (r) { return r.ok ? r.json() : null; })
+      return sharedJSON(LECTURE_URL)
         .then(function (lect) {
           if (!lect) return;
           (lect.docs || []).forEach(function (doc) {
