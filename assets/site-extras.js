@@ -317,34 +317,13 @@
      here rather than copied from the nav, so a section that is not in the
      desktop nav is still one tap away. */
   var SECTIONS = [
-    ["Years", [["First Year", "/year-1/"], ["Second Year", "/year-2/"], ["Third Year", "/year-3/"]]],
-    ["Foundation", [["Module", "/modules/foundation/"], ["Practical", "/modules/foundation/practical/"],
-      ["Theory", "/theory/"], ["Mind maps", "/mind-maps/files/"], ["Lectures", "/foundation-quiz/videos/"],
-      ["Questions", "/foundation-quiz/"]]],
-    ["Theory by subject", [["Anatomy", "/theory/anatomy/"], ["Biochemistry", "/theory/biochemistry/"],
-      ["Embryology", "/theory/embryology/"], ["Histology", "/theory/histology/"],
-      ["Physiology", "/theory/physiology/"], ["Revision", "/theory/theory-revision.html"],
-      ["Therapy", "/theory/theory-therapy.html"]]],
-    ["Mind maps", [["Anatomy", "/mind-maps/anatomy/"], ["Biochemistry", "/mind-maps/biochemistry/"],
-      ["Embryology", "/mind-maps/embryology/"], ["Histology", "/mind-maps/histology/"],
-      ["Physiology", "/mind-maps/physiology/"], ["All files", "/mind-maps/files/"]]],
-    ["Question banks", [["All Foundation \u00b7 455", "/foundation-quiz/all/"],
-      ["Anatomy \u00b7 45", "/foundation-quiz/anatomy/"], ["Biochemistry \u00b7 165", "/foundation-quiz/biochemistry/"],
-      ["Embryology \u00b7 52", "/foundation-quiz/embryology/"], ["Histology \u00b7 127", "/foundation-quiz/histology/"],
-      ["Physiology \u00b7 66", "/foundation-quiz/physiology/"], ["Concept 2 \u00b7 132", "/concept-2-quiz/"],
-      ["CNS \u00b7 97", "/cns-quiz/"]]],
-    ["Practical", [["Blood", "/practical/blood/"], ["CNS", "/practical/cns/"],
-      ["Concept 1", "/practical/concept-1/"], ["Wafedeen", "/practical/wafedeen/"],
-      ["Histology practical", "/theory/histology/practical/"], ["Physiology practical", "/theory/physiology/practical/"]]],
-    ["Materials", [["Course materials", "/materials/"], ["Tropical medicine", "/materials/tropical-medicine/"],
-      ["NEXAMED AI", "/materials/assistant/"]]],
-    ["Modules", [["Blood", "/modules/blood/"], ["CNS", "/modules/cns/"], ["Communication", "/modules/communication/"],
-      ["Community", "/modules/community/"], ["Concept 1", "/modules/concept-1/"], ["Concept 2", "/modules/concept-2/"],
-      ["CVS", "/modules/cvs/"], ["Foundation", "/modules/foundation/"], ["GIT", "/modules/git/"],
-      ["ID1", "/modules/id1/"], ["ID2", "/modules/id2/"], ["MSK", "/modules/msk/"],
-      ["Orientation", "/modules/orientation/"], ["Professionalism", "/modules/professionalism/"],
-      ["Skill Lab", "/modules/skill-lab/"], ["Tropical", "/modules/tropical/"]]],
-    ["More", [["Credits", "/credits/"], ["Reader", "/viewer/"]]]
+    ["Years", "/#years"],
+    ["Foundation", "/modules/foundation/"],
+    ["Theory", "/theory/"],
+    ["Mind maps", "/mind-maps/files/"],
+    ["Questions", "/foundation-quiz/"],
+    ["Materials", "/materials/"],
+    ["NEXAMED AI", "/materials/assistant/"]
   ];
 
   function startMenu() {
@@ -358,40 +337,27 @@
     panel.id = "site-menu";
     panel.hidden = true;
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Every section");
+    panel.setAttribute("aria-label", "Menu");
 
-    var head = document.createElement("p");
-    head.className = "nav-menu-title";
-    head.textContent = "Every section";
-    panel.appendChild(head);
-
-    var groups = document.createElement("div");
-    groups.className = "nav-menu-groups";
-    for (var g = 0; g < SECTIONS.length; g += 1) {
-      var box = document.createElement("section");
-      box.className = "nav-menu-group";
-      var h = document.createElement("h2");
-      h.textContent = SECTIONS[g][0];
-      box.appendChild(h);
-      var links = SECTIONS[g][1];
-      for (var i = 0; i < links.length; i += 1) {
-        var a = document.createElement("a");
-        a.href = links[i][1];
-        a.textContent = links[i][0];
-        a.addEventListener("click", close);
-        box.appendChild(a);
-      }
-      groups.appendChild(box);
+    var list = document.createElement("nav");
+    list.className = "nav-menu-list";
+    list.setAttribute("aria-label", "Sections");
+    for (var i = 0; i < SECTIONS.length; i += 1) {
+      var a = document.createElement("a");
+      a.href = SECTIONS[i][1];
+      a.textContent = SECTIONS[i][0];
+      a.addEventListener("click", close);
+      list.appendChild(a);
     }
-    panel.appendChild(groups);
+    panel.appendChild(list);
 
     var button = document.createElement("button");
     button.type = "button";
     button.className = "nav-toggle";
     button.setAttribute("aria-expanded", "false");
     button.setAttribute("aria-controls", "site-menu");
-    button.setAttribute("aria-label", "Every section");
-    button.title = "Every section";
+    button.setAttribute("aria-label", "Menu");
+    button.title = "Menu";
     button.innerHTML = '<span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>';
 
     function close() {
