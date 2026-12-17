@@ -562,6 +562,32 @@
       }
       kept.push(kb);
     }
+    /* an English answer names its sources inside a note ("... . Sources: A; B.") rather
+       than as a line of its own: that clause is lifted onto the source line at the foot,
+       and the rest of the note is left exactly as the model wrote it */
+    if (!srcBlock) {
+      for (var k1 = 0; k1 < kept.length; k1 += 1) {
+        var kb1 = kept[k1];
+        if (kb1.type !== 'block') continue;
+        var t1 = String(kb1.node.textContent || '');
+        var m1 = /(?:^|[\s.;:\u2022])(Sources?)\s*[:\uFF1A]\s*([\s\S]+)$/i.exec(t1);
+        if (!m1) continue;
+        var list = m1[2].trim().replace(/[.\s]+$/, '');
+        if (!list) continue;
+        var cut = t1.slice(0, m1.index).replace(/[\s;\u00b7,\-]+$/, '').replace(/\s+\.$/, '.').trim();
+        if (cut) {
+          var rest = kb1.node.cloneNode(true);
+          rest.textContent = cut;
+          kept[k1] = { type: 'block', node: rest };
+        } else {
+          kept.splice(k1, 1);
+        }
+        var sp1 = document.createElement('p');
+        sp1.textContent = '\u0627\u0644\u0645\u0635\u062f\u0631: ' + list;
+        srcBlock = { type: 'block', node: sp1 };
+        break;
+      }
+    }
     blocks = kept;
     var openList = null;
 
