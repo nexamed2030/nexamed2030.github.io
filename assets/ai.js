@@ -595,16 +595,22 @@
         }
         if (!answerText.trim()) answerText = o.answer;
         bubble.textContent = '';
-        bubble.appendChild(md(answerText));
-        if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
-        /* the demo answer is pinned and recorded: nothing is appended under it */
-        if (!o.pinned) showPointer(bubble, text);
-        /* the file is there when the student asks for one, not on every answer */
-        var docBtn = wantsFile ? addDocAction(bubble) : null;
-        scrollDown();
-        if (docBtn && wantsFile) {
-          setStatus(/[\u0600-\u06FF]/.test(String(text || '')) ? 'الملف جاهز تحت الإجابة، اضغط PDF.' : 'The file is ready under the answer: press PDF.');
-          makeDoc(bubble, docBtn, true);
+        /* drawing the answer must never throw the answer away: a photo answer that the
+           renderer trips over used to leave "the connection dropped" and nothing else */
+        try {
+          bubble.appendChild(md(answerText));
+          if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
+          /* the demo answer is pinned and recorded: nothing is appended under it */
+          if (!o.pinned) showPointer(bubble, text);
+          /* the file is there when the student asks for one, not on every answer */
+          var docBtn = wantsFile ? addDocAction(bubble) : null;
+          scrollDown();
+          if (docBtn && wantsFile) {
+            setStatus(/[\u0600-\u06FF]/.test(String(text || '')) ? 'الملف جاهز تحت الإجابة، اضغط PDF.' : 'The file is ready under the answer: press PDF.');
+            makeDoc(bubble, docBtn, true);
+          }
+        } catch (err) {
+          if (!String(bubble.textContent || '').trim()) bubble.textContent = answerText;
         }
         thread.push({ role: 'user', content: text || '(a file)' });
         thread.push({ role: 'assistant', content: answerText });
