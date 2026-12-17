@@ -52,6 +52,22 @@
         '<span class="progress-cell"><span class="progress-key">Incorrect</span><b class="is-wrong">' + s.wrong + '</b></span>' +
         '</div>' + bar(s.done, s.total);
       chips.parentNode.insertBefore(box, chips.nextSibling);
+      // the scores of past attempts for this module, newest first
+      var stored = read(BANKS[slug].key);
+      var exams = Array.isArray(stored.exams) ? stored.exams.slice(0, 3) : [];
+      if (exams.length) {
+        var list = document.createElement('div');
+        list.className = 'attempts';
+        list.innerHTML = '<span class="attempts-title">Past attempts</span>' + exams.map(function (e) {
+          var when = new Date(e.at);
+          var stamp = isNaN(when) ? '' : when.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+          var score = Number(e.score) || 0;
+          return '<span class="attempt"><span class="attempt-date">' + stamp + '</span>' +
+            '<b>' + (Number(e.correct) || 0) + '/' + (Number(e.total) || 0) + '</b>' +
+            '<span class="attempt-pct">' + score + '%</span></span>';
+        }).join('');
+        box.appendChild(list);
+      }
     }
   }
 

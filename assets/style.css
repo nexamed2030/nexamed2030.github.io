@@ -3190,3 +3190,54 @@ html.nx-splash { --nx-t: 0.64s; }
 .card-progress-split { color: var(--dim); }
 .card-progress-bar { display: block; height: 4px; margin-top: 7px; border-radius: 999px; background: rgb(var(--wash) / 0.14); overflow: hidden; }
 .card-progress-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); }
+
+/* ---------- continue: the unfinished set, and past attempts ---------- */
+
+.continue-band { padding: 14px 0 0; }
+.continue-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(239, 182, 74, 0.42);
+  border-radius: 14px;
+  background: rgba(239, 182, 74, 0.10);
+  color: var(--ink);
+  text-decoration: none;
+}
+.continue-row:hover { background: rgba(239, 182, 74, 0.16); }
+.continue-row:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.continue-label { flex: none; font-family: var(--mono); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.continue-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.continue-main b { font-size: 0.94rem; font-weight: 700; }
+.continue-main span { font-size: 0.8rem; color: var(--dim); }
+.continue-go { flex: none; font-size: 0.82rem; font-weight: 700; color: var(--gold); }
+
+.attempts { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.attempts-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.attempt { display: inline-flex; align-items: baseline; gap: 7px; padding: 4px 9px; border: 1px solid rgb(var(--wash) / 0.14); border-radius: 999px; font-size: 0.78rem; color: var(--dim); }
+.attempt b { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); }
+.attempt-pct { color: var(--gold); font-weight: 700; }
+
+.resume-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(239, 182, 74, 0.42);
+  border-radius: 14px;
+  background: rgba(239, 182, 74, 0.10);
+}
+.resume-row[hidden] { display: none; }
+.resume-text { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.resume-text b { font-size: 0.92rem; }
+.resume-count { font-size: 0.8rem; color: var(--dim); }
+
+@media (max-width: 520px) {
+  .continue-row { flex-wrap: wrap; row-gap: 4px; }
+  .continue-main { order: 3; flex-basis: 100%; }
+  .continue-go { margin-left: auto; }
+}

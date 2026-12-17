@@ -374,6 +374,7 @@
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
     byId('questionCounter').textContent = `${state.index + 1} / ${state.list.length}`;
+    if (store.lastSet) saveLastSet();
     // The card header carries the question's place in the current selection, then the paper.
     // The bank's own id is for the engine, never for the page.
     byId('questionNum').textContent = String(state.index + 1);
@@ -427,14 +428,63 @@
     if (state.mode === 'practice') { recordAnswer(q, label); renderQuestion(); }
     else { renderQuestion(); }
   };
+  // ---- the set in progress: remembered so a student can come back to it ----
+  const saveLastSet = () => {
+    if (!state.list.length) return;
+    store.lastSet = {
+      path: location.pathname,
+      mode: state.mode,
+      ids: state.list.map((q) => q.id),
+      index: state.index,
+      at: new Date().toISOString()
+    };
+    save();
+  };
+  const clearLastSet = () => { if (store.lastSet) { delete store.lastSet; save(); } };
+  const resumeRow = document.createElement('div');
+  resumeRow.className = 'resume-row';
+  resumeRow.hidden = true;
+  resumeRow.innerHTML = '<p class="resume-text"><b>Continue where you left off</b><span class="resume-count" id="resumeCount"></span></p>' +
+    '<button class="button" type="button" id="resumeSet">Continue <span aria-hidden="true">&rarr;</span></button>';
+  const setupPane = byId('setupPane');
+  if (setupPane) setupPane.insertBefore(resumeRow, setupPane.firstChild);
+  const paintResume = () => {
+    const last = store.lastSet;
+    if (!last || last.path !== location.pathname || !Array.isArray(last.ids) || !last.ids.length) { resumeRow.hidden = true; return; }
+    const answered = last.ids.filter((id) => store.answered[id]).length;
+    if (answered >= last.ids.length) { resumeRow.hidden = true; return; }
+    const count = byId('resumeCount');
+    if (count) count.textContent = `${answered} of ${last.ids.length} answered in this set`;
+    resumeRow.hidden = false;
+  };
+  const resumeSet = () => {
+    const last = store.lastSet;
+    if (!last || !Array.isArray(last.ids)) return;
+    const byQuestion = {};
+    pool.forEach((q) => { byQuestion[q.id] = q; });
+    const list = last.ids.map((id) => byQuestion[id]).filter(Boolean);
+    if (!list.length) { clearLastSet(); resumeRow.hidden = true; return; }
+    state.mode = last.mode === 'exam' ? 'exam' : 'practice';
+    state.list = list;
+    state.index = Math.min(Math.max(0, Number(last.index) || 0), list.length - 1);
+    state.answers = {};
+    list.forEach((q) => { const entry = store.answered[q.id]; if (entry && entry.selected !== undefined) state.answers[q.id] = entry.selected; });
+    state.reviewed = false;
+    buildIndex();
+    openQuestionView();
+    renderQuestion();
+  };
   const openQuestionView = () => { byId('setupPane').hidden = true; byId('resultsView').hidden = true; byId('questionView').hidden = false; };
   const startPractice = () => {
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
     state.mode = 'practice'; state.list = fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
+    saveLastSet(); resumeRow.hidden = true;
     buildIndex(); openQuestionView(); renderQuestion();
   };
   byId('startPractice').addEventListener('click', startPractice);
+  byId('resumeSet').addEventListener('click', resumeSet);
+  paintResume();
 
   const updateTimer = () => {
     const remaining = Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000));
@@ -447,6 +497,7 @@
     const lengthValue = byId('examLength').value;
     const requested = lengthValue === 'all' ? list.length : Math.min(Number(lengthValue), list.length);
     state.mode = 'exam'; state.list = fisherYates(list).slice(0, requested); state.index = 0; state.answers = {}; state.reviewed = false;
+    saveLastSet(); resumeRow.hidden = true;
     state.endsAt = Date.now() + Number(byId('examMinutes').value) * 60 * 1000;
     buildIndex(); openQuestionView(); renderQuestion(); clearInterval(state.timerId); updateTimer(); state.timerId = setInterval(updateTimer, 1000);
   };
@@ -491,6 +542,7 @@
       });
     }
     store.exams.unshift({ at: new Date().toISOString(), total: state.list.length, answered, correct, score, wrong: wrong.map((q) => q.id) });
+    clearLastSet();
     store.exams = store.exams.slice(0, 20); save(); byId('resultsView').scrollIntoView({ behavior:'smooth', block:'start' });
   };
   byId('submitExam').addEventListener('click', () => finishExam(false));
@@ -498,7 +550,7 @@
   byId('nextQuestion').addEventListener('click', () => {
     if (state.index < state.list.length - 1) { state.index += 1; renderQuestion(); }
     else if (state.mode === 'exam') { finishExam(false); }
-    else { byId('questionView').hidden = true; byId('setupPane').hidden = false; if (cardPanel) cardPanel.classList.remove('is-flagged'); updateAvailability(); }
+    else { byId('questionView').hidden = true; byId('setupPane').hidden = false; if (cardPanel) cardPanel.classList.remove('is-flagged'); clearLastSet(); paintResume(); updateAvailability(); }
   });
   byId('exitQuiz').addEventListener('click', () => {
     clearInterval(state.timerId); state.timerId = null;
