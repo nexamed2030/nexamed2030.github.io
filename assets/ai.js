@@ -572,6 +572,9 @@
     addMine(text, file);
     var bubble = addTheirs(null);
     bubble.__ask = text;
+    /* a message with a photo is not a question about the material: it gets what the
+       picture is and the answer to what he asked, with no source line and no pointer */
+    bubble.__hasFile = !!file;
     var t0 = Date.now();
     var ticker = setInterval(function () {
       var s = Math.round((Date.now() - t0) / 1000);
@@ -591,7 +594,7 @@
           /* a general question is answered straight: the line about not being sure of the
              source belongs to a question about the curriculum, and it is not shown when
              the message was not one */
-          if (!isBookQuestion(text)) {
+          if (bubble.__hasFile || !isBookQuestion(text)) {
             answerText = answerText.replace(/^(?:This is an answer, but I am not certain of the source[:.]?|\u062f\u064a \u0625\u062c\u0627\u0628\u0629\u060c \u0628\u0633 (?:\u0623\u0646\u0627 )?\u0645\u0634 \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0645\u0635\u062f\u0631[:.]?)\s*/i, '');
             if (!answerText.trim()) answerText = cleanAnswer(o.answer);
           }
@@ -604,7 +607,7 @@
           bubble.appendChild(md(answerText));
           if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
           /* the demo answer is pinned and recorded: nothing is appended under it */
-          if (!o.pinned) showPointer(bubble, text);
+          if (!o.pinned && !bubble.__hasFile) showPointer(bubble, text);
           /* the file is there when the student asks for one, not on every answer */
           var docBtn = wantsFile ? addDocAction(bubble) : null;
           scrollDown();
