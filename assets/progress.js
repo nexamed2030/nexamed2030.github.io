@@ -31,6 +31,11 @@
     '.nxp .nxp-val{flex:none;font-size:.78rem;color:#5d6f79;font-variant-numeric:tabular-nums}' +
     '.nxp .nxp-bar{flex:none;width:64px;height:6px;border-radius:3px;background:rgba(212,175,55,.18);overflow:hidden}' +
     '.nxp .nxp-bar i{display:block;height:100%;background:#d4af37}' +
+    '.nxp-hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}' +
+    '.nxp-ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}' +
+    '.nxp-ring{width:168px;height:168px;display:block}' +
+    '.nxp-ring-num{position:absolute;font-size:2rem;font-weight:800;color:#12303c;letter-spacing:-.02em}' +
+    '.nxp-ring-cap{margin:0;font-size:.8rem;color:#5d6f79;text-align:center}' +
     '.nxp .nxp-name[href]{color:#7c5310;text-decoration:underline;text-underline-offset:2px}' +
     '.nxp .nxp-note{margin:10px 0 0;font-size:.74rem;color:#5d6f79}' +
     '.nxp .nxp-label{margin:14px 0 6px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#efb64a}' +
@@ -145,8 +150,51 @@
     host.appendChild(el('p', 'nxp-note', 'A topic with a link opens the chapter that covers it. Where a question could not be placed, the topic is named without a link.'));
   }
 
+  function ring(data) {
+    var n = 0, r = 0;
+    data.answers.forEach(function (a) {
+      var k = data.key[a.qid];
+      if (!k) return;
+      n += 1;
+      if (String(a.label).toUpperCase() === String(k[0]).toUpperCase()) r += 1;
+    });
+    if (!n) return null;
+    var pct = Math.round((r / n) * 100);
+    var size = 168, stroke = 14, radius = (size - stroke) / 2, circ = 2 * Math.PI * radius;
+    var wrap = el('div', 'nxp-ring-wrap');
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+    svg.setAttribute('class', 'nxp-ring');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', pct + ' percent of your answers right');
+    var track = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    track.setAttribute('cx', size / 2); track.setAttribute('cy', size / 2); track.setAttribute('r', radius);
+    track.setAttribute('fill', 'none'); track.setAttribute('stroke', 'rgba(212,175,55,.18)'); track.setAttribute('stroke-width', stroke);
+    var arc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    arc.setAttribute('cx', size / 2); arc.setAttribute('cy', size / 2); arc.setAttribute('r', radius);
+    arc.setAttribute('fill', 'none'); arc.setAttribute('stroke', '#d4af37'); arc.setAttribute('stroke-width', stroke);
+    arc.setAttribute('stroke-linecap', 'round');
+    arc.setAttribute('transform', 'rotate(-90 ' + size / 2 + ' ' + size / 2 + ')');
+    arc.setAttribute('stroke-dasharray', circ);
+    arc.setAttribute('stroke-dashoffset', circ - (circ * pct) / 100);
+    svg.appendChild(track); svg.appendChild(arc);
+    var label = el('span', 'nxp-ring-num', pct + '%');
+    wrap.appendChild(svg); wrap.appendChild(label);
+    var cap = el('p', 'nxp-ring-cap', r + ' right out of ' + n + ' answers from this device');
+    var box = el('div', 'nxp-hero');
+    box.appendChild(wrap); box.appendChild(cap);
+    return box;
+  }
+
   function draw(host, data, timetable) {
     host.innerHTML = '';
+    if (host.getAttribute('data-shape') === 'ring') {
+      var box = ring(data);
+      if (!box) { host.hidden = true; return; }
+      host.appendChild(box);
+      host.hidden = false;
+      return;
+    }
     host.appendChild(el('h3', null, 'Your progress'));
     var exam = lastExam();
     if (exam) examBlock(host, data, exam);
@@ -264,6 +312,7 @@
   function mount() {
     var host = document.getElementById('nxProgress');
     if (!host) {
+      if (document.body.classList.contains('nx-home')) return;
       host = el('div', 'nxp');
       host.id = 'nxProgress';
       var summary = document.getElementById('examSummary');
