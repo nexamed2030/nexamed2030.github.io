@@ -61,7 +61,10 @@
   }
 
   function endpoint() {
-    return typeof window.COHORT_ENDPOINT === 'string' ? window.COHORT_ENDPOINT.replace(/\/+$/, '') : '';
+    var base = typeof window.COHORT_ENDPOINT === 'string' && window.COHORT_ENDPOINT
+      ? window.COHORT_ENDPOINT
+      : 'https://nexamed-cohort.nexamed.workers.dev';
+    return String(base).replace(/\/+$/, '');
   }
 
   function getJSON(url) {
