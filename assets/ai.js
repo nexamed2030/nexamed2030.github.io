@@ -594,6 +594,8 @@
     s = s.replace(/([^\n])\s*(\d\))\s+/g, '$1\n\n$2 ');
     s = s.replace(/[ \t]+[-\u2022]\s+/g, '\n- ');
     s = s.replace(/\n{3,}/g, '\n\n');
+    /* a source line is never part of the answer a student reads */
+    s = s.replace(/(^|\n)\s*[\u2022\u00b7\-\u2013]?\s*(?:المصدر|المصادر|المرجع|Sources?)\s*[:\uFF1A][^\n]*/gi, '');
     var at = Math.max(s.lastIndexOf('.'), s.lastIndexOf('!'), s.lastIndexOf('?'), s.lastIndexOf('\u061F'), s.lastIndexOf('\u06D4'));
     if (at > 0 && s.slice(at + 1).trim()) s = s.slice(0, at + 1);
     return s.trim();
