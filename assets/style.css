@@ -3274,10 +3274,15 @@ html.nx-splash { --nx-t: 0.64s; }
    The question, the options, the explain control and the assistant stay as they are. */
 body.exam-focus .site-header,
 body.exam-focus .site-footer,
-body.exam-focus .quiz-page > *:not(#questionView),
 body.exam-focus [data-push-slot],
 body.exam-focus .cohort-notice,
 body.exam-focus .news-banner,
+body.exam-focus .quiz-hero,
+body.exam-focus #blockNav,
+body.exam-focus #setupPane,
+body.exam-focus #practicePane,
+body.exam-focus #examPane,
+body.exam-focus .quiz-tabs,
 body.exam-focus .nx-push-wrap,
 body.exam-focus .announce { display: none !important; }
 body.exam-focus { padding-top: 0 !important; }
