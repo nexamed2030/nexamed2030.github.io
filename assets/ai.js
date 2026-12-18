@@ -592,6 +592,9 @@
   /* ---------- sending ---------- */
 
   var planPending = false;
+  /* a question asked from a page's own button keeps the answer to the answer: no
+     source pointer under it, the student asked for depth, not for a citation */
+  var askQuiet = false;
 
   function send() {
     if (busy || !ui) return;
@@ -605,6 +608,8 @@
       return;
     }
     var wantsFile = FILE_INTENT.test(text);
+    var quiet = askQuiet;
+    askQuiet = false;
 
     var file = attached;
     attached = null;
@@ -652,7 +657,7 @@
           bubble.appendChild(md(answerText));
           if (o.figs && o.figs.length) placeFigures(bubble, o.figs);
           /* the demo answer is pinned and recorded: nothing is appended under it */
-          if (!o.pinned && !bubble.__hasFile) showPointer(bubble, text);
+          if (!o.pinned && !bubble.__hasFile && !quiet) showPointer(bubble, text);
           /* the file is there when the student asks for one, not on every answer */
           var docBtn = wantsFile ? addDocAction(bubble) : null;
           scrollDown();
@@ -1454,6 +1459,7 @@
      the explanation printed on the page rather than repeating it. */
   window.NEXAMED_AI = window.NEXAMED_AI || {};
   window.NEXAMED_AI.ask = function (text) {
+    askQuiet = true;
     openPanel();
     var tries = 0;
     (function fire() {
