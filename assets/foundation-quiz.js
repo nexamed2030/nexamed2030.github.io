@@ -562,7 +562,9 @@
     // The card header carries the question's place in the current selection, then the paper.
     // The bank's own id is for the engine, never for the page.
     byId('questionNum').textContent = String(state.index + 1);
-    byId('questionMeta').textContent = String(q.source || '').toUpperCase();
+    /* the block name no longer repeats here: the source line above the stem says it once */
+    byId('questionMeta').textContent = '';
+    byId('questionMeta').hidden = true;
     /* whose question this is: the doctor's name, or that the set is compiled */
     const sourceLine = String(q.sourceLabel || q.source || '');
     let sourceEl = document.getElementById('questionSource');
