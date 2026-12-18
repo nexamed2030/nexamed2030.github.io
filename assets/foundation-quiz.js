@@ -658,7 +658,14 @@
     openQuestionView();
     renderQuestion();
   };
-  const openQuestionView = () => { byId('setupPane').hidden = true; byId('resultsView').hidden = true; byId('questionView').hidden = false; dockAiPill(); };
+  /* once a set is open, practice or exam, the page belongs to it: the header,
+     the site nav, the block selector and the footer step out of the way. The
+     class comes off in exitQuiz and backToSetup. */
+  const openQuestionView = () => {
+    byId('setupPane').hidden = true; byId('resultsView').hidden = true; byId('questionView').hidden = false;
+    document.body.classList.add('exam-focus');
+    dockAiPill();
+  };
   // A block page runs the whole block in the order the block is written: topics in
   // the order they first appear, lectures in the order they first appear inside each
   // topic. Sorting by name would put "Connective tissue" before "Epithelium" for no
@@ -683,7 +690,6 @@
   const startPractice = () => {
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
-    document.body.classList.remove('exam-focus');
     state.mode = 'practice'; state.list = window.QUIZ_ORDERED === true ? inBlockOrder(list) : fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
     const chosen = byId('practiceSubject');
     state.topicLabel = chosen && chosen.value !== 'all' ? chosen.value : (scopeLabel && !chosen ? scopeLabel : '');
