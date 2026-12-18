@@ -47,11 +47,7 @@
         ex.right = ex.correctRationale ? [ex.correctRationale] : [];
       }
       if (!Array.isArray(ex.keyPoints) && ex.keyPoint) ex.keyPoints = [ex.keyPoint];
-      if (Array.isArray(ex.citations) && ex.citations.length) {
-        ex.right = ex.right.concat(ex.citations.map(function (cit) {
-          return (cit.book || '') + (cit.page ? ', ' + cit.page : '');
-        }));
-      }
+      /* the book and page stay in the data but are no longer printed to the student */
       c.explanation = ex;
       out.push(c);
     });
@@ -113,7 +109,7 @@
 <script>window.QUIZ_SUBJECT = ""; window.QUIZ_ORDERED = true; window.QUIZ_STORAGE_KEY = "nexamed.general.quiz.progress.v1"; window.QUIZ_LABELS = { subject: "All topics", source: "All lectures", sourceIsPlain: true };</script>
 <script>window.COHORT_ENDPOINT = "https://nexamed-cohort.nexamed.workers.dev";</script>
 <script src="/assets/cohort.js"></script>
-<script src="/assets/foundation-quiz.js?v=9"></script>
+<script src="/assets/foundation-quiz.js?v=10"></script>
 <script src="/assets/ai.js?v=71" defer></script>
 <footer class="site-footer">
   <div class="wrap">
@@ -197,7 +193,11 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
         if (!qs.length) return;
         var topics = {};
         qs.forEach(function (q) { topics[q.subject] = (topics[q.subject] || 0) + 1; });
-        var chips = Object.keys(topics).map(function (t) {
+        /* the chips follow the student's path through the subject: cell first, then
+           the tissues outwards, not the order the questions happen to sit in */
+        var order = window.NEXAMED_STUDY_ORDER || [];
+        var rank = function (name) { var at = order.indexOf(name); return at === -1 ? order.length : at; };
+        var chips = Object.keys(topics).sort(function (a, b) { return rank(a) - rank(b); }).map(function (t) {
           return '<button type="button" class="chip" data-src="' + name.replace(/"/g, '&quot;') + '" data-topic="' + t.replace(/"/g, '&quot;') + '">' + t + ' <span class="chip-n">' + topics[t] + '</span></button>';
         }).join('');
         rows += '<div class="nav-block"><button type="button" class="nav-block-btn" data-src="' + name.replace(/"/g, '&quot;') + '">'

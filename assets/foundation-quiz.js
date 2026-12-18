@@ -23,7 +23,7 @@
     var right = Array.isArray(ex.right) && ex.right.length ? ex.right : (ex.correctRationale ? [ex.correctRationale] : []);
     var keys = Array.isArray(ex.keyPoints) && ex.keyPoints.length ? ex.keyPoints : (ex.keyPoint ? [ex.keyPoint] : []);
     var rats = Array.isArray(ex.optionRationales) ? ex.optionRationales : [];
-    var cites = Array.isArray(ex.citations) ? ex.citations : [];
+    /* the citation is kept in the data but never shown to the student: no book, no page */
     var opts = (q.options || []).map(function (o) { return o.label + ') ' + o.text; }).join('\n');
     var rightOpt = (q.options || []).filter(function (o) { return o.label === q.correctLabel; })[0];
     var arabic = /[\u0600-\u06FF]/.test(String(q.stem || ''));
@@ -34,20 +34,19 @@
       'الشرح المطبوع على الصفحة: ' + right.join(' '),
       keys.length ? 'النقطة الأساسية: ' + keys.join(' · ') : '',
       rats.length ? 'لماذا الأخطاء خطأ: ' + rats.map(function (r) { return r.label + ': ' + r.reason; }).join(' | ') : '',
-      cites.length ? 'المرجع: ' + cites.map(function (c) { return (c.book || '') + (c.page ? ', ' + c.page : ''); }).join(' · ') : ''
     ].filter(Boolean).join('\n\n');
     var askAr = 'الشرح اللي على الصفحة مش كفاية. عايز شرح أعمق للسؤال ده، من غير ما تعيد نفس الكلام المطبوع:\n'
       + '١) ليه الإجابة الصحيحة صح، من المبدأ اللي وراها مش من حفظ السطر.\n'
       + '٢) كل اختيار غلط بيخلط بين إيه وإيه بالظبط.\n'
       + '٣) القاعدة أو المبدأ اللي لو الطالب فهمه مش هيتلخبط تاني.\n'
       + '٤) السؤال ده ممكن يتسأل إزاي بشكل تاني في الامتحان.\n'
-      + 'جاوب بالعربي، وبإيجاز من غير حشو.';
+      + 'جاوب بالعربي، وبإيجاز من غير حشو، ومن غير ما تذكر أي كتاب أو صفحة.';
     var askEn = 'The explanation on the page is not enough. Give me a deeper explanation of this question, without repeating the printed text:\n'
       + '1) why the right answer is right, from the underlying principle rather than the memorised line;\n'
       + '2) exactly what each wrong option confuses it with;\n'
       + '3) the rule or principle that stops the confusion;\n'
       + '4) how the same idea would be examined differently.\n'
-      + 'Be concise and concrete.';
+      + 'Be concise and concrete, and do not name any book, author or page number.';
     var prompt = (arabic ? askAr : askEn) + '\n\n---\n' + body;
     if (window.NEXAMED_AI && typeof window.NEXAMED_AI.ask === 'function') {
       window.NEXAMED_AI.ask(prompt);
@@ -106,8 +105,33 @@
   const scope = typeof window.QUIZ_SUBJECT === 'string' && window.QUIZ_SUBJECT ? window.QUIZ_SUBJECT : null;
   const pool = scope ? questions.filter((q) => sameSubject(subjectOf(q), scope)) : questions;
   const scopeLabel = scope ? (pool.length ? subjectOf(pool[0]) : scope) : null;
-  const subjects = [...new Set(pool.map(subjectOf).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  const sources = [...new Set(pool.map((q) => q.source).filter(Boolean))];
+  /* The order a student moves through the material, not alphabetical and not by size:
+     the introduction, the cell, then outwards through the tissues, then the rest.
+     A name that is not listed keeps the order the bank gave it, after the listed ones,
+     so nothing is dropped and no count changes. */
+  const NATURAL_ORDER = [
+    'Histological techniques',
+    'Cell', 'Cell membrane', 'Organelles', 'Cytoskeleton', 'Nucleus and chromatin', 'Cell cycle', 'Cell death', 'Cell inclusions',
+    'Epithelium', 'Covering epithelium', 'Glandular epithelium', 'Epithelial specializations', 'Cell junctions and adhesion',
+    'Connective tissue', 'Connective tissue cells', 'Connective tissue proper', 'Cartilage', 'Adipose tissue',
+    'Skin', 'Epidermal cells', 'Skin layers', 'Skin appendages',
+    'Muscle tissue', 'Nervous tissue',
+    'Molecular Biology', 'Protein', 'Protein chemistry', 'Nucleic acids', 'Embryology', 'CHO Chemistry'
+  ];
+  /* the block cards on the general page order their topic chips with the same list */
+  window.NEXAMED_STUDY_ORDER = NATURAL_ORDER;
+  const NATURAL_RANK = {};
+  NATURAL_ORDER.forEach((name, i) => { NATURAL_RANK[String(name).toLowerCase()] = i; });
+  const rankOf = (value) => {
+    const at = NATURAL_RANK[String(value).toLowerCase()];
+    return at === undefined ? NATURAL_ORDER.length : at;
+  };
+  const inStudyOrder = (list) => list
+    .map((value, i) => ({ value, i }))
+    .sort((a, b) => (rankOf(a.value) - rankOf(b.value)) || (a.i - b.i))
+    .map((entry) => entry.value);
+  const subjects = inStudyOrder([...new Set(pool.map(subjectOf).filter(Boolean))]);
+  const sources = inStudyOrder([...new Set(pool.map((q) => q.source).filter(Boolean))]);
   const paperLabel = (s) => String(s).replace(/^End Foundation /, 'End ').replace(/^Final Foundation /, 'Final ');
   const fillFilter = (select, values, allLabel, labelOf) => {
     select.replaceChildren();
