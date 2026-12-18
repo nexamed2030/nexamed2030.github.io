@@ -3269,3 +3269,15 @@ html.nx-splash { --nx-t: 0.64s; }
 /* the rewritten explanations carry their points as newline-separated bullets inside
    the same string fields, so those lines have to survive the render */
 .exp-list li, .q-note, .review-answer { white-space: pre-line; }
+/* An exam takes the whole page: no header, no footer, no block selector, no stray
+   control above or below the question that a scroll could hit and reset the run.
+   The question, the options, the explain control and the assistant stay as they are. */
+body.exam-focus .site-header,
+body.exam-focus .site-footer,
+body.exam-focus .quiz-page > *:not(#questionView),
+body.exam-focus [data-push-slot],
+body.exam-focus .cohort-notice,
+body.exam-focus .announce { display: none !important; }
+body.exam-focus { padding-top: 0 !important; }
+body.exam-focus .quiz-page { padding: 0 !important; max-width: none !important; margin: 0 !important; }
+body.exam-focus #questionView { display: block !important; margin: 0 !important; border-radius: 0 !important; min-height: 100vh; }

@@ -683,6 +683,7 @@
   const startPractice = () => {
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
+    document.body.classList.remove('exam-focus');
     state.mode = 'practice'; state.list = window.QUIZ_ORDERED === true ? inBlockOrder(list) : fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
     const chosen = byId('practiceSubject');
     state.topicLabel = chosen && chosen.value !== 'all' ? chosen.value : (scopeLabel && !chosen ? scopeLabel : '');
@@ -704,6 +705,8 @@
     const lengthValue = byId('examLength').value;
     const requested = lengthValue === 'all' ? list.length : Math.min(Number(lengthValue), list.length);
     state.mode = 'exam'; state.list = fisherYates(list).slice(0, requested); state.index = 0; state.answers = {}; state.reviewed = false;
+    /* the exam takes the page: nothing above or below it that a stray scroll could hit */
+    document.body.classList.add('exam-focus');
     saveLastSet(); resumeRow.hidden = true;
     state.endsAt = Date.now() + Number(byId('examMinutes').value) * 60 * 1000;
     buildIndex(); openQuestionView(); renderQuestion(); clearInterval(state.timerId); updateTimer(); state.timerId = setInterval(updateTimer, 1000);
@@ -801,13 +804,18 @@
     else { finishPractice(); }
   });
   byId('exitQuiz').addEventListener('click', () => {
+    if (state.mode === 'exam' && Object.keys(state.answers).length) {
+      const leave = window.confirm('Leave the exam? Your answers are submitted and you see the result.');
+      if (!leave) return;
+    }
+    document.body.classList.remove('exam-focus');
     clearInterval(state.timerId); state.timerId = null;
     if (state.mode === 'exam') {
       Object.entries(state.answers).forEach(([id, selected]) => { const q = questions.find((item) => item.id === id); if (q) recordAnswer(q, selected); });
     }
     byId('questionView').hidden = true; byId('resultsView').hidden = true; byId('setupPane').hidden = false; undockAiPill();
   });
-  byId('backToSetup').addEventListener('click', () => { byId('resultsView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); });
+  byId('backToSetup').addEventListener('click', () => { document.body.classList.remove('exam-focus'); byId('resultsView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); });
   byId('retryExam').addEventListener('click', () => {
     const again = state.mode === 'practice' ? 'practice' : 'exam';
     setMode(again);
