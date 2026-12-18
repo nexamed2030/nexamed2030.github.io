@@ -3258,3 +3258,8 @@ html.nx-splash { --nx-t: 0.64s; }
 @media (max-width: 520px) {
   .q-runscore { font-size: 0.66rem; padding: 3px 8px; }
 }
+
+/* while a question is open the floating AI pill steps aside: the same link sits
+   in the card's control row instead, so it can never cover an option row */
+.nx-ai.nx-ai--quiz-hidden { display: none !important; }
+#askAiLink { font-size: 0.78rem; }

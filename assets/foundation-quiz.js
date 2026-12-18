@@ -83,7 +83,7 @@
     byId('examTab').setAttribute('aria-selected', String(mode === 'exam'));
     byId('practicePane').hidden = mode !== 'practice';
     byId('examPane').hidden = mode !== 'exam';
-    byId('setupPane').hidden = false; byId('questionView').hidden = true; byId('resultsView').hidden = true;
+    byId('setupPane').hidden = false; byId('questionView').hidden = true; byId('resultsView').hidden = true; undockAiPill();
   };
   byId('practiceTab').addEventListener('click', () => setMode('practice'));
   byId('examTab').addEventListener('click', () => setMode('exam'));
@@ -343,6 +343,32 @@
     slot.hidden = false;
   };
 
+  // ---- the floating AI pill, while a question is open ----
+  // Left floating, it sits over the right edge of the option rows on a phone and
+  // covers the rule-out cross, which is a control used while solving. So while the
+  // question card is open the floating pill steps aside and the same link sits in
+  // the card's control row, where it can never cover an option.
+  let aiLink = null;
+  const dockAiPill = () => {
+    const pill = document.querySelector('.nx-ai');
+    if (pill) pill.classList.add('nx-ai--quiz-hidden');
+    const controls = document.querySelector('#questionView .quiz-controls .control-group:last-child');
+    if (!controls || byId('askAiLink')) return;
+    aiLink = document.createElement('a');
+    aiLink.id = 'askAiLink';
+    aiLink.className = 'button ghost';
+    aiLink.href = '/materials/assistant/';
+    aiLink.textContent = 'Ask NEXAMED AI';
+    controls.insertBefore(aiLink, controls.firstChild);
+  };
+  const undockAiPill = () => {
+    const pill = document.querySelector('.nx-ai');
+    if (pill) pill.classList.remove('nx-ai--quiz-hidden');
+    const link = byId('askAiLink');
+    if (link) link.remove();
+    aiLink = null;
+  };
+
   // ---- running score: practice only, for the set in hand ----
   // Practice answers are recorded as they are chosen, so the figure is live. Exam
   // answers are withheld until submit, so this stays hidden there: showing it would
@@ -503,7 +529,7 @@
     openQuestionView();
     renderQuestion();
   };
-  const openQuestionView = () => { byId('setupPane').hidden = true; byId('resultsView').hidden = true; byId('questionView').hidden = false; };
+  const openQuestionView = () => { byId('setupPane').hidden = true; byId('resultsView').hidden = true; byId('questionView').hidden = false; dockAiPill(); };
   const startPractice = () => {
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
@@ -571,6 +597,7 @@
     const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
     const score = state.list.length ? Math.round(correct / state.list.length * 100) : 0;
     byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
+    undockAiPill();
     if (cardPanel) cardPanel.classList.remove('is-flagged');
     const examEyebrow = byId('resultsView') ? byId('resultsView').querySelector('.eyebrow') : null;
     if (examEyebrow) examEyebrow.textContent = 'EXAM COMPLETE';
@@ -595,6 +622,7 @@
     const score = answered ? Math.round(correct / answered * 100) : 0;
     const topic = state.topicLabel ? state.topicLabel + ' ' : '';
     byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
+    undockAiPill();
     if (cardPanel) cardPanel.classList.remove('is-flagged');
     const eyebrow = byId('resultsView') ? byId('resultsView').querySelector('.eyebrow') : null;
     if (eyebrow) eyebrow.textContent = 'PRACTICE COMPLETE';
@@ -624,7 +652,7 @@
     if (state.mode === 'exam') {
       Object.entries(state.answers).forEach(([id, selected]) => { const q = questions.find((item) => item.id === id); if (q) recordAnswer(q, selected); });
     }
-    byId('questionView').hidden = true; byId('resultsView').hidden = true; byId('setupPane').hidden = false;
+    byId('questionView').hidden = true; byId('resultsView').hidden = true; byId('setupPane').hidden = false; undockAiPill();
   });
   byId('backToSetup').addEventListener('click', () => { byId('resultsView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); });
   byId('retryExam').addEventListener('click', () => {
