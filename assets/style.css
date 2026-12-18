@@ -3277,6 +3277,8 @@ body.exam-focus .site-footer,
 body.exam-focus .quiz-page > *:not(#questionView),
 body.exam-focus [data-push-slot],
 body.exam-focus .cohort-notice,
+body.exam-focus .news-banner,
+body.exam-focus .nx-push-wrap,
 body.exam-focus .announce { display: none !important; }
 body.exam-focus { padding-top: 0 !important; }
 body.exam-focus .quiz-page { padding: 0 !important; max-width: none !important; margin: 0 !important; }

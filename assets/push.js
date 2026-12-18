@@ -301,7 +301,7 @@
     slot.setAttribute("data-push-auto", "1");
     slot.className = "nx-push-slot";
     var wrap = document.createElement("div");
-    wrap.className = "wrap";
+    wrap.className = "wrap nx-push-wrap";
     wrap.appendChild(slot);
     foot.parentNode.insertBefore(wrap, foot);
   }
