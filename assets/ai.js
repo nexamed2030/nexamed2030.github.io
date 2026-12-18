@@ -625,7 +625,9 @@
   var planPending = false;
   /* a question asked from a page's own button keeps the answer to the answer: no
      source pointer under it, the student asked for depth, not for a citation */
-  var askQuiet = false;
+  /* a window rather than a flag: the answer to a page's own question may be the second
+     or third send on that tick, and the source pointer must stay off for all of them */
+  var askQuietUntil = 0;
   var askShow = null;
 
   function send() {
@@ -640,8 +642,7 @@
       return;
     }
     var wantsFile = FILE_INTENT.test(text);
-    var quiet = askQuiet;
-    askQuiet = false;
+    var quiet = Date.now() < askQuietUntil;
     /* what the student sees on their own side of the thread, when a page wrote the
        question: the instruction itself must never be shown as if they typed it */
     var shown = askShow || text;
@@ -1496,7 +1497,7 @@
      the explanation printed on the page rather than repeating it. */
   window.NEXAMED_AI = window.NEXAMED_AI || {};
   window.NEXAMED_AI.ask = function (text, shown) {
-    askQuiet = true;
+    askQuietUntil = Date.now() + 20000;
     askShow = shown || null;
     openPanel();
     var tries = 0;
