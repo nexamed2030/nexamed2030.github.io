@@ -1,6 +1,18 @@
 {
   "blocks": [
     {
+      "file": "agha-dna.js",
+      "slug": "agha-dna",
+      "name": "Agha DNA",
+      "subject": "biochemistry",
+      "tag": "#MCQS_Foundation_Agha_Biochemistry",
+      "page": "/foundation-quiz/biochemistry/general/agha-dna/",
+      "count": 61,
+      "topics": {
+        "Molecular Biology": 61
+      }
+    },
+    {
       "file": "alpha-biochemistry.js",
       "slug": "alpha-biochemistry",
       "name": "Alpha · Biochemistry",
@@ -123,5 +135,5 @@
       }
     }
   ],
-  "total": 861
+  "total": 922
 }
