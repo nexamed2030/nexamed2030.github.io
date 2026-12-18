@@ -581,7 +581,14 @@
      markdown stars are not for the student, and a stream that stopped mid-sentence
      must not reach the screen, because a sentence that ends in "**V" reads as a fault. */
   function tidyForPage(t) {
-    var s = String(t || '').replace(/\*\*/g, '').replace(/\r/g, '');
+    var s = String(t || '').replace(/\r/g, '');
+    /* paired ** become real bold in the renderer; only an unpaired marker, which is
+       what a stopped stream leaves behind, is dropped so no asterisk reaches the eye */
+    s = s.split('\n').map(function (line) {
+      var n = (line.match(/\*\*/g) || []).length;
+      if (n % 2 === 1) { var at = line.lastIndexOf('**'); line = line.slice(0, at) + line.slice(at + 2); }
+      return line;
+    }).join('\n');
     /* the shape must hold even when the model answers in one running paragraph:
        every numbered point starts its own block, every dash its own line */
     s = s.replace(/([^\n])\s*(\d\))\s+/g, '$1\n\n$2 ');
