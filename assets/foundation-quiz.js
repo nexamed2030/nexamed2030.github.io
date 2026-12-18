@@ -343,6 +343,34 @@
     slot.hidden = false;
   };
 
+  // ---- running score: practice only, for the set in hand ----
+  // Practice answers are recorded as they are chosen, so the figure is live. Exam
+  // answers are withheld until submit, so this stays hidden there: showing it would
+  // give away whether the last answer was right.
+  const paintRunScore = () => {
+    let el = byId('runScore');
+    if (!el) {
+      el = document.createElement('span');
+      el.id = 'runScore';
+      el.className = 'q-runscore';
+      const head = document.querySelector('#questionView .q-card-head');
+      if (head) head.appendChild(el);
+    }
+    if (!el) return;
+    if (state.mode !== 'practice' || !state.list.length) { el.hidden = true; el.textContent = ''; return; }
+    const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
+    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
+    const pct = answered ? Math.round(correct / answered * 100) : 0;
+    const topic = state.topicLabel ? state.topicLabel + ' \u00b7 ' : '';
+    el.hidden = false;
+    el.textContent = answered
+      ? `${topic}${correct} of ${answered} right \u00b7 ${pct}%`
+      : `${topic}no answer yet`;
+    el.setAttribute('aria-label', answered
+      ? `${correct} of ${answered} answered correctly, ${pct} percent`
+      : 'No answer given yet in this set');
+  };
+
   const renderQuestion = () => {
   // ---- bookmark: one tap, kept with the rest of the progress, and the
   // Bookmarked filter at the start of a set reads it ----
@@ -420,6 +448,7 @@
     byId('submitExam').hidden = state.mode !== 'exam';
     byId('timer').hidden = state.mode !== 'exam';
     paintIndex();
+    paintRunScore();
   };
   const selectAnswer = (label) => {
     const q = state.list[state.index]; if (!q) return;
@@ -479,6 +508,8 @@
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
     state.mode = 'practice'; state.list = fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
+    const chosen = byId('practiceSubject');
+    state.topicLabel = chosen && chosen.value !== 'all' ? chosen.value : (scopeLabel && !chosen ? scopeLabel : '');
     saveLastSet(); resumeRow.hidden = true;
     buildIndex(); openQuestionView(); renderQuestion();
   };
@@ -503,19 +534,7 @@
   };
   byId('startExam').addEventListener('click', startExam);
 
-  const finishExam = (timedOut = false) => {
-    if (state.mode !== 'exam' || state.reviewed) return;
-    state.reviewed = true; clearInterval(state.timerId);
-    state.list.forEach((q) => { if (state.answers[q.id] !== undefined) recordAnswer(q, state.answers[q.id]); });
-    const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
-    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
-    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
-    const score = state.list.length ? Math.round(correct / state.list.length * 100) : 0;
-    byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
-    if (cardPanel) cardPanel.classList.remove('is-flagged');
-    byId('resultTitle').textContent = `${score}% · ${correct} of ${state.list.length} correct`;
-    byId('resultMessage').textContent = `${timedOut ? 'Time is up. ' : ''}${answered} answered, ${state.list.length - answered} unanswered. Review your missed questions below. Answers and score were saved on this device.`;
-    byId('examSummary').innerHTML = `<div class="quiz-stat"><strong>${correct}/${state.list.length}</strong><span>Correct</span></div><div class="quiz-stat"><strong>${wrong.length}</strong><span>Wrong answered</span></div><div class="quiz-stat"><strong>${answered}</strong><span>Answered</span></div>`;
+  const renderReview = (heading) => {
     const review = byId('reviewList');
     // every question comes back after submitting, not just the missed ones: the
     // correct answer and the split per option are what the exam was withholding
@@ -533,7 +552,7 @@
       }).join('');
       return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3><p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? `${escapeHtml(mine)}. ${escapeHtml(selectedText(q, mine))}` : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><div class="review-options" data-i="${i}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     };
-    review.innerHTML = `<h3>Every question in this exam</h3>${state.list.map(reviewItem).join('')}`;
+    review.innerHTML = `<h3>${escapeHtml(heading)}</h3>${state.list.map(reviewItem).join('')}`;
     if (cohort()) {
       review.querySelectorAll('.review-options').forEach((box) => {
         const labels = (box.dataset.labels || '').split(',').filter(Boolean);
@@ -541,16 +560,64 @@
         cohort().paint(box, item ? item.id : '', labels, true);
       });
     }
+  };
+
+  const finishExam = (timedOut = false) => {
+    if (state.mode !== 'exam' || state.reviewed) return;
+    state.reviewed = true; clearInterval(state.timerId);
+    state.list.forEach((q) => { if (state.answers[q.id] !== undefined) recordAnswer(q, state.answers[q.id]); });
+    const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
+    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
+    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
+    const score = state.list.length ? Math.round(correct / state.list.length * 100) : 0;
+    byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
+    if (cardPanel) cardPanel.classList.remove('is-flagged');
+    const examEyebrow = byId('resultsView') ? byId('resultsView').querySelector('.eyebrow') : null;
+    if (examEyebrow) examEyebrow.textContent = 'EXAM COMPLETE';
+    const examRetry = byId('retryExam');
+    if (examRetry) examRetry.textContent = 'Try another exam';
+    byId('resultTitle').textContent = `${score}% · ${correct} of ${state.list.length} correct`;
+    byId('resultMessage').textContent = `${timedOut ? 'Time is up. ' : ''}${answered} answered, ${state.list.length - answered} unanswered. Review your missed questions below. Answers and score were saved on this device.`;
+    byId('examSummary').innerHTML = `<div class="quiz-stat"><strong>${correct}/${state.list.length}</strong><span>Correct</span></div><div class="quiz-stat"><strong>${wrong.length}</strong><span>Wrong answered</span></div><div class="quiz-stat"><strong>${answered}</strong><span>Answered</span></div>`;
+    renderReview('Every question in this exam');
     store.exams.unshift({ at: new Date().toISOString(), total: state.list.length, answered, correct, score, wrong: wrong.map((q) => q.id) });
     clearLastSet();
     store.exams = store.exams.slice(0, 20); save(); byId('resultsView').scrollIntoView({ behavior:'smooth', block:'start' });
   };
+  // Practice ends with a result of its own: the percentage counts the questions
+  // actually answered, which is how he wants a topic to read.
+  const finishPractice = () => {
+    if (state.mode !== 'practice' || state.reviewed) return;
+    state.reviewed = true;
+    const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
+    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
+    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
+    const score = answered ? Math.round(correct / answered * 100) : 0;
+    const topic = state.topicLabel ? state.topicLabel + ' ' : '';
+    byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
+    if (cardPanel) cardPanel.classList.remove('is-flagged');
+    const eyebrow = byId('resultsView') ? byId('resultsView').querySelector('.eyebrow') : null;
+    if (eyebrow) eyebrow.textContent = 'PRACTICE COMPLETE';
+    const retry = byId('retryExam');
+    if (retry) retry.textContent = 'Practise again';
+    byId('resultTitle').textContent = answered
+      ? `${topic}${score}% \u00b7 ${correct} of ${answered} correct`
+      : `${topic}no answers yet`;
+    byId('resultMessage').textContent = answered
+      ? `${correct} right, ${wrong.length} wrong, out of ${answered} answered. ${state.list.length - answered} of ${state.list.length} left unanswered. The percentage counts what you answered. Your progress is saved on this device.`
+      : `None of the ${state.list.length} questions in this set was answered.`;
+    byId('examSummary').innerHTML = `<div class="quiz-stat"><strong>${score}%</strong><span>Score</span></div><div class="quiz-stat"><strong>${correct}/${answered}</strong><span>Correct of answered</span></div><div class="quiz-stat"><strong>${wrong.length}</strong><span>Wrong answered</span></div><div class="quiz-stat"><strong>${state.list.length - answered}</strong><span>Unanswered</span></div>`;
+    renderReview('Every question in this set');
+    clearLastSet();
+    byId('resultsView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   byId('submitExam').addEventListener('click', () => finishExam(false));
   byId('previousQuestion').addEventListener('click', () => { if (state.index > 0) { state.index -= 1; renderQuestion(); } });
   byId('nextQuestion').addEventListener('click', () => {
     if (state.index < state.list.length - 1) { state.index += 1; renderQuestion(); }
     else if (state.mode === 'exam') { finishExam(false); }
-    else { byId('questionView').hidden = true; byId('setupPane').hidden = false; if (cardPanel) cardPanel.classList.remove('is-flagged'); clearLastSet(); paintResume(); updateAvailability(); }
+    else { finishPractice(); }
   });
   byId('exitQuiz').addEventListener('click', () => {
     clearInterval(state.timerId); state.timerId = null;
@@ -560,7 +627,11 @@
     byId('questionView').hidden = true; byId('resultsView').hidden = true; byId('setupPane').hidden = false;
   });
   byId('backToSetup').addEventListener('click', () => { byId('resultsView').hidden = true; byId('setupPane').hidden = false; updateAvailability(); });
-  byId('retryExam').addEventListener('click', () => { setMode('exam'); byId('startExam').click(); });
+  byId('retryExam').addEventListener('click', () => {
+    const again = state.mode === 'practice' ? 'practice' : 'exam';
+    setMode(again);
+    byId(again === 'practice' ? 'startPractice' : 'startExam').click();
+  });
   /* a link from the assistant opens that question where it sits in the bank, rather
      than a copy of it: one question, in the same practice view */
   (function deepLink() {

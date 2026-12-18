@@ -3241,3 +3241,20 @@ html.nx-splash { --nx-t: 0.64s; }
   .continue-main { order: 3; flex-basis: 100%; }
   .continue-go { margin-left: auto; }
 }
+
+/* ---- running score in practice: the set's percentage, beside the question number ---- */
+.q-runscore {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.q-runscore[hidden] { display: none; }
+@media (max-width: 520px) {
+  .q-runscore { font-size: 0.66rem; padding: 3px 8px; }
+}
