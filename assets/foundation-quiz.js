@@ -40,13 +40,17 @@
       + '٢) كل اختيار غلط بيخلط بين إيه وإيه بالظبط.\n'
       + '٣) القاعدة أو المبدأ اللي لو الطالب فهمه مش هيتلخبط تاني.\n'
       + '٤) السؤال ده ممكن يتسأل إزاي بشكل تاني في الامتحان.\n'
-      + 'شكل الإجابة نقاط مرتبة مش فقرة: أربع نقاط مرقّمة 1) 2) 3) 4)، وتحت كل نقطة سطور قصيرة أو شرطات (-)، كل سطر فكرة واحدة. عناوين النقاط الأربعة تكون عريضة بـ **...**، وفي كل سطر لُفّ المصطلح المهم أو العبارة القصيرة اللي الطالب لازم ياخد باله منها بـ **...** — مصطلح واحد أو عبارة قصيرة على الأكثر، وممنوع تعريض السطر كله. أقل من 170 كلمة، من غير جداول، ومن غير ما تذكر أي كتاب أو صفحة.';
+      + 'شكل الإجابة نقاط مرتبة مش فقرة: أربع نقاط مرقّمة 1) 2) 3) 4)، وتحت كل نقطة من ٢ لـ ٣ شرطات (-) بالكتير، كل شرطة جملة قصيرة واحدة، وممنوع فقرات. '
+      + 'في نقطة الاختيارات الغلط لازم سبب حقيقي لكل اختيار: إيه اللي كان لازم يكون صح عشان الاختيار ده يبقى صح، وليه هو مش صح — مش بس تسمية اللبس في كلمتين. '
+      + 'عناوين النقاط الأربعة عريضة بـ **...**، وفي كل سطر لُفّ المصطلح المهم أو العبارة القصيرة بـ **...** — مصطلح واحد أو عبارة قصيرة على الأكثر، وممنوع تعريض السطر كله. أقل من 160 كلمة، من غير جداول، ومن غير ما تذكر أي كتاب أو صفحة.';
     var askEn = 'The explanation on the page is not enough. Give me a deeper explanation of this question, without repeating the printed text:\n'
       + '1) why the right answer is right, from the underlying principle rather than the memorised line;\n'
       + '2) exactly what each wrong option confuses it with;\n'
       + '3) the rule or principle that stops the confusion;\n'
       + '4) how the same idea would be examined differently.\n'
-      + 'Shape it as ordered points, not a paragraph: four numbered points 1) 2) 3) 4), each followed by short lines or dashes (-), one idea per line. Wrap each of the four point headings in **...**, and in every line wrap only the load-bearing term or the short phrase the student must notice (for example **avascular** against **poorly vascularised**) in **...** — one term or short phrase per line at most, never a whole line bold. Under 170 words in total, no tables. Do not name any book, author or page number.';
+      + 'Shape it as ordered points, not a paragraph: four numbered points 1) 2) 3) 4), each with two or three dashes (-) at most, one short sentence per dash, no paragraph blocks. '
+      + 'In the wrong-options point give a real reason for every wrong option: what would have to be true for that option to be right, and why it is not — not just a name for the confusion. '
+      + 'Wrap each of the four point headings in **...**, and in every line wrap only the load-bearing term or the short phrase the student must notice (for example **avascular** against **poorly vascularised**) in **...** — one term or short phrase per line at most, never a whole line bold. Under 160 words in total, no tables. Do not name any book, author or page number.';
     var prompt = (arabic ? askAr : askEn) + '\n\n---\n' + body;
     if (window.NEXAMED_AI && typeof window.NEXAMED_AI.ask === 'function') {
       window.NEXAMED_AI.ask(prompt, arabic ? 'اشرحلي السؤال ده أعمق من اللي مكتوب، لو سمحت' : 'Explain this question in more depth, please.');
