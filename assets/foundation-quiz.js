@@ -563,6 +563,22 @@
     // The bank's own id is for the engine, never for the page.
     byId('questionNum').textContent = String(state.index + 1);
     byId('questionMeta').textContent = String(q.source || '').toUpperCase();
+    /* whose question this is: the doctor's name, or that the set is compiled */
+    const sourceLine = String(q.sourceLabel || q.source || '');
+    let sourceEl = document.getElementById('questionSource');
+    if (!sourceEl) {
+      sourceEl = document.createElement('p');
+      sourceEl.id = 'questionSource';
+      sourceEl.className = 'q-source';
+      const title = byId('questionText');
+      if (title && title.parentNode) title.parentNode.insertBefore(sourceEl, title);
+    }
+    if (sourceLine) {
+      sourceEl.textContent = 'Source: ' + sourceLine;
+      sourceEl.hidden = false;
+    } else {
+      sourceEl.hidden = true;
+    }
     byId('questionText').textContent = q.stem;
     paintQuestionFigure(q);
     byId('questionFlag').hidden = !isFlagged(q);

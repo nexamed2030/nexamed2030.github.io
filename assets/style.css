@@ -3290,3 +3290,5 @@ body.exam-focus .announce { display: none !important; }
 body.exam-focus { padding-top: 0 !important; }
 body.exam-focus .quiz-page { padding: 0 !important; max-width: none !important; margin: 0 !important; }
 body.exam-focus #questionView { display: block !important; margin: 0 !important; border-radius: 0 !important; min-height: 100vh; }
+
+.q-source{margin:10px 0 0;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#b08d2e;font-weight:700}
