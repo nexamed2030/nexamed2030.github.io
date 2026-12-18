@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXAMED | General questions — أسئلة عامة | 1,009 questions</title>
-<meta name="description" content="أسئلة عامة من أحد عشر بنك: ١٠٠٩ سؤال مع الحل وشرح كل اختيار. 1,009 General questions across eleven blocks, each with its key and its explanation.">
+<meta name="description" content="أسئلة عامة من أحد عشر بنك: ١٠٠٩ سؤال مع الحل وشرح كل اختيار. 1,009 General questions across twelve blocks, each with its key and its explanation.">
 <meta name="theme-color" content="#06131d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=10">
-<script src="/assets/general-questions.js?v=47"></script>
+<script src="/assets/general-questions.js?v=48"></script>
 <script>
 (function () {
   var MAP = {
@@ -33,7 +33,16 @@
     "#MCQS_Foundation_collage_Histology": "College Cell",
     "#MCQS_Foundation_Medrobot_Biochemistry": "Medrobot CHO Chemistry",
     "#MCQS_Foundation_Agha_Biochemistry": "Agha DNA",
-    "#MCQS_Foundation_General_Anatomy": "General Anatomy"
+    "#MCQS_Foundation_General_Anatomy": "General Anatomy",
+    "#MCQS_Foundation_Dr_Wagih_Anatomy": "Dr. Wagih",
+    "#MCQS_Foundation_General_Physiology": "General Physiology",
+    "#MCQS_Foundation_Gawad_Physiology": "Gawad",
+    "#MCQS_Foundation_Aliaa_Physiology": "Aliaa",
+    "#MCQS_Foundation_AhmedSamy_Physiology": "Ahmed Samy",
+    "#MCQS_Foundation_Nebras_Physiology": "Nebras",
+    "#MCQS_Foundation_collage_Physiology": "Collage",
+    "#MCQS_Foundation_ANS_Physiology": "ANS",
+    "#MCQS_Foundation_AlphaWeek6_Physiology": "Alpha · Week 6"
   };
   var out = [];
   (window.GENERAL_BLOCKS || []).forEach(function (b) {
@@ -76,7 +85,7 @@
 </header>
 <main class="quiz-page">
 <div class="quiz-wrap">
-<div class="quiz-topline"><a href="/foundation-quiz/histology/">← Back to Histology questions</a><span>General · eleven blocks</span></div>
+<div class="quiz-topline"><a href="/foundation-quiz/histology/">← Back to Histology questions</a><span>General · twelve blocks</span></div>
 <section class="quiz-hero"><p class="eyebrow">NEXAMED / GENERAL</p><h1>Learn it. <span class="gold">Test it.</span></h1><p>Pick a topic below, or take the whole block in order. Every question carries its key, why it is right, why the others are wrong and the point to keep. Your progress is saved on this device only.</p><div class="quiz-stats"><div class="quiz-stat"><strong id="totalCount">1009</strong><span>General questions</span></div><div class="quiz-stat"><strong id="answeredCount">0</strong><span>Answered on this device</span></div><div class="quiz-stat"><strong id="accuracyCount">—</strong><span>Accuracy</span></div></div></section>
 
 <section class="wrap" id="blockNav" aria-label="Blocks and topics" style="margin:22px 0 8px">
@@ -165,7 +174,8 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
     { label: 'Histology', blocks: ['Alpha · Histology', 'Dr Eman Nabil', 'Final Histology Revision', 'Epithelium MCQ', 'College Cell', 'Dr Waheed, paper 1'] },
     { label: 'Biochemistry', blocks: ['Alpha · Biochemistry', 'Medrobot CHO Chemistry', 'Agha DNA'] },
     { label: 'Embryology', blocks: ['Alpha · Embryology'] },
-    { label: 'Anatomy', blocks: ['General Anatomy'] }
+    { label: 'Anatomy', blocks: ['General Anatomy', 'Dr. Wagih'] },
+    { label: 'Physiology', blocks: ['General Physiology', 'Gawad', 'Aliaa', 'Ahmed Samy', 'Nebras', 'Collage', 'ANS', 'Alpha · Week 6'] }
   ];
   function bySource(name) {
     return (window.QUIZ_QUESTIONS || []).filter(function (q) { return q.source === name; });
