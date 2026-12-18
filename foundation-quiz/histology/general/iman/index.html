@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 <script src="/assets/general/iman.js"></script>
 <script src="/assets/theme.js"></script>
 </head>
@@ -65,7 +65,7 @@
 <script>window.QUIZ_SUBJECT = ""; window.QUIZ_ORDERED = true; window.QUIZ_STORAGE_KEY = "nexamed.general.iman.v1"; window.QUIZ_LABELS = { subject: "All topics", source: "All lectures", sourceIsPlain: true };</script>
 <script>window.COHORT_ENDPOINT = "https://nexamed-cohort.nexamed.workers.dev";</script>
 <script src="/assets/cohort.js"></script>
-<script src="/assets/foundation-quiz.js?v=4"></script>
+<script src="/assets/foundation-quiz.js?v=6"></script>
 <footer class="site-footer">
   <div class="wrap">
     <a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Nexamed, Home of Peace"></a>
@@ -101,7 +101,12 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
       if (src) { src.value = 'all'; src.dispatchEvent(new Event('change')); }
       document.getElementById('startPractice').click();
       var view = document.getElementById('questionView');
-      if (view) view.scrollIntoView({ block: 'start' });
+      if (view) {
+        var header = document.querySelector('.site-header');
+        var bottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+        var offset = Math.max(72, bottom + 14);
+        window.scrollTo({ top: Math.max(0, view.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+      }
     });
   });
 })();

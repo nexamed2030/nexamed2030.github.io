@@ -81,6 +81,23 @@
   const fisherYates = (items) => { const out = [...items]; for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
   const correctText = (q) => q.options.find((o) => o.label === q.correctLabel)?.text ?? 'Correct answer not available';
   const selectedText = (q, label) => q.options.find((o) => String(o.label).toLowerCase() === String(label).toLowerCase())?.text ?? 'No answer selected';
+  // A block whose options are the letters printed on its slide stores "B." as the
+  // option text. Printed after the option letter it reads "A. B.", which is noise, so
+  // a bare letter is shown as the option itself and the row keeps the figure label.
+  const isBareLetter = (t) => /^[A-Za-z][.)]?$/.test(String(t || '').trim());
+  const optionLine = (q, label) => {
+    const t = String(selectedText(q, label) || '').trim();
+    if (isBareLetter(t)) return 'Option ' + String(label).toUpperCase();
+    return String(label) + '. ' + t;
+  };
+  const scrollCardIntoView = (el) => {
+    if (!el) return;
+    const header = document.querySelector('.site-header');
+    const bottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    const offset = Math.max(72, bottom + 14);
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  };
   const setMode = (mode) => {
     state.mode = mode;
     byId('practiceTab').setAttribute('aria-selected', String(mode === 'practice'));
@@ -453,7 +470,8 @@
       const row = document.createElement('div'); row.className = 'opt-row';
       const button = document.createElement('button'); button.type = 'button'; button.className = 'option'; button.dataset.label = option.label;
       const label = document.createElement('span'); label.className = 'option-key'; label.textContent = option.label;
-      const text = document.createElement('span'); text.className = 'option-text'; text.textContent = option.text;
+      const text = document.createElement('span'); text.className = 'option-text';
+      text.textContent = isBareLetter(option.text) ? String(option.text).trim().replace(/[.)]$/, '') : option.text;
       button.append(label, text);
       if (state.selected === option.label) button.classList.add('selected');
       if (state.mode === 'practice' && state.selected !== null) {
@@ -599,12 +617,12 @@
         const cls = ['option'];
         if (isCorrect) cls.push('correct');
         else if (isMine) cls.push('wrong');
-        return `<div class="opt-row"><div class="${cls.join(' ')}" data-label="${escapeHtml(option.label)}"><span class="option-key">${escapeHtml(option.label)}</span><span class="option-text">${escapeHtml(option.text)}</span>${isMine ? '<span class="option-tag option-tag--mine">Your answer</span>' : ''}${isCorrect && !isMine ? '<span class="option-tag">Answer</span>' : ''}</div></div>`;
+        return `<div class="opt-row"><div class="${cls.join(' ')}" data-label="${escapeHtml(option.label)}"><span class="option-key">${escapeHtml(option.label)}</span><span class="option-text">${escapeHtml(isBareLetter(option.text) ? String(option.text).trim().replace(/[.)]$/, '') : option.text)}</span>${isMine ? '<span class="option-tag option-tag--mine">Your answer</span>' : ''}${isCorrect && !isMine ? '<span class="option-tag">Answer</span>' : ''}</div></div>`;
       }).join('');
       const reviewFigure = ex && ex.figure
         ? `<img class="review-figure" src="${escapeHtml(ex.figure)}" alt="${escapeHtml(ex.figureCaption || 'Figure from the source paper')}" loading="lazy">`
         : '';
-      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3>${reviewFigure}<p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? `${escapeHtml(mine)}. ${escapeHtml(selectedText(q, mine))}` : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(q.correctLabel)}. ${escapeHtml(correctText(q))}</p><div class="review-options" data-i="${i}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3>${reviewFigure}<p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? escapeHtml(optionLine(q, mine)) : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(optionLine(q, q.correctLabel))}</p><div class="review-options" data-i="${i}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     };
     review.innerHTML = `<h3>${escapeHtml(heading)}</h3>${state.list.map(reviewItem).join('')}`;
     if (cohort()) {
@@ -665,7 +683,7 @@
     byId('examSummary').innerHTML = `<div class="quiz-stat"><strong>${score}%</strong><span>Score</span></div><div class="quiz-stat"><strong>${correct}/${answered}</strong><span>Correct of answered</span></div><div class="quiz-stat"><strong>${wrong.length}</strong><span>Wrong answered</span></div><div class="quiz-stat"><strong>${state.list.length - answered}</strong><span>Unanswered</span></div>`;
     renderReview('Every question in this set');
     clearLastSet();
-    byId('resultsView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollCardIntoView(byId('resultsView'));
   };
 
   byId('submitExam').addEventListener('click', () => finishExam(false));
