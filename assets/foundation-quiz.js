@@ -40,13 +40,13 @@
       + '٢) كل اختيار غلط بيخلط بين إيه وإيه بالظبط.\n'
       + '٣) القاعدة أو المبدأ اللي لو الطالب فهمه مش هيتلخبط تاني.\n'
       + '٤) السؤال ده ممكن يتسأل إزاي بشكل تاني في الامتحان.\n'
-      + 'جاوب بالعربي، وبإيجاز من غير حشو، ومن غير ما تذكر أي كتاب أو صفحة.';
+      + 'خلّيها قصيرة ومنظمة: أربع نقاط بعناوين، كل واحدة سطرين على الأكثر، وأقل من 170 كلمة، من غير جداول ومن غير نجوم أو تنسيق markdown، ومن غير ما تذكر أي كتاب أو صفحة.';
     var askEn = 'The explanation on the page is not enough. Give me a deeper explanation of this question, without repeating the printed text:\n'
       + '1) why the right answer is right, from the underlying principle rather than the memorised line;\n'
       + '2) exactly what each wrong option confuses it with;\n'
       + '3) the rule or principle that stops the confusion;\n'
       + '4) how the same idea would be examined differently.\n'
-      + 'Be concise and concrete, and do not name any book, author or page number.';
+      + 'Keep it tight: four short labelled sections, at most two sentences each, under 170 words in total, no tables and no markdown stars. Do not name any book, author or page number.';
     var prompt = (arabic ? askAr : askEn) + '\n\n---\n' + body;
     if (window.NEXAMED_AI && typeof window.NEXAMED_AI.ask === 'function') {
       window.NEXAMED_AI.ask(prompt);

@@ -568,6 +568,16 @@
     return out;
   }
 
+  /* An answer opened by a page's own button is read as page text, not as a chat log:
+     markdown stars are not for the student, and a stream that stopped mid-sentence
+     must not reach the screen, because a sentence that ends in "**V" reads as a fault. */
+  function tidyForPage(t) {
+    var s = String(t || '').replace(/\*\*/g, '');
+    var at = Math.max(s.lastIndexOf('.'), s.lastIndexOf('!'), s.lastIndexOf('?'), s.lastIndexOf('\u061F'), s.lastIndexOf('\u06D4'));
+    if (at > 0 && s.slice(at + 1).trim()) s = s.slice(0, at + 1);
+    return s.trim();
+  }
+
   function cleanAnswer(t) {
     var blocks = String(t || '').split(/\n{2,}/);
     var kept = [];
@@ -650,6 +660,7 @@
           }
           if (!answerText.trim()) answerText = o.answer;
         } catch (e0) { answerText = String(o.answer); }
+        if (quiet) { try { answerText = tidyForPage(answerText); } catch (e1) { /* keep the answer as it came */ } }
         bubble.textContent = '';
         /* drawing the answer must never throw the answer away: a photo answer that the
            renderer trips over used to leave "the connection dropped" and nothing else */
