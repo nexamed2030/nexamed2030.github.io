@@ -119,6 +119,9 @@
     var lines = String(text || '').split(/\r?\n/);
     var frag = document.createDocumentFragment();
     var i = 0;
+    /* sections separated by a blank line are one numbered answer, not four lists that
+       each start at 1: the count carries on across them */
+    var olNext = 1;
     while (i < lines.length) {
       var line = lines[i];
       if (/^\s*$/.test(line)) { i += 1; continue; }
@@ -157,12 +160,16 @@
 
       if (/^\s*\d+[.)]\s+/.test(line)) {
         var ol = document.createElement('ol');
+        var olCount = 0;
         while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) {
           var oli = document.createElement('li');
           oli.innerHTML = inline(lines[i].replace(/^\s*\d+[.)]\s+/, ''));
           ol.appendChild(oli);
+          olCount += 1;
           i += 1;
         }
+        if (olNext > 1) ol.setAttribute('start', String(olNext));
+        olNext += olCount;
         frag.appendChild(ol);
         continue;
       }
@@ -605,6 +612,7 @@
   /* a question asked from a page's own button keeps the answer to the answer: no
      source pointer under it, the student asked for depth, not for a citation */
   var askQuiet = false;
+  var askShow = null;
 
   function send() {
     if (busy || !ui) return;
@@ -620,6 +628,10 @@
     var wantsFile = FILE_INTENT.test(text);
     var quiet = askQuiet;
     askQuiet = false;
+    /* what the student sees on their own side of the thread, when a page wrote the
+       question: the instruction itself must never be shown as if they typed it */
+    var shown = askShow || text;
+    askShow = null;
 
     var file = attached;
     attached = null;
@@ -629,7 +641,7 @@
     lock(true);
     setStatus('');
 
-    addMine(text, file);
+    addMine(shown, file);
     var bubble = addTheirs(null);
     bubble.__ask = text;
     /* a message with a photo is not a question about the material: it gets what the
@@ -1469,8 +1481,9 @@
      the quiz's "explain in more depth" button uses this so the answer goes beyond
      the explanation printed on the page rather than repeating it. */
   window.NEXAMED_AI = window.NEXAMED_AI || {};
-  window.NEXAMED_AI.ask = function (text) {
+  window.NEXAMED_AI.ask = function (text, shown) {
     askQuiet = true;
+    askShow = shown || null;
     openPanel();
     var tries = 0;
     (function fire() {

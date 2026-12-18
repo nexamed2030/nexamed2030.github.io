@@ -49,7 +49,7 @@
       + 'Keep it tight: four short labelled sections, at most two sentences each, under 170 words in total, no tables and no markdown stars. Do not name any book, author or page number.';
     var prompt = (arabic ? askAr : askEn) + '\n\n---\n' + body;
     if (window.NEXAMED_AI && typeof window.NEXAMED_AI.ask === 'function') {
-      window.NEXAMED_AI.ask(prompt);
+      window.NEXAMED_AI.ask(prompt, arabic ? 'اشرحلي أعمق من اللي على الصفحة' : 'Explain this in more depth than the page');
     } else {
       window.open('/materials/assistant/?q=' + encodeURIComponent(q.stem || ''), '_blank', 'noopener');
     }
