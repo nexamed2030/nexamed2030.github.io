@@ -201,6 +201,10 @@
   }
 
   function paint() {
+    /* a page that renders its own slot after this script ran: its slot wins and the
+       one placed above the footer goes away, so the control never appears twice */
+    var auto = document.querySelector("[data-push-auto]");
+    if (auto && document.querySelectorAll(SLOT).length > 1 && auto.parentNode) auto.parentNode.removeChild(auto);
     var slots = document.querySelectorAll(SLOT);
     for (var i = 0; i < slots.length; i += 1) {
       var slot = slots[i];
@@ -293,6 +297,8 @@
     if (!foot || !foot.parentNode) return;
     var slot = document.createElement("div");
     slot.setAttribute("data-push-slot", "");
+    /* marked, so a page that draws its own slot later can win without leaving two */
+    slot.setAttribute("data-push-auto", "1");
     slot.className = "nx-push-slot";
     var wrap = document.createElement("div");
     wrap.className = "wrap";
