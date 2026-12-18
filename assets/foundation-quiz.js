@@ -49,8 +49,12 @@
     const all = document.createElement('option'); all.value = 'all'; all.textContent = allLabel; select.appendChild(all);
     values.forEach((value) => { const option = document.createElement('option'); option.value = value; option.textContent = labelOf ? labelOf(value) : value; select.appendChild(option); });
   };
-  [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, 'All subjects'));
-  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, 'All past papers', paperLabel));
+  // a block page names the two levels for itself: topics and lectures
+  const allSubjectLabel = (window.QUIZ_LABELS && window.QUIZ_LABELS.subject) || 'All subjects';
+  const allSourceLabel = (window.QUIZ_LABELS && window.QUIZ_LABELS.source) || 'All past papers';
+  const sourceLabel = window.QUIZ_LABELS && window.QUIZ_LABELS.sourceIsPlain ? ((v) => v) : paperLabel;
+  [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, allSubjectLabel));
+  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, allSourceLabel, sourceLabel));
   byId('totalCount').textContent = String(pool.length);
   // keep the bank's own size with the progress, so a page that is not this one
   // can show "done of total" without loading the questions
@@ -530,10 +534,31 @@
     renderQuestion();
   };
   const openQuestionView = () => { byId('setupPane').hidden = true; byId('resultsView').hidden = true; byId('questionView').hidden = false; dockAiPill(); };
+  // A block page runs the whole block in the order the block is written: topics in
+  // the order they first appear, lectures in the order they first appear inside each
+  // topic. Sorting by name would put "Connective tissue" before "Epithelium" for no
+  // reason the student can see.
+  const inBlockOrder = (list) => {
+    const topicRank = new Map(), lectureRank = new Map();
+    list.forEach((q) => {
+      const t = String(subjectOf(q) || '');
+      const l = t + '\u0000' + String(q.source || '');
+      if (!topicRank.has(t)) topicRank.set(t, topicRank.size);
+      if (!lectureRank.has(l)) lectureRank.set(l, lectureRank.size);
+    });
+    return list.slice().sort((a, b) => {
+      const ta = String(subjectOf(a) || ''), tb = String(subjectOf(b) || '');
+      if (ta !== tb) return topicRank.get(ta) - topicRank.get(tb);
+      const la = ta + '\u0000' + String(a.source || ''), lb = tb + '\u0000' + String(b.source || '');
+      if (la !== lb) return lectureRank.get(la) - lectureRank.get(lb);
+      return 0;
+    });
+  };
+
   const startPractice = () => {
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);
     if (!list.length) return;
-    state.mode = 'practice'; state.list = fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
+    state.mode = 'practice'; state.list = window.QUIZ_ORDERED === true ? inBlockOrder(list) : fisherYates(list); state.index = 0; state.answers = {}; state.reviewed = false;
     const chosen = byId('practiceSubject');
     state.topicLabel = chosen && chosen.value !== 'all' ? chosen.value : (scopeLabel && !chosen ? scopeLabel : '');
     saveLastSet(); resumeRow.hidden = true;
