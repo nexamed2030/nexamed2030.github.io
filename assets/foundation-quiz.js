@@ -421,14 +421,21 @@
   const renderQuestion = () => {
   // ---- bookmark: one tap, kept with the rest of the progress, and the
   // Bookmarked filter at the start of a set reads it ----
-  const bookmarkButton = document.createElement('button');
-  bookmarkButton.type = 'button';
-  bookmarkButton.className = 'q-bookmark';
-  bookmarkButton.id = 'questionBookmark';
-  bookmarkButton.setAttribute('aria-pressed', 'false');
-  bookmarkButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.2L6 20z"/></svg><span class="q-bookmark-text">Bookmark</span>';
-  const questionHead = document.querySelector('#questionView .q-card-head');
-  if (questionHead) questionHead.appendChild(bookmarkButton);
+  // Built once: renderQuestion runs on every answer and every move, so creating the
+  // button inside it stacked a new Bookmark pill in the card head each time.
+  const bookmarkButton = (() => {
+    const head = document.querySelector('#questionView .q-card-head');
+    const existing = head && head.querySelector('.q-bookmark');
+    if (existing) return existing;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'q-bookmark';
+    button.id = 'questionBookmark';
+    button.setAttribute('aria-pressed', 'false');
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.2L6 20z"></path></svg><span class="q-bookmark-text">Bookmark</span>';
+    if (head) head.appendChild(button);
+    return button;
+  })();
   const paintBookmark = (q) => {
     const on = !!(q && store.bookmarks[q.id]);
     bookmarkButton.setAttribute('aria-pressed', String(on));
@@ -436,15 +443,18 @@
     if (text) text.textContent = on ? 'Bookmarked' : 'Bookmark';
     bookmarkButton.title = on ? 'Remove bookmark' : 'Bookmark this question';
   };
-  bookmarkButton.addEventListener('click', () => {
-    const q = state.list[state.index];
-    if (!q) return;
-    if (store.bookmarks[q.id]) delete store.bookmarks[q.id];
-    else store.bookmarks[q.id] = new Date().toISOString();
-    save();
-    paintBookmark(q);
-    if (typeof paintStatusCounts === 'function') paintStatusCounts();
-  });
+  if (!bookmarkButton.dataset.wired) {
+    bookmarkButton.dataset.wired = '1';
+    bookmarkButton.addEventListener('click', () => {
+      const q = state.list[state.index];
+      if (!q) return;
+      if (store.bookmarks[q.id]) delete store.bookmarks[q.id];
+      else store.bookmarks[q.id] = new Date().toISOString();
+      save();
+      paintBookmark(q);
+      if (typeof paintStatusCounts === 'function') paintStatusCounts();
+    });
+  }
 
     const q = state.list[state.index]; if (!q) return;
     state.selected = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
