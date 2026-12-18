@@ -1,115 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar">
 <head>
-<script>try{if(!sessionStorage.getItem('nx-splash')&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){var r=document.documentElement;r.className=(r.className+' nx-splash').trim();sessionStorage.setItem('nx-splash','1');}}catch(e){}</script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXAMED | Alpha · Embryology questions | 30 questions</title>
-<meta name="description" content="Practice and exam mode for the 30 Alpha · Embryology questions, topic by topic, each with its key and explanation.">
-<meta name="theme-color" content="#06131d">
-<link rel="icon" href="/assets/favicon.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NEXAMED">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
-<script src="/assets/general/alpha-embryology.js"></script>
-<script src="/assets/theme.js"></script>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/foundation-quiz/general/">
+<link rel="canonical" href="https://nexamed2030.github.io/foundation-quiz/general/">
+<title>NEXAMED | General questions — أسئلة عامة</title>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="/assets/logo-mark.png" alt="" width="40" height="40">
-      <span class="brand-text"><strong>NEXAMED</strong><span>Home of Peace</span></span>
-    </a>
-    <nav class="header-nav" aria-label="Primary"><a class="back" href="/modules/foundation"><span aria-hidden="true">&larr;</span> Foundation</a><a class="nav-link" href="/theory/">Theory</a><a class="nav-link" href="/mind-maps/files/">Mind maps</a><a class="nav-link" href="/materials/">Materials</a></nav>
-  </div>
-</header>
-<main class="quiz-page">
-<div class="quiz-wrap">
-<div class="quiz-topline"><a href="/foundation-quiz/embryology/">← Back to Embryology questions</a><span>General · Alpha · Embryology</span></div>
-<section class="quiz-hero"><p class="eyebrow">NEXAMED / GENERAL &middot; ALPHA · EMBRYOLOGY</p><h1>Learn it. <span class="gold">Test it.</span></h1><p>Pick a topic below, or take the whole block in order. Every question carries its key, why it is right, why the others are wrong and the point to keep. Your progress is saved on this device only.</p><div class="quiz-stats"><div class="quiz-stat"><strong id="totalCount">455</strong><span>Validated questions</span></div><div class="quiz-stat"><strong id="answeredCount">0</strong><span>Answered on this device</span></div><div class="quiz-stat"><strong id="accuracyCount">—</strong><span>Accuracy</span></div></div></section>
-<section class="qkinds qkinds--page" aria-label="Topics in this block"><div class="qkinds-grid"><button type="button" class="qkind" data-topic="__ALL__"><span class="qkind-head"><span class="qkind-badge">Whole block</span><span class="qkind-count">30 questions</span></span><span class="qkind-title">Solve the whole block</span><span class="qkind-text">Every topic, in the order the block is written.</span></button><button type="button" class="qkind" data-topic="Embryology"><span class="qkind-head"><span class="qkind-badge">Topic</span><span class="qkind-count">30 questions</span></span><span class="qkind-title">Embryology</span><span class="qkind-text">2 lectures</span></button></div></section>
-<section class="quiz-panel" aria-label="Alpha · Embryology questions">
-<div class="quiz-panel-inner" id="setupPane">
-<div class="mode-tabs" role="tablist" aria-label="Quiz mode"><button class="mode-tab" id="practiceTab" role="tab" aria-selected="true" aria-controls="practicePane">Practice</button><button class="mode-tab" id="examTab" role="tab" aria-selected="false" aria-controls="examPane">Exam</button></div>
-<div class="mode-pane" id="practicePane" role="tabpanel" aria-labelledby="practiceTab">
-<div class="filters"><div class="field"><label for="practiceSubject">Subject</label><select id="practiceSubject"></select></div><div class="field"><label for="practiceSource">Past paper</label><select id="practiceSource"></select></div></div>
-<div class="launch-row"><p id="practiceCount">Loading question set…</p><button class="button" id="startPractice">Start practice <span aria-hidden="true">→</span></button></div>
-</div>
-<div class="mode-pane" id="examPane" role="tabpanel" aria-labelledby="examTab" hidden>
-<div class="filters"><div class="field"><label for="examSubject">Subject</label><select id="examSubject"></select></div><div class="field"><label for="examSource">Past paper</label><select id="examSource"></select></div><div class="field"><label for="examLength">Questions</label><select id="examLength"><option value="20">20 questions</option><option value="40">40 questions</option><option value="60">60 questions</option><option value="all">All matching questions</option></select></div><div class="field"><label for="examMinutes">Time limit</label><select id="examMinutes"><option value="20">20 minutes</option><option value="40">40 minutes</option><option value="60">60 minutes</option><option value="120">120 minutes</option></select></div></div>
-<div class="launch-row"><p id="examCount">Explanations stay hidden until you finish. Your answers are saved on this device if you leave and return.</p><button class="button" id="startExam">Start exam <span aria-hidden="true">→</span></button></div>
-</div>
-</div>
-<div class="quiz-view" id="questionView" hidden><div class="quiz-panel-inner">
-<div class="q-card-head"><span class="q-num" id="questionNum"></span><span class="q-meta" id="questionMeta"></span><span class="q-flag" id="questionFlag" hidden><span class="q-flag-dot" aria-hidden="true"></span>Check this one</span></div>
-<div class="q-status"><div class="progress-track" aria-label="Quiz progress"><div class="progress-fill" id="progressFill"></div></div><span class="q-count" id="questionCounter"></span><div class="timer" id="timer" hidden>00:00</div></div>
-<h2 class="q-title" id="questionText"></h2><div class="options" id="options" role="group" aria-label="Answer choices"></div><div class="feedback" id="feedback" hidden></div>
-<div class="quiz-controls"><div class="control-group"><button class="button secondary" id="previousQuestion">← Previous</button><button class="button secondary" id="nextQuestion">Next →</button></div><div class="control-group"><button class="button ghost" id="exitQuiz">Exit</button><button class="button" id="submitExam" hidden>Finish exam</button></div></div>
-<p class="small-note" id="modeNote"></p>
-</div></div>
-<div class="results quiz-panel-inner" id="resultsView" hidden><div class="results"><p class="eyebrow">EXAM COMPLETE</p><h2 id="resultTitle">Your result</h2><div class="exam-summary" id="examSummary"></div><p class="small-note" id="resultMessage"></p><div class="quiz-controls"><button class="button secondary" id="backToSetup">Back to quiz setup</button><button class="button" id="retryExam">Try another exam</button></div><div class="review-list" id="reviewList"></div></div></div>
-</section>
-<div class="cohort-notice" id="cohortNotice"><label class="cohort-toggle"><input type="checkbox" id="cohortOptOut"> Stop sharing my answers</label><p>Answers are pooled anonymously so each question can show how the cohort answered: the option you chose, and a random device ID that keeps your progress on this device. No name, email or phone is stored. Every question shows how many answers stand behind each percentage, and a thin sample is drawn faint so it does not read as a settled result.</p></div>
-<p class="quiz-footer">Every question carries its explanation: why the right answer is right, why each other option is wrong, and the key points to keep. The correct answer is the one scored. A few questions carry a red mark where the paper’s own key differs from the correct answer, and the note on the card says why. Device progress uses this browser’s local storage and does not sync between devices.</p>
-</div>
-</main>
-<script>window.QUIZ_SUBJECT = ""; window.QUIZ_ORDERED = true; window.QUIZ_STORAGE_KEY = "nexamed.general.alpha-embryology.v1"; window.QUIZ_LABELS = { subject: "All topics", source: "All lectures", sourceIsPlain: true };</script>
-<script>window.COHORT_ENDPOINT = "https://nexamed-cohort.nexamed.workers.dev";</script>
-<script src="/assets/cohort.js"></script>
-<script src="/assets/foundation-quiz.js?v=7"></script>
-<footer class="site-footer">
-  <div class="wrap">
-    <a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Nexamed, Home of Peace"></a>
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/year-1">First year</a>
-      <a href="/modules/foundation">Foundation</a>
-      <a href="/foundation-quiz">Question bank</a>
-      <a href="/credits">Image credits</a>
-    </div>
-    <span class="footer-note">Team NEXAMED &middot; Alexandria</span>
-  </div>
-</footer>
-<script src="/assets/nexamed.js" defer></script>
-<script src="/assets/site-extras.js" defer></script>
-<script src="/assets/back.js" defer></script>
-<script src="/assets/bot.js" defer></script>
-<script src="/assets/pdf-open.js" defer></script>
-<script src="/assets/page-fade.js" defer></script>
-<style>
-button.qkind{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
-button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:3px}
-</style>
-<script>
-(function () {
-  var cards = document.querySelectorAll('[data-topic]');
-  Array.prototype.forEach.call(cards, function (card) {
-    card.addEventListener('click', function () {
-      var topic = card.getAttribute('data-topic');
-      var sub = document.getElementById('practiceSubject');
-      var src = document.getElementById('practiceSource');
-      if (sub) { sub.value = topic === '__ALL__' ? 'all' : topic; sub.dispatchEvent(new Event('change')); }
-      if (src) { src.value = 'all'; src.dispatchEvent(new Event('change')); }
-      document.getElementById('startPractice').click();
-      var view = document.getElementById('questionView');
-      if (view) {
-        var header = document.querySelector('.site-header');
-        var bottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-        var offset = Math.max(72, bottom + 14);
-        window.scrollTo({ top: Math.max(0, view.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
-      }
-    });
-  });
-})();
-</script>
+<p>These questions now live on one page: <a href="/foundation-quiz/general/">the General questions page</a>.</p>
 </body>
 </html>
