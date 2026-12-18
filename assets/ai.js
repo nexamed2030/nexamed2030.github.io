@@ -579,7 +579,12 @@
      markdown stars are not for the student, and a stream that stopped mid-sentence
      must not reach the screen, because a sentence that ends in "**V" reads as a fault. */
   function tidyForPage(t) {
-    var s = String(t || '').replace(/\*\*/g, '');
+    var s = String(t || '').replace(/\*\*/g, '').replace(/\r/g, '');
+    /* the shape must hold even when the model answers in one running paragraph:
+       every numbered point starts its own block, every dash its own line */
+    s = s.replace(/([^\n])\s*(\d\))\s+/g, '$1\n\n$2 ');
+    s = s.replace(/[ \t]+[-\u2022]\s+/g, '\n- ');
+    s = s.replace(/\n{3,}/g, '\n\n');
     var at = Math.max(s.lastIndexOf('.'), s.lastIndexOf('!'), s.lastIndexOf('?'), s.lastIndexOf('\u061F'), s.lastIndexOf('\u06D4'));
     if (at > 0 && s.slice(at + 1).trim()) s = s.slice(0, at + 1);
     return s.trim();

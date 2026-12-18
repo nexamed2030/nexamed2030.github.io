@@ -40,13 +40,13 @@
       + '٢) كل اختيار غلط بيخلط بين إيه وإيه بالظبط.\n'
       + '٣) القاعدة أو المبدأ اللي لو الطالب فهمه مش هيتلخبط تاني.\n'
       + '٤) السؤال ده ممكن يتسأل إزاي بشكل تاني في الامتحان.\n'
-      + 'خلّيها قصيرة ومنظمة: أربع نقاط بعناوين، كل واحدة سطرين على الأكثر، وأقل من 170 كلمة، من غير جداول ومن غير نجوم أو تنسيق markdown، ومن غير ما تذكر أي كتاب أو صفحة.';
+      + 'شكل الإجابة نقاط مرتبة مش فقرة: أربع نقاط مرقّمة 1) 2) 3) 4)، وتحت كل نقطة سطور قصيرة أو شرطات (-)، كل سطر فكرة واحدة. أقل من 170 كلمة، من غير جداول ومن غير نجوم markdown، ومن غير ما تذكر أي كتاب أو صفحة.';
     var askEn = 'The explanation on the page is not enough. Give me a deeper explanation of this question, without repeating the printed text:\n'
       + '1) why the right answer is right, from the underlying principle rather than the memorised line;\n'
       + '2) exactly what each wrong option confuses it with;\n'
       + '3) the rule or principle that stops the confusion;\n'
       + '4) how the same idea would be examined differently.\n'
-      + 'Keep it tight: four short labelled sections, at most two sentences each, under 170 words in total, no tables and no markdown stars. Do not name any book, author or page number.';
+      + 'Shape it as ordered points, not a paragraph: four numbered points 1) 2) 3) 4), each followed by short lines or dashes (-), one idea per line. Under 170 words in total, no tables, no markdown stars. Do not name any book, author or page number.';
     var prompt = (arabic ? askAr : askEn) + '\n\n---\n' + body;
     if (window.NEXAMED_AI && typeof window.NEXAMED_AI.ask === 'function') {
       window.NEXAMED_AI.ask(prompt, arabic ? 'اشرحلي أعمق من اللي على الصفحة' : 'Explain this in more depth than the page');
