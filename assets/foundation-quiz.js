@@ -148,7 +148,10 @@
   const sourceLabel = window.QUIZ_LABELS && window.QUIZ_LABELS.sourceIsPlain ? ((v) => v) : paperLabel;
   [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, allSubjectLabel));
   [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, allSourceLabel, sourceLabel));
-  byId('totalCount').textContent = String(pool.length);
+  /* the hero counts the whole subject: the past-paper pool on this page plus the
+     general bank for the same subject, when the page declares it */
+  const extraTotal = Number(window.QUIZ_EXTRA_TOTAL) || 0;
+  byId('totalCount').textContent = String(pool.length + extraTotal);
   // keep the bank's own size with the progress, so a page that is not this one
   // can show "done of total" without loading the questions
   if (store.total !== pool.length) { store.total = pool.length; save(); }
