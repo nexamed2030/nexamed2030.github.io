@@ -14,9 +14,48 @@
     if (entry.answer) q.correctLabel = String(entry.answer).toLowerCase();
   });
 
-  /* ---- Explain this question ----------------------------------------------
-     The explanation is already in the bank, so it opens in place: no network
-     call, no page change, and the same words the review screen shows. */
+  /* ---- Explain this in more depth ----------------------------------------
+     The page already prints the bank's explanation. This button does the thing the
+     printed text cannot: it hands the whole question to the assistant and asks for
+     a fuller answer, so pressing it adds depth instead of repeating the page. */
+  function askDeeper(q) {
+    var ex = q.explanation || {};
+    var right = Array.isArray(ex.right) && ex.right.length ? ex.right : (ex.correctRationale ? [ex.correctRationale] : []);
+    var keys = Array.isArray(ex.keyPoints) && ex.keyPoints.length ? ex.keyPoints : (ex.keyPoint ? [ex.keyPoint] : []);
+    var rats = Array.isArray(ex.optionRationales) ? ex.optionRationales : [];
+    var cites = Array.isArray(ex.citations) ? ex.citations : [];
+    var opts = (q.options || []).map(function (o) { return o.label + ') ' + o.text; }).join('\n');
+    var rightOpt = (q.options || []).filter(function (o) { return o.label === q.correctLabel; })[0];
+    var arabic = /[\u0600-\u06FF]/.test(String(q.stem || ''));
+    var body = [
+      'السؤال: ' + q.stem,
+      'الاختيارات:\n' + opts,
+      'الإجابة الصحيحة: ' + q.correctLabel + ') ' + (rightOpt ? rightOpt.text : ''),
+      'الشرح المطبوع على الصفحة: ' + right.join(' '),
+      keys.length ? 'النقطة الأساسية: ' + keys.join(' · ') : '',
+      rats.length ? 'لماذا الأخطاء خطأ: ' + rats.map(function (r) { return r.label + ': ' + r.reason; }).join(' | ') : '',
+      cites.length ? 'المرجع: ' + cites.map(function (c) { return (c.book || '') + (c.page ? ', ' + c.page : ''); }).join(' · ') : ''
+    ].filter(Boolean).join('\n\n');
+    var askAr = 'الشرح اللي على الصفحة مش كفاية. عايز شرح أعمق للسؤال ده، من غير ما تعيد نفس الكلام المطبوع:\n'
+      + '١) ليه الإجابة الصحيحة صح، من المبدأ اللي وراها مش من حفظ السطر.\n'
+      + '٢) كل اختيار غلط بيخلط بين إيه وإيه بالظبط.\n'
+      + '٣) القاعدة أو المبدأ اللي لو الطالب فهمه مش هيتلخبط تاني.\n'
+      + '٤) السؤال ده ممكن يتسأل إزاي بشكل تاني في الامتحان.\n'
+      + 'جاوب بالعربي، وبإيجاز من غير حشو.';
+    var askEn = 'The explanation on the page is not enough. Give me a deeper explanation of this question, without repeating the printed text:\n'
+      + '1) why the right answer is right, from the underlying principle rather than the memorised line;\n'
+      + '2) exactly what each wrong option confuses it with;\n'
+      + '3) the rule or principle that stops the confusion;\n'
+      + '4) how the same idea would be examined differently.\n'
+      + 'Be concise and concrete.';
+    var prompt = (arabic ? askAr : askEn) + '\n\n---\n' + body;
+    if (window.NEXAMED_AI && typeof window.NEXAMED_AI.ask === 'function') {
+      window.NEXAMED_AI.ask(prompt);
+    } else {
+      window.open('/materials/assistant/?q=' + encodeURIComponent(q.stem || ''), '_blank', 'noopener');
+    }
+  }
+
   function paintExplain(q) {
     var wrap = byId('explainWrap');
     if (!wrap) {
@@ -25,43 +64,18 @@
       wrap.className = 'explain-wrap';
       var btn = document.createElement('button');
       btn.type = 'button'; btn.id = 'explainBtn'; btn.className = 'button secondary explain-btn';
-      btn.textContent = 'Explain this question';
-      btn.setAttribute('aria-expanded', 'false');
-      var panel = document.createElement('div');
-      panel.id = 'explainPanel'; panel.className = 'explain-panel'; panel.hidden = true;
-      wrap.append(btn, panel);
+      btn.textContent = 'Explain this in more depth';
+      wrap.appendChild(btn);
       var fb = byId('feedback');
       if (fb && fb.parentNode) fb.parentNode.insertBefore(wrap, fb.nextSibling); else byId('options').parentNode.appendChild(wrap);
-      btn.addEventListener('click', function () {
-        panel.hidden = !panel.hidden;
-        btn.setAttribute('aria-expanded', String(!panel.hidden));
-      });
       var st = document.createElement('style');
-      st.textContent = '.explain-wrap{margin:14px 0 4px}.explain-btn{width:auto}'
-        + '.explain-panel{margin-top:10px;padding:12px 14px;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(212,175,55,.06)}'
-        + '.explain-panel p{margin:0 0 8px}.explain-list{margin:0 0 8px;padding-inline-start:18px}'
-        + '.explain-list li{margin:0 0 6px}.explain-cite{opacity:.8;font-size:.92rem}.explain-ask{margin:0}';
+      st.textContent = '.explain-wrap{margin:14px 0 4px}.explain-btn{width:auto}';
       document.head.appendChild(st);
     }
-    var panel = byId('explainPanel'), btn = byId('explainBtn');
-    var exam = state.mode === 'exam';
-    btn.hidden = exam; panel.hidden = true; btn.setAttribute('aria-expanded', 'false');
-    if (exam) return;
-    var ex = q.explanation || {};
-    var right = Array.isArray(ex.right) && ex.right.length ? ex.right : (ex.correctRationale ? [ex.correctRationale] : []);
-    var keys = Array.isArray(ex.keyPoints) && ex.keyPoints.length ? ex.keyPoints : (ex.keyPoint ? [ex.keyPoint] : []);
-    var rats = Array.isArray(ex.optionRationales) ? ex.optionRationales : [];
-    var cites = Array.isArray(ex.citations) ? ex.citations : [];
-    var bits = ['<p><strong>Answer ' + escapeHtml(String(q.correctLabel)) + '.</strong> ' + escapeHtml(right.join(' ')) + '</p>'];
-    if (rats.length) bits.push('<ul class="explain-list">' + rats.map(function (r) {
-      return '<li><strong>' + escapeHtml(String(r.label)) + '.</strong> ' + escapeHtml(String(r.reason)) + '</li>';
-    }).join('') + '</ul>');
-    if (keys.length) bits.push('<p><strong>Key point.</strong> ' + escapeHtml(keys.join(' · ')) + '</p>');
-    if (cites.length) bits.push('<p class="explain-cite">' + cites.map(function (c) {
-      return escapeHtml((c.book || '') + (c.page ? ', ' + c.page : ''));
-    }).join(' · ') + '</p>');
-    bits.push('<p class="explain-ask"><a href="/materials/assistant/" target="_blank" rel="noopener">Ask a follow-up about this question</a></p>');
-    panel.innerHTML = bits.join('');
+    var btn = byId('explainBtn');
+    btn.hidden = state.mode === 'exam';
+    if (btn.hidden) return;
+    btn.onclick = function () { askDeeper(q); };
   }
 
   const isFlagged = (q) => !!(q.explanation && q.explanation.flagged);

@@ -1449,6 +1449,24 @@
     if (pill.parentElement !== document.body) document.body.appendChild(pill);
   }
 
+  /* A page can open the panel with a question already in the box and send it:
+     the quiz's "explain in more depth" button uses this so the answer goes beyond
+     the explanation printed on the page rather than repeating it. */
+  window.NEXAMED_AI = window.NEXAMED_AI || {};
+  window.NEXAMED_AI.ask = function (text) {
+    openPanel();
+    var tries = 0;
+    (function fire() {
+      if (ui && ui.input) {
+        ui.input.value = String(text || '');
+        ui.input.dispatchEvent(new Event('input', { bubbles: true }));
+        send();
+        return;
+      }
+      if (++tries < 40) setTimeout(fire, 60);
+    })();
+  };
+
   function mountPanel() {
     document.body.classList.add('nx-ai-question');
     floatPill();
