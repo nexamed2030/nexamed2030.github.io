@@ -13,6 +13,57 @@
     // the payload's answer is authoritative where it differs from the bank's stored key
     if (entry.answer) q.correctLabel = String(entry.answer).toLowerCase();
   });
+
+  /* ---- Explain this question ----------------------------------------------
+     The explanation is already in the bank, so it opens in place: no network
+     call, no page change, and the same words the review screen shows. */
+  function paintExplain(q) {
+    var wrap = byId('explainWrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'explainWrap';
+      wrap.className = 'explain-wrap';
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.id = 'explainBtn'; btn.className = 'button secondary explain-btn';
+      btn.textContent = 'Explain this question';
+      btn.setAttribute('aria-expanded', 'false');
+      var panel = document.createElement('div');
+      panel.id = 'explainPanel'; panel.className = 'explain-panel'; panel.hidden = true;
+      wrap.append(btn, panel);
+      var fb = byId('feedback');
+      if (fb && fb.parentNode) fb.parentNode.insertBefore(wrap, fb.nextSibling); else byId('options').parentNode.appendChild(wrap);
+      btn.addEventListener('click', function () {
+        panel.hidden = !panel.hidden;
+        btn.setAttribute('aria-expanded', String(!panel.hidden));
+      });
+      var st = document.createElement('style');
+      st.textContent = '.explain-wrap{margin:14px 0 4px}.explain-btn{width:auto}'
+        + '.explain-panel{margin-top:10px;padding:12px 14px;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(212,175,55,.06)}'
+        + '.explain-panel p{margin:0 0 8px}.explain-list{margin:0 0 8px;padding-inline-start:18px}'
+        + '.explain-list li{margin:0 0 6px}.explain-cite{opacity:.8;font-size:.92rem}.explain-ask{margin:0}';
+      document.head.appendChild(st);
+    }
+    var panel = byId('explainPanel'), btn = byId('explainBtn');
+    var exam = state.mode === 'exam';
+    btn.hidden = exam; panel.hidden = true; btn.setAttribute('aria-expanded', 'false');
+    if (exam) return;
+    var ex = q.explanation || {};
+    var right = Array.isArray(ex.right) && ex.right.length ? ex.right : (ex.correctRationale ? [ex.correctRationale] : []);
+    var keys = Array.isArray(ex.keyPoints) && ex.keyPoints.length ? ex.keyPoints : (ex.keyPoint ? [ex.keyPoint] : []);
+    var rats = Array.isArray(ex.optionRationales) ? ex.optionRationales : [];
+    var cites = Array.isArray(ex.citations) ? ex.citations : [];
+    var bits = ['<p><strong>Answer ' + escapeHtml(String(q.correctLabel)) + '.</strong> ' + escapeHtml(right.join(' ')) + '</p>'];
+    if (rats.length) bits.push('<ul class="explain-list">' + rats.map(function (r) {
+      return '<li><strong>' + escapeHtml(String(r.label)) + '.</strong> ' + escapeHtml(String(r.reason)) + '</li>';
+    }).join('') + '</ul>');
+    if (keys.length) bits.push('<p><strong>Key point.</strong> ' + escapeHtml(keys.join(' · ')) + '</p>');
+    if (cites.length) bits.push('<p class="explain-cite">' + cites.map(function (c) {
+      return escapeHtml((c.book || '') + (c.page ? ', ' + c.page : ''));
+    }).join(' · ') + '</p>');
+    bits.push('<p class="explain-ask"><a href="/materials/assistant/" target="_blank" rel="noopener">Ask a follow-up about this question</a></p>');
+    panel.innerHTML = bits.join('');
+  }
+
   const isFlagged = (q) => !!(q.explanation && q.explanation.flagged);
   const cardPanel = document.querySelector('.quiz-panel');
   const STORAGE_KEY = window.QUIZ_STORAGE_KEY || 'nexamed.foundation.quiz.progress.v1';
@@ -498,6 +549,7 @@
       row.append(button, strikeButton(q, option.label, row, struckNow));
       options.appendChild(row);
     });
+    paintExplain(q);
     byId('feedback').hidden = true;
     if (state.mode === 'practice' && state.selected !== null) showFeedback(q, state.selected === q.correctLabel);
     // practice only: an exam shows nothing until it is submitted, so the split

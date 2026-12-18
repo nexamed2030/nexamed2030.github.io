@@ -82,6 +82,9 @@
 <div class="quiz-topline"><a href="/foundation-quiz/histology/">← Back to Histology questions</a><span>General · ten blocks</span></div>
 <section class="quiz-hero"><p class="eyebrow">NEXAMED / GENERAL</p><h1>Learn it. <span class="gold">Test it.</span></h1><p>Pick a topic below, or take the whole block in order. Every question carries its key, why it is right, why the others are wrong and the point to keep. Your progress is saved on this device only.</p><div class="quiz-stats"><div class="quiz-stat"><strong id="totalCount">928</strong><span>Validated questions</span></div><div class="quiz-stat"><strong id="answeredCount">0</strong><span>Answered on this device</span></div><div class="quiz-stat"><strong id="accuracyCount">—</strong><span>Accuracy</span></div></div></section>
 
+<section class="wrap" id="blockNav" aria-label="Blocks and topics" style="margin:22px 0 8px">
+<div id="blockNavInner"></div>
+</section>
 <section class="quiz-panel" aria-label="General questions">
 <div class="quiz-panel-inner" id="setupPane">
 <div class="mode-tabs" role="tablist" aria-label="Quiz mode"><button class="mode-tab" id="practiceTab" role="tab" aria-selected="true" aria-controls="practicePane">Practice</button><button class="mode-tab" id="examTab" role="tab" aria-selected="false" aria-controls="examPane">Exam</button></div>
@@ -110,7 +113,7 @@
 <script>window.QUIZ_SUBJECT = ""; window.QUIZ_ORDERED = true; window.QUIZ_STORAGE_KEY = "nexamed.general.quiz.progress.v1"; window.QUIZ_LABELS = { subject: "All topics", source: "All lectures", sourceIsPlain: true };</script>
 <script>window.COHORT_ENDPOINT = "https://nexamed-cohort.nexamed.workers.dev";</script>
 <script src="/assets/cohort.js"></script>
-<script src="/assets/foundation-quiz.js?v=7"></script>
+<script src="/assets/foundation-quiz.js?v=8"></script>
 <footer class="site-footer">
   <div class="wrap">
     <a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Nexamed, Home of Peace"></a>
@@ -154,6 +157,100 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
       }
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  var ORDER = [
+    { label: 'Histology', blocks: ['Alpha · Histology', 'Dr Eman Nabil', 'Final Histology Revision', 'Epithelium MCQ', 'College Cell', 'Dr Waheed, paper 1'] },
+    { label: 'Biochemistry', blocks: ['Alpha · Biochemistry', 'Medrobot CHO Chemistry', 'Agha DNA'] },
+    { label: 'Embryology', blocks: ['Alpha · Embryology'] }
+  ];
+  function bySource(name) {
+    return (window.QUIZ_QUESTIONS || []).filter(function (q) { return q.source === name; });
+  }
+  function start(source, topic) {
+    var ps = document.getElementById('practiceSubject'), pv = document.getElementById('practiceSource');
+    if (!ps || !pv) return;
+    pv.value = source;
+    pv.dispatchEvent(new Event('change', { bubbles: true }));
+    ps.value = topic || 'All topics';
+    if (topic && ps.value !== topic) {
+      for (var i = 0; i < ps.options.length; i++) if (ps.options[i].textContent === topic) { ps.value = ps.options[i].value; break; }
+    }
+    ps.dispatchEvent(new Event('change', { bubbles: true }));
+    var go = document.getElementById('startPractice');
+    if (go) go.click();
+    var v = document.getElementById('questionView');
+    if (v) v.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  function build() {
+    var host = document.getElementById('blockNavInner');
+    if (!host) return;
+    var html = '';
+    ORDER.forEach(function (group) {
+      var rows = '';
+      group.blocks.forEach(function (name) {
+        var qs = bySource(name);
+        if (!qs.length) return;
+        var topics = {};
+        qs.forEach(function (q) { topics[q.subject] = (topics[q.subject] || 0) + 1; });
+        var chips = Object.keys(topics).map(function (t) {
+          return '<button type="button" class="chip" data-src="' + name.replace(/"/g, '&quot;') + '" data-topic="' + t.replace(/"/g, '&quot;') + '">' + t + ' <span class="chip-n">' + topics[t] + '</span></button>';
+        }).join('');
+        rows += '<div class="nav-block"><button type="button" class="nav-block-btn" data-src="' + name.replace(/"/g, '&quot;') + '">'
+          + '<span class="nav-block-name">' + name + '</span><span class="nav-block-n">' + qs.length + ' questions</span></button>'
+          + '<div class="chips">' + chips + '</div></div>';
+      });
+      if (rows) html += '<h2 class="nav-group">' + group.label + '</h2><div class="nav-blocks">' + rows + '</div>';
+    });
+    host.innerHTML = html;
+    host.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (chip) { start(chip.getAttribute('data-src'), chip.getAttribute('data-topic')); return; }
+      var blk = e.target.closest('.nav-block-btn');
+      if (blk) start(blk.getAttribute('data-src'), null);
+    });
+  }
+  function groupSelects() {
+    ['practiceSource', 'examSource'].forEach(function (id) {
+      var sel = document.getElementById(id);
+      if (!sel || sel.getAttribute('data-grouped') === '1' || sel.options.length < 2) return;
+      var first = sel.options[0].cloneNode(true);
+      var opts = Array.prototype.slice.call(sel.options, 1);
+      var byText = {};
+      opts.forEach(function (o) { byText[o.textContent] = o; });
+      sel.innerHTML = '';
+      sel.appendChild(first);
+      ORDER.forEach(function (g) {
+        var og = document.createElement('optgroup');
+        og.label = g.label;
+        g.blocks.forEach(function (name) {
+          if (byText[name]) { og.appendChild(byText[name]); delete byText[name]; }
+        });
+        if (og.children.length) sel.appendChild(og);
+      });
+      Object.keys(byText).forEach(function (k) { sel.appendChild(byText[k]); });
+      sel.setAttribute('data-grouped', '1');
+    });
+  }
+  var tries = 0;
+  var t = setInterval(function () {
+    if (window.QUIZ_QUESTIONS && window.QUIZ_QUESTIONS.length) { build(); groupSelects(); clearInterval(t); }
+    else if (++tries > 40) clearInterval(t);
+  }, 100);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(groupSelects, 600); });
+  var st = document.createElement('style');
+  st.textContent = '.nav-group{font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:#d4af37;margin:18px 0 8px}'
+    + '.nav-blocks{display:grid;gap:10px}'
+    + '.nav-block{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px}'
+    + '.nav-block-btn{display:flex;gap:10px;align-items:baseline;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:start}'
+    + '.nav-block-name{font-weight:700}.nav-block-n{opacity:.7;font-size:.9rem}'
+    + '.chips{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}'
+    + '.chip{background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);color:inherit;border-radius:999px;padding:4px 10px;font-size:.85rem;cursor:pointer}'
+    + '.chip-n{opacity:.75}';
+  document.head.appendChild(st);
 })();
 </script>
 </body>
