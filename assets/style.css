@@ -3266,3 +3266,6 @@ html.nx-splash { --nx-t: 0.64s; }
 
 /* the source figure, in the review after a set */
 .review-figure { display: block; max-width: 100%; height: auto; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 10px; }
+/* the rewritten explanations carry their points as newline-separated bullets inside
+   the same string fields, so those lines have to survive the render */
+.exp-list li, .q-note, .review-answer { white-space: pre-line; }
