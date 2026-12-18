@@ -284,8 +284,25 @@
     paint();
   }
 
+  /* The control belongs in the site's own chrome, not on one page: if a page has no
+     slot of its own, one is placed just above the footer, so the page keeps its
+     layout and only gains the control. */
+  function ensureSlot() {
+    if (document.querySelector(SLOT)) return;
+    var foot = document.querySelector("footer.site-footer") || document.querySelector("footer");
+    if (!foot || !foot.parentNode) return;
+    var slot = document.createElement("div");
+    slot.setAttribute("data-push-slot", "");
+    slot.className = "nx-push-slot";
+    var wrap = document.createElement("div");
+    wrap.className = "wrap";
+    wrap.appendChild(slot);
+    foot.parentNode.insertBefore(wrap, foot);
+  }
+
   function start() {
     style();
+    ensureSlot();
     evaluate();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") evaluate();
