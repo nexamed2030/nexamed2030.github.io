@@ -3263,3 +3263,6 @@ html.nx-splash { --nx-t: 0.64s; }
    in the card's control row instead, so it can never cover an option row */
 .nx-ai.nx-ai--quiz-hidden { display: none !important; }
 #askAiLink { font-size: 0.78rem; }
+
+/* the source figure, in the review after a set */
+.review-figure { display: block; max-width: 100%; height: auto; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 10px; }
