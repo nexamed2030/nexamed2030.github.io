@@ -687,26 +687,31 @@
     document.body.classList.add('exam-focus');
     dockAiPill();
   };
-  // A block page runs the whole block in the order the block is written: topics in
-  // the order they first appear, lectures in the order they first appear inside each
-  // topic. Sorting by name would put "Connective tissue" before "Epithelium" for no
-  // reason the student can see.
-  const inBlockOrder = (list) => {
-    const topicRank = new Map(), lectureRank = new Map();
-    list.forEach((q) => {
-      const t = String(subjectOf(q) || '');
-      const l = t + '\u0000' + String(q.source || '');
-      if (!topicRank.has(t)) topicRank.set(t, topicRank.size);
-      if (!lectureRank.has(l)) lectureRank.set(l, lectureRank.size);
-    });
-    return list.slice().sort((a, b) => {
-      const ta = String(subjectOf(a) || ''), tb = String(subjectOf(b) || '');
-      if (ta !== tb) return topicRank.get(ta) - topicRank.get(tb);
-      const la = ta + '\u0000' + String(a.source || ''), lb = tb + '\u0000' + String(b.source || '');
-      if (la !== lb) return lectureRank.get(la) - lectureRank.get(lb);
-      return 0;
-    });
+  /* The order a set is worked through: the topic in the order the subject is
+     studied, then the lecture the question actually came from, by its number.
+     A question with no lecture of its own stays at the end of its topic. */
+  const lectureOf = (q) => {
+    const n = Number(q && q.lectureNo);
+    return Number.isFinite(n) && n > 0 ? n : Infinity;
   };
+  /* A topic that names its own lecture number ("Lecture 4", "2 First week") is a
+     lecture: those lead in numeric order. Otherwise the topic follows the course
+     order the subject is studied in, and a topic the list does not know comes last. */
+  const topicRank = (t) => {
+    const m = String(t || '').match(/^\s*(?:lecture\s*)?(\d+)(?!\d)/i);
+    if (m) return Number(m[1]);
+    return 1000 + rankOf(t);
+  };
+  const inBlockOrder = (list) => list.slice().sort((a, b) => {
+    const ta = String(subjectOf(a) || ''), tb = String(subjectOf(b) || '');
+    if (ta !== tb) {
+      const ra = topicRank(ta), rb = topicRank(tb);
+      if (ra !== rb) return ra - rb;
+    }
+    const la = lectureOf(a), lb = lectureOf(b);
+    if (la !== lb) return la - lb;
+    return 0;
+  });
 
   const startPractice = () => {
     const list = filtered(byId('practiceSubject').value, byId('practiceSource').value);

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=11">
-<script src="/assets/general-questions.js?v=65"></script>
+<script src="/assets/general-questions.js?v=66"></script>
 <script>
 (function () {
   var MAP = {
@@ -69,13 +69,23 @@
     "#MCQS_Foundation_ANS_Physiology": "Compiled set",
     "#MCQS_Foundation_College_Physiology": "College paper"
   };
+  /* the lecture a question came from: its own lecture field first, then the
+     lecture named in its source, then a leading number in its topic */
+  function lectureOf(q) {
+    if (q.lecture) { var m = String(q.lecture).match(/\d+/); if (m) return Number(m[0]); }
+    var m2 = String(q.source || '').match(/lecture\s*(\d+)/i); if (m2) return Number(m2[1]);
+    var m3 = String(q.subject || '').match(/^\s*(?:lecture\s*)?(\d+)(?!\d)/i); if (m3) return Number(m3[1]);
+    return null;
+  }
   var out = [];
   (window.GENERAL_BLOCKS || []).forEach(function (b) {
     (b.questions || []).forEach(function (q) {
       var c = {}, k;
       for (k in q) if (Object.prototype.hasOwnProperty.call(q, k)) c[k] = q[k];
+      c.ownSource = q.source;
       c.source = MAP[b.name] || b.name;
       c.subject = q.subject || b.subject;
+      c.lectureNo = lectureOf(q);
       /* who owns the question: a doctor's name when the block has one, otherwise a compiled set.
          The anatomy general block carries its doctors as its topics, so its own topic names them. */
       c.sourceLabel = b.name === '#MCQS_Foundation_General_Anatomy'
@@ -150,7 +160,7 @@
 <script>/* a card that opens the bank straight onto the questions */ (function(){if(!/[?&]go=1/.test(location.search))return;var n=0,t=setInterval(function(){var b=document.getElementById('startPractice');if(b&&window.QUIZ_QUESTIONS&&window.QUIZ_QUESTIONS.length){clearInterval(t);b.click();}else if(++n>50)clearInterval(t);},120);})();</script>
 <script>window.COHORT_ENDPOINT = "https://nexamed-cohort.nexamed.workers.dev";</script>
 <script src="/assets/cohort.js"></script>
-<script src="/assets/foundation-quiz.js?v=23"></script>
+<script src="/assets/foundation-quiz.js?v=24"></script>
 <script src="/assets/ai.js?v=79" defer></script>
 <footer class="site-footer">
   <div class="wrap">
@@ -216,7 +226,7 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
     if (!ps || !pv) return;
     pv.value = source;
     pv.dispatchEvent(new Event('change', { bubbles: true }));
-    ps.value = topic || 'All topics';
+    ps.value = topic || 'all';
     if (topic && ps.value !== topic) {
       for (var i = 0; i < ps.options.length; i++) if (ps.options[i].textContent === topic) { ps.value = ps.options[i].value; break; }
     }
