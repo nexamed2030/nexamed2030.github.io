@@ -274,7 +274,7 @@
     const rationales = Array.isArray(exp.optionRationales) ? exp.optionRationales : [];
     /* the rewritten explanations carry their points as "• ..." lines inside the same
        fields: the bullet belongs to the list, not to the text, so it is stripped once */
-    const stripBullet = (item) => String(item == null ? '' : item).replace(/^\s*[\u2022\u00b7\-\u2013]\s*/, '');
+    const stripBullet = (item) => String(item == null ? '' : item).replace(/(^|\n)\s*[\u2022\u00b7\-\u2013]\s*/g, '$1');
     const listBlock = (title, items, mod) => (items.length ? `<div class="exp-block"><h4>${title}</h4><ul class="exp-list${mod ? ' ' + mod : ''}">${items.map((item) => `<li>${escapeHtml(stripBullet(item))}</li>`).join('')}</ul></div>` : '');
     const wrongBlock = rationales.length ? `<div class="exp-block"><h4>Why the others are wrong</h4><ul class="exp-list">${rationales.map((r) => `<li><strong>${escapeHtml(r.label)}.</strong> ${escapeHtml(stripBullet(r.reason))}</li>`).join('')}</ul></div>` : '';
     const note = exp.note ? `<p class="q-note">${escapeHtml(exp.note)}</p>` : '';
