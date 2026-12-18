@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /assets/quiz-page-template.html
 
-Sitemap: https://nexamed2030.github.io/sitemap.xml
+Sitemap: https://nexamedofficial.github.io/sitemap.xml
