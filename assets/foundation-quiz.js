@@ -49,7 +49,7 @@
       + 'Shape it as ordered points, not a paragraph: four numbered points 1) 2) 3) 4), each followed by short lines or dashes (-), one idea per line. Under 170 words in total, no tables, no markdown stars. Do not name any book, author or page number.';
     var prompt = (arabic ? askAr : askEn) + '\n\n---\n' + body;
     if (window.NEXAMED_AI && typeof window.NEXAMED_AI.ask === 'function') {
-      window.NEXAMED_AI.ask(prompt, arabic ? 'اشرحلي أعمق من اللي على الصفحة' : 'Explain this in more depth than the page');
+      window.NEXAMED_AI.ask(prompt, arabic ? 'اشرحلي السؤال ده أعمق من اللي مكتوب، لو سمحت' : 'Explain this question in more depth, please.');
     } else {
       window.open('/materials/assistant/?q=' + encodeURIComponent(q.stem || ''), '_blank', 'noopener');
     }

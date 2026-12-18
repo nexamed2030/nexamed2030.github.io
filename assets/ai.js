@@ -193,13 +193,15 @@
   /* ---------- styles: injected, so the panel works on any page ---------- */
 
   var CSS = [
-    '.ai-thread{display:grid;gap:12px;overflow-y:auto;padding:4px 2px 8px;scroll-behavior:smooth}',
+    /* rows hug their own text: a grid stretches its rows to fill the panel, which
+       left a short question and a short answer as two tall empty cards */
+    '.ai-thread{display:grid;gap:12px;align-content:start;overflow-y:auto;padding:4px 2px 8px;scroll-behavior:smooth}',
     '.ai-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px}',
     '.ai-title{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#d4af37);font-weight:700}',
     '.ai-refresh{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--gold-line-soft,rgba(212,175,55,.35));border-radius:50%;background:rgba(140,160,180,.10);color:var(--gold,#d4af37);cursor:pointer}',
     '.ai-refresh:hover{border-color:var(--gold,#d4af37)}',
     '.ai-refresh svg{width:15px;height:15px;display:block}',
-    '.ai-row{display:flex}',
+    '.ai-row{display:flex;align-items:flex-start}',
     '.ai-row--them{flex-wrap:wrap}',
     '.ai-doc-row{width:100%;margin:6px 0 2px}',
     '.ai-testline{margin:8px 2px 2px;font-size:.86rem;color:#3f4d57}',
