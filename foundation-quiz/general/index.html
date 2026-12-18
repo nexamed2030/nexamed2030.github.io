@@ -5,8 +5,8 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXAMED | General questions — أسئلة عامة | 1,009 questions</title>
-<meta name="description" content="أسئلة عامة من أحد عشر بنك: ١٠٠٩ سؤال مع الحل وشرح كل اختيار. 1,009 General questions across twelve blocks, each with its key and its explanation.">
+<title>NEXAMED | General questions — أسئلة عامة | 1,251 questions</title>
+<meta name="description" content="أسئلة عامة من أحد عشر بنك: ١٢٥١ سؤال مع الحل وشرح كل اختيار. 1,251 General questions across fifteen blocks, each with its key and its explanation.">
 <meta name="theme-color" content="#06131d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -19,13 +19,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=10">
-<script src="/assets/general-questions.js?v=48"></script>
+<script src="/assets/general-questions.js?v=49"></script>
 <script>
 (function () {
   var MAP = {
     "#MCQS_Foundation_General_Histology": "Alpha · Histology",
     "#MCQS_Foundation_General_Biochemistry": "Alpha · Biochemistry",
     "#MCQS_Foundation_General_Embryology": "Alpha · Embryology",
+    "#MCQS_Foundation_Embryology_General": "General Embryology",
+    "#MCQS_Foundation_Wagih_Embryology": "Dr. Wagih",
+    "#MCQS_Foundation_Embryology_MCQ": "Embryology MCQ",
     "#MCQS_Foundation_Iman_Histology": "Dr Eman Nabil",
     "#MCQS_Foundation_Waheed_Histology": "Dr Waheed, paper 1",
     "#MCQS_Foundation_Final_Revision": "Final Histology Revision",
@@ -85,8 +88,8 @@
 </header>
 <main class="quiz-page">
 <div class="quiz-wrap">
-<div class="quiz-topline"><a href="/foundation-quiz/histology/">← Back to Histology questions</a><span>General · twelve blocks</span></div>
-<section class="quiz-hero"><p class="eyebrow">NEXAMED / GENERAL</p><h1>Learn it. <span class="gold">Test it.</span></h1><p>Pick a topic below, or take the whole block in order. Every question carries its key, why it is right, why the others are wrong and the point to keep. Your progress is saved on this device only.</p><div class="quiz-stats"><div class="quiz-stat"><strong id="totalCount">1009</strong><span>General questions</span></div><div class="quiz-stat"><strong id="answeredCount">0</strong><span>Answered on this device</span></div><div class="quiz-stat"><strong id="accuracyCount">—</strong><span>Accuracy</span></div></div></section>
+<div class="quiz-topline"><a href="/foundation-quiz/histology/">← Back to Histology questions</a><span>General · fifteen blocks</span></div>
+<section class="quiz-hero"><p class="eyebrow">NEXAMED / GENERAL</p><h1>Learn it. <span class="gold">Test it.</span></h1><p>Pick a topic below, or take the whole block in order. Every question carries its key, why it is right, why the others are wrong and the point to keep. Your progress is saved on this device only.</p><div class="quiz-stats"><div class="quiz-stat"><strong id="totalCount">1251</strong><span>General questions</span></div><div class="quiz-stat"><strong id="answeredCount">0</strong><span>Answered on this device</span></div><div class="quiz-stat"><strong id="accuracyCount">—</strong><span>Accuracy</span></div></div></section>
 
 <section class="wrap" id="blockNav" aria-label="Blocks and topics" style="margin:22px 0 8px">
 <div id="blockNavInner"></div>
@@ -173,7 +176,7 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
   var ORDER = [
     { label: 'Histology', blocks: ['Alpha · Histology', 'Dr Eman Nabil', 'Final Histology Revision', 'Epithelium MCQ', 'College Cell', 'Dr Waheed, paper 1'] },
     { label: 'Biochemistry', blocks: ['Alpha · Biochemistry', 'Medrobot CHO Chemistry', 'Agha DNA'] },
-    { label: 'Embryology', blocks: ['Alpha · Embryology'] },
+    { label: 'Embryology', blocks: ['General Embryology', 'Dr. Wagih', 'Alpha · Embryology', 'Embryology MCQ'] },
     { label: 'Anatomy', blocks: ['General Anatomy', 'Dr. Wagih'] },
     { label: 'Physiology', blocks: ['General Physiology', 'Gawad', 'Aliaa', 'Ahmed Samy', 'Nebras', 'Collage', 'ANS', 'Alpha · Week 6'] }
   ];
