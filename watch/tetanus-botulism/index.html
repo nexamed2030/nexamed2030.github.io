@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#000000">
+<title>Tetanus and botulism chapter 04</title>
+<style>
+  html { background: #000; }
+  body { margin: 0; background: #000; color: #e8eef2; font: 16px/1.5 -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
+  video { display: block; width: 100%; height: auto; max-height: 100vh; background: #000; }
+  .index { padding: 18px 16px calc(28px + env(safe-area-inset-bottom)); }
+  .head { margin: 0 0 18px; color: #9fb2bd; font-size: 13px; letter-spacing: .06em; line-height: 1.6; }
+  .sec, .pt, .q { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .pt { padding-inline-start: 14px; }
+  .t { flex: 0 0 auto; min-width: 52px; color: #d4af37; text-decoration: none; font-variant-numeric: tabular-nums; font-size: 14px; padding: 2px 0; }
+  .t:active, .t:focus-visible { text-decoration: underline; }
+  .lbl { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 15px; }
+  .sec .lbl { font-weight: 700; color: #fff; }
+  .sec { margin-top: 12px; border-bottom-color: rgba(212,175,55,.35); }
+  .q .lbl { color: #f0d78c; font-weight: 600; }
+  .q { border-inline-start: 2px solid rgba(212,175,55,.45); padding-inline-start: 10px; }
+</style>
+</head>
+<body>
+<video id="v" src="/assets/videos/tetanus-botulism-chapter-04.mp4" controls playsinline preload="metadata"></video>
+<section class="index">
+<p class="head">TETANUS &amp; BOTULISM  ·  CHAPTER 04  —  the whole chapter as one film<br>18:59 · 1080x1920 · 30 fps · 34176 frames</p>
+<div class="sec"><a class="t" href="#v" data-t="0">00:00</a><span class="lbl" dir="auto">§1  Introduction · المقدمة</span></div>
+<div class="sec"><a class="t" href="#v" data-t="69">01:09</a><span class="lbl" dir="auto">§2  What tetanus is · يعني إيه Tetanus</span></div>
+<div class="sec"><a class="t" href="#v" data-t="137">02:17</a><span class="lbl" dir="auto">§3  Forms of tetanus · أشكال</span></div>
+<div class="q"><a class="t" href="#v" data-t="316">05:16</a><span class="lbl" dir="auto">Q1 · question card</span></div>
+<div class="sec"><a class="t" href="#v" data-t="329">05:29</a><span class="lbl" dir="auto">§4  Diagnosis and differential · التشخيص</span></div>
+<div class="q"><a class="t" href="#v" data-t="399">06:39</a><span class="lbl" dir="auto">Q2 · question card</span></div>
+<div class="sec"><a class="t" href="#v" data-t="411">06:51</a><span class="lbl" dir="auto">§5  Treating tetanus · علاج</span></div>
+<div class="sec"><a class="t" href="#v" data-t="493">08:13</a><span class="lbl" dir="auto">§6  Prevention · الوقاية</span></div>
+<div class="q"><a class="t" href="#v" data-t="565">09:25</a><span class="lbl" dir="auto">Q3 · question card</span></div>
+<div class="sec"><a class="t" href="#v" data-t="577">09:37</a><span class="lbl" dir="auto">§7  Botulism</span></div>
+<div class="q"><a class="t" href="#v" data-t="674">11:14</a><span class="lbl" dir="auto">Q4 · question card</span></div>
+<div class="sec"><a class="t" href="#v" data-t="687">11:27</a><span class="lbl" dir="auto">§8  Treating botulism · علاج</span></div>
+<div class="sec"><a class="t" href="#v" data-t="730">12:10</a><span class="lbl" dir="auto">§9  Summary · الخلاصة</span></div>
+<div class="sec"><a class="t" href="#v" data-t="781">13:01</a><span class="lbl" dir="auto">§10  Answers · حل الأسئلة</span></div>
+</section>
+<script>
+(function () {
+  var v = document.getElementById("v");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-t]");
+    if (!a) return;
+    e.preventDefault();
+    v.currentTime = Number(a.getAttribute("data-t")) || 0;
+    v.play().catch(function () {});
+    v.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
