@@ -1,12 +1,16 @@
 {
   "note": "Which announcements have already gone out as a phone notification. The newest announcement id not listed here is the one waiting to be sent.",
-  "announced": [],
+  "announced": [
+    "both-question-banks-2026-12-14",
+    "tropical-two-end-banks-2026-12-19"
+  ],
   "history": [
     {
       "at": "2026-12-18T19:29:00+02:00",
       "devices": 10,
       "how": "by hand from the admin page, before this record existed",
-      "id": "manual-first-send-2026-12-18"
+      "id": "manual-first-send-2026-12-18",
+      "note": "ids that predate this record; listed as announced so nothing old can go out again"
     }
   ]
 }
