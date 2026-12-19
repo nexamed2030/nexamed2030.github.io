@@ -507,11 +507,23 @@
     const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
     const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
     const pct = answered ? Math.round(correct / answered * 100) : 0;
-    const topic = state.topicLabel ? state.topicLabel + ' \u00b7 ' : '';
     el.hidden = false;
-    el.textContent = answered
-      ? `${topic}${correct} of ${answered} right \u00b7 ${pct}%`
-      : `${topic}no answer yet`;
+    // Two parts, so a phone can stack them: the lecture on one line, the score
+    // under it, instead of a single string that wraps in the middle.
+    el.textContent = '';
+    const topicText = state.topicLabel || '';
+    if (topicText) {
+      const t = document.createElement('span');
+      t.className = 'rs-topic';
+      t.textContent = topicText;
+      el.appendChild(t);
+    }
+    const sc = document.createElement('span');
+    sc.className = 'rs-score';
+    sc.textContent = answered
+      ? `${correct} of ${answered} right \u00b7 ${pct}%`
+      : 'no answer yet';
+    el.appendChild(sc);
     el.setAttribute('aria-label', answered
       ? `${correct} of ${answered} answered correctly, ${pct} percent`
       : 'No answer given yet in this set');
