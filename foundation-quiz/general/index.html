@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=12">
-<script src="/assets/general-questions.js?v=77"></script>
+<script src="/assets/general-questions.js?v=78"></script>
 <script>
 (function () {
   var MAP = {
@@ -259,17 +259,26 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
         var rank = function (name) { var at = order.indexOf(name); return at === -1 ? order.length : at; };
         var meta = (window.NEXAMED_BLOCK_META || {})[name] || {};
         var esc = function (v) { return String(v).replace(/"/g, '&quot;'); };
-        var chipFor = function (t, n) {
-          if (n) return '<button type="button" class="chip" data-src="' + esc(name) + '" data-topic="' + esc(t) + '">' + t + ' <span class="chip-n">' + n + '</span></button>';
-          return '<span class="chip chip--empty" aria-disabled="true">' + t + ' <span class="chip-n chip-n--empty">no questions yet</span></span>';
+        var chipFor = function (t, n, note) {
+          var tail = note ? ' <span class="chip-note">' + note + '</span>' : '';
+          if (n) return '<button type="button" class="chip" data-src="' + esc(name) + '" data-topic="' + esc(t) + '">' + t + tail + ' <span class="chip-n">' + n + '</span></button>';
+          return '<span class="chip chip--empty" aria-disabled="true">' + t + tail + ' <span class="chip-n chip-n--empty">no questions yet</span></span>';
         };
         var chips = '';
         var tiered = !!(meta.spine && meta.spine.length);
         if (tiered) {
           var groups = (meta.chapters && meta.chapters.length) ? meta.chapters : [{ name: '', lectures: meta.spine }];
           groups.forEach(function (g) {
+            /* a chapter with nothing at all in this block is not shown: the faded
+               lectures are for the ones inside a chapter the block does cover */
+            var filled = g.lectures.some(function (e) { var t = (typeof e === 'string') ? e : e.name; return (topics[t] || 0) > 0; });
+            if (g.name && !filled) return;
             if (g.name) chips += '<div class="chip-chap">' + g.name + '</div>';
-            chips += '<div class="chips chips--group">' + g.lectures.map(function (t) { return chipFor(t, topics[t] || 0); }).join('') + '</div>';
+            chips += '<div class="chips chips--group">' + g.lectures.map(function (e) {
+              var t = (typeof e === 'string') ? e : e.name;
+              var note = (typeof e === 'string') ? '' : (e.note || '');
+              return chipFor(t, topics[t] || 0, note);
+            }).join('') + '</div>';
           });
           if (topics['General']) chips += '<div class="chip-chap">General</div><div class="chips chips--group">' + chipFor('General', topics['General']) + '</div>';
         } else {
@@ -332,7 +341,8 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
     + '.chips--group{margin-inline-start:0}'
     + '.chip-chap{font-size:.8rem;font-weight:700;color:#d4af37;margin:12px 0 4px;letter-spacing:.02em}'
     + '.chip--empty{opacity:.5;border-style:dashed;cursor:default}'
-    + '.chip-n--empty{background:transparent;padding:0;margin-inline-start:4px;font-size:.78rem}';
+    + '.chip-n--empty{background:transparent;padding:0;margin-inline-start:4px;font-size:.78rem}'
+    + '.chip-note{font-size:.72rem;opacity:.7;font-style:italic}';
   document.head.appendChild(st);
 })();
 </script>
