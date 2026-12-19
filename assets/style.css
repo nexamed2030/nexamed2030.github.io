@@ -3328,7 +3328,7 @@ body.exam-focus #questionView { display: block !important; margin: 0 !important;
    inset past it, so every number stays on screen and one tap still jumps. On a
    narrow screen the numbers stay behind the Questions pill, as before. */
 @media (min-width: 901px) {
-  body.exam-focus { --rail-w: clamp(188px, 15vw, 236px); }
+  body.exam-focus { --rail-w: clamp(206px, 16vw, 252px); }
   /* the whole page clears the rail, so the intro lines and the card both stay
      out from under it */
   body.exam-focus .quiz-page { padding-left: var(--rail-w) !important; }
@@ -3352,8 +3352,8 @@ body.exam-focus #questionView { display: block !important; margin: 0 !important;
   body.exam-focus .qindex-side,
   body.exam-focus .qindex-close { display: none; }
   /* five numbers to a row: 1 2 3 4 5 across, then the next row */
-  body.exam-focus .qindex-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-  body.exam-focus .qindex-item { min-height: 32px; padding: 0 2px; font-size: 0.74rem; }
+  body.exam-focus .qindex-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  body.exam-focus .qindex-item { min-height: 38px; padding: 0 2px; font-size: 0.98rem; letter-spacing: -0.01em; }
 }
 
 
