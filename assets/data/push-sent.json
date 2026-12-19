@@ -2,7 +2,8 @@
   "note": "Which announcements have already gone out as a phone notification. The newest announcement id not listed here is the one waiting to be sent.",
   "announced": [
     "both-question-banks-2026-12-14",
-    "tropical-two-end-banks-2026-12-19"
+    "tropical-two-end-banks-2026-12-19",
+    "nebras-biochemistry-2026-12-19"
   ],
   "history": [
     {
@@ -11,6 +12,12 @@
       "how": "by hand from the admin page, before this record existed",
       "id": "manual-first-send-2026-12-18",
       "note": "ids that predate this record; listed as announced so nothing old can go out again"
+    },
+    {
+      "id": "nebras-biochemistry-2026-12-19",
+      "at": "2026-12-19T22:29:16+0200",
+      "devices": 10,
+      "body": "بنك Nebras · Biochemistry Foundation بقى متاح على الموقع"
     }
   ]
 }
