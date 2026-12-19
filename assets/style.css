@@ -3260,6 +3260,9 @@ html.nx-splash { --nx-t: 0.64s; }
 }
 .q-runscore[hidden] { display: none; }
 .q-runscore .rs-topic::after { content: " \00b7 "; }
+/* the score itself in the body font: the mono face draws a slashed zero, and a
+   student reading "0 of 1 right" should not have to wonder if it is a typo */
+.q-runscore .rs-score { font-family: var(--font); letter-spacing: 0.01em; font-size: 0.76rem; }
 @media (max-width: 520px) {
   /* its own full-width line, and the lecture and the score stack, so nothing is
      ever cut off at the edges of a phone */
