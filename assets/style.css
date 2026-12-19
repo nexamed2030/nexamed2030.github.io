@@ -3322,3 +3322,9 @@ body.exam-focus #questionView { display: block !important; margin: 0 !important;
 .q-flag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(214,69,58,.7); background: rgba(214,69,58,.12); color: #d6453a; font-weight: 700; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
 .q-flag-dot { width: 7px; height: 7px; border-radius: 50%; background: #d6453a; }
 .q-review-note { margin: 10px 0 0; padding: 8px 12px; border-inline-start: 3px solid #d6453a; background: rgba(214,69,58,.08); color: #b23a30; font-size: .88rem; border-radius: 0 8px 8px 0; }
+
+/* ---- "choose every correct option" questions ---- */
+.q-multi-note { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+.option--multi .option-key { border-radius: 4px; }
+.option--multi.selected .option-key { background: rgba(239,182,74,0.9); color: #08202a; border-color: rgba(239,182,74,0.9); }
+.check-multi { margin: 12px 0 4px; }

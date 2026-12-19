@@ -82,11 +82,19 @@
   }
 
   const isFlagged = (q) => !!(q.flag || (q.explanation && q.explanation.flagged));
+  /* a question may carry one key (correctLabel) or several (correctLabels), the
+     "choose every correct option" kind. Both live in the same bank. */
+  const isMulti = (q) => !!(q && Array.isArray(q.correctLabels) && q.correctLabels.length);
+  const multiKey = (q) => q.correctLabels.map((l) => String(l).toUpperCase()).sort().join(',');
+  const answerIsRight = (q, ans) => isMulti(q)
+    ? (Array.isArray(ans) && ans.map((l) => String(l).toUpperCase()).sort().join(',') === multiKey(q))
+    : ans === q.correctLabel;
+  const keyLabels = (q) => (isMulti(q) ? q.correctLabels : [q.correctLabel]);
   const cardPanel = document.querySelector('.quiz-panel');
   const STORAGE_KEY = window.QUIZ_STORAGE_KEY || 'nexamed.foundation.quiz.progress.v1';
   const SIDE_KEY = 'nexamed.quiz.indexside';
   const byId = (id) => document.getElementById(id);
-  const state = { mode: 'practice', list: [], index: 0, selected: null, answers: {}, endsAt: null, timerId: null, reviewed: false };
+  const state = { mode: 'practice', list: [], index: 0, selected: null, answers: {}, pending: {}, endsAt: null, timerId: null, reviewed: false };
   const store = { answered: {}, exams: [] };
   try { Object.assign(store, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (_) { /* use fresh local state if storage is unavailable */ }
   if (!store.answered || typeof store.answered !== 'object') store.answered = {};
@@ -175,7 +183,16 @@
   const filtered = (subject, source) => selection(subject, source).filter((q) => statusMatch(q, status));
   const statusCount = (subject, source, which) => selection(subject, source).filter((q) => statusMatch(q, which)).length;
   const fisherYates = (items) => { const out = [...items]; for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
-  const correctText = (q) => q.options.find((o) => o.label === q.correctLabel)?.text ?? 'Correct answer not available';
+  const correctText = (q) => {
+    const labels = (Array.isArray(q.correctLabels) && q.correctLabels.length) ? q.correctLabels : [q.correctLabel];
+    const parts = labels.map((l) => { const o = q.options.find((x) => x.label === l); return l + ') ' + (o ? o.text : ''); });
+    return parts.length ? parts.join(' · ') : 'Correct answer not available';
+  };
+  const answerText = (q, ans) => {
+    const labels = Array.isArray(ans) ? ans : (ans === null || ans === undefined ? [] : [ans]);
+    if (!labels.length) return 'Not answered.';
+    return labels.map((l) => { const o = q.options.find((x) => x.label === l); return l + ') ' + (o ? o.text : ''); }).join(' · ');
+  };
   const selectedText = (q, label) => q.options.find((o) => String(o.label).toLowerCase() === String(label).toLowerCase())?.text ?? 'No answer selected';
   // A block whose options are the letters printed on its slide stores "B." as the
   // option text. Printed after the option letter it reads "A. B.", which is noise, so
@@ -290,7 +307,7 @@
   const cohort = () => window.COHORT || null;
   const recordAnswer = (q, label) => {
     if (label === null) { delete store.answered[q.id]; clearStrikes([q]); save(); return; }
-    store.answered[q.id] = { selected: label, correct: label === q.correctLabel, at: new Date().toISOString() }; save();
+    store.answered[q.id] = { selected: label, correct: answerIsRight(q, label), at: new Date().toISOString() }; save();
   };
   // ---- per-option strike-out: a personal aid, never an answer ----
   // The control sits beside the option button rather than inside it, so it keeps
@@ -419,8 +436,8 @@
       const q = state.list[i]; const b = items[i];
       if (!q || !b) continue;
       const answered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
-      const right = answered && state.mode === 'practice' && state.answers[q.id] === q.correctLabel;
-      const wrong = answered && state.mode === 'practice' && state.answers[q.id] !== q.correctLabel;
+      const right = answered && state.mode === 'practice' && answerIsRight(q, state.answers[q.id]);
+      const wrong = answered && state.mode === 'practice' && !answerIsRight(q, state.answers[q.id]);
       b.classList.toggle('is-current', i === state.index);
       b.classList.toggle('is-answered', answered);
       b.classList.toggle('is-right', right);
@@ -505,7 +522,7 @@
     if (!el) return;
     if (state.mode !== 'practice' || !state.list.length) { el.hidden = true; el.textContent = ''; return; }
     const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
-    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
+    const correct = state.list.filter((q) => answerIsRight(q, state.answers[q.id])).length;
     const pct = answered ? Math.round(correct / answered * 100) : 0;
     el.hidden = false;
     // Two parts, so a phone can stack them: the lecture on one line, the score
@@ -622,8 +639,23 @@
     byId('previousQuestion').disabled = state.index === 0;
     byId('nextQuestion').textContent = state.index === state.list.length - 1 ? (state.mode === 'exam' ? 'Review answers →' : 'Finish practice →') : 'Next →';
     byId('modeNote').textContent = state.mode === 'exam' ? 'Exam mode · explanations are hidden until the exam ends.' : 'Practice mode · choose an answer to see immediate feedback.';
+    const multi = isMulti(q);
+    const chosen = multi ? ((state.pending && state.pending[q.id]) ? state.pending[q.id].slice() : []) : null;
+    const answeredMulti = multi && state.selected !== null;
+    let multiNote = document.getElementById('multiNote');
+    if (!multiNote) {
+      multiNote = document.createElement('p');
+      multiNote.id = 'multiNote';
+      multiNote.className = 'q-multi-note';
+      const title = byId('questionText');
+      if (title && title.parentNode) title.parentNode.insertBefore(multiNote, title);
+    }
+    multiNote.textContent = 'Choose every correct option';
+    multiNote.hidden = !multi;
     const options = byId('options'); options.replaceChildren();
     options.classList.add('has-strike');
+    const oldCheck = document.getElementById('checkMulti');
+    if (oldCheck) oldCheck.remove();
     const struck = strikeList(q.id);
     q.options.forEach((option) => {
       const row = document.createElement('div'); row.className = 'opt-row';
@@ -632,8 +664,19 @@
       const text = document.createElement('span'); text.className = 'option-text';
       text.textContent = isBareLetter(option.text) ? String(option.text).trim().replace(/[.)]$/, '') : option.text;
       button.append(label, text);
-      if (state.selected === option.label) button.classList.add('selected');
-      if (state.mode === 'practice' && state.selected !== null) {
+      if (multi) {
+        button.classList.add('option--multi');
+        button.setAttribute('role', 'checkbox');
+        button.setAttribute('aria-checked', chosen.indexOf(option.label) !== -1 ? 'true' : 'false');
+        if (chosen.indexOf(option.label) !== -1) button.classList.add('selected');
+      } else if (state.selected === option.label) button.classList.add('selected');
+      if (multi && state.mode === 'practice' && answeredMulti) {
+        button.disabled = true;
+        if (keyLabels(q).indexOf(option.label) !== -1) {
+          button.classList.add('correct');
+          const tag = document.createElement('span'); tag.className = 'option-tag'; tag.textContent = 'Answer'; button.append(tag);
+        } else if (chosen.indexOf(option.label) !== -1) button.classList.add('wrong');
+      } else if (!multi && state.mode === 'practice' && state.selected !== null) {
         button.disabled = true;
         if (option.label === q.correctLabel) {
           button.classList.add('correct');
@@ -647,9 +690,17 @@
       row.append(button, strikeButton(q, option.label, row, struckNow));
       options.appendChild(row);
     });
+    if (multi && state.mode === 'practice' && !answeredMulti) {
+      const check = document.createElement('button');
+      check.id = 'checkMulti'; check.type = 'button'; check.className = 'button check-multi';
+      check.textContent = 'Check answer';
+      check.disabled = chosen.length === 0;
+      check.addEventListener('click', () => selectMulti());
+      options.insertAdjacentElement('afterend', check);
+    }
     paintExplain(q);
     byId('feedback').hidden = true;
-    if (state.mode === 'practice' && state.selected !== null) showFeedback(q, state.selected === q.correctLabel);
+    if (state.mode === 'practice' && state.selected !== null) showFeedback(q, answerIsRight(q, state.selected));
     // practice only: an exam shows nothing until it is submitted, so the split
     // cannot hint at the right answer while the paper is still open
     if (cohort()) cohort().paint(byId('options'), q.id, q.options.map((option) => option.label), state.mode === 'practice' && state.selected !== null);
@@ -658,8 +709,29 @@
     paintIndex();
     paintRunScore();
   };
+  const selectMulti = () => {
+    const q = state.list[state.index]; if (!q) return;
+    const sel = (state.pending && state.pending[q.id]) ? state.pending[q.id].slice() : [];
+    if (!sel.length) return;
+    state.answers[q.id] = sel;
+    state.selected = sel;
+    if (state.pending) delete state.pending[q.id];
+    if (cohort()) cohort().record(q.id, sel.join(','));
+    recordAnswer(q, sel);
+    renderQuestion();
+  };
   const selectAnswer = (label) => {
     const q = state.list[state.index]; if (!q) return;
+    if (isMulti(q)) {
+      if (!state.pending) state.pending = {};
+      const cur = (state.pending[q.id] || []).slice();
+      const at = cur.indexOf(label);
+      if (at === -1) cur.push(label); else cur.splice(at, 1);
+      cur.sort();
+      state.pending[q.id] = cur;
+      renderQuestion();
+      return;
+    }
     state.selected = label; state.answers[q.id] = label;
     if (cohort()) cohort().record(q.id, label);
     if (state.mode === 'practice') { recordAnswer(q, label); renderQuestion(); }
@@ -786,7 +858,7 @@
       const mine = state.answers[q.id];
       const answeredThis = mine !== undefined;
       const optionRows = q.options.map((option) => {
-        const isCorrect = option.label === q.correctLabel;
+        const isCorrect = keyLabels(q).indexOf(option.label) !== -1;
         const isMine = answeredThis && option.label === mine;
         const cls = ['option'];
         if (isCorrect) cls.push('correct');
@@ -796,7 +868,7 @@
       const reviewFigure = ex && ex.figure
         ? `<img class="review-figure" src="${escapeHtml(ex.figure)}" alt="${escapeHtml(ex.figureCaption || 'Figure from the source paper')}" loading="lazy">`
         : '';
-      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3>${reviewFigure}<p class="review-answer"><strong>Your answer:</strong> ${answeredThis ? escapeHtml(optionLine(q, mine)) : 'Not answered.'}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(optionLine(q, q.correctLabel))}</p><div class="review-options" data-i="${i}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
+      return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3>${reviewFigure}<p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(answerText(q, mine))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(correctText(q))}</p><div class="review-options" data-i="${i}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     };
     review.innerHTML = `<h3>${escapeHtml(heading)}</h3>${state.list.map(reviewItem).join('')}`;
     if (cohort()) {
@@ -813,8 +885,8 @@
     state.reviewed = true; clearInterval(state.timerId);
     state.list.forEach((q) => { if (state.answers[q.id] !== undefined) recordAnswer(q, state.answers[q.id]); });
     const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
-    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
-    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
+    const correct = state.list.filter((q) => answerIsRight(q, state.answers[q.id])).length;
+    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && !answerIsRight(q, state.answers[q.id]));
     const score = state.list.length ? Math.round(correct / state.list.length * 100) : 0;
     byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
     undockAiPill();
@@ -837,8 +909,8 @@
     if (state.mode !== 'practice' || state.reviewed) return;
     state.reviewed = true;
     const answered = state.list.filter((q) => state.answers[q.id] !== undefined).length;
-    const correct = state.list.filter((q) => state.answers[q.id] === q.correctLabel).length;
-    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctLabel);
+    const correct = state.list.filter((q) => answerIsRight(q, state.answers[q.id])).length;
+    const wrong = state.list.filter((q) => state.answers[q.id] !== undefined && !answerIsRight(q, state.answers[q.id]));
     const score = answered ? Math.round(correct / answered * 100) : 0;
     const topic = state.topicLabel ? state.topicLabel + ' ' : '';
     byId('questionView').hidden = true; byId('setupPane').hidden = true; byId('resultsView').hidden = false;
