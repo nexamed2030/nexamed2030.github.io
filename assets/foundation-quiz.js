@@ -81,7 +81,19 @@
     btn.onclick = function () { askDeeper(q); };
   }
 
-  const isFlagged = (q) => !!(q.flag || (q.explanation && q.explanation.flagged));
+  /* a marked question is marked on the card, whatever path built the list: the
+   question's own flag first, then the same question found by id in the bank */
+  const flagTextOf = (q) => {
+    if (!q) return '';
+    if (q.flag) return String(q.flag);
+    if (q.explanation && typeof q.explanation.flagged === 'string') return q.explanation.flagged;
+    const bank = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
+    const twin = bank.find((x) => x && x.id === q.id);
+    if (twin && twin.flag) return String(twin.flag);
+    if (twin && twin.explanation && typeof twin.explanation.flagged === 'string') return twin.explanation.flagged;
+    return '';
+  };
+  const isFlagged = (q) => !!flagTextOf(q) || !!(q && q.explanation && q.explanation.flagged === true);
   /* a question may carry one key (correctLabel) or several (correctLabels), the
      "choose every correct option" kind. Both live in the same bank. */
   const isMulti = (q) => !!(q && Array.isArray(q.correctLabels) && q.correctLabels.length);
@@ -627,7 +639,7 @@
       const title = byId('questionText');
       if (title && title.parentNode) title.parentNode.insertBefore(noteEl, title);
     }
-    const flagText = String(q.flag || '').trim();
+    const flagText = flagTextOf(q).trim();
     const flagSentence = flagText ? (/[.!?]$/.test(flagText) ? flagText : flagText + '.') : '';
     noteEl.textContent = flagged
       ? (flagText
