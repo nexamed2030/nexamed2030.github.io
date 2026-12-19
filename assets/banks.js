@@ -9,7 +9,7 @@ window.NEXAMED_BANKS = {
     name: "Tropical Medicine MCQs",
     source: "NEXAMED MCQ",
     count: 236,
-    href: "/tropical-quiz/"
+    href: "/tropical-quiz/nexamed/"
   },
   wagdy: {
     name: "Tropical end-of-module MCQs",

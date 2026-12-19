@@ -156,6 +156,16 @@
   const sourceLabel = window.QUIZ_LABELS && window.QUIZ_LABELS.sourceIsPlain ? ((v) => v) : paperLabel;
   [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, allSubjectLabel));
   [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, allSourceLabel, sourceLabel));
+  /* a lesson link from the source list lands on that lesson already chosen:
+     /tropical-quiz/nexamed/?subject=Typhoid preselects Typhoid in both modes */
+  if (!scope) {
+    let wanted = null;
+    try { wanted = new URLSearchParams(location.search).get('subject'); } catch (_) { wanted = null; }
+    if (wanted) {
+      const match = subjects.find((name) => sameSubject(name, wanted));
+      if (match) ['practiceSubject', 'examSubject'].forEach((id) => { const el = byId(id); if (el) el.value = match; });
+    }
+  }
   /* the hero counts the whole subject: the past-paper pool on this page plus the
      general bank for the same subject, when the page declares it */
   const extraTotal = Number(window.QUIZ_EXTRA_TOTAL) || 0;
