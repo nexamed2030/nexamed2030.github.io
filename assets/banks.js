@@ -10,6 +10,12 @@ window.NEXAMED_BANKS = {
     source: "NEXAMED MCQ",
     count: 236,
     href: "/tropical-quiz/"
+  },
+  wagdy: {
+    name: "Tropical end-of-module MCQs",
+    source: "Dr. Moustafa Wagdy",
+    count: 149,
+    href: "/tropical-quiz/wagdy/"
   }
 };
 

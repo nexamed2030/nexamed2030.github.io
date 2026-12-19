@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "id": "tropical-end-wagdy-2026-12-19",
+      "date": "2026-12-19",
+      "title": "3,755 questions live",
+      "text": "Tropical adds a second bank: 149 end-of-module questions from Dr. Moustafa Wagdy, each with its key, its explanation and why every other option is wrong.",
+      "href": "/tropical-quiz/wagdy/"
+    },
+    {
       "id": "both-question-banks-2026-12-14",
       "date": "2026-12-14",
       "title": "3,606 questions live",
