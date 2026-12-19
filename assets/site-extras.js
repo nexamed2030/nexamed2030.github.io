@@ -238,7 +238,7 @@
 
   /* ---------- announcement banner ---------- */
 
-  function showBanner(item) {
+  function showBanner(item, stats) {
     if (!item || !item.title) return;
     var seen = "";
     try { seen = window.localStorage.getItem(BANNER_KEY) || ""; } catch (err) { /* ignore */ }
@@ -258,7 +258,11 @@
 
     var text = document.createElement("span");
     text.className = "news-banner-text";
-    var line = item.text ? item.title + " \u2014 " + item.text : item.title;
+    /* the total always comes from the data, never from the hand-written title,
+       so it cannot go stale when a bank is added */
+    var count = stats && typeof stats.questions === "number" ? stats.questions : null;
+    var headline = count ? count.toLocaleString("en-US") + " questions live" : item.title;
+    var line = item.text ? headline + " \u2014 " + item.text : headline;
     if (item.href) {
       var link = document.createElement("a");
       link.href = item.href;
@@ -300,13 +304,22 @@
   }
 
   function startBanner() {
+    var stats = null;
+    try {
+      stats = window.fetch("/assets/data/site-stats.json", { cache: "no-store" })
+        .then(function (res) { return res && res.ok ? res.json() : null; })
+        .catch(function () { return null; });
+    } catch (err) { stats = null; }
     var req;
     try { req = window.fetch("/announcements.json", { cache: "no-store" }); } catch (err) { return; }
     req.then(function (res) {
       if (!res || !res.ok) throw new Error("no announcements");
       return res.json();
     }).then(function (data) {
-      showBanner(newestFreshItem(data && data.items));
+      var item = newestFreshItem(data && data.items);
+      if (!item) return;
+      if (stats) stats.then(function (s) { showBanner(item, s); });
+      else showBanner(item, null);
     }).catch(function () {
       /* no banner rather than a stale one */
     });

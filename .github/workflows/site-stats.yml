@@ -1,0 +1,40 @@
+name: site stats
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/general-questions.js'
+      - 'assets/foundation-questions.js'
+      - 'assets/tropical-questions.js'
+      - 'assets/tropical-end-wagdy-questions.js'
+      - 'assets/tropical-end-bank-questions.js'
+      - 'assets/cns-questions.js'
+      - 'assets/concept-2-questions.js'
+      - 'tools/gen-site-stats.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Count the questions
+        run: node tools/gen-site-stats.mjs
+      - name: Commit if the count moved
+        run: |
+          if git diff --quiet -- assets/data/site-stats.json; then
+            echo "count unchanged"
+            exit 0
+          fi
+          git config user.name "NEXAMED"
+          git config user.email "nexamed2030@gmail.com"
+          git add assets/data/site-stats.json
+          git commit -m "site stats: question count from the data"
+          git push
