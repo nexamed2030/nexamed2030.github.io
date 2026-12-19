@@ -49,8 +49,8 @@
     <button class="vw-swatch" type="button" data-colour="#1a4fd6" aria-pressed="false" style="background:#1a4fd6" aria-label="Blue pen"></button>
     <button class="vw-swatch" type="button" data-colour="#c62828" aria-pressed="false" style="background:#c62828" aria-label="Red pen"></button>
   </span>
-  <a class="vw-btn vw-btn--link" id="vwPlain" href="#" download>Download PDF</a>
-  <a class="vw-btn vw-btn--link" id="vwNotes" href="#">Download with notes</a>
+  <button class="vw-btn vw-btn--link" id="vwPlain" type="button">Download PDF</button>
+  <button class="vw-btn vw-btn--link" id="vwNotes" type="button">Download with notes</button>
 </div>
 <p class="vw-status" id="vwStatus">Opening&hellip;</p>
 <p class="vw-hint">Draw with a finger or a mouse. Two fingers, or the Move button, scroll the page without leaving a mark. The pen, highlighter and eraser save themselves on this device as you go, and come back when you open the same file again. The laser trail fades a few seconds after you lift your finger.</p>
@@ -58,7 +58,7 @@
 <div class="vw-laser" id="vwLaser" aria-hidden="true"></div>
 <script>window.addEventListener("error",function(e){if(window.console)console.error(e.message||e.type);if(window.__vwToast)window.__vwToast("Something went wrong opening this file. Try Download PDF instead.",6000);});</script>
 <script src="/assets/pdfjs/pdf.min.js" defer></script>
-<script src="/assets/viewer.js" defer></script>
+<script src="/assets/viewer.js?v=2" defer></script>
 <script src="/assets/page-fade.js" defer></script>
 </body>
 </html>

@@ -429,7 +429,17 @@ function init() {
     return;
   }
   titleEl.textContent = FILE.split('/').pop().replace(/\.pdf$/i, '').replace(/-/g, ' ');
-  plainLink.href = FILE;
+  /* both controls are real buttons: nothing here depends on an href that only
+     exists once the script has run */
+  plainLink.addEventListener('click', function () {
+    if (!FILE) return;
+    var a = document.createElement('a');
+    a.href = FILE;
+    a.download = FILE.split('/').pop() || 'lecture.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
   notesLink.addEventListener('click', function (e) { e.preventDefault(); exportAnnotated(); });
 
   document.getElementById('vw-move').addEventListener('click', function () { setTool('move'); });
