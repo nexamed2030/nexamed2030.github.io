@@ -16,6 +16,12 @@ window.NEXAMED_BANKS = {
     source: "Dr. Moustafa Wagdy",
     count: 149,
     href: "/tropical-quiz/wagdy/"
+  },
+  end: {
+    name: "Tropical Medicine · End Question Bank",
+    source: "Tropical Medicine · End Question Bank",
+    count: 138,
+    href: "/tropical-quiz/end/"
   }
 };
 
