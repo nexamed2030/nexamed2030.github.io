@@ -81,7 +81,7 @@
     btn.onclick = function () { askDeeper(q); };
   }
 
-  const isFlagged = (q) => !!(q.explanation && q.explanation.flagged);
+  const isFlagged = (q) => !!(q.flag || (q.explanation && q.explanation.flagged));
   const cardPanel = document.querySelector('.quiz-panel');
   const STORAGE_KEY = window.QUIZ_STORAGE_KEY || 'nexamed.foundation.quiz.progress.v1';
   const SIDE_KEY = 'nexamed.quiz.indexside';
@@ -599,7 +599,9 @@
       if (title && title.parentNode) title.parentNode.insertBefore(noteEl, title);
     }
     noteEl.textContent = flagged
-      ? 'Marked for review: the key or the wording of this question is still being checked. It works as usual.'
+      ? (q.flag
+        ? 'Marked for review: ' + q.flag + ' It works as usual.'
+        : 'Marked for review: the key or the wording of this question is still being checked. It works as usual.')
       : '';
     noteEl.hidden = !flagged;
     paintBookmark(q);
