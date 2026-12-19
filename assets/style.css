@@ -3253,10 +3253,24 @@ html.nx-splash { --nx-t: 0.64s; }
   border-radius: 999px;
   padding: 4px 10px;
   white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .q-runscore[hidden] { display: none; }
 @media (max-width: 520px) {
-  .q-runscore { font-size: 0.66rem; padding: 3px 8px; }
+  /* its own full-width line, so the lecture name and the running score are never
+     cut off at the edges of a phone */
+  .q-runscore {
+    font-size: 0.66rem;
+    padding: 3px 8px;
+    flex: 1 0 100%;
+    margin-left: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
 }
 
 /* while a question is open the floating AI pill steps aside: the same link sits
