@@ -239,6 +239,17 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
     var ps = document.getElementById('practiceSubject'), pv = document.getElementById('practiceSource');
     if (!ps || !pv) return;
     pv.value = source;
+    /* the subject cards are written with a capital first letter and the option
+       values are lower case, so a straight value match can miss and leave the
+       selection empty: the card then opens nothing. Match without case. */
+    if (pv.value !== source) {
+      var want = String(source).toLowerCase();
+      for (var k = 0; k < pv.options.length; k++) {
+        var ov = String(pv.options[k].value).toLowerCase();
+        var ot = String(pv.options[k].textContent).toLowerCase();
+        if (ov === want || ot === want) { pv.value = pv.options[k].value; break; }
+      }
+    }
     pv.dispatchEvent(new Event('change', { bubbles: true }));
     ps.value = topic || 'all';
     if (topic && ps.value !== topic) {
