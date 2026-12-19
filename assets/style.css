@@ -3315,6 +3315,36 @@ body.exam-focus { padding-top: 0 !important; }
 body.exam-focus .quiz-page { padding: 0 !important; max-width: none !important; margin: 0 !important; }
 body.exam-focus #questionView { display: block !important; margin: 0 !important; border-radius: 0 !important; min-height: 100vh; }
 
+/* ---- the exam's question numbers: a fixed column on the left ----
+   In the exam the card takes the whole screen, so the index used to fall to the
+   bottom of the page. From 901px it is pinned to the left edge and the card is
+   inset past it, so every number stays on screen and one tap still jumps. On a
+   narrow screen the numbers stay behind the Questions pill, as before. */
+@media (min-width: 901px) {
+  body.exam-focus #questionView.has-index { padding-left: 104px; }
+  body.exam-focus .qindex {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 104px;
+    max-height: none;
+    padding: 12px 8px calc(18px + env(safe-area-inset-bottom));
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface-rail);
+    overflow-y: auto;
+    z-index: 58;
+  }
+  body.exam-focus .qindex-head { justify-content: center; margin: 0 0 8px; font-size: 0.58rem; letter-spacing: 0.1em; }
+  body.exam-focus .qindex-side,
+  body.exam-focus .qindex-close { display: none; }
+  body.exam-focus .qindex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  body.exam-focus .qindex-item { min-height: 34px; font-size: 0.78rem; }
+}
+
+
 .q-source{margin:10px 0 0;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#b08d2e;font-weight:700}
 
 /* a question under review: red badge, red edge, one short line, and it still works */
