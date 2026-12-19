@@ -274,15 +274,16 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
         if (tiered) {
           var groups = (meta.chapters && meta.chapters.length) ? meta.chapters : [{ name: '', lectures: meta.spine }];
           groups.forEach(function (g) {
-            /* a chapter with nothing at all in this block is not shown: the faded
-               lectures are for the ones inside a chapter the block does cover */
-            var filled = g.lectures.some(function (e) { var t = (typeof e === 'string') ? e : e.name; return (topics[t] || 0) > 0; });
-            if (g.name && !filled) return;
+            /* a lecture with no questions behind it is not shown at all: a card that
+               opens onto nothing is worse than no card. A chapter left with nothing
+               goes with it. */
+            var shown = g.lectures.filter(function (e) { var t = (typeof e === 'string') ? e : e.name; return (topics[t] || 0) > 0; });
+            if (!shown.length) return;
             if (g.name) chips += '<div class="chip-chap">' + g.name + '</div>';
-            chips += '<div class="chips chips--group">' + g.lectures.map(function (e) {
+            chips += '<div class="chips chips--group">' + shown.map(function (e) {
               var t = (typeof e === 'string') ? e : e.name;
               var note = (typeof e === 'string') ? '' : (e.note || '');
-              return chipFor(t, topics[t] || 0, note);
+              return chipFor(t, topics[t], note);
             }).join('') + '</div>';
           });
           if (topics['General']) chips += '<div class="chip-chap">General</div><div class="chips chips--group">' + chipFor('General', topics['General']) + '</div>';
