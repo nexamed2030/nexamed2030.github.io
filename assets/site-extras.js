@@ -306,12 +306,12 @@
   function startBanner() {
     var stats = null;
     try {
-      stats = window.fetch("/assets/data/site-stats.json", { cache: "no-store" })
+      stats = window.fetch("/assets/data/site-stats.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .catch(function () { return null; });
     } catch (err) { stats = null; }
     var req;
-    try { req = window.fetch("/announcements.json", { cache: "no-store" }); } catch (err) { return; }
+    try { req = window.fetch("/announcements.json?t=" + Date.now(), { cache: "no-store" }); } catch (err) { return; }
     req.then(function (res) {
       if (!res || !res.ok) throw new Error("no announcements");
       return res.json();
