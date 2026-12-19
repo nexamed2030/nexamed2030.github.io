@@ -1174,6 +1174,13 @@ a.card:hover .arrow-wrap {
   border-top: 1px solid rgb(var(--wash) / 0.07);
 }
 
+/* A route card's foot keeps its button on one line: when the pill and the button
+   cannot sit side by side the button drops to its own row instead of squeezing
+   into a narrow vertical block (seen at about 1030px). */
+.route-foot { flex-wrap: wrap; row-gap: 10px; }
+.route-foot .pill { flex: 0 0 auto; }
+.route-foot .btn { white-space: nowrap; }
+
 /* ---------- footer ---------- */
 
 .site-footer {
