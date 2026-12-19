@@ -86,6 +86,80 @@
         </a></div>
     <p class="section-note" style="margin-top:24px">The full notes are also kept as a PDF in <a href="/materials/">Materials</a>. The questions for these chapters are in the <a href="/tropical-quiz">Tropical question bank</a>.</p>
   </div></section>
+  <section class="section" id="asm">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Theory source</p>
+          <h2>ASM</h2>
+        </div>
+        <p class="section-note">The End-curriculum lectures, taught on the ASM books. Each one plays on this page, so nothing sends you off to another site. The notes above stay exactly as they are. 6 of the eight lessons have a lecture; the other two are waiting on their link.</p>
+      </div>
+<style>
+  .asm-shell { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 22px); align-items: start; }
+  .asm-player { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface-tile-c); }
+  .asm-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .asm-placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; }
+  .asm-placeholder p { margin: 0; max-width: 34ch; font-size: .9rem; color: var(--muted); }
+  .asm-player.is-playing .asm-placeholder { display: none; }
+  .asm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .asm-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: .88rem; font-weight: 600; text-align: left; cursor: pointer; transition: border-color .18s ease, background .18s ease; }
+  .asm-item:hover, .asm-item:focus-visible { border-color: var(--gold); }
+  .asm-item[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
+  .asm-item:disabled { cursor: default; opacity: .62; }
+  .asm-item:disabled:hover { border-color: var(--line); }
+  .asm-num { font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: var(--dim); min-width: 1.6em; }
+  .asm-name { flex: 1 1 auto; }
+  .asm-state { font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .asm-item[aria-pressed="true"] .asm-state { color: var(--gold); }
+  @media (max-width: 900px) { .asm-shell { grid-template-columns: 1fr; } }
+</style>
+      <div class="asm-shell">
+        <div class="asm-player" id="asmPlayer">
+          <div class="asm-placeholder" id="asmPlaceholder"><p>Pick a lesson on the right and it plays here.</p></div>
+        </div>
+        <ol class="asm-list" id="asmList">
+          <li><button type="button" class="asm-item" data-video="5XeQe5M75Z4" data-title="Rabies" aria-pressed="false"><span class="asm-num">01</span><span class="asm-name">Rabies</span><span class="asm-state">Play</span></button></li>
+          <li><button type="button" class="asm-item is-empty" disabled><span class="asm-num">02</span><span class="asm-name">Typhoid Fever</span><span class="asm-state">No lecture yet</span></button></li>
+          <li><button type="button" class="asm-item is-empty" disabled><span class="asm-num">03</span><span class="asm-name">Cholera</span><span class="asm-state">No lecture yet</span></button></li>
+          <li><button type="button" class="asm-item" data-video="VKxyWJqZJt8" data-title="Tetanus &amp; Botulism" aria-pressed="false"><span class="asm-num">04</span><span class="asm-name">Tetanus &amp; Botulism</span><span class="asm-state">Play</span></button></li>
+          <li><button type="button" class="asm-item" data-video="wLKVwM5wjCE" data-title="Meningitis" aria-pressed="false"><span class="asm-num">05</span><span class="asm-name">Meningitis</span><span class="asm-state">Play</span></button></li>
+          <li><button type="button" class="asm-item" data-video="xl_mUW6i9j8" data-title="Brucellosis" aria-pressed="false"><span class="asm-num">06</span><span class="asm-name">Brucellosis</span><span class="asm-state">Play</span></button></li>
+          <li><button type="button" class="asm-item" data-video="5pUjrxi3Iwg" data-title="Shigellosis" aria-pressed="false"><span class="asm-num">07</span><span class="asm-name">Shigellosis</span><span class="asm-state">Play</span></button></li>
+          <li><button type="button" class="asm-item" data-video="aNH4wRKltAI" data-title="Campylobacter" aria-pressed="false"><span class="asm-num">08</span><span class="asm-name">Campylobacter</span><span class="asm-state">Play</span></button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var box = document.getElementById('asmPlayer');
+    var list = document.getElementById('asmList');
+    if (!box || !list) return;
+    list.addEventListener('click', function (event) {
+      var button = event.target.closest('.asm-item');
+      if (!button || button.disabled) return;
+      var id = button.getAttribute('data-video');
+      var name = button.getAttribute('data-title');
+      var frame = document.getElementById('asmFrame');
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.id = 'asmFrame';
+        frame.className = 'asm-frame';
+        frame.setAttribute('allow', 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        box.appendChild(frame);
+      }
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1';
+      frame.title = name + ' — ASM lecture';
+      box.classList.add('is-playing');
+      [].forEach.call(list.querySelectorAll('.asm-item'), function (el) {
+        el.setAttribute('aria-pressed', el === button ? 'true' : 'false');
+      });
+    });
+  })();
+  </script>
 </main>
 <footer class="site-footer">
   <div class="wrap">
