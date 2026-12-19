@@ -238,11 +238,17 @@
 
   /* ---------- announcement banner ---------- */
 
+  /* the dismiss is remembered per day and per item, so tomorrow's item shows
+     even to a reader who closed today's banner */
+  function bannerSeenKey(item) {
+    return (item.date || "") + "|" + (item.id || "seen");
+  }
+
   function showBanner(item, stats) {
     if (!item || !item.title) return;
     var seen = "";
     try { seen = window.localStorage.getItem(BANNER_KEY) || ""; } catch (err) { /* ignore */ }
-    if (item.id && seen === item.id) return;
+    if (item.id && seen === bannerSeenKey(item)) return;
 
     var bar = document.createElement("div");
     bar.className = "news-banner";
@@ -279,7 +285,7 @@
     close.textContent = "\u00d7";
     close.addEventListener("click", function () {
       bar.parentNode && bar.parentNode.removeChild(bar);
-      try { window.localStorage.setItem(BANNER_KEY, item.id || "seen"); } catch (err) { /* ignore */ }
+      try { window.localStorage.setItem(BANNER_KEY, bannerSeenKey(item)); } catch (err) { /* ignore */ }
     });
 
     inner.appendChild(label);

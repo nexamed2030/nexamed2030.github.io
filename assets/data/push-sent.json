@@ -1,0 +1,12 @@
+{
+  "note": "Which announcements have already gone out as a phone notification. The newest announcement id not listed here is the one waiting to be sent.",
+  "announced": [],
+  "history": [
+    {
+      "at": "2026-12-18T19:29:00+02:00",
+      "devices": 10,
+      "how": "by hand from the admin page, before this record existed",
+      "id": "manual-first-send-2026-12-18"
+    }
+  ]
+}
