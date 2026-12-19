@@ -616,6 +616,15 @@
     }
     if (sourceLine) {
       sourceEl.textContent = 'Source: ' + sourceLine;
+      /* a question that also sits in a past paper carries one small mark, not a filter */
+      if (q.important) {
+        const mark = document.createElement('span');
+        mark.className = 'q-important';
+        mark.textContent = 'Important';
+        mark.title = 'This question also appears in a past paper';
+        sourceEl.appendChild(document.createTextNode(' '));
+        sourceEl.appendChild(mark);
+      }
       sourceEl.hidden = false;
     } else {
       sourceEl.hidden = true;
