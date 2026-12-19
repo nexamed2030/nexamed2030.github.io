@@ -489,14 +489,66 @@
     }
     return slot;
   };
+  /* A figure can sit on the question itself or inside its explanation; both are
+     read here, so a bank that stores it either way still shows it. A tap opens
+     the same picture at the size it was cropped, which is the only way the
+     labels on a 400 dpi scan are readable on a phone. */
+  const figureSrc = (q) => (q && q.figure) || (q && q.explanation && q.explanation.figure) || '';
+  const figureAlt = (q) =>
+    (q && q.figureCaption) || (q && q.explanation && q.explanation.figureCaption) || 'Figure from the source paper';
+
+  const closeFigureZoom = () => {
+    const box = byId('figureZoom');
+    if (box) box.classList.remove('is-open');
+    document.body.classList.remove('figure-zoom-open');
+  };
+
+  const openFigureZoom = (src, alt) => {
+    let box = byId('figureZoom');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'figureZoom';
+      box.className = 'figure-zoom';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', 'Figure');
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'figure-zoom-close';
+      close.setAttribute('aria-label', 'Close the figure');
+      close.textContent = '\u00d7';
+      close.addEventListener('click', closeFigureZoom);
+      const pic = document.createElement('img');
+      pic.className = 'figure-zoom-img';
+      pic.alt = '';
+      box.appendChild(close);
+      box.appendChild(pic);
+      box.addEventListener('click', (event) => { if (event.target === box) closeFigureZoom(); });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeFigureZoom(); });
+      document.body.appendChild(box);
+    }
+    const pic = box.querySelector('.figure-zoom-img');
+    pic.src = src;
+    pic.alt = alt || '';
+    box.classList.add('is-open');
+    document.body.classList.add('figure-zoom-open');
+  };
+
   const paintQuestionFigure = (q) => {
     const slot = questionFigure();
-    const src = q && q.explanation ? q.explanation.figure : '';
+    const src = figureSrc(q);
     if (!src) { slot.replaceChildren(); slot.hidden = true; return; }
     const img = document.createElement('img');
     img.src = src;
-    img.alt = (q.explanation && q.explanation.figureCaption) || 'Figure from the source paper';
+    img.alt = figureAlt(q);
     img.loading = 'lazy';
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Open the figure larger');
+    img.addEventListener('click', () => openFigureZoom(src, img.alt));
+    img.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openFigureZoom(src, img.alt); }
+    });
     slot.replaceChildren(img);
     slot.hidden = false;
   };
@@ -897,8 +949,9 @@
         else if (isMine) cls.push('wrong');
         return `<div class="opt-row"><div class="${cls.join(' ')}" data-label="${escapeHtml(option.label)}"><span class="option-key">${escapeHtml(option.label)}</span><span class="option-text">${escapeHtml(isBareLetter(option.text) ? String(option.text).trim().replace(/[.)]$/, '') : option.text)}</span>${isMine ? '<span class="option-tag option-tag--mine">Your answer</span>' : ''}${isCorrect && !isMine ? '<span class="option-tag">Answer</span>' : ''}</div></div>`;
       }).join('');
-      const reviewFigure = ex && ex.figure
-        ? `<img class="review-figure" src="${escapeHtml(ex.figure)}" alt="${escapeHtml(ex.figureCaption || 'Figure from the source paper')}" loading="lazy">`
+      const reviewSrc = figureSrc(q);
+      const reviewFigure = reviewSrc
+        ? `<img class="review-figure" src="${escapeHtml(reviewSrc)}" alt="${escapeHtml(figureAlt(q))}" loading="lazy">`
         : '';
       return `<article class="review-item"><div class="badges"><span class="badge">${i + 1}</span><span class="badge gold">${escapeHtml(q.source)}</span><span class="badge">${escapeHtml(q.subject)}</span>${isFlagged(q) ? '<span class="badge badge--flag">Needs review</span>' : ''}</div><h3>${escapeHtml(q.stem)}</h3>${reviewFigure}<p class="review-answer"><strong>Your answer:</strong> ${escapeHtml(answerText(q, mine))}</p><p class="review-answer"><strong>Correct answer:</strong> ${escapeHtml(correctText(q))}</p><div class="review-options" data-i="${i}" data-labels="${escapeHtml(q.options.map((o) => o.label).join(','))}">${optionRows}</div>${ex ? `<p class="review-answer"><strong>Explanation:</strong> ${escapeHtml((Array.isArray(ex.right) && ex.right.length ? ex.right : [ex.correctRationale || '']).join(' '))}</p><p class="review-answer"><strong>Key point:</strong> ${escapeHtml((ex.keyPoints || []).join(' · '))}</p>` : '<p class="not-validated">A source-validated explanation is not available for this question yet.</p>'}</article>`;
     };
