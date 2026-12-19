@@ -627,9 +627,11 @@
       const title = byId('questionText');
       if (title && title.parentNode) title.parentNode.insertBefore(noteEl, title);
     }
+    const flagText = String(q.flag || '').trim();
+    const flagSentence = flagText ? (/[.!?]$/.test(flagText) ? flagText : flagText + '.') : '';
     noteEl.textContent = flagged
-      ? (q.flag
-        ? 'Marked for review: ' + q.flag + ' It works as usual.'
+      ? (flagText
+        ? 'Marked for review: ' + flagSentence + ' It works as usual.'
         : 'Marked for review: the key or the wording of this question is still being checked. It works as usual.')
       : '';
     noteEl.hidden = !flagged;
