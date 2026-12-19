@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,12 +7,49 @@
 <meta name="theme-color" content="#000000">
 <title>Typhoid chapter 02</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #000; }
-  body { display: flex; align-items: center; justify-content: center; }
-  video { display: block; width: 100%; height: 100%; background: #000; object-fit: contain; }
+  html { background: #000; }
+  body { margin: 0; background: #000; color: #e8eef2; font: 16px/1.5 -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
+  video { display: block; width: 100%; height: auto; max-height: 100vh; background: #000; }
+  .index { padding: 18px 16px calc(28px + env(safe-area-inset-bottom)); }
+  .head { margin: 0 0 18px; color: #9fb2bd; font-size: 13px; letter-spacing: .06em; line-height: 1.6; }
+  .sec, .pt, .q { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .pt { padding-inline-start: 14px; }
+  .t { flex: 0 0 auto; min-width: 52px; color: #d4af37; text-decoration: none; font-variant-numeric: tabular-nums; font-size: 14px; padding: 2px 0; }
+  .t:active, .t:focus-visible { text-decoration: underline; }
+  .lbl { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 15px; }
+  .sec .lbl { font-weight: 700; color: #fff; }
+  .sec { margin-top: 12px; border-bottom-color: rgba(212,175,55,.35); }
+  .q .lbl { color: #f0d78c; font-weight: 600; }
+  .q { border-inline-start: 2px solid rgba(212,175,55,.45); padding-inline-start: 10px; }
 </style>
 </head>
 <body>
-<video src="/assets/videos/typhoid-chapter-02.mp4" controls playsinline preload="metadata"></video>
+<video id="v" src="/assets/videos/typhoid-chapter-02.mp4" controls playsinline preload="metadata"></video>
+<section class="index">
+<p class="head">TYPHOID  ·  CHAPTER 02  —  the whole chapter as one film<br>09:10 · 1080x1920 · 30 fps · 16512 frames</p>
+<div class="sec"><a class="t" href="#v" data-t="0">00:00</a><span class="lbl" dir="auto">§1  Title · عنوان الفصل</span></div>
+<div class="sec"><a class="t" href="#v" data-t="58">00:58</a><span class="lbl" dir="auto">§2  Definition · التعريف</span></div>
+<div class="sec"><a class="t" href="#v" data-t="109">01:49</a><span class="lbl" dir="auto">§3  Weeks table · جدول الأسابيع</span></div>
+<div class="sec"><a class="t" href="#v" data-t="172">02:52</a><span class="lbl" dir="auto">§4  Weeks table · جدول الأسابيع</span></div>
+<div class="sec"><a class="t" href="#v" data-t="261">04:21</a><span class="lbl" dir="auto">§5  Complications · المضاعفات</span></div>
+<div class="sec"><a class="t" href="#v" data-t="315">05:15</a><span class="lbl" dir="auto">§6  Diagnosis · التشخيص</span></div>
+<div class="sec"><a class="t" href="#v" data-t="395">06:35</a><span class="lbl" dir="auto">§7  Treatment · العلاج</span></div>
+<div class="sec"><a class="t" href="#v" data-t="427">07:07</a><span class="lbl" dir="auto">§8  After treatment · بعد العلاج</span></div>
+<div class="sec"><a class="t" href="#v" data-t="479">07:59</a><span class="lbl" dir="auto">§9  Vaccines · التطعيمات</span></div>
+<div class="sec"><a class="t" href="#v" data-t="510">08:30</a><span class="lbl" dir="auto">§10  Summary · الخلاصة</span></div>
+</section>
+<script>
+(function () {
+  var v = document.getElementById("v");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-t]");
+    if (!a) return;
+    e.preventDefault();
+    v.currentTime = Number(a.getAttribute("data-t")) || 0;
+    v.play().catch(function () {});
+    v.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+})();
+</script>
 </body>
 </html>

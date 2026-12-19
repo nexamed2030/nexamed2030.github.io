@@ -323,6 +323,7 @@
     ["Mind maps", "/mind-maps/files/"],
     ["Questions", "/foundation-quiz/"],
     ["Materials", "/materials/"],
+    ["Practical", "/practical/"],
     ["NEXAMED AI", "/materials/assistant/"]
   ];
 
