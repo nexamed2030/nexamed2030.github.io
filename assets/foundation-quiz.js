@@ -583,9 +583,27 @@
     }
     byId('questionText').textContent = q.stem;
     paintQuestionFigure(q);
-    byId('questionFlag').hidden = !isFlagged(q);
+    const flagged = isFlagged(q);
+    const flagEl = byId('questionFlag');
+    if (flagEl) {
+      flagEl.hidden = !flagged;
+      if (flagged) flagEl.innerHTML = '<span class="q-flag-dot" aria-hidden="true"></span>Needs review';
+    }
+    /* a marked question stays open and works; the student is told why it is marked */
+    let noteEl = document.getElementById('questionReviewNote');
+    if (!noteEl) {
+      noteEl = document.createElement('p');
+      noteEl.id = 'questionReviewNote';
+      noteEl.className = 'q-review-note';
+      const title = byId('questionText');
+      if (title && title.parentNode) title.parentNode.insertBefore(noteEl, title);
+    }
+    noteEl.textContent = flagged
+      ? 'Marked for review: the key or the wording of this question is still being checked. It works as usual.'
+      : '';
+    noteEl.hidden = !flagged;
     paintBookmark(q);
-    if (cardPanel) cardPanel.classList.toggle('is-flagged', isFlagged(q));
+    if (cardPanel) cardPanel.classList.toggle('is-flagged', flagged);
     byId('progressFill').style.width = `${((state.index + 1) / state.list.length) * 100}%`;
     byId('previousQuestion').disabled = state.index === 0;
     byId('nextQuestion').textContent = state.index === state.list.length - 1 ? (state.mode === 'exam' ? 'Review answers →' : 'Finish practice →') : 'Next →';
