@@ -144,6 +144,11 @@
     .map((entry) => entry.value);
   const subjects = inStudyOrder([...new Set(pool.map(subjectOf).filter(Boolean))]);
   const sources = inStudyOrder([...new Set(pool.map((q) => q.source).filter(Boolean))]);
+  /* one extra entry per subject that has marked questions: a view, not a second copy */
+  const IMPORTANT_PREFIX = 'Most important · ';
+  const importantSources = [...new Set(pool.filter((q) => q.important && q.bankSubject)
+    .map((q) => IMPORTANT_PREFIX + q.bankSubject))];
+  const allSources = sources.concat(importantSources.filter((s) => sources.indexOf(s) === -1));
   const paperLabel = (s) => String(s).replace(/^End Foundation /, 'End ').replace(/^Final Foundation /, 'Final ');
   const fillFilter = (select, values, allLabel, labelOf) => {
     select.replaceChildren();
@@ -155,7 +160,7 @@
   const allSourceLabel = (window.QUIZ_LABELS && window.QUIZ_LABELS.source) || 'All past papers';
   const sourceLabel = window.QUIZ_LABELS && window.QUIZ_LABELS.sourceIsPlain ? ((v) => v) : paperLabel;
   [byId('practiceSubject'), byId('examSubject')].forEach((el) => fillFilter(el, subjects, allSubjectLabel));
-  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, sources, allSourceLabel, sourceLabel));
+  [byId('practiceSource'), byId('examSource')].forEach((el) => fillFilter(el, allSources, allSourceLabel, sourceLabel));
   /* a lesson link from the source list lands on that lesson already chosen:
      /tropical-quiz/nexamed/?subject=Typhoid preselects Typhoid in both modes */
   if (!scope) {
@@ -189,7 +194,13 @@
     if (which === 'bookmarked') return !!store.bookmarks[q.id];
     return true;
   };
-  const selection = (subject, source) => pool.filter((q) => (scope || subject === 'all' || sameSubject(subjectOf(q), subject)) && (source === 'all' || q.source === source));
+  const sourceMatch = (q, source) => {
+    if (source === 'all') return true;
+    const s = String(source);
+    if (s.indexOf(IMPORTANT_PREFIX) === 0) return !!q.important && sameSubject(q.bankSubject, s.slice(IMPORTANT_PREFIX.length));
+    return q.source === source;
+  };
+  const selection = (subject, source) => pool.filter((q) => (scope || subject === 'all' || sameSubject(subjectOf(q), subject)) && sourceMatch(q, source));
   const filtered = (subject, source) => selection(subject, source).filter((q) => statusMatch(q, status));
   const statusCount = (subject, source, which) => selection(subject, source).filter((q) => statusMatch(q, which)).length;
   const fisherYates = (items) => { const out = [...items]; for (let i = out.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };

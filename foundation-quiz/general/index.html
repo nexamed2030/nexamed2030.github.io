@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=22">
-<script src="/assets/general-questions.js?v=107"></script>
+<script src="/assets/general-questions.js?v=108"></script>
 <script>
 (function () {
   var MAP = {
@@ -91,6 +91,7 @@
       for (k in q) if (Object.prototype.hasOwnProperty.call(q, k)) c[k] = q[k];
       c.ownSource = q.source;
       c.source = MAP[b.name] || b.name;
+      c.bankSubject = b.subject;
       c.subject = q.subject || b.subject;
       c.lectureNo = lectureOf(q);
       /* who owns the question: a doctor's name when the block has one, otherwise a compiled set.
@@ -173,7 +174,7 @@
 <script>/* a card that opens the bank straight onto the questions */ (function(){if(!/[?&]go=1/.test(location.search))return;var n=0,t=setInterval(function(){var b=document.getElementById('startPractice');if(b&&window.QUIZ_QUESTIONS&&window.QUIZ_QUESTIONS.length){clearInterval(t);b.click();}else if(++n>50)clearInterval(t);},120);})();</script>
 <script>window.COHORT_ENDPOINT = "https://nexamed-cohort.nexamed.workers.dev";</script>
 <script src="/assets/cohort.js"></script>
-<script src="/assets/foundation-quiz.js?v=32"></script>
+<script src="/assets/foundation-quiz.js?v=33"></script>
 <script src="/assets/ai.js?v=79" defer></script>
 <footer class="site-footer">
   <div class="wrap">
@@ -298,6 +299,13 @@ button.qkind:focus-visible{outline:2px solid var(--gold,#f0c56c);outline-offset:
           + '<span class="nav-block-name">' + name + '</span><span class="nav-block-n">' + qs.length + ' questions</span></button>'
           + chips + '</div>';
       });
+      var impN = (window.QUIZ_QUESTIONS || []).filter(function (q) {
+        return q.important && String(q.bankSubject || '').toLowerCase() === String(group.label).toLowerCase();
+      }).length;
+      if (impN) rows += '<div class="nav-block"><button type="button" class="nav-block-btn" data-src="Most important · ' + group.label + '">'
+        + '<span class="nav-block-name">Most important</span><span class="nav-block-n">' + impN + ' questions</span></button>'
+        + '<div class="chips"><button type="button" class="chip" data-src="Most important · ' + group.label + '" data-topic="all">'
+        + 'Every marked ' + group.label.toLowerCase() + ' question <span class="chip-n">' + impN + '</span></button></div></div>';
       if (rows) html += '<h2 class="nav-group">' + group.label + '</h2><div class="nav-blocks">' + rows + '</div>';
     });
     host.innerHTML = html;
